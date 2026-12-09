@@ -15,7 +15,11 @@ const stocks:Stock[] = [
  {name:'中科曙光',symbol:'603019.SH',industry:'国产算力',low:57.4,high:66.6,currency:'¥',eps:'EPS 1.85 × 31–36 倍',check:'国产集群验收、主营增长和现金转化'},
  {name:'亚太卫星',symbol:'1045.HK',industry:'商业航天',low:1.47,high:1.74,currency:'HK$',eps:'每股净资产约 HK$6.69 × 0.22–0.26 倍',check:'实际续租、经营现金趋势、换星承诺和担保'},
  {name:'铖昌科技',symbol:'001270.SZ',industry:'商业航天',low:36.1,high:47.5,currency:'¥',eps:'2027 EPS 情景 0.95 × 38–50 倍',check:'低轨芯片持续批量复购和回款'},
- {name:'铂力特',symbol:'688333.SH',industry:'商业航天',low:29.8,high:38.3,currency:'¥',eps:'2027 EPS 情景 0.85 × 35–45 倍',check:'批量复购、扣非盈利和经营现金流修复'}
+ {name:'铂力特',symbol:'688333.SH',industry:'商业航天',low:29.8,high:38.3,currency:'¥',eps:'2027 EPS 情景 0.85 × 35–45 倍',check:'批量复购、扣非盈利和经营现金流修复'},
+ {name:'水晶光电',symbol:'002273.SZ',industry:'AI 端侧',low:15.97,high:19.51,currency:'¥',eps:'替补 · 滚动 EPS 约 0.887 × 18–22 倍情景',check:'眼镜光学是否由小批出货转为可重复订单及回款'},
+ {name:'中国卫通',symbol:'601698.SH',industry:'商业航天',low:5.66,high:7.54,currency:'¥',eps:'替补 · 每股净资产约 3.77 × 1.5–2 倍情景',check:'仅估值观察，核实带宽业务利润和换星资本开支'},
+ {name:'立讯精密',symbol:'002475.SZ',industry:'AI 端侧',low:35.12,high:42.14,currency:'¥',eps:'A 股 · EPS 约 2.34 × 15–18 倍情景',check:'交付增长能否伴随营运资金回收，避免库存与应收占款'},
+ {name:'通富微电',symbol:'002156.SZ',industry:'国产算力',low:24.1,high:30.9,currency:'¥',eps:'敏感性观察 · EPS 约 0.965 × 25–32 倍',check:'剔除一次性收益，先进封装订单、经营现金和资本开支需同时验证'}
 ]
 import quotes from './monitor-quotes.json'
 import disclosures from './monitor-sources.json'
@@ -35,7 +39,7 @@ async function readHoldings():Promise<Report|null>{
  return JSON.parse(new TextDecoder().decode(plain))
 }
 const sources:Record<string,string>=disclosures
-const modes={priority:'综合关注优先级',distance:'距离观察区间最近',news:'公告复核优先',market:'大盘环境适配度（相对涨幅）',risk:'持仓风险优先',code:'股票代码',name:'股票名称'}
+const modes={priority:'综合关注优先级',distance:'距离观察区间最近',news:'四家公告专项跟踪',market:'大盘环境适配度（相对涨幅）',risk:'持仓风险优先',code:'股票代码',name:'股票名称'}
 const review=new Set(['301536.SZ','688099.SH','001270.SZ','688333.SH'])
 const returnPct=(q:typeof quotes[number])=>100*(Number(q.last_done)/Number(q.prev_close)-1)
 function row(s:Stock|undefined,p:Position|undefined,date?:string){
@@ -48,7 +52,7 @@ function row(s:Stock|undefined,p:Position|undefined,date?:string){
  const relative=q&&benchmark&&q.timestamp.slice(0,10)===benchmark.timestamp.slice(0,10)?returnPct(q)-returnPct(benchmark):undefined
  const risk=!!(p?.technical?.low && price!=null && price<=p.technical.low)
  const near=gap!==undefined && gap>0 && gap<=3
- const status=risk?'复核持仓风险':gap===undefined?'核对持仓':gap<0?'跌破区间待复核':gap===0?'区间内待复核':near?'接近观察位':'等待回落'
+ const status=risk?'复核持仓风险':gap===undefined?'核对持仓':gap<0?'跌破区间待复核':gap===0?'区间内待复核':near?'距上沿不足或等于 3%，待验证承接':'等待回落'
  const priority=risk?0:gap!==undefined && gap<0?1:gap===0?2:near?3:p?4:5
  return {s,p,name:s?.name||p!.name,symbol,industry:s?.industry||p?.tag||'持仓',price,time:q?.timestamp.slice(0,19).replace('T',' ')||date,currency:hk?'港元':'元',gap,relative,risk,priority,status,check:s?.check||p?.check||p?.analysis||'复核持仓计划和最新披露'}
 }
@@ -74,9 +78,9 @@ export function Monitor(){
    default:return fallback
   }
  })
- return <main className="monitor-main"><p className="monitor-kicker">A 股与港股</p><h1>建仓与持仓跟踪</h1><p className="monitor-subtitle">14 只研究标的 · 长桥行情快照 · 北京时间</p>
+ return <main className="monitor-main"><p className="monitor-kicker">A 股与港股</p><h1>建仓与持仓跟踪</h1><p className="monitor-subtitle">14 只原观察股 + 2 只 A 股替补 + 2 只新晋前三 · 长桥行情快照 · 北京时间</p>
  <div className="monitor-callout"><b>市场参考</b><span>弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。</span></div>
- <p>{message} · <a href="../h/">查看持仓报告 ↗</a></p>
+ <p><a href="./review.html">2027 股市预期 · 四行业 40 股排名与复核 ↗</a></p><p>{message} · <a href="../h/">查看持仓报告 ↗</a></p>
  <section className="monitor-controls"><label>排序<select value={mode} onChange={e=>setMode(e.target.value as keyof typeof modes)}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>行业<select value={industry} onChange={e=>setIndustry(e.target.value)}><option value="">全部行业</option>{[...new Set(all.map(r=>r.industry))].map(v=><option key={v}>{v}</option>)}</select></label><span>{rows.length} 只</span></section>
  <details><summary>怎么看这个排序</summary><p>综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。</p></details>
  <section className="monitor-grid">{rows.map((r,i)=><article className="monitor-card" key={r.symbol}><div className="monitor-card-top"><span className="monitor-position">{i+1}</span><span className="monitor-industry">{r.industry}</span><b className="monitor-status">{r.status}</b></div><h2>{r.name}<small>{r.symbol}</small></h2>{r.p&&<p>已持有 · 持仓确认 {r.p.positionDate}</p>}<div className="monitor-quote"><span>快照价格</span><b>{r.price??'待核'} {r.currency}</b></div><div className="monitor-range"><span>观察区间</span><strong>{r.s?r.s.low+' – '+r.s.high+' '+r.currency:'尚无建仓区间'}</strong><small>{r.gap===undefined?'':r.gap===0?'已在区间内':(r.gap>0?'高于上沿 ':'低于下沿 ')+Math.abs(r.gap).toFixed(1)+'%'}　{r.s?.eps}</small></div>

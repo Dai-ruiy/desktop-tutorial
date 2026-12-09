@@ -27854,9 +27854,9 @@ function Tv({ stock: e, bars: t, payload: n, onReady: r }) {
 var Ev = [
 	{
 		symbol: "2018.HK",
-		last_done: "33.82",
+		last_done: "33.84",
 		prev_close: "34.64",
-		timestamp: "2026-12-09T15:41:05+08:00",
+		timestamp: "2026-12-09T16:08:36+08:00",
 		trade_status: "Normal"
 	},
 	{
@@ -27889,16 +27889,16 @@ var Ev = [
 	},
 	{
 		symbol: "3759.HK",
-		last_done: "32.2",
+		last_done: "32.32",
 		prev_close: "32.44",
-		timestamp: "2026-12-09T15:41:08+08:00",
+		timestamp: "2026-12-09T16:08:36+08:00",
 		trade_status: "Normal"
 	},
 	{
 		symbol: "2269.HK",
-		last_done: "45.9",
+		last_done: "45.76",
 		prev_close: "47.68",
-		timestamp: "2026-12-09T15:41:09+08:00",
+		timestamp: "2026-12-09T16:08:36+08:00",
 		trade_status: "Normal"
 	},
 	{
@@ -27910,9 +27910,9 @@ var Ev = [
 	},
 	{
 		symbol: "981.HK",
-		last_done: "51.9",
+		last_done: "52",
 		prev_close: "51.9",
-		timestamp: "2026-12-09T15:41:02+08:00",
+		timestamp: "2026-12-09T16:08:36+08:00",
 		trade_status: "Normal"
 	},
 	{
@@ -27931,9 +27931,9 @@ var Ev = [
 	},
 	{
 		symbol: "1045.HK",
-		last_done: "1.7",
+		last_done: "1.68",
 		prev_close: "1.695",
-		timestamp: "2026-12-09T15:33:27+08:00",
+		timestamp: "2026-12-09T16:08:36+08:00",
 		trade_status: "Normal"
 	},
 	{
@@ -27959,10 +27959,38 @@ var Ev = [
 	},
 	{
 		symbol: "HSI.HK",
-		last_done: "22423.92",
+		last_done: "22443.29",
 		prev_close: "22552.78",
-		timestamp: "2026-12-09T15:41:09+08:00",
+		timestamp: "2026-12-09T16:09:00+08:00",
 		trade_status: "Normal"
+	},
+	{
+		symbol: "002273.SZ",
+		last_done: "21.46",
+		prev_close: "21.44",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "601698.SH",
+		last_done: "20.9",
+		prev_close: "20.7",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "002156.SZ",
+		last_done: "43.54",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal",
+		prev_close: "43.1"
+	},
+	{
+		symbol: "002475.SZ",
+		last_done: "46.19",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal",
+		prev_close: "47.23"
 	}
 ], Dv = {
 	"2018.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400356_c.pdf",
@@ -27978,7 +28006,11 @@ var Ev = [
 	"603019.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225631343.PDF",
 	"1045.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
 	"001270.SZ": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF",
-	"688333.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF"
+	"688333.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF",
+	"002273.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628181.PDF",
+	"601698.SH": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641693.PDF",
+	"002475.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645369.PDF",
+	"002156.SZ": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676620"
 }, Ov = [
 	{
 		name: "瑞声科技",
@@ -28119,6 +28151,46 @@ var Ev = [
 		currency: "¥",
 		eps: "2027 EPS 情景 0.85 × 35–45 倍",
 		check: "批量复购、扣非盈利和经营现金流修复"
+	},
+	{
+		name: "水晶光电",
+		symbol: "002273.SZ",
+		industry: "AI 端侧",
+		low: 15.97,
+		high: 19.51,
+		currency: "¥",
+		eps: "替补 · 滚动 EPS 约 0.887 × 18–22 倍情景",
+		check: "眼镜光学是否由小批出货转为可重复订单及回款"
+	},
+	{
+		name: "中国卫通",
+		symbol: "601698.SH",
+		industry: "商业航天",
+		low: 5.66,
+		high: 7.54,
+		currency: "¥",
+		eps: "替补 · 每股净资产约 3.77 × 1.5–2 倍情景",
+		check: "仅估值观察，核实带宽业务利润和换星资本开支"
+	},
+	{
+		name: "立讯精密",
+		symbol: "002475.SZ",
+		industry: "AI 端侧",
+		low: 35.12,
+		high: 42.14,
+		currency: "¥",
+		eps: "A 股 · EPS 约 2.34 × 15–18 倍情景",
+		check: "交付增长能否伴随营运资金回收，避免库存与应收占款"
+	},
+	{
+		name: "通富微电",
+		symbol: "002156.SZ",
+		industry: "国产算力",
+		low: 24.1,
+		high: 30.9,
+		currency: "¥",
+		eps: "敏感性观察 · EPS 约 0.965 × 25–32 倍",
+		check: "剔除一次性收益，先进封装订单、经营现金和资本开支需同时验证"
 	}
 ];
 async function kv() {
@@ -28135,7 +28207,7 @@ async function kv() {
 var Av = Dv, jv = {
 	priority: "综合关注优先级",
 	distance: "距离观察区间最近",
-	news: "公告复核优先",
+	news: "四家公告专项跟踪",
 	market: "大盘环境适配度（相对涨幅）",
 	risk: "持仓风险优先",
 	code: "股票代码",
@@ -28147,7 +28219,7 @@ var Av = Dv, jv = {
 	"688333.SH"
 ]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
 function Pv(e, t, n) {
-	let r = e?.symbol || t.symbol, i = r.endsWith(".HK"), a = Ev.find((e) => e.symbol === r && e.trade_status === "Normal"), o = Ev.find((e) => e.symbol === (i ? "HSI.HK" : "000001.SH")), s = a ? Number(a.last_done) : t?.price, c = e && s != null ? 100 * (s > e.high ? s / e.high - 1 : s < e.low ? s / e.low - 1 : 0) : void 0, l = a && o && a.timestamp.slice(0, 10) === o.timestamp.slice(0, 10) ? Nv(a) - Nv(o) : void 0, u = !!(t?.technical?.low && s != null && s <= t.technical.low), d = c !== void 0 && c > 0 && c <= 3, f = u ? "复核持仓风险" : c === void 0 ? "核对持仓" : c < 0 ? "跌破区间待复核" : c === 0 ? "区间内待复核" : d ? "接近观察位" : "等待回落", p = u ? 0 : c !== void 0 && c < 0 ? 1 : c === 0 ? 2 : d ? 3 : t ? 4 : 5;
+	let r = e?.symbol || t.symbol, i = r.endsWith(".HK"), a = Ev.find((e) => e.symbol === r && e.trade_status === "Normal"), o = Ev.find((e) => e.symbol === (i ? "HSI.HK" : "000001.SH")), s = a ? Number(a.last_done) : t?.price, c = e && s != null ? 100 * (s > e.high ? s / e.high - 1 : s < e.low ? s / e.low - 1 : 0) : void 0, l = a && o && a.timestamp.slice(0, 10) === o.timestamp.slice(0, 10) ? Nv(a) - Nv(o) : void 0, u = !!(t?.technical?.low && s != null && s <= t.technical.low), d = c !== void 0 && c > 0 && c <= 3, f = u ? "复核持仓风险" : c === void 0 ? "核对持仓" : c < 0 ? "跌破区间待复核" : c === 0 ? "区间内待复核" : d ? "距上沿不足或等于 3%，待验证承接" : "等待回落", p = u ? 0 : c !== void 0 && c < 0 ? 1 : c === 0 ? 2 : d ? 3 : t ? 4 : 5;
 	return {
 		s: e,
 		p: t,
@@ -28194,12 +28266,16 @@ function Fv() {
 			/* @__PURE__ */ (0, K.jsx)("h1", { children: "建仓与持仓跟踪" }),
 			/* @__PURE__ */ (0, K.jsx)("p", {
 				className: "monitor-subtitle",
-				children: "14 只研究标的 · 长桥行情快照 · 北京时间"
+				children: "14 只原观察股 + 2 只 A 股替补 + 2 只新晋前三 · 长桥行情快照 · 北京时间"
 			}),
 			/* @__PURE__ */ (0, K.jsxs)("div", {
 				className: "monitor-callout",
 				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "市场参考" }), /* @__PURE__ */ (0, K.jsx)("span", { children: "弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。" })]
 			}),
+			/* @__PURE__ */ (0, K.jsx)("p", { children: /* @__PURE__ */ (0, K.jsx)("a", {
+				href: "./review.html",
+				children: "2027 股市预期 · 四行业 40 股排名与复核 ↗"
+			}) }),
 			/* @__PURE__ */ (0, K.jsxs)("p", { children: [
 				o,
 				" · ",

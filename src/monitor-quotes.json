@@ -1,9 +1,9 @@
 [
   {
     "symbol": "2018.HK",
-    "last_done": "33.82",
+    "last_done": "33.84",
     "prev_close": "34.64",
-    "timestamp": "2026-12-09T15:41:05+08:00",
+    "timestamp": "2026-12-09T16:08:36+08:00",
     "trade_status": "Normal"
   },
   {
@@ -36,16 +36,16 @@
   },
   {
     "symbol": "3759.HK",
-    "last_done": "32.2",
+    "last_done": "32.32",
     "prev_close": "32.44",
-    "timestamp": "2026-12-09T15:41:08+08:00",
+    "timestamp": "2026-12-09T16:08:36+08:00",
     "trade_status": "Normal"
   },
   {
     "symbol": "2269.HK",
-    "last_done": "45.9",
+    "last_done": "45.76",
     "prev_close": "47.68",
-    "timestamp": "2026-12-09T15:41:09+08:00",
+    "timestamp": "2026-12-09T16:08:36+08:00",
     "trade_status": "Normal"
   },
   {
@@ -57,9 +57,9 @@
   },
   {
     "symbol": "981.HK",
-    "last_done": "51.9",
+    "last_done": "52",
     "prev_close": "51.9",
-    "timestamp": "2026-12-09T15:41:02+08:00",
+    "timestamp": "2026-12-09T16:08:36+08:00",
     "trade_status": "Normal"
   },
   {
@@ -78,9 +78,9 @@
   },
   {
     "symbol": "1045.HK",
-    "last_done": "1.7",
+    "last_done": "1.68",
     "prev_close": "1.695",
-    "timestamp": "2026-12-09T15:33:27+08:00",
+    "timestamp": "2026-12-09T16:08:36+08:00",
     "trade_status": "Normal"
   },
   {
@@ -106,9 +106,37 @@
   },
   {
     "symbol": "HSI.HK",
-    "last_done": "22423.92",
+    "last_done": "22443.29",
     "prev_close": "22552.78",
-    "timestamp": "2026-12-09T15:41:09+08:00",
+    "timestamp": "2026-12-09T16:09:00+08:00",
     "trade_status": "Normal"
+  },
+  {
+    "symbol": "002273.SZ",
+    "last_done": "21.46",
+    "prev_close": "21.44",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "601698.SH",
+    "last_done": "20.9",
+    "prev_close": "20.7",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "002156.SZ",
+    "last_done": "43.54",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal",
+    "prev_close": "43.1"
+  },
+  {
+    "symbol": "002475.SZ",
+    "last_done": "46.19",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal",
+    "prev_close": "47.23"
   }
 ]
