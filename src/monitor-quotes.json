@@ -1,0 +1,114 @@
+[
+  {
+    "symbol": "2018.HK",
+    "last_done": "33.82",
+    "prev_close": "34.64",
+    "timestamp": "2026-12-09T15:41:05+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "688099.SH",
+    "last_done": "86.4",
+    "prev_close": "86.62",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "301536.SZ",
+    "last_done": "86.33",
+    "prev_close": "89.92",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "603259.SH",
+    "last_done": "149.66",
+    "prev_close": "155.92",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "603456.SH",
+    "last_done": "15.7",
+    "prev_close": "15.97",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "3759.HK",
+    "last_done": "32.2",
+    "prev_close": "32.44",
+    "timestamp": "2026-12-09T15:41:08+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "2269.HK",
+    "last_done": "45.9",
+    "prev_close": "47.68",
+    "timestamp": "2026-12-09T15:41:09+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "000977.SZ",
+    "last_done": "49.05",
+    "prev_close": "48.66",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "981.HK",
+    "last_done": "51.9",
+    "prev_close": "51.9",
+    "timestamp": "2026-12-09T15:41:02+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "000938.SZ",
+    "last_done": "26.04",
+    "prev_close": "26.05",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "603019.SH",
+    "last_done": "86.15",
+    "prev_close": "82.65",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "1045.HK",
+    "last_done": "1.7",
+    "prev_close": "1.695",
+    "timestamp": "2026-12-09T15:33:27+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "001270.SZ",
+    "last_done": "81.25",
+    "prev_close": "80.4",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "688333.SH",
+    "last_done": "60.09",
+    "prev_close": "61.15",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "000001.SH",
+    "last_done": "3635.07",
+    "prev_close": "3639.59",
+    "timestamp": "2026-12-09T15:00:00+08:00",
+    "trade_status": "Normal"
+  },
+  {
+    "symbol": "HSI.HK",
+    "last_done": "22423.92",
+    "prev_close": "22552.78",
+    "timestamp": "2026-12-09T15:41:09+08:00",
+    "trade_status": "Normal"
+  }
+]

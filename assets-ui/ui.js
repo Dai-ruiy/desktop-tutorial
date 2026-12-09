@@ -27850,15 +27850,466 @@ function Tv({ stock: e, bars: t, payload: n, onReady: r }) {
 		]
 	});
 }
-// src/industry-charts.tsx
+// src/monitor-quotes.json
 var Ev = [
+	{
+		symbol: "2018.HK",
+		last_done: "33.82",
+		prev_close: "34.64",
+		timestamp: "2026-12-09T15:41:05+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "688099.SH",
+		last_done: "86.4",
+		prev_close: "86.62",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "301536.SZ",
+		last_done: "86.33",
+		prev_close: "89.92",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "603259.SH",
+		last_done: "149.66",
+		prev_close: "155.92",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "603456.SH",
+		last_done: "15.7",
+		prev_close: "15.97",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "3759.HK",
+		last_done: "32.2",
+		prev_close: "32.44",
+		timestamp: "2026-12-09T15:41:08+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "2269.HK",
+		last_done: "45.9",
+		prev_close: "47.68",
+		timestamp: "2026-12-09T15:41:09+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "000977.SZ",
+		last_done: "49.05",
+		prev_close: "48.66",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "981.HK",
+		last_done: "51.9",
+		prev_close: "51.9",
+		timestamp: "2026-12-09T15:41:02+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "000938.SZ",
+		last_done: "26.04",
+		prev_close: "26.05",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "603019.SH",
+		last_done: "86.15",
+		prev_close: "82.65",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "1045.HK",
+		last_done: "1.7",
+		prev_close: "1.695",
+		timestamp: "2026-12-09T15:33:27+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "001270.SZ",
+		last_done: "81.25",
+		prev_close: "80.4",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "688333.SH",
+		last_done: "60.09",
+		prev_close: "61.15",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "000001.SH",
+		last_done: "3635.07",
+		prev_close: "3639.59",
+		timestamp: "2026-12-09T15:00:00+08:00",
+		trade_status: "Normal"
+	},
+	{
+		symbol: "HSI.HK",
+		last_done: "22423.92",
+		prev_close: "22552.78",
+		timestamp: "2026-12-09T15:41:09+08:00",
+		trade_status: "Normal"
+	}
+], Dv = {
+	"2018.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400356_c.pdf",
+	"688099.SH": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645326.PDF",
+	"301536.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622786.PDF",
+	"603259.SH": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF",
+	"603456.SH": "https://static.cninfo.com.cn/finalpage/2026-10-22/1225613789.PDF",
+	"3759.HK": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629302.PDF",
+	"2269.HK": "https://www.wuxibiologics.com.cn/press-release/wuxi-biologics-reports-strong-profitable-growth-in-h1-2026/",
+	"000977.SZ": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-29/641b9429-ac3e-4a77-bda1-4fdb1491a276.PDF",
+	"981.HK": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200682.pdf",
+	"000938.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643427.PDF",
+	"603019.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225631343.PDF",
+	"1045.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
+	"001270.SZ": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF",
+	"688333.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF"
+}, Ov = [
+	{
+		name: "瑞声科技",
+		symbol: "2018.HK",
+		industry: "AI 端侧",
+		low: 29.4,
+		high: 34.3,
+		currency: "HK$",
+		eps: "正常化 EPS 2.45 × 12–14 倍",
+		check: "声学、光学分部利润和自由现金流能否企稳"
+	},
+	{
+		name: "晶晨股份",
+		symbol: "688099.SH",
+		industry: "AI 端侧",
+		low: 71.4,
+		high: 81.6,
+		currency: "¥",
+		eps: "EPS 3.40 × 21–24 倍",
+		check: "新品量产、经营现金流和存货改善"
+	},
+	{
+		name: "星宸科技",
+		symbol: "301536.SZ",
+		industry: "AI 端侧",
+		low: 72.6,
+		high: 85.8,
+		currency: "¥",
+		eps: "EPS 3.30 × 22–26 倍",
+		check: "批量供货、回款和库存"
+	},
+	{
+		name: "药明康德",
+		symbol: "603259.SH",
+		industry: "CXO",
+		low: 128,
+		high: 143,
+		currency: "¥",
+		eps: "调整后滚动 EPS 7.54 × 17–19 倍",
+		check: "持续经营订单和自由现金流，复核跨境政策及客户项目"
+	},
+	{
+		name: "九洲药业",
+		symbol: "603456.SH",
+		industry: "CXO",
+		low: 12.2,
+		high: 14.3,
+		currency: "¥",
+		eps: "EPS 0.68 × 18–21 倍",
+		check: "单季恢复、新项目商业化和回款"
+	},
+	{
+		name: "康龙化成",
+		symbol: "3759.HK",
+		industry: "CXO",
+		low: 21.3,
+		high: 25.8,
+		currency: "HK$",
+		eps: "EPS 1.12 × 19–23 倍",
+		check: "新签订单转收入、海外产能利用率及经营现金流"
+	},
+	{
+		name: "药明生物",
+		symbol: "2269.HK",
+		industry: "CXO",
+		low: 35,
+		high: 40.6,
+		currency: "HK$",
+		eps: "EPS 1.40 × 25–29 倍",
+		check: "剔除潜在里程碑，跟踪服务订单转商业化生产"
+	},
+	{
+		name: "浪潮信息",
+		symbol: "000977.SZ",
+		industry: "国产算力",
+		low: 44.8,
+		high: 49.6,
+		currency: "¥",
+		eps: "EPS 3.20 × 14–15.5 倍",
+		check: "预收转验收收入、毛利率和经营现金流同步改善"
+	},
+	{
+		name: "中芯国际",
+		symbol: "981.HK",
+		industry: "国产算力",
+		low: 39.8,
+		high: 46.8,
+		currency: "HK$",
+		eps: "EPS 1.17 × 34–40 倍",
+		check: "产能利用率、毛利率和资本开支覆盖率"
+	},
+	{
+		name: "紫光股份",
+		symbol: "000938.SZ",
+		industry: "国产算力",
+		low: 19,
+		high: 23,
+		currency: "¥",
+		eps: "EPS 1.00 × 19–23 倍",
+		check: "新华三智算及网络交付、集团经营现金流"
+	},
+	{
+		name: "中科曙光",
+		symbol: "603019.SH",
+		industry: "国产算力",
+		low: 57.4,
+		high: 66.6,
+		currency: "¥",
+		eps: "EPS 1.85 × 31–36 倍",
+		check: "国产集群验收、主营增长和现金转化"
+	},
+	{
+		name: "亚太卫星",
+		symbol: "1045.HK",
+		industry: "商业航天",
+		low: 1.47,
+		high: 1.74,
+		currency: "HK$",
+		eps: "每股净资产约 HK$6.69 × 0.22–0.26 倍",
+		check: "实际续租、经营现金趋势、换星承诺和担保"
+	},
+	{
+		name: "铖昌科技",
+		symbol: "001270.SZ",
+		industry: "商业航天",
+		low: 36.1,
+		high: 47.5,
+		currency: "¥",
+		eps: "2027 EPS 情景 0.95 × 38–50 倍",
+		check: "低轨芯片持续批量复购和回款"
+	},
+	{
+		name: "铂力特",
+		symbol: "688333.SH",
+		industry: "商业航天",
+		low: 29.8,
+		high: 38.3,
+		currency: "¥",
+		eps: "2027 EPS 情景 0.85 × 35–45 倍",
+		check: "批量复购、扣非盈利和经营现金流修复"
+	}
+];
+async function kv() {
+	let e = localStorage.getItem("jybd-report-key-v1");
+	if (!e) return null;
+	let t = await fetch("../h/", { cache: "no-store" });
+	if (!t.ok) throw Error();
+	let n = new DOMParser().parseFromString(await t.text(), "text/html"), r = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), i = r(n.querySelector("#mobile-ciphertext")?.textContent?.trim() || ""), a = await crypto.subtle.importKey("raw", r(e.replace(/-/g, "+").replace(/_/g, "/")), "AES-GCM", !1, ["decrypt"]), o = await crypto.subtle.decrypt({
+		name: "AES-GCM",
+		iv: i.slice(0, 12)
+	}, a, i.slice(12));
+	return JSON.parse(new TextDecoder().decode(o));
+}
+var Av = Dv, jv = {
+	priority: "综合关注优先级",
+	distance: "距离观察区间最近",
+	news: "公告复核优先",
+	market: "大盘环境适配度（相对涨幅）",
+	risk: "持仓风险优先",
+	code: "股票代码",
+	name: "股票名称"
+}, Mv = /* @__PURE__ */ new Set([
+	"301536.SZ",
+	"688099.SH",
+	"001270.SZ",
+	"688333.SH"
+]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
+function Pv(e, t, n) {
+	let r = e?.symbol || t.symbol, i = r.endsWith(".HK"), a = Ev.find((e) => e.symbol === r && e.trade_status === "Normal"), o = Ev.find((e) => e.symbol === (i ? "HSI.HK" : "000001.SH")), s = a ? Number(a.last_done) : t?.price, c = e && s != null ? 100 * (s > e.high ? s / e.high - 1 : s < e.low ? s / e.low - 1 : 0) : void 0, l = a && o && a.timestamp.slice(0, 10) === o.timestamp.slice(0, 10) ? Nv(a) - Nv(o) : void 0, u = !!(t?.technical?.low && s != null && s <= t.technical.low), d = c !== void 0 && c > 0 && c <= 3, f = u ? "复核持仓风险" : c === void 0 ? "核对持仓" : c < 0 ? "跌破区间待复核" : c === 0 ? "区间内待复核" : d ? "接近观察位" : "等待回落", p = u ? 0 : c !== void 0 && c < 0 ? 1 : c === 0 ? 2 : d ? 3 : t ? 4 : 5;
+	return {
+		s: e,
+		p: t,
+		name: e?.name || t.name,
+		symbol: r,
+		industry: e?.industry || t?.tag || "持仓",
+		price: s,
+		time: a?.timestamp.slice(0, 19).replace("T", " ") || n,
+		currency: i ? "港元" : "元",
+		gap: c,
+		relative: l,
+		risk: u,
+		priority: p,
+		status: f,
+		check: e?.check || t?.check || t?.analysis || "复核持仓计划和最新披露"
+	};
+}
+function Fv() {
+	let [e, t] = D.useState("priority"), [n, r] = D.useState(""), [i, a] = D.useState(null), [o, s] = D.useState("正在读取本机持仓");
+	D.useEffect(() => {
+		kv().then((e) => {
+			a(e), s(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
+		}).catch(() => s("持仓读取失败，请重新解锁后返回"));
+	}, []);
+	let c = [...i?.stocks || [], ...i?.etfs || []], l = [...Ov.map((e) => Pv(e, c.find((t) => t.symbol === e.symbol))), ...c.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, i?.snapshotDate))], u = (e) => Math.abs(e.gap ?? Infinity), d = l.filter((e) => !n || e.industry === n).sort((t, n) => {
+		let r = t.priority - n.priority || u(t) - u(n) || t.symbol.localeCompare(n.symbol);
+		switch (e) {
+			case "distance": return u(t) - u(n) || r;
+			case "news": return Number(Mv.has(n.symbol)) - Number(Mv.has(t.symbol)) || r;
+			case "market": return (n.relative ?? -Infinity) - (t.relative ?? -Infinity) || r;
+			case "risk": return Number(n.risk) - Number(t.risk) || Number(!!n.p) - Number(!!t.p) || r;
+			case "name": return t.name.localeCompare(n.name, "zh-CN");
+			case "code": return t.symbol.localeCompare(n.symbol);
+			default: return r;
+		}
+	});
+	return /* @__PURE__ */ (0, K.jsxs)("main", {
+		className: "monitor-main",
+		children: [
+			/* @__PURE__ */ (0, K.jsx)("p", {
+				className: "monitor-kicker",
+				children: "A 股与港股"
+			}),
+			/* @__PURE__ */ (0, K.jsx)("h1", { children: "建仓与持仓跟踪" }),
+			/* @__PURE__ */ (0, K.jsx)("p", {
+				className: "monitor-subtitle",
+				children: "14 只研究标的 · 长桥行情快照 · 北京时间"
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("div", {
+				className: "monitor-callout",
+				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "市场参考" }), /* @__PURE__ */ (0, K.jsx)("span", { children: "弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。" })]
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("p", { children: [
+				o,
+				" · ",
+				/* @__PURE__ */ (0, K.jsx)("a", {
+					href: "../h/",
+					children: "查看持仓报告 ↗"
+				})
+			] }),
+			/* @__PURE__ */ (0, K.jsxs)("section", {
+				className: "monitor-controls",
+				children: [
+					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["排序", /* @__PURE__ */ (0, K.jsx)("select", {
+						value: e,
+						onChange: (e) => t(e.target.value),
+						children: Object.entries(jv).map(([e, t]) => /* @__PURE__ */ (0, K.jsx)("option", {
+							value: e,
+							children: t
+						}, e))
+					})] }),
+					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["行业", /* @__PURE__ */ (0, K.jsxs)("select", {
+						value: n,
+						onChange: (e) => r(e.target.value),
+						children: [/* @__PURE__ */ (0, K.jsx)("option", {
+							value: "",
+							children: "全部行业"
+						}), [...new Set(l.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
+					})] }),
+					/* @__PURE__ */ (0, K.jsxs)("span", { children: [d.length, " 只"] })
+				]
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("details", { children: [/* @__PURE__ */ (0, K.jsx)("summary", { children: "怎么看这个排序" }), /* @__PURE__ */ (0, K.jsx)("p", { children: "综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。" })] }),
+			/* @__PURE__ */ (0, K.jsx)("section", {
+				className: "monitor-grid",
+				children: d.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
+					className: "monitor-card",
+					children: [
+						/* @__PURE__ */ (0, K.jsxs)("div", {
+							className: "monitor-card-top",
+							children: [
+								/* @__PURE__ */ (0, K.jsx)("span", {
+									className: "monitor-position",
+									children: t + 1
+								}),
+								/* @__PURE__ */ (0, K.jsx)("span", {
+									className: "monitor-industry",
+									children: e.industry
+								}),
+								/* @__PURE__ */ (0, K.jsx)("b", {
+									className: "monitor-status",
+									children: e.status
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, K.jsxs)("h2", { children: [e.name, /* @__PURE__ */ (0, K.jsx)("small", { children: e.symbol })] }),
+						e.p && /* @__PURE__ */ (0, K.jsxs)("p", { children: ["已持有 · 持仓确认 ", e.p.positionDate] }),
+						/* @__PURE__ */ (0, K.jsxs)("div", {
+							className: "monitor-quote",
+							children: [/* @__PURE__ */ (0, K.jsx)("span", { children: "快照价格" }), /* @__PURE__ */ (0, K.jsxs)("b", { children: [
+								e.price ?? "待核",
+								" ",
+								e.currency
+							] })]
+						}),
+						/* @__PURE__ */ (0, K.jsxs)("div", {
+							className: "monitor-range",
+							children: [
+								/* @__PURE__ */ (0, K.jsx)("span", { children: "观察区间" }),
+								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s ? e.s.low + " – " + e.s.high + " " + e.currency : "尚无建仓区间" }),
+								/* @__PURE__ */ (0, K.jsxs)("small", { children: [
+									e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
+									"　",
+									e.s?.eps
+								] })
+							]
+						}),
+						/* @__PURE__ */ (0, K.jsxs)("p", {
+							className: "monitor-action",
+							children: [
+								e.status,
+								" · ",
+								e.check
+							]
+						}),
+						e.relative !== void 0 && /* @__PURE__ */ (0, K.jsxs)("p", { children: [
+							"相对大盘 ",
+							e.relative.toFixed(2),
+							" 个百分点"
+						] }),
+						Av[e.symbol] && /* @__PURE__ */ (0, K.jsx)("a", {
+							href: Av[e.symbol],
+							target: "_blank",
+							rel: "noreferrer",
+							children: "区间依据 · 公司披露 ↗"
+						}),
+						/* @__PURE__ */ (0, K.jsxs)("footer", { children: ["行情时间　", e.time || "待核"] })
+					]
+				}, e.symbol))
+			})
+		]
+	});
+}
+// src/industry-charts.tsx
+var Iv = [
 	"#37886a",
 	"#c9944a",
 	"#5086b0",
 	"#aa6d8a",
 	"#8879b1",
 	"#a7b5aa"
-], Dv = (e) => e.toLocaleString("zh-CN", { maximumFractionDigits: 2 }), Ov = (e) => (e > 0 ? "+" : "") + e.toFixed(1) + "%", kv = {
+], Lv = (e) => e.toLocaleString("zh-CN", { maximumFractionDigits: 2 }), Rv = (e) => (e > 0 ? "+" : "") + e.toFixed(1) + "%", zv = {
 	layout: {
 		background: {
 			type: ch.Solid,
@@ -27896,7 +28347,7 @@ var Ev = [
 		pinch: !0,
 		axisPressedMouseMove: !0
 	}
-}, Av = (e) => {
+}, Bv = (e) => {
 	if (typeof e == "string") return e;
 	if (typeof e == "object" && e && "year" in e) {
 		let t = e;
@@ -27904,11 +28355,11 @@ var Ev = [
 	}
 	return "";
 };
-function jv(e, t = 20) {
+function Vv(e, t = 20) {
 	let n = 0;
 	return e.map(([r, i], a) => (n += i, a >= t && (n -= e[a - t][1]), [r, n / Math.min(t, a + 1)]));
 }
-function Mv(e, t) {
+function Hv(e, t) {
 	let n = -1, r = 0, i = new ResizeObserver((e) => {
 		let t = Math.round(e[0].contentRect.width);
 		t === n || t <= 0 || (n = t, cancelAnimationFrame(r), r = requestAnimationFrame(() => {}));
@@ -27917,7 +28368,7 @@ function Mv(e, t) {
 		i.disconnect(), cancelAnimationFrame(r);
 	};
 }
-function Nv() {
+function Uv() {
 	return /* @__PURE__ */ (0, K.jsx)("a", {
 		className: "ic-credit",
 		href: "https://www.tradingview.com/",
@@ -27926,7 +28377,7 @@ function Nv() {
 		children: "TradingView Lightweight Charts™ · © 2025 TradingView, Inc. ↗"
 	});
 }
-function Pv({ value: e, onChange: t }) {
+function Wv({ value: e, onChange: t }) {
 	return /* @__PURE__ */ (0, K.jsx)("div", {
 		className: "ic-range",
 		role: "group",
@@ -27943,7 +28394,7 @@ function Pv({ value: e, onChange: t }) {
 		}, n))
 	});
 }
-function Fv({ selector: e, doc: t, series: n }) {
+function Gv({ selector: e, doc: t, series: n }) {
 	let [r, i] = D.useState(e.value), [a, o] = D.useState("");
 	D.useEffect(() => {
 		let t = () => i(e.value);
@@ -28009,25 +28460,25 @@ function Fv({ selector: e, doc: t, series: n }) {
 		})]
 	})] });
 }
-function Iv({ item: e, asOf: t }) {
-	let [n, r] = D.useState("all"), [i, a] = D.useState(null), o = D.useRef(null), s = D.useRef(null), c = n === "all" ? e.daily : e.daily.slice(-Number(n)), l = jv(e.daily).slice(-c.length);
+function Kv({ item: e, asOf: t }) {
+	let [n, r] = D.useState("all"), [i, a] = D.useState(null), o = D.useRef(null), s = D.useRef(null), c = n === "all" ? e.daily : e.daily.slice(-Number(n)), l = Vv(e.daily).slice(-c.length);
 	D.useEffect(() => {
 		if (!o.current) return;
 		let e = D_(o.current, {
-			...kv,
+			...zv,
 			autoSize: !0,
 			height: 310
 		});
 		s.current = e;
 		let t = e.addSeries(H_, {
-			color: Ev[0],
+			color: Iv[0],
 			lineWidth: 2,
 			lastValueVisible: !0,
 			priceLineVisible: !1,
 			title: "收盘",
 			crosshairMarkerVisible: !0
 		}), n = e.addSeries(H_, {
-			color: Ev[1],
+			color: Iv[1],
 			lineWidth: 2,
 			lineStyle: Cf.Dashed,
 			lastValueVisible: !1,
@@ -28046,8 +28497,8 @@ function Iv({ item: e, asOf: t }) {
 			value: t,
 			ma: l[n][1]
 		}]));
-		e.subscribeCrosshairMove((e) => a(r.get(Av(e.time)) ?? null));
-		let i = Mv(o.current, e);
+		e.subscribeCrosshairMove((e) => a(r.get(Bv(e.time)) ?? null));
+		let i = Hv(o.current, e);
 		return () => {
 			i(), s.current = null, e.remove();
 		};
@@ -28077,11 +28528,11 @@ function Iv({ item: e, asOf: t }) {
 						children: [
 							u.date,
 							" ",
-							/* @__PURE__ */ (0, K.jsxs)("span", { children: ["收盘 ", /* @__PURE__ */ (0, K.jsx)("b", { children: Dv(u.value) })] }),
-							/* @__PURE__ */ (0, K.jsxs)("span", { children: ["20日均线 ", /* @__PURE__ */ (0, K.jsx)("b", { children: Dv(u.ma) })] })
+							/* @__PURE__ */ (0, K.jsxs)("span", { children: ["收盘 ", /* @__PURE__ */ (0, K.jsx)("b", { children: Lv(u.value) })] }),
+							/* @__PURE__ */ (0, K.jsxs)("span", { children: ["20日均线 ", /* @__PURE__ */ (0, K.jsx)("b", { children: Lv(u.ma) })] })
 						]
 					})
-				] }), /* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)(Pv, {
+				] }), /* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)(Wv, {
 					value: n,
 					onChange: r
 				}), /* @__PURE__ */ (0, K.jsx)("button", {
@@ -28094,19 +28545,19 @@ function Iv({ item: e, asOf: t }) {
 			/* @__PURE__ */ (0, K.jsxs)("div", {
 				className: "ic-summary",
 				children: [
-					/* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)("small", { children: "最新收盘" }), /* @__PURE__ */ (0, K.jsx)("strong", { children: Dv(e.current) })] }),
+					/* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)("small", { children: "最新收盘" }), /* @__PURE__ */ (0, K.jsx)("strong", { children: Lv(e.current) })] }),
 					/* @__PURE__ */ (0, K.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, K.jsx)("small", { children: "一年最高收盘" }),
-						/* @__PURE__ */ (0, K.jsx)("strong", { children: Dv(e.high) }),
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: Lv(e.high) }),
 						/* @__PURE__ */ (0, K.jsx)("span", { children: e.highDate })
 					] }),
 					/* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)("small", { children: "距一年高点" }), /* @__PURE__ */ (0, K.jsx)("strong", {
 						className: "ic-loss",
-						children: Ov(e.drawdown)
+						children: Rv(e.drawdown)
 					})] }),
 					/* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)("small", { children: "一年涨跌" }), /* @__PURE__ */ (0, K.jsx)("strong", {
 						className: e.return1y >= 0 ? "ic-up" : "ic-loss",
-						children: Ov(e.return1y)
+						children: Rv(e.return1y)
 					})] })
 				]
 			}),
@@ -28121,29 +28572,29 @@ function Iv({ item: e, asOf: t }) {
 				children: [/* @__PURE__ */ (0, K.jsxs)("div", {
 					className: "ic-key",
 					children: [
-						/* @__PURE__ */ (0, K.jsxs)("span", { children: [/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Ev[0] } }), "日收盘"] }),
-						/* @__PURE__ */ (0, K.jsxs)("span", { children: [/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Ev[1] } }), "20日均线"] }),
+						/* @__PURE__ */ (0, K.jsxs)("span", { children: [/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Iv[0] } }), "日收盘"] }),
+						/* @__PURE__ */ (0, K.jsxs)("span", { children: [/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Iv[1] } }), "20日均线"] }),
 						/* @__PURE__ */ (0, K.jsxs)("span", { children: ["拖动或缩放 · 数据截至 ", t] })
 					]
-				}), /* @__PURE__ */ (0, K.jsx)(Nv, {})]
+				}), /* @__PURE__ */ (0, K.jsx)(Uv, {})]
 			})
 		]
 	});
 }
-function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
+function qv({ group: e, items: t, benchmark: n, asOf: r }) {
 	let [i, a] = D.useState([]), [o, s] = D.useState(null), c = D.useRef(null), l = D.useRef(null), u = D.useRef(null);
 	D.useEffect(() => {
 		if (!c.current) return;
 		let e = D_(c.current, {
-			...kv,
+			...zv,
 			autoSize: !0,
 			height: 220,
 			layout: {
-				...kv.layout,
+				...zv.layout,
 				fontSize: 10
 			},
 			rightPriceScale: {
-				...kv.rightPriceScale,
+				...zv.rightPriceScale,
 				scaleMargins: {
 					top: .12,
 					bottom: .1
@@ -28152,7 +28603,7 @@ function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
 		}), r = [...t, n], a = r.map((t, n) => {
 			if (i.includes(t.name)) return null;
 			let r = e.addSeries(H_, {
-				color: Ev[n],
+				color: Iv[n],
 				lineWidth: n === 5 ? 1 : 2,
 				lineStyle: n === 5 ? Cf.Dashed : Cf.Solid,
 				lastValueVisible: !1,
@@ -28172,7 +28623,7 @@ function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
 		l.current = e, u.current ? e.timeScale().setVisibleLogicalRange(u.current) : e.timeScale().fitContent();
 		let o = r.map((e) => new Map(e.daily.map(([t, n]) => [t, n / e.daily[0][1] * 100])));
 		e.subscribeCrosshairMove((e) => {
-			let t = Av(e.time);
+			let t = Bv(e.time);
 			if (!t) {
 				s(null);
 				return;
@@ -28186,7 +28637,7 @@ function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
 				values: n
 			});
 		});
-		let d = Mv(c.current, e);
+		let d = Hv(c.current, e);
 		return () => {
 			a.length, u.current = e.timeScale().getVisibleLogicalRange(), l.current = null, d(), e.remove();
 		};
@@ -28233,9 +28684,9 @@ function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
 					"aria-pressed": !i.includes(e.name),
 					onClick: () => d(e.name),
 					children: [
-						/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Ev[t] } }),
+						/* @__PURE__ */ (0, K.jsx)("i", { style: { background: Iv[t] } }),
 						/* @__PURE__ */ (0, K.jsx)("span", { children: e.name }),
-						/* @__PURE__ */ (0, K.jsx)("b", { children: Ov(e.return1y) })
+						/* @__PURE__ */ (0, K.jsx)("b", { children: Rv(e.return1y) })
 					]
 				}, e.name))
 			}),
@@ -28245,13 +28696,13 @@ function Lv({ group: e, items: t, benchmark: n, asOf: r }) {
 					"图例涨跌为完整一年 · ",
 					r,
 					" 收盘"
-				] }), /* @__PURE__ */ (0, K.jsx)(Nv, {})]
+				] }), /* @__PURE__ */ (0, K.jsx)(Uv, {})]
 			})
 		]
 	});
 }
-var Rv = "\n.ic-selector-root{width:100%;min-width:0}.ic-search{box-sizing:border-box;width:100%;height:36px;margin-bottom:6px;padding:0 11px;border:1px solid #d7e4db;border-radius:9px;color:#244b38;background:#fff;font:13px sans-serif}.ic-selector-option small{margin-left:auto;margin-right:8px;color:#90a495;font-size:10px}.ic-empty{padding:12px;color:#82988b}.ic-reset{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:#56816a;font-size:11px;cursor:pointer}.ic-reset:hover{text-decoration:underline}.ic-jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.ic-jump a{padding:7px 11px;border:1px solid #dfeae0;border-radius:8px;color:#3d7354;text-decoration:none;font-size:12px}.drawdown-row[data-jump],#sector-table tbody tr[data-jump]{cursor:pointer}.drawdown-row[data-jump]:hover,#sector-table tbody tr[data-jump]:hover{background:#edf7ef}.drawdown-row[data-jump]:focus-visible,#sector-table tbody tr[data-jump]:focus-visible{outline:2px solid #398a61;outline-offset:-2px}.ic-selector-trigger{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #d7e4db;border-radius:10px;background:#fff;color:#244b38;padding:0 12px;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;cursor:pointer;box-shadow:0 1px 2px #173c3008;transition:border-color .15s,box-shadow .15s,background .15s}.ic-selector-trigger:hover{border-color:#a9cfb6;background:#fbfdfb}.ic-selector-trigger:focus-visible,.ic-selector-trigger[data-popup-open]{outline:0;border-color:#54a979;box-shadow:0 0 0 3px #a7d9ba5c}.ic-selector-trigger svg{width:16px;height:16px;color:#6d8f7a;flex:none}.ic-selector-trigger [data-slot=select-value]{flex:1;text-align:left}.ic-selector-positioner{z-index:1000;isolation:isolate}.ic-selector-menu{box-sizing:border-box;z-index:1000;min-width:210px;width:var(--anchor-width);max-height:min(320px,calc(100vh - 32px));overflow-y:auto;padding:5px;background:#fff;color:#244235;border:1px solid #dce9df;border-radius:11px;box-shadow:0 14px 36px #193e2926;font:13px/1.4 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;overscroll-behavior:contain}.ic-selector-option{position:relative;display:flex;align-items:center;min-height:36px;padding:7px 30px 7px 11px;border-radius:7px;outline:none;cursor:pointer;color:#466053;user-select:none}.ic-selector-option[data-highlighted],.ic-selector-option:focus{background:#eef7ef;color:#235d3d}.ic-selector-option[data-selected]{background:#edf7ef;color:#236440;font-weight:650}.ic-selector-option svg{position:absolute;right:10px;width:14px;height:14px;color:#39885c}.ic-selector-menu [data-slot=select-scroll-up-button],.ic-selector-menu [data-slot=select-scroll-down-button]{display:none}\n.ic-detail,.ic-group{color:#244235;font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif}.ic-detail *,.ic-group *{box-sizing:border-box}.ic-detail-head,.ic-group-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.ic-caption{font-size:10px;letter-spacing:.12em;font-weight:700;color:#91a99a}.ic-detail h3,.ic-group h3{margin:5px 0!important;font-size:19px!important;color:#244534}.ic-detail h3 span{font-size:12px;font-weight:500;color:#95a59b}.ic-selected{display:flex;flex-wrap:wrap;gap:6px 14px;color:#899d90;font-size:11px}.ic-selected b{font-variant-numeric:tabular-nums;color:#4c6959}.ic-range{display:flex;gap:2px;border-radius:9px;background:#eff4ef;padding:3px;white-space:nowrap}.ic-range button{border:0;background:transparent;border-radius:7px;color:#819388;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}.ic-range button[aria-pressed=true]{background:#fff;color:#28664a;box-shadow:0 1px 4px #163f221a}.ic-range button:focus-visible,.ic-legend button:focus-visible{outline:2px solid #398a61;outline-offset:2px}\n.ic-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:19px 0 8px;padding:14px 0;border-top:1px solid #eef2ee;border-bottom:1px solid #eef2ee}.ic-summary>div{padding:0 16px;border-right:1px solid #edf2ed;min-width:0}.ic-summary>div:first-child{padding-left:0}.ic-summary>div:last-child{border:0}.ic-summary small,.ic-summary span{display:block;color:#9aaba0;font-size:10px}.ic-summary strong{display:block;color:#294b39;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums}.ic-summary .ic-loss{color:#b16156}.ic-summary .ic-up{color:#387f5a}\n.ic-plot{height:310px;width:100%;min-width:0}.ic-footer,.ic-group-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#98a99d}.ic-key{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}.ic-key span{white-space:nowrap}.ic-key i,.ic-legend i{display:inline-block;width:14px;height:3px;border-radius:3px;margin:0 6px 3px 0}.ic-credit{color:#91a69a!important;text-decoration:none;font-size:10px}.ic-credit:hover{text-decoration:underline}\n.trend-grid .ic-group{padding:18px!important;background:#fff!important;border:1px solid #e7eee7;border-radius:12px;min-width:0;overflow:hidden}.ic-group h3{font-size:16px!important}.ic-group-head p{margin:0;color:#92a497;font-size:11px}.ic-chip{border-radius:20px;padding:4px 9px;background:#f1f7f1;color:#71937c;font-size:10px;white-space:nowrap}.ic-group-readout{min-height:30px;display:flex;align-items:center;margin-top:9px;color:#92a397;font-size:10px;line-height:1.5}.ic-group-plot{height:220px;min-width:0;width:100%}.ic-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ic-legend button{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid #e5eee6;background:#f8fbf8;border-radius:7px;padding:5px 7px;color:#587163;font-family:inherit;font-size:11px;font-weight:500;line-height:1.3;cursor:pointer}.ic-legend i{width:10px;height:3px;margin:0;flex:none}.ic-legend b{color:#617e6d;font-size:10px;font-variant-numeric:tabular-nums}.ic-legend button.is-muted{opacity:.43;background:#fff}.ic-group-foot{padding-top:10px;border-top:1px solid #f0f3f0}.trend-grid .ic-group::after,#detail-chart::after{content:none!important}#detail-chart{overflow:visible!important}#detail-chart .ic-detail svg,.trend-grid .ic-group svg{min-width:0!important;max-width:100%!important}\n@media(max-width:720px){.ic-detail-head{flex-wrap:wrap}.ic-range{width:100%;justify-content:space-between}.ic-range button{flex:1}.ic-summary{grid-template-columns:1fr 1fr;row-gap:12px}.ic-summary>div:nth-child(2){border-right:0}.ic-summary>div:nth-child(3){padding-left:0}.ic-summary strong{font-size:16px}.ic-plot{height:310px}.ic-group-plot{height:220px}.ic-group-readout{min-height:40px}.ic-legend button{padding:6px 7px}.trend-grid .ic-group{overflow:hidden!important}}\n";
-function zv(e) {
+var Jv = "\n.ic-selector-root{width:100%;min-width:0}.ic-search{box-sizing:border-box;width:100%;height:36px;margin-bottom:6px;padding:0 11px;border:1px solid #d7e4db;border-radius:9px;color:#244b38;background:#fff;font:13px sans-serif}.ic-selector-option small{margin-left:auto;margin-right:8px;color:#90a495;font-size:10px}.ic-empty{padding:12px;color:#82988b}.ic-reset{display:block;margin:7px 0 0 auto;border:0;background:transparent;color:#56816a;font-size:11px;cursor:pointer}.ic-reset:hover{text-decoration:underline}.ic-jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.ic-jump a{padding:7px 11px;border:1px solid #dfeae0;border-radius:8px;color:#3d7354;text-decoration:none;font-size:12px}.drawdown-row[data-jump],#sector-table tbody tr[data-jump]{cursor:pointer}.drawdown-row[data-jump]:hover,#sector-table tbody tr[data-jump]:hover{background:#edf7ef}.drawdown-row[data-jump]:focus-visible,#sector-table tbody tr[data-jump]:focus-visible{outline:2px solid #398a61;outline-offset:-2px}.ic-selector-trigger{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #d7e4db;border-radius:10px;background:#fff;color:#244b38;padding:0 12px;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;cursor:pointer;box-shadow:0 1px 2px #173c3008;transition:border-color .15s,box-shadow .15s,background .15s}.ic-selector-trigger:hover{border-color:#a9cfb6;background:#fbfdfb}.ic-selector-trigger:focus-visible,.ic-selector-trigger[data-popup-open]{outline:0;border-color:#54a979;box-shadow:0 0 0 3px #a7d9ba5c}.ic-selector-trigger svg{width:16px;height:16px;color:#6d8f7a;flex:none}.ic-selector-trigger [data-slot=select-value]{flex:1;text-align:left}.ic-selector-positioner{z-index:1000;isolation:isolate}.ic-selector-menu{box-sizing:border-box;z-index:1000;min-width:210px;width:var(--anchor-width);max-height:min(320px,calc(100vh - 32px));overflow-y:auto;padding:5px;background:#fff;color:#244235;border:1px solid #dce9df;border-radius:11px;box-shadow:0 14px 36px #193e2926;font:13px/1.4 -apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif;overscroll-behavior:contain}.ic-selector-option{position:relative;display:flex;align-items:center;min-height:36px;padding:7px 30px 7px 11px;border-radius:7px;outline:none;cursor:pointer;color:#466053;user-select:none}.ic-selector-option[data-highlighted],.ic-selector-option:focus{background:#eef7ef;color:#235d3d}.ic-selector-option[data-selected]{background:#edf7ef;color:#236440;font-weight:650}.ic-selector-option svg{position:absolute;right:10px;width:14px;height:14px;color:#39885c}.ic-selector-menu [data-slot=select-scroll-up-button],.ic-selector-menu [data-slot=select-scroll-down-button]{display:none}\n.ic-detail,.ic-group{color:#244235;font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",sans-serif}.ic-detail *,.ic-group *{box-sizing:border-box}.ic-detail-head,.ic-group-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.ic-caption{font-size:10px;letter-spacing:.12em;font-weight:700;color:#91a99a}.ic-detail h3,.ic-group h3{margin:5px 0!important;font-size:19px!important;color:#244534}.ic-detail h3 span{font-size:12px;font-weight:500;color:#95a59b}.ic-selected{display:flex;flex-wrap:wrap;gap:6px 14px;color:#899d90;font-size:11px}.ic-selected b{font-variant-numeric:tabular-nums;color:#4c6959}.ic-range{display:flex;gap:2px;border-radius:9px;background:#eff4ef;padding:3px;white-space:nowrap}.ic-range button{border:0;background:transparent;border-radius:7px;color:#819388;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}.ic-range button[aria-pressed=true]{background:#fff;color:#28664a;box-shadow:0 1px 4px #163f221a}.ic-range button:focus-visible,.ic-legend button:focus-visible{outline:2px solid #398a61;outline-offset:2px}\n.ic-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:19px 0 8px;padding:14px 0;border-top:1px solid #eef2ee;border-bottom:1px solid #eef2ee}.ic-summary>div{padding:0 16px;border-right:1px solid #edf2ed;min-width:0}.ic-summary>div:first-child{padding-left:0}.ic-summary>div:last-child{border:0}.ic-summary small,.ic-summary span{display:block;color:#9aaba0;font-size:10px}.ic-summary strong{display:block;color:#294b39;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums}.ic-summary .ic-loss{color:#b16156}.ic-summary .ic-up{color:#387f5a}\n.ic-plot{height:310px;width:100%;min-width:0}.ic-footer,.ic-group-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#98a99d}.ic-key{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}.ic-key span{white-space:nowrap}.ic-key i,.ic-legend i{display:inline-block;width:14px;height:3px;border-radius:3px;margin:0 6px 3px 0}.ic-credit{color:#91a69a!important;text-decoration:none;font-size:10px}.ic-credit:hover{text-decoration:underline}\n.trend-grid .ic-group{padding:18px!important;background:#fff!important;border:1px solid #e7eee7;border-radius:12px;min-width:0;overflow:hidden}.ic-group h3{font-size:16px!important}.ic-group-head p{margin:0;color:#92a497;font-size:11px}.ic-chip{border-radius:20px;padding:4px 9px;background:#f1f7f1;color:#71937c;font-size:10px;white-space:nowrap}.ic-group-readout{min-height:30px;display:flex;align-items:center;margin-top:9px;color:#92a397;font-size:10px;line-height:1.5}.ic-group-plot{height:220px;min-width:0;width:100%}.ic-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ic-legend button{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid #e5eee6;background:#f8fbf8;border-radius:7px;padding:5px 7px;color:#587163;font-family:inherit;font-size:11px;font-weight:500;line-height:1.3;cursor:pointer}.ic-legend i{width:10px;height:3px;margin:0;flex:none}.ic-legend b{color:#617e6d;font-size:10px;font-variant-numeric:tabular-nums}.ic-legend button.is-muted{opacity:.43;background:#fff}.ic-group-foot{padding-top:10px;border-top:1px solid #f0f3f0}.trend-grid .ic-group::after,#detail-chart::after{content:none!important}#detail-chart{overflow:visible!important}#detail-chart .ic-detail svg,.trend-grid .ic-group svg{min-width:0!important;max-width:100%!important}\n@media(max-width:720px){.ic-detail-head{flex-wrap:wrap}.ic-range{width:100%;justify-content:space-between}.ic-range button{flex:1}.ic-summary{grid-template-columns:1fr 1fr;row-gap:12px}.ic-summary>div:nth-child(2){border-right:0}.ic-summary>div:nth-child(3){padding-left:0}.ic-summary strong{font-size:16px}.ic-plot{height:310px}.ic-group-plot{height:220px}.ic-group-readout{min-height:40px}.ic-legend button{padding:6px 7px}.trend-grid .ic-group{overflow:hidden!important}}\n";
+function Yv(e) {
 	let t = e.contentDocument;
 	if (!t) return;
 	let n = Array.from(t.querySelectorAll("script")).find((e) => e.textContent?.includes("const payload = "))?.textContent?.match(/const payload = (\{[^\n]*\});/);
@@ -28265,11 +28716,11 @@ function zv(e) {
 	let i = t.querySelector("#sector-select"), a = t.querySelector("#detail-chart"), o = t.querySelector("#trend-grid"), s = r.series.find((e) => e.group === "基准");
 	if (!i || !a || !o || !s || !r.series.length) return;
 	let c = t.createElement("style");
-	c.textContent = Rv, t.head.append(c);
+	c.textContent = Jv, t.head.append(c);
 	let l;
 	function u() {
 		let e = r.series.find((e) => e.name === i.value);
-		e && (l?.unmount(), a.replaceChildren(), l = (0, fa.createRoot)(a), l.render(/* @__PURE__ */ (0, K.jsx)(Iv, {
+		e && (l?.unmount(), a.replaceChildren(), l = (0, fa.createRoot)(a), l.render(/* @__PURE__ */ (0, K.jsx)(Kv, {
 			item: e,
 			asOf: r.asOf
 		}, e.name)));
@@ -28278,7 +28729,7 @@ function zv(e) {
 		e.stopImmediatePropagation(), u(), i.dispatchEvent(new Event("industry-selected"));
 	}, !0);
 	let d = t.createElement("div");
-	d.className = "ic-selector-root", i.after(d), (0, fa.createRoot)(d).render(/* @__PURE__ */ (0, K.jsx)(Fv, {
+	d.className = "ic-selector-root", i.after(d), (0, fa.createRoot)(d).render(/* @__PURE__ */ (0, K.jsx)(Gv, {
 		selector: i,
 		doc: t,
 		series: r.series
@@ -28318,7 +28769,7 @@ function zv(e) {
 		"先进制造",
 		"消费医药",
 		"资源金融"
-	].map((e) => /* @__PURE__ */ (0, K.jsx)(Lv, {
+	].map((e) => /* @__PURE__ */ (0, K.jsx)(qv, {
 		group: e,
 		items: r.series.filter((t) => t.group === e),
 		benchmark: s,
@@ -28333,17 +28784,18 @@ function zv(e) {
 	}
 }
 // src/main.tsx
-var Bv = /\/us(?:\/|$)/.test(location.pathname), Vv = /\/us\/holdings(?:\/|$)/.test(location.pathname), Hv = /\/mobile-holdings\.html$/.test(location.pathname), Uv = /\/h\/?$|\/mobile-holdings\.html$/.test(location.pathname);
-function Wv() {
-	let [e, t] = D.useState(Bv ? Vv ? "us-holdings" : "us-industry" : Uv ? "holdings" : "industry");
-	function n(n) {
-		let r = Vv ? "../../" : Bv || Uv && !Hv ? "../" : "./", i = {
-			industry: r + "#industry",
-			holdings: r + "h/",
-			"us-industry": r + "us/",
-			"us-holdings": r + "us/holdings/"
+var Xv = /\/us(?:\/|$)/.test(location.pathname), Zv = /\/us\/holdings(?:\/|$)/.test(location.pathname), Qv = /\/mobile-holdings\.html$/.test(location.pathname), $v = /\/h\/?$|\/mobile-holdings\.html$/.test(location.pathname);
+function ey() {
+	let e = /\/monitor(?:\/|$)/.test(location.pathname), [t, n] = D.useState(e ? "monitor" : Xv ? Zv ? "us-holdings" : "us-industry" : $v ? "holdings" : "industry");
+	function r(r) {
+		let i = Zv ? "../../" : e || Xv || $v && !Qv ? "../" : "./", a = {
+			industry: i + "#industry",
+			holdings: i + "h/",
+			"us-industry": i + "us/",
+			"us-holdings": i + "us/holdings/",
+			monitor: i + "monitor/"
 		};
-		n && String(n) !== e && i[String(n)] && location.assign(i[String(n)]), t(String(n));
+		r && String(r) !== t && a[String(r)] && location.assign(a[String(r)]), n(String(r));
 	}
 	return /* @__PURE__ */ (0, K.jsx)("div", {
 		className: "workspace-nav",
@@ -28352,7 +28804,7 @@ function Wv() {
 			children: [
 				/* @__PURE__ */ (0, K.jsxs)("a", {
 					className: "workspace-brand",
-					href: Vv ? "../../#industry" : Bv || Uv && !Hv ? "../#industry" : "./#industry",
+					href: Zv ? "../../#industry" : Xv || e || $v && !Qv ? "../#industry" : "./#industry",
 					"aria-label": "投资观察首页",
 					children: [/* @__PURE__ */ (0, K.jsx)("span", {
 						className: "workspace-logo",
@@ -28360,8 +28812,8 @@ function Wv() {
 					}), /* @__PURE__ */ (0, K.jsxs)("span", { children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "投资观察" }), /* @__PURE__ */ (0, K.jsx)("small", { children: "INVESTMENT RESEARCH" })] })]
 				}),
 				/* @__PURE__ */ (0, K.jsx)(Wo, {
-					value: e,
-					onValueChange: n,
+					value: t,
+					onValueChange: r,
 					className: "workspace-tabs",
 					children: /* @__PURE__ */ (0, K.jsxs)(Ko, {
 						"aria-label": "网站导航",
@@ -28386,6 +28838,11 @@ function Wv() {
 								value: "us-holdings",
 								className: "workspace-tab",
 								children: [/* @__PURE__ */ (0, K.jsx)(L, { size: 15 }), "美股持仓"]
+							}),
+							/* @__PURE__ */ (0, K.jsx)(qo, {
+								value: "monitor",
+								className: "workspace-tab",
+								children: "建仓与持仓跟踪"
 							})
 						]
 					})
@@ -28399,12 +28856,12 @@ function Wv() {
 		})
 	});
 }
-var Gv = document.querySelector(".site-tabs");
-if (Gv) {
+var ty = document.querySelector(".site-tabs");
+if (ty) {
 	let e = document.createElement("div");
-	Gv.before(e), (0, fa.createRoot)(e).render(/* @__PURE__ */ (0, K.jsx)(Wv, {})), Gv.hidden = !0;
+	ty.before(e), (0, fa.createRoot)(e).render(/* @__PURE__ */ (0, K.jsx)(ey, {})), ty.hidden = !0;
 }
-if (Uv) {
+if ($v) {
 	let e = document.querySelector("#map-report"), t, n, r = () => {
 		n && !n.isConnected && (t?.unmount(), t = void 0, n = void 0);
 		let r = e?.querySelector("#map-stock-detail"), i = e?.querySelector("[data-stock-index][aria-pressed=\"true\"]"), a = document.querySelector("#holdings-map-data");
@@ -28462,12 +28919,14 @@ if (Uv) {
 		subtree: !0
 	}), r();
 }
-var Kv = document.querySelector("#chart-frame"), qv = () => {
-	let e = Kv?.contentDocument;
+var ny = document.querySelector("#chart-frame"), ry = () => {
+	let e = ny?.contentDocument;
 	if (!e?.head || e.getElementById("workspace-industry-theme")) return;
 	let t = e.createElement("style");
-	t.id = "workspace-industry-theme", t.textContent = ":root{--page:#f4f6f2;--ink:#1c3933;--line:#e1e9e3;--panel:#fff} .snapshot-card,.asof-card,.hero-panel,.section-block{box-shadow:0 4px 18px #173d2b08} .trend-grid section{background:#f8fbf8} .dashboard-header h1{color:#193d33}", e.head.append(t), zv(Kv);
+	t.id = "workspace-industry-theme", t.textContent = ":root{--page:#f4f6f2;--ink:#1c3933;--line:#e1e9e3;--panel:#fff} .snapshot-card,.asof-card,.hero-panel,.section-block{box-shadow:0 4px 18px #173d2b08} .trend-grid section{background:#f8fbf8} .dashboard-header h1{color:#193d33}", e.head.append(t), Yv(ny);
 };
-Kv?.addEventListener("load", qv), qv();
-var Jv = document.getElementById("us-app");
-Jv && (0, fa.createRoot)(Jv).render(/* @__PURE__ */ (0, K.jsx)(yv, { holdings: Vv }));
+ny?.addEventListener("load", ry), ry();
+var iy = document.getElementById("us-app");
+iy && (0, fa.createRoot)(iy).render(/* @__PURE__ */ (0, K.jsx)(yv, { holdings: Zv }));
+var ay = document.getElementById("monitor-app");
+ay && (0, fa.createRoot)(ay).render(/* @__PURE__ */ (0, K.jsx)(Fv, {}));

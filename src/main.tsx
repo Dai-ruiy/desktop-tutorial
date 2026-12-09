@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { USApp } from '@/us-app'
 import { StockDetail } from '@/stock-detail'
+import { Monitor } from '@/monitor'
 import { mountIndustryCharts } from '@/industry-charts'
 import type { Root } from 'react-dom/client'
 import './styles.css'
@@ -15,16 +16,17 @@ const isUSHoldings = /\/us\/holdings(?:\/|$)/.test(location.pathname)
 const isMobileAlias = /\/mobile-holdings\.html$/.test(location.pathname)
 const isHoldings = /\/h\/?$|\/mobile-holdings\.html$/.test(location.pathname)
 function Navigation() {
-  const [current, setCurrent] = React.useState(isUS ? (isUSHoldings ? 'us-holdings' : 'us-industry') : (isHoldings ? 'holdings' : 'industry'))
+  const isMonitor = /\/monitor(?:\/|$)/.test(location.pathname)
+  const [current, setCurrent] = React.useState(isMonitor ? 'monitor' : isUS ? (isUSHoldings ? 'us-holdings' : 'us-industry') : (isHoldings ? 'holdings' : 'industry'))
   function navigate(value: string | number | null) {
-    const root = isUSHoldings ? '../../' : isUS ? '../' : isHoldings && !isMobileAlias ? '../' : './'
-    const dest: Record<string,string> = {industry: root + '#industry', holdings: root + 'h/', 'us-industry': root + 'us/', 'us-holdings': root + 'us/holdings/'}
+    const root = isUSHoldings ? '../../' : isMonitor || isUS ? '../' : isHoldings && !isMobileAlias ? '../' : './'
+    const dest: Record<string,string> = {industry: root + '#industry', holdings: root + 'h/', 'us-industry': root + 'us/', 'us-holdings': root + 'us/holdings/', monitor: root + 'monitor/'}
     if (value && String(value) !== current && dest[String(value)]) location.assign(dest[String(value)])
     setCurrent(String(value))
   }
   return <div className="workspace-nav"><div className="workspace-nav-inner">
-    <a className="workspace-brand" href={isUSHoldings ? '../../#industry' : isUS || (isHoldings && !isMobileAlias) ? '../#industry' : './#industry'} aria-label="投资观察首页"><span className="workspace-logo"><BarChart3 size={18}/></span><span><b>投资观察</b><small>INVESTMENT RESEARCH</small></span></a>
-    <Tabs value={current} onValueChange={navigate} className="workspace-tabs"><TabsList aria-label="网站导航" className="workspace-tab-list"><TabsTrigger value="industry" className="workspace-tab"><Layers3 size={15}/>A 股行业</TabsTrigger><TabsTrigger value="holdings" className="workspace-tab"><BarChart3 size={15}/>A 股持仓</TabsTrigger><TabsTrigger value="us-industry" className="workspace-tab"><Layers3 size={15}/>美股行业</TabsTrigger><TabsTrigger value="us-holdings" className="workspace-tab"><BarChart3 size={15}/>美股持仓</TabsTrigger></TabsList></Tabs>
+    <a className="workspace-brand" href={isUSHoldings ? '../../#industry' : isUS || isMonitor || (isHoldings && !isMobileAlias) ? '../#industry' : './#industry'} aria-label="投资观察首页"><span className="workspace-logo"><BarChart3 size={18}/></span><span><b>投资观察</b><small>INVESTMENT RESEARCH</small></span></a>
+    <Tabs value={current} onValueChange={navigate} className="workspace-tabs"><TabsList aria-label="网站导航" className="workspace-tab-list"><TabsTrigger value="industry" className="workspace-tab"><Layers3 size={15}/>A 股行业</TabsTrigger><TabsTrigger value="holdings" className="workspace-tab"><BarChart3 size={15}/>A 股持仓</TabsTrigger><TabsTrigger value="us-industry" className="workspace-tab"><Layers3 size={15}/>美股行业</TabsTrigger><TabsTrigger value="us-holdings" className="workspace-tab"><BarChart3 size={15}/>美股持仓</TabsTrigger><TabsTrigger value="monitor" className="workspace-tab">建仓与持仓跟踪</TabsTrigger></TabsList></Tabs>
     <Badge variant="secondary" className="workspace-private"><LockKeyhole size={13}/> 本地解密</Badge>
   </div></div>
 }
@@ -99,3 +101,5 @@ void ArrowUpRight
 
 const usRoot = document.getElementById('us-app')
 if (usRoot) createRoot(usRoot).render(<USApp holdings={isUSHoldings} />)
+const monitorRoot = document.getElementById('monitor-app')
+if (monitorRoot) createRoot(monitorRoot).render(<Monitor />)
