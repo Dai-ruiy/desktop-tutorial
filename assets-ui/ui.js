@@ -27850,8 +27850,281 @@ function Tv({ stock: e, bars: t, payload: n, onReady: r }) {
 		]
 	});
 }
-// src/monitor-quotes.json
-var Ev = [
+var Ev = {
+	baselineAsOf: "2026-12-09",
+	stocks: [
+		{
+			name: "瑞声科技",
+			symbol: "2018.HK",
+			industry: "AI 端侧",
+			low: 29.4,
+			high: 34.3,
+			currency: "HK$",
+			eps: "正常化 EPS 2.45 × 12–14 倍",
+			check: "声学、光学分部利润和自由现金流能否企稳",
+			source: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400356_c.pdf",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "晶晨股份",
+			symbol: "688099.SH",
+			industry: "AI 端侧",
+			low: 71.4,
+			high: 81.6,
+			currency: "¥",
+			eps: "EPS 3.40 × 21–24 倍",
+			check: "新品量产、经营现金流和存货改善",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645326.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "星宸科技",
+			symbol: "301536.SZ",
+			industry: "AI 端侧",
+			low: 72.6,
+			high: 85.8,
+			currency: "¥",
+			eps: "EPS 3.30 × 22–26 倍",
+			check: "批量供货、回款和库存",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622786.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "药明康德",
+			symbol: "603259.SH",
+			industry: "CXO",
+			low: 128,
+			high: 143,
+			currency: "¥",
+			eps: "调整后滚动 EPS 7.54 × 17–19 倍",
+			check: "持续经营订单和自由现金流，复核跨境政策及客户项目",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "九洲药业",
+			symbol: "603456.SH",
+			industry: "CXO",
+			low: 12.2,
+			high: 14.3,
+			currency: "¥",
+			eps: "EPS 0.68 × 18–21 倍",
+			check: "单季恢复、新项目商业化和回款",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-22/1225613789.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "康龙化成",
+			symbol: "3759.HK",
+			industry: "CXO",
+			low: 21.3,
+			high: 25.8,
+			currency: "HK$",
+			eps: "EPS 1.12 × 19–23 倍",
+			check: "新签订单转收入、海外产能利用率及经营现金流",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629302.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "药明生物",
+			symbol: "2269.HK",
+			industry: "CXO",
+			low: 35,
+			high: 40.6,
+			currency: "HK$",
+			eps: "EPS 1.40 × 25–29 倍",
+			check: "剔除潜在里程碑，跟踪服务订单转商业化生产",
+			source: "https://www.wuxibiologics.com.cn/press-release/wuxi-biologics-reports-strong-profitable-growth-in-h1-2026/",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "浪潮信息",
+			symbol: "000977.SZ",
+			industry: "国产算力",
+			low: 44.8,
+			high: 49.6,
+			currency: "¥",
+			eps: "EPS 3.20 × 14–15.5 倍",
+			check: "预收转验收收入、毛利率和经营现金流同步改善",
+			source: "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-29/641b9429-ac3e-4a77-bda1-4fdb1491a276.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "中芯国际",
+			symbol: "981.HK",
+			industry: "国产算力",
+			low: 39.8,
+			high: 46.8,
+			currency: "HK$",
+			eps: "EPS 1.17 × 34–40 倍",
+			check: "产能利用率、毛利率和资本开支覆盖率",
+			source: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200682.pdf",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "紫光股份",
+			symbol: "000938.SZ",
+			industry: "国产算力",
+			low: 19,
+			high: 23,
+			currency: "¥",
+			eps: "EPS 1.00 × 19–23 倍",
+			check: "新华三智算及网络交付、集团经营现金流",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643427.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "中科曙光",
+			symbol: "603019.SH",
+			industry: "国产算力",
+			low: 57.4,
+			high: 66.6,
+			currency: "¥",
+			eps: "EPS 1.85 × 31–36 倍",
+			check: "国产集群验收、主营增长和现金转化",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225631343.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "亚太卫星",
+			symbol: "1045.HK",
+			industry: "商业航天",
+			low: 1.47,
+			high: 1.74,
+			currency: "HK$",
+			eps: "每股净资产约 HK$6.69 × 0.22–0.26 倍",
+			check: "实际续租、经营现金趋势、换星承诺和担保",
+			source: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "铖昌科技",
+			symbol: "001270.SZ",
+			industry: "商业航天",
+			low: 36.1,
+			high: 47.5,
+			currency: "¥",
+			eps: "2027 EPS 情景 0.95 × 38–50 倍",
+			check: "低轨芯片持续批量复购和回款",
+			source: "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "铂力特",
+			symbol: "688333.SH",
+			industry: "商业航天",
+			low: 29.8,
+			high: 38.3,
+			currency: "¥",
+			eps: "2027 EPS 情景 0.85 × 35–45 倍",
+			check: "批量复购、扣非盈利和经营现金流修复",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "水晶光电",
+			symbol: "002273.SZ",
+			industry: "AI 端侧",
+			low: 15.97,
+			high: 19.51,
+			currency: "¥",
+			eps: "替补 · 滚动 EPS 约 0.887 × 18–22 倍情景",
+			check: "眼镜光学是否由小批出货转为可重复订单及回款",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628181.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "中国卫通",
+			symbol: "601698.SH",
+			industry: "商业航天",
+			low: 5.66,
+			high: 7.54,
+			currency: "¥",
+			eps: "替补 · 每股净资产约 3.77 × 1.5–2 倍情景",
+			check: "仅估值观察，核实带宽业务利润和换星资本开支",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641693.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "立讯精密",
+			symbol: "002475.SZ",
+			industry: "AI 端侧",
+			low: 35.12,
+			high: 42.14,
+			currency: "¥",
+			eps: "A 股 · EPS 约 2.34 × 15–18 倍情景",
+			check: "交付增长能否伴随营运资金回收，避免库存与应收占款",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645369.PDF",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		},
+		{
+			name: "通富微电",
+			symbol: "002156.SZ",
+			industry: "国产算力",
+			low: 24.1,
+			high: 30.9,
+			currency: "¥",
+			eps: "敏感性观察 · EPS 约 0.965 × 25–32 倍",
+			check: "剔除一次性收益，先进封装订单、经营现金和资本开支需同时验证",
+			source: "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676620",
+			businessStatus: "待核实",
+			businessDate: "",
+			businessEvidence: "",
+			changes: []
+		}
+	]
+}, Dv = [
 	{
 		symbol: "2018.HK",
 		last_done: "33.84",
@@ -27992,207 +28265,7 @@ var Ev = [
 		trade_status: "Normal",
 		prev_close: "47.23"
 	}
-], Dv = {
-	"2018.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400356_c.pdf",
-	"688099.SH": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645326.PDF",
-	"301536.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622786.PDF",
-	"603259.SH": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF",
-	"603456.SH": "https://static.cninfo.com.cn/finalpage/2026-10-22/1225613789.PDF",
-	"3759.HK": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629302.PDF",
-	"2269.HK": "https://www.wuxibiologics.com.cn/press-release/wuxi-biologics-reports-strong-profitable-growth-in-h1-2026/",
-	"000977.SZ": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-29/641b9429-ac3e-4a77-bda1-4fdb1491a276.PDF",
-	"981.HK": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200682.pdf",
-	"000938.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643427.PDF",
-	"603019.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225631343.PDF",
-	"1045.HK": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
-	"001270.SZ": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF",
-	"688333.SH": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF",
-	"002273.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628181.PDF",
-	"601698.SH": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641693.PDF",
-	"002475.SZ": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645369.PDF",
-	"002156.SZ": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676620"
-}, Ov = [
-	{
-		name: "瑞声科技",
-		symbol: "2018.HK",
-		industry: "AI 端侧",
-		low: 29.4,
-		high: 34.3,
-		currency: "HK$",
-		eps: "正常化 EPS 2.45 × 12–14 倍",
-		check: "声学、光学分部利润和自由现金流能否企稳"
-	},
-	{
-		name: "晶晨股份",
-		symbol: "688099.SH",
-		industry: "AI 端侧",
-		low: 71.4,
-		high: 81.6,
-		currency: "¥",
-		eps: "EPS 3.40 × 21–24 倍",
-		check: "新品量产、经营现金流和存货改善"
-	},
-	{
-		name: "星宸科技",
-		symbol: "301536.SZ",
-		industry: "AI 端侧",
-		low: 72.6,
-		high: 85.8,
-		currency: "¥",
-		eps: "EPS 3.30 × 22–26 倍",
-		check: "批量供货、回款和库存"
-	},
-	{
-		name: "药明康德",
-		symbol: "603259.SH",
-		industry: "CXO",
-		low: 128,
-		high: 143,
-		currency: "¥",
-		eps: "调整后滚动 EPS 7.54 × 17–19 倍",
-		check: "持续经营订单和自由现金流，复核跨境政策及客户项目"
-	},
-	{
-		name: "九洲药业",
-		symbol: "603456.SH",
-		industry: "CXO",
-		low: 12.2,
-		high: 14.3,
-		currency: "¥",
-		eps: "EPS 0.68 × 18–21 倍",
-		check: "单季恢复、新项目商业化和回款"
-	},
-	{
-		name: "康龙化成",
-		symbol: "3759.HK",
-		industry: "CXO",
-		low: 21.3,
-		high: 25.8,
-		currency: "HK$",
-		eps: "EPS 1.12 × 19–23 倍",
-		check: "新签订单转收入、海外产能利用率及经营现金流"
-	},
-	{
-		name: "药明生物",
-		symbol: "2269.HK",
-		industry: "CXO",
-		low: 35,
-		high: 40.6,
-		currency: "HK$",
-		eps: "EPS 1.40 × 25–29 倍",
-		check: "剔除潜在里程碑，跟踪服务订单转商业化生产"
-	},
-	{
-		name: "浪潮信息",
-		symbol: "000977.SZ",
-		industry: "国产算力",
-		low: 44.8,
-		high: 49.6,
-		currency: "¥",
-		eps: "EPS 3.20 × 14–15.5 倍",
-		check: "预收转验收收入、毛利率和经营现金流同步改善"
-	},
-	{
-		name: "中芯国际",
-		symbol: "981.HK",
-		industry: "国产算力",
-		low: 39.8,
-		high: 46.8,
-		currency: "HK$",
-		eps: "EPS 1.17 × 34–40 倍",
-		check: "产能利用率、毛利率和资本开支覆盖率"
-	},
-	{
-		name: "紫光股份",
-		symbol: "000938.SZ",
-		industry: "国产算力",
-		low: 19,
-		high: 23,
-		currency: "¥",
-		eps: "EPS 1.00 × 19–23 倍",
-		check: "新华三智算及网络交付、集团经营现金流"
-	},
-	{
-		name: "中科曙光",
-		symbol: "603019.SH",
-		industry: "国产算力",
-		low: 57.4,
-		high: 66.6,
-		currency: "¥",
-		eps: "EPS 1.85 × 31–36 倍",
-		check: "国产集群验收、主营增长和现金转化"
-	},
-	{
-		name: "亚太卫星",
-		symbol: "1045.HK",
-		industry: "商业航天",
-		low: 1.47,
-		high: 1.74,
-		currency: "HK$",
-		eps: "每股净资产约 HK$6.69 × 0.22–0.26 倍",
-		check: "实际续租、经营现金趋势、换星承诺和担保"
-	},
-	{
-		name: "铖昌科技",
-		symbol: "001270.SZ",
-		industry: "商业航天",
-		low: 36.1,
-		high: 47.5,
-		currency: "¥",
-		eps: "2027 EPS 情景 0.95 × 38–50 倍",
-		check: "低轨芯片持续批量复购和回款"
-	},
-	{
-		name: "铂力特",
-		symbol: "688333.SH",
-		industry: "商业航天",
-		low: 29.8,
-		high: 38.3,
-		currency: "¥",
-		eps: "2027 EPS 情景 0.85 × 35–45 倍",
-		check: "批量复购、扣非盈利和经营现金流修复"
-	},
-	{
-		name: "水晶光电",
-		symbol: "002273.SZ",
-		industry: "AI 端侧",
-		low: 15.97,
-		high: 19.51,
-		currency: "¥",
-		eps: "替补 · 滚动 EPS 约 0.887 × 18–22 倍情景",
-		check: "眼镜光学是否由小批出货转为可重复订单及回款"
-	},
-	{
-		name: "中国卫通",
-		symbol: "601698.SH",
-		industry: "商业航天",
-		low: 5.66,
-		high: 7.54,
-		currency: "¥",
-		eps: "替补 · 每股净资产约 3.77 × 1.5–2 倍情景",
-		check: "仅估值观察，核实带宽业务利润和换星资本开支"
-	},
-	{
-		name: "立讯精密",
-		symbol: "002475.SZ",
-		industry: "AI 端侧",
-		low: 35.12,
-		high: 42.14,
-		currency: "¥",
-		eps: "A 股 · EPS 约 2.34 × 15–18 倍情景",
-		check: "交付增长能否伴随营运资金回收，避免库存与应收占款"
-	},
-	{
-		name: "通富微电",
-		symbol: "002156.SZ",
-		industry: "国产算力",
-		low: 24.1,
-		high: 30.9,
-		currency: "¥",
-		eps: "敏感性观察 · EPS 约 0.965 × 25–32 倍",
-		check: "剔除一次性收益，先进封装订单、经营现金和资本开支需同时验证"
-	}
-];
+], Ov = Ev.stocks;
 async function kv() {
 	let e = localStorage.getItem("jybd-report-key-v1");
 	if (!e) return null;
@@ -28204,7 +28277,7 @@ async function kv() {
 	}, a, i.slice(12));
 	return JSON.parse(new TextDecoder().decode(o));
 }
-var Av = Dv, jv = {
+var Av = Object.fromEntries(Ov.map((e) => [e.symbol, e.source])), jv = {
 	priority: "综合关注优先级",
 	distance: "距离观察区间最近",
 	news: "四家公告专项跟踪",
@@ -28219,12 +28292,7 @@ var Av = Dv, jv = {
 	"688333.SH"
 ]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
 function Pv(e, t, n, r) {
-	e && r && (e = {
-		...e,
-		low: r.low,
-		high: r.high
-	});
-	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Ev.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Ev.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "跌破区间待复核" : l === 0 ? "区间内待复核" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
+	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "跌破区间待复核" : l === 0 ? "区间内待复核" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
 	return {
 		s: e,
 		p: t,
@@ -28250,25 +28318,25 @@ function Fv() {
 			if (!e.ok) throw Error();
 			return e.json();
 		}).then((e) => {
-			Array.isArray(e) && e.length === Ov.length && Ov.every((t) => e.some((e) => e.symbol === t.symbol && Number.isFinite(e.close) && e.close > 0 && e.low > 0 && e.high >= e.low && /^\d{4}-\d{2}-\d{2}$/.test(e.tradeDate) && typeof e.distanceText == "string" && e.distanceText.length > 0)) && t(e);
+			Array.isArray(e) && e.length === Ov.length && Ov.every((t) => e.some((e) => e.symbol === t.symbol && Number.isFinite(e.close) && e.close > 0 && e.low === t.low && e.high === t.high && /^\d{4}-\d{2}-\d{2}$/.test(e.tradeDate) && typeof e.distanceText == "string" && e.distanceText.length > 0)) && t(e);
 		}).catch(() => {});
 	}, []);
-	let [n, r] = D.useState("priority"), [i, a] = D.useState(""), [o, s] = D.useState(null), [c, l] = D.useState("正在读取本机持仓");
+	let n = [...new Set(e.map((e) => e.tradeDate))].sort().at(-1), r = e.filter((e) => e.tradeDate !== n || e.note), [i, a] = D.useState("priority"), [o, s] = D.useState(""), [c, l] = D.useState(null), [u, d] = D.useState("正在读取本机持仓");
 	D.useEffect(() => {
 		kv().then((e) => {
-			s(e), l(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
-		}).catch(() => l("持仓读取失败，请重新解锁后返回"));
+			l(e), d(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
+		}).catch(() => d("持仓读取失败，请重新解锁后返回"));
 	}, []);
-	let u = [...o?.stocks || [], ...o?.etfs || []], d = [...Ov.map((t) => Pv(t, u.find((e) => e.symbol === t.symbol), void 0, e.find((e) => e.symbol === t.symbol))), ...u.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, o?.snapshotDate))], f = (e) => Math.abs(e.gap ?? Infinity), p = d.filter((e) => !i || e.industry === i).sort((e, t) => {
-		let r = e.priority - t.priority || f(e) - f(t) || e.symbol.localeCompare(t.symbol);
-		switch (n) {
-			case "distance": return f(e) - f(t) || r;
-			case "news": return Number(Mv.has(t.symbol)) - Number(Mv.has(e.symbol)) || r;
-			case "market": return (t.relative ?? -Infinity) - (e.relative ?? -Infinity) || r;
-			case "risk": return Number(t.risk) - Number(e.risk) || Number(!!t.p) - Number(!!e.p) || r;
+	let f = [...c?.stocks || [], ...c?.etfs || []], p = [...Ov.map((t) => Pv(t, f.find((e) => e.symbol === t.symbol), void 0, e.find((e) => e.symbol === t.symbol))), ...f.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, c?.snapshotDate))], m = (e) => Math.abs(e.gap ?? Infinity), h = p.filter((e) => !o || e.industry === o).sort((e, t) => {
+		let n = e.priority - t.priority || m(e) - m(t) || e.symbol.localeCompare(t.symbol);
+		switch (i) {
+			case "distance": return m(e) - m(t) || n;
+			case "news": return Number(Mv.has(t.symbol)) - Number(Mv.has(e.symbol)) || n;
+			case "market": return (t.relative ?? -Infinity) - (e.relative ?? -Infinity) || n;
+			case "risk": return Number(t.risk) - Number(e.risk) || Number(!!t.p) - Number(!!e.p) || n;
 			case "name": return e.name.localeCompare(t.name, "zh-CN");
 			case "code": return e.symbol.localeCompare(t.symbol);
-			default: return r;
+			default: return n;
 		}
 	});
 	return /* @__PURE__ */ (0, K.jsxs)("main", {
@@ -28285,6 +28353,11 @@ function Fv() {
 			}),
 			/* @__PURE__ */ (0, K.jsxs)("div", {
 				className: "monitor-callout",
+				role: "status",
+				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "收盘更新" }), /* @__PURE__ */ (0, K.jsxs)("span", { children: [n ? `行情截至 ${n} · 该日有效收盘 ${e.length - r.length}/18 · 沿用旧价或有备注 ${r.length} 只` : "尚未载入有效收盘表，以下为旧快照，请核对逐只日期", r.length > 0 ? " · " + r.map((e) => e.symbol).join("、") : ""] })]
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("div", {
+				className: "monitor-callout",
 				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "市场参考" }), /* @__PURE__ */ (0, K.jsx)("span", { children: "弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。" })]
 			}),
 			/* @__PURE__ */ (0, K.jsx)("p", { children: /* @__PURE__ */ (0, K.jsx)("a", {
@@ -28292,7 +28365,7 @@ function Fv() {
 				children: "2027 股市预期 · 四行业 40 股排名与复核 ↗"
 			}) }),
 			/* @__PURE__ */ (0, K.jsxs)("p", { children: [
-				c,
+				u,
 				" · ",
 				/* @__PURE__ */ (0, K.jsx)("a", {
 					href: "../h/",
@@ -28303,28 +28376,28 @@ function Fv() {
 				className: "monitor-controls",
 				children: [
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["排序", /* @__PURE__ */ (0, K.jsx)("select", {
-						value: n,
-						onChange: (e) => r(e.target.value),
+						value: i,
+						onChange: (e) => a(e.target.value),
 						children: Object.entries(jv).map(([e, t]) => /* @__PURE__ */ (0, K.jsx)("option", {
 							value: e,
 							children: t
 						}, e))
 					})] }),
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["行业", /* @__PURE__ */ (0, K.jsxs)("select", {
-						value: i,
-						onChange: (e) => a(e.target.value),
+						value: o,
+						onChange: (e) => s(e.target.value),
 						children: [/* @__PURE__ */ (0, K.jsx)("option", {
 							value: "",
 							children: "全部行业"
-						}), [...new Set(d.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
+						}), [...new Set(p.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
 					})] }),
-					/* @__PURE__ */ (0, K.jsxs)("span", { children: [p.length, " 只"] })
+					/* @__PURE__ */ (0, K.jsxs)("span", { children: [h.length, " 只"] })
 				]
 			}),
 			/* @__PURE__ */ (0, K.jsxs)("details", { children: [/* @__PURE__ */ (0, K.jsx)("summary", { children: "怎么看这个排序" }), /* @__PURE__ */ (0, K.jsx)("p", { children: "综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。" })] }),
 			/* @__PURE__ */ (0, K.jsx)("section", {
 				className: "monitor-grid",
-				children: p.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
+				children: h.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
 					className: "monitor-card",
 					children: [
 						/* @__PURE__ */ (0, K.jsxs)("div", {
@@ -28357,7 +28430,7 @@ function Fv() {
 						/* @__PURE__ */ (0, K.jsxs)("div", {
 							className: "monitor-range",
 							children: [
-								/* @__PURE__ */ (0, K.jsx)("span", { children: "观察区间" }),
+								/* @__PURE__ */ (0, K.jsx)("span", { children: "价格位置 · 观察区间" }),
 								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s ? e.s.low + " – " + e.s.high + " " + e.currency : "尚无建仓区间" }),
 								/* @__PURE__ */ (0, K.jsxs)("small", { children: [
 									e.close ? e.close.distanceText : e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
@@ -28369,9 +28442,13 @@ function Fv() {
 						/* @__PURE__ */ (0, K.jsxs)("p", {
 							className: "monitor-action",
 							children: [
-								e.status,
-								" · ",
-								e.check
+								e.s ? "经营核验 · " + e.s.businessStatus + " · " : "",
+								e.check,
+								e.s?.businessDate ? " · " + e.s.businessDate : "",
+								e.s?.businessEvidence && /* @__PURE__ */ (0, K.jsx)("a", {
+									href: e.s.businessEvidence,
+									children: " 核验依据 ↗"
+								})
 							]
 						}),
 						e.relative !== void 0 && /* @__PURE__ */ (0, K.jsxs)("p", { children: [
