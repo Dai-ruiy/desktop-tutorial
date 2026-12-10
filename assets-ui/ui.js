@@ -28218,41 +28218,56 @@ var Av = Dv, jv = {
 	"001270.SZ",
 	"688333.SH"
 ]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
-function Pv(e, t, n) {
-	let r = e?.symbol || t.symbol, i = r.endsWith(".HK"), a = Ev.find((e) => e.symbol === r && e.trade_status === "Normal"), o = Ev.find((e) => e.symbol === (i ? "HSI.HK" : "000001.SH")), s = a ? Number(a.last_done) : t?.price, c = e && s != null ? 100 * (s > e.high ? s / e.high - 1 : s < e.low ? s / e.low - 1 : 0) : void 0, l = a && o && a.timestamp.slice(0, 10) === o.timestamp.slice(0, 10) ? Nv(a) - Nv(o) : void 0, u = !!(t?.technical?.low && s != null && s <= t.technical.low), d = c !== void 0 && c > 0 && c <= 3, f = u ? "复核持仓风险" : c === void 0 ? "核对持仓" : c < 0 ? "跌破区间待复核" : c === 0 ? "区间内待复核" : d ? "距上沿不足或等于 3%，待验证承接" : "等待回落", p = u ? 0 : c !== void 0 && c < 0 ? 1 : c === 0 ? 2 : d ? 3 : t ? 4 : 5;
+function Pv(e, t, n, r) {
+	e && r && (e = {
+		...e,
+		low: r.low,
+		high: r.high
+	});
+	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Ev.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Ev.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "跌破区间待复核" : l === 0 ? "区间内待复核" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
 	return {
 		s: e,
 		p: t,
+		close: r,
 		name: e?.name || t.name,
-		symbol: r,
+		symbol: i,
 		industry: e?.industry || t?.tag || "持仓",
-		price: s,
-		time: a?.timestamp.slice(0, 19).replace("T", " ") || n,
-		currency: i ? "港元" : "元",
-		gap: c,
-		relative: l,
-		risk: u,
-		priority: p,
-		status: f,
+		price: c,
+		time: o?.timestamp.slice(0, 19).replace("T", " ") || n,
+		currency: a ? "港元" : "元",
+		gap: l,
+		relative: u,
+		risk: d,
+		priority: m,
+		status: p,
 		check: e?.check || t?.check || t?.analysis || "复核持仓计划和最新披露"
 	};
 }
 function Fv() {
-	let [e, t] = D.useState("priority"), [n, r] = D.useState(""), [i, a] = D.useState(null), [o, s] = D.useState("正在读取本机持仓");
+	let [e, t] = D.useState([]);
+	D.useEffect(() => {
+		fetch("./closes.json", { cache: "no-store" }).then((e) => {
+			if (!e.ok) throw Error();
+			return e.json();
+		}).then((e) => {
+			Array.isArray(e) && e.length === Ov.length && Ov.every((t) => e.some((e) => e.symbol === t.symbol && Number.isFinite(e.close) && e.close > 0 && e.low > 0 && e.high >= e.low && /^\d{4}-\d{2}-\d{2}$/.test(e.tradeDate) && typeof e.distanceText == "string" && e.distanceText.length > 0)) && t(e);
+		}).catch(() => {});
+	}, []);
+	let [n, r] = D.useState("priority"), [i, a] = D.useState(""), [o, s] = D.useState(null), [c, l] = D.useState("正在读取本机持仓");
 	D.useEffect(() => {
 		kv().then((e) => {
-			a(e), s(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
-		}).catch(() => s("持仓读取失败，请重新解锁后返回"));
+			s(e), l(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
+		}).catch(() => l("持仓读取失败，请重新解锁后返回"));
 	}, []);
-	let c = [...i?.stocks || [], ...i?.etfs || []], l = [...Ov.map((e) => Pv(e, c.find((t) => t.symbol === e.symbol))), ...c.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, i?.snapshotDate))], u = (e) => Math.abs(e.gap ?? Infinity), d = l.filter((e) => !n || e.industry === n).sort((t, n) => {
-		let r = t.priority - n.priority || u(t) - u(n) || t.symbol.localeCompare(n.symbol);
-		switch (e) {
-			case "distance": return u(t) - u(n) || r;
-			case "news": return Number(Mv.has(n.symbol)) - Number(Mv.has(t.symbol)) || r;
-			case "market": return (n.relative ?? -Infinity) - (t.relative ?? -Infinity) || r;
-			case "risk": return Number(n.risk) - Number(t.risk) || Number(!!n.p) - Number(!!t.p) || r;
-			case "name": return t.name.localeCompare(n.name, "zh-CN");
-			case "code": return t.symbol.localeCompare(n.symbol);
+	let u = [...o?.stocks || [], ...o?.etfs || []], d = [...Ov.map((t) => Pv(t, u.find((e) => e.symbol === t.symbol), void 0, e.find((e) => e.symbol === t.symbol))), ...u.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, o?.snapshotDate))], f = (e) => Math.abs(e.gap ?? Infinity), p = d.filter((e) => !i || e.industry === i).sort((e, t) => {
+		let r = e.priority - t.priority || f(e) - f(t) || e.symbol.localeCompare(t.symbol);
+		switch (n) {
+			case "distance": return f(e) - f(t) || r;
+			case "news": return Number(Mv.has(t.symbol)) - Number(Mv.has(e.symbol)) || r;
+			case "market": return (t.relative ?? -Infinity) - (e.relative ?? -Infinity) || r;
+			case "risk": return Number(t.risk) - Number(e.risk) || Number(!!t.p) - Number(!!e.p) || r;
+			case "name": return e.name.localeCompare(t.name, "zh-CN");
+			case "code": return e.symbol.localeCompare(t.symbol);
 			default: return r;
 		}
 	});
@@ -28277,7 +28292,7 @@ function Fv() {
 				children: "2027 股市预期 · 四行业 40 股排名与复核 ↗"
 			}) }),
 			/* @__PURE__ */ (0, K.jsxs)("p", { children: [
-				o,
+				c,
 				" · ",
 				/* @__PURE__ */ (0, K.jsx)("a", {
 					href: "../h/",
@@ -28288,28 +28303,28 @@ function Fv() {
 				className: "monitor-controls",
 				children: [
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["排序", /* @__PURE__ */ (0, K.jsx)("select", {
-						value: e,
-						onChange: (e) => t(e.target.value),
+						value: n,
+						onChange: (e) => r(e.target.value),
 						children: Object.entries(jv).map(([e, t]) => /* @__PURE__ */ (0, K.jsx)("option", {
 							value: e,
 							children: t
 						}, e))
 					})] }),
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["行业", /* @__PURE__ */ (0, K.jsxs)("select", {
-						value: n,
-						onChange: (e) => r(e.target.value),
+						value: i,
+						onChange: (e) => a(e.target.value),
 						children: [/* @__PURE__ */ (0, K.jsx)("option", {
 							value: "",
 							children: "全部行业"
-						}), [...new Set(l.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
+						}), [...new Set(d.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
 					})] }),
-					/* @__PURE__ */ (0, K.jsxs)("span", { children: [d.length, " 只"] })
+					/* @__PURE__ */ (0, K.jsxs)("span", { children: [p.length, " 只"] })
 				]
 			}),
 			/* @__PURE__ */ (0, K.jsxs)("details", { children: [/* @__PURE__ */ (0, K.jsx)("summary", { children: "怎么看这个排序" }), /* @__PURE__ */ (0, K.jsx)("p", { children: "综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。" })] }),
 			/* @__PURE__ */ (0, K.jsx)("section", {
 				className: "monitor-grid",
-				children: d.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
+				children: p.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
 					className: "monitor-card",
 					children: [
 						/* @__PURE__ */ (0, K.jsxs)("div", {
@@ -28333,7 +28348,7 @@ function Fv() {
 						e.p && /* @__PURE__ */ (0, K.jsxs)("p", { children: ["已持有 · 持仓确认 ", e.p.positionDate] }),
 						/* @__PURE__ */ (0, K.jsxs)("div", {
 							className: "monitor-quote",
-							children: [/* @__PURE__ */ (0, K.jsx)("span", { children: "快照价格" }), /* @__PURE__ */ (0, K.jsxs)("b", { children: [
+							children: [/* @__PURE__ */ (0, K.jsx)("span", { children: e.close ? "收盘价" : "快照价格" }), /* @__PURE__ */ (0, K.jsxs)("b", { children: [
 								e.price ?? "待核",
 								" ",
 								e.currency
@@ -28345,7 +28360,7 @@ function Fv() {
 								/* @__PURE__ */ (0, K.jsx)("span", { children: "观察区间" }),
 								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s ? e.s.low + " – " + e.s.high + " " + e.currency : "尚无建仓区间" }),
 								/* @__PURE__ */ (0, K.jsxs)("small", { children: [
-									e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
+									e.close ? e.close.distanceText : e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
 									"　",
 									e.s?.eps
 								] })
@@ -28370,7 +28385,7 @@ function Fv() {
 							rel: "noreferrer",
 							children: "区间依据 · 公司披露 ↗"
 						}),
-						/* @__PURE__ */ (0, K.jsxs)("footer", { children: ["行情时间　", e.time || "待核"] })
+						/* @__PURE__ */ (0, K.jsx)("footer", { children: e.close ? "交易日期　" + e.close.tradeDate + (e.close.note ? " · " + e.close.note : "") : "行情时间　" + (e.time || "待核") })
 					]
 				}, e.symbol))
 			})
