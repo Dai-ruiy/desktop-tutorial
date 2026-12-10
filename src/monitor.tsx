@@ -36,7 +36,7 @@ function row(s:Stock|undefined,p:Position|undefined,date?:string,close?:Close){
  const relative=(!close || (close.tradeDate===q?.timestamp.slice(0,10) && close.close===Number(q?.last_done)))&&q&&benchmark&&q.timestamp.slice(0,10)===benchmark.timestamp.slice(0,10)?returnPct(q)-returnPct(benchmark):undefined
  const risk=!!(p?.technical?.low && price!=null && price<=p.technical.low)
  const near=gap!==undefined && gap>0 && gap<=3
- const status=risk?'复核持仓风险':gap===undefined?'核对持仓':gap<0?'跌破区间待复核':gap===0?'区间内待复核':near?'距上沿不足或等于 3%，待验证承接':'等待回落'
+ const status=risk?'复核持仓风险':gap===undefined?'核对持仓':gap<0?'低于观察区间':gap===0?'已在观察区间':near?'距上沿不足或等于 3%，待验证承接':'等待回落'
  const priority=risk?0:gap!==undefined && gap<0?1:gap===0?2:near?3:p?4:5
  return {s,p,close,name:s?.name||p!.name,symbol,industry:s?.industry||p?.tag||'持仓',price,time:q?.timestamp.slice(0,19).replace('T',' ')||date,currency:hk?'港元':'元',gap,relative,risk,priority,status,check:s?.check||p?.check||p?.analysis||'复核持仓计划和最新披露'}
 }
@@ -67,7 +67,7 @@ export function Monitor(){
  })
  return <main className="monitor-main"><p className="monitor-kicker">A 股与港股</p><h1>建仓与持仓跟踪</h1><p className="monitor-subtitle">14 只原观察股 + 2 只 A 股替补 + 2 只新晋前三 · 长桥行情快照 · 北京时间</p>
  <div className="monitor-callout" role="status"><b>收盘更新</b><span>{lastDate?`行情截至 ${lastDate} · 该日有效收盘 ${closeRows.length-kept.length}/18 · 沿用旧价或有备注 ${kept.length} 只`:"尚未载入有效收盘表，以下为旧快照，请核对逐只日期"}{kept.length>0?" · "+kept.map(c=>c.symbol).join("、"):""}</span></div>
- <div className="monitor-callout"><b>市场参考</b><span>弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。</span></div>
+ <section className="monitor-callout"><b>研究日期与观点</b>{React.createElement('research-summary')}</section>
  <p><a href="./review.html">2027 股市预期 · 四行业 40 股排名与复核 ↗</a></p><p>{message} · <a href="../h/">查看持仓报告 ↗</a></p>
  <section className="monitor-controls"><label>排序<select value={mode} onChange={e=>setMode(e.target.value as keyof typeof modes)}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>行业<select value={industry} onChange={e=>setIndustry(e.target.value)}><option value="">全部行业</option>{[...new Set(all.map(r=>r.industry))].map(v=><option key={v}>{v}</option>)}</select></label><span>{rows.length} 只</span></section>
  <details><summary>怎么看这个排序</summary><p>综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。</p></details>

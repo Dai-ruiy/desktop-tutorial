@@ -28292,7 +28292,7 @@ var Av = Object.fromEntries(Ov.map((e) => [e.symbol, e.source])), jv = {
 	"688333.SH"
 ]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
 function Pv(e, t, n, r) {
-	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "跌破区间待复核" : l === 0 ? "区间内待复核" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
+	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "低于观察区间" : l === 0 ? "已在观察区间" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
 	return {
 		s: e,
 		p: t,
@@ -28356,9 +28356,9 @@ function Fv() {
 				role: "status",
 				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "收盘更新" }), /* @__PURE__ */ (0, K.jsxs)("span", { children: [n ? `行情截至 ${n} · 该日有效收盘 ${e.length - r.length}/18 · 沿用旧价或有备注 ${r.length} 只` : "尚未载入有效收盘表，以下为旧快照，请核对逐只日期", r.length > 0 ? " · " + r.map((e) => e.symbol).join("、") : ""] })]
 			}),
-			/* @__PURE__ */ (0, K.jsxs)("div", {
+			/* @__PURE__ */ (0, K.jsxs)("section", {
 				className: "monitor-callout",
-				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "市场参考" }), /* @__PURE__ */ (0, K.jsx)("span", { children: "弛策 12 月 9 日倾向于 12 月逢低买、逢高卖，1 月逢低买。春季行情仍要观察流动性改善。" })]
+				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "研究日期与观点" }), D.createElement("research-summary")]
 			}),
 			/* @__PURE__ */ (0, K.jsx)("p", { children: /* @__PURE__ */ (0, K.jsx)("a", {
 				href: "./review.html",
