@@ -27884,19 +27884,20 @@ var Ev = {
 			changes: []
 		},
 		{
-			name: "豪威集团",
-			symbol: "603501.SH",
+			name: "瑞芯微",
+			symbol: "603893.SH",
 			industry: "AI 端侧",
-			low: 54.78,
-			high: 64.74,
+			low: null,
+			high: null,
 			currency: "¥",
-			eps: "滚动每股盈利约 2.49 元 × 22–26 倍，盈利回落情景下的研究观察位",
-			check: "端侧视觉芯片交付能否转成分部利润，经营现金流能否恢复",
-			source: "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672287&stockid=603501",
+			eps: "",
+			check: "端侧 SoC 批量交付、毛利率和经营现金流",
+			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225627336.PDF",
 			businessStatus: "待核实",
 			businessDate: "",
 			businessEvidence: "",
-			changes: []
+			changes: [],
+			rangeStatus: "pending"
 		},
 		{
 			name: "药明康德",
@@ -28286,13 +28287,13 @@ var Av = Object.fromEntries(Ov.map((e) => [e.symbol, e.source])), jv = {
 	code: "股票代码",
 	name: "股票名称"
 }, Mv = /* @__PURE__ */ new Set([
-	"603501.SH",
+	"603893.SH",
 	"688099.SH",
 	"001270.SZ",
 	"688333.SH"
 ]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
 function Pv(e, t, n, r) {
-	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? "核对持仓" : l < 0 ? "低于观察区间" : l === 0 ? "已在观察区间" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
+	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && e.low != null && e.high != null && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? e && e.low == null ? "观察区间待核定" : "核对行情与持仓" : l < 0 ? "低于观察区间" : l === 0 ? "已在观察区间" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
 	return {
 		s: e,
 		p: t,
@@ -28431,7 +28432,7 @@ function Fv() {
 							className: "monitor-range",
 							children: [
 								/* @__PURE__ */ (0, K.jsx)("span", { children: "价格位置 · 观察区间" }),
-								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s ? e.s.low + " – " + e.s.high + " " + e.currency : "尚无建仓区间" }),
+								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s && e.s.low != null && e.s.high != null ? e.s.low + " – " + e.s.high + " " + e.currency : e.s ? "待核定" : "尚无建仓区间" }),
 								/* @__PURE__ */ (0, K.jsxs)("small", { children: [
 									e.close ? e.close.distanceText : e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
 									"　",
@@ -28456,11 +28457,11 @@ function Fv() {
 							e.relative.toFixed(2),
 							" 个百分点"
 						] }),
-						Av[e.symbol] && /* @__PURE__ */ (0, K.jsx)("a", {
+						Av[e.symbol] && /* @__PURE__ */ (0, K.jsxs)("a", {
 							href: Av[e.symbol],
 							target: "_blank",
 							rel: "noreferrer",
-							children: "区间依据 · 公司披露 ↗"
+							children: [e.s?.low == null ? "经营依据" : "区间依据", " · 公司披露 ↗"]
 						}),
 						/* @__PURE__ */ (0, K.jsx)("footer", { children: e.close ? "交易日期　" + e.close.tradeDate + (e.close.note ? " · " + e.close.note : "") : "行情时间　" + (e.time || "待核") })
 					]

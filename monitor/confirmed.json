@@ -32,19 +32,20 @@
       "changes": []
     },
     {
-      "name": "豪威集团",
-      "symbol": "603501.SH",
+      "name": "瑞芯微",
+      "symbol": "603893.SH",
       "industry": "AI 端侧",
-      "low": 54.78,
-      "high": 64.74,
+      "low": null,
+      "high": null,
       "currency": "¥",
-      "eps": "滚动每股盈利约 2.49 元 × 22–26 倍，盈利回落情景下的研究观察位",
-      "check": "端侧视觉芯片交付能否转成分部利润，经营现金流能否恢复",
-      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672287&stockid=603501",
+      "eps": "",
+      "check": "端侧 SoC 批量交付、毛利率和经营现金流",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225627336.PDF",
       "businessStatus": "待核实",
       "businessDate": "",
       "businessEvidence": "",
-      "changes": []
+      "changes": [],
+      "rangeStatus": "pending"
     },
     {
       "name": "药明康德",
