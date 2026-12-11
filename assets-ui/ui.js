@@ -28071,7 +28071,7 @@ var Ev = {
 			low: 15.97,
 			high: 19.51,
 			currency: "¥",
-			eps: "替补 · 滚动 EPS 约 0.887 × 18–22 倍情景",
+			eps: "行业第 5 · 滚动 EPS 约 0.887 × 18–22 倍情景",
 			check: "眼镜光学是否由小批出货转为可重复订单及回款",
 			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628181.PDF",
 			businessStatus: "待核实",
@@ -28086,7 +28086,7 @@ var Ev = {
 			low: 5.66,
 			high: 7.54,
 			currency: "¥",
-			eps: "替补 · 每股净资产约 3.77 × 1.5–2 倍情景",
+			eps: "主板备选 · 每股净资产约 3.77 × 1.5–2 倍情景",
 			check: "仅估值观察，核实带宽业务利润和换星资本开支",
 			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641693.PDF",
 			businessStatus: "待核实",
@@ -28350,7 +28350,7 @@ function Fv() {
 			/* @__PURE__ */ (0, K.jsx)("h1", { children: "建仓与持仓跟踪" }),
 			/* @__PURE__ */ (0, K.jsx)("p", {
 				className: "monitor-subtitle",
-				children: "14 只原观察股 + 2 只 A 股替补 + 2 只新晋前三 · 长桥行情快照 · 北京时间"
+				children: "18 只日常观察股 · 长桥行情快照 · 北京时间"
 			}),
 			/* @__PURE__ */ (0, K.jsxs)("div", {
 				className: "monitor-callout",
@@ -28418,7 +28418,7 @@ function Fv() {
 								})
 							]
 						}),
-						/* @__PURE__ */ (0, K.jsxs)("h2", { children: [e.name, /* @__PURE__ */ (0, K.jsx)("small", { children: e.symbol })] }),
+						/* @__PURE__ */ (0, K.jsxs)("h2", { children: [e.name, /* @__PURE__ */ (0, K.jsxs)("small", { children: [e.symbol, e.symbol.startsWith("688") ? " · 科创板" : ""] })] }),
 						e.p && /* @__PURE__ */ (0, K.jsxs)("p", { children: ["已持有 · 持仓确认 ", e.p.positionDate] }),
 						/* @__PURE__ */ (0, K.jsxs)("div", {
 							className: "monitor-quote",
