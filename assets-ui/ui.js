@@ -27884,15 +27884,15 @@ var Ev = {
 			changes: []
 		},
 		{
-			name: "星宸科技",
-			symbol: "301536.SZ",
+			name: "豪威集团",
+			symbol: "603501.SH",
 			industry: "AI 端侧",
-			low: 72.6,
-			high: 85.8,
+			low: 54.78,
+			high: 64.74,
 			currency: "¥",
-			eps: "EPS 3.30 × 22–26 倍",
-			check: "批量供货、回款和库存",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225622786.PDF",
+			eps: "滚动每股盈利约 2.49 元 × 22–26 倍，盈利回落情景下的研究观察位",
+			check: "端侧视觉芯片交付能否转成分部利润，经营现金流能否恢复",
+			source: "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12672287&stockid=603501",
 			businessStatus: "待核实",
 			businessDate: "",
 			businessEvidence: "",
@@ -28286,7 +28286,7 @@ var Av = Object.fromEntries(Ov.map((e) => [e.symbol, e.source])), jv = {
 	code: "股票代码",
 	name: "股票名称"
 }, Mv = /* @__PURE__ */ new Set([
-	"301536.SZ",
+	"603501.SH",
 	"688099.SH",
 	"001270.SZ",
 	"688333.SH"

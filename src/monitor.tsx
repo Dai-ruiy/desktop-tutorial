@@ -22,7 +22,7 @@ async function readHoldings():Promise<Report|null>{
 }
 const sources:Record<string,string>=Object.fromEntries(stocks.map(s=>[s.symbol,s.source]))
 const modes={priority:'综合关注优先级',distance:'距离观察区间最近',news:'四家公告专项跟踪',market:'大盘环境适配度（相对涨幅）',risk:'持仓风险优先',code:'股票代码',name:'股票名称'}
-const review=new Set(['301536.SZ','688099.SH','001270.SZ','688333.SH'])
+const review=new Set(['603501.SH','688099.SH','001270.SZ','688333.SH'])
 const returnPct=(q:typeof quotes[number])=>100*(Number(q.last_done)/Number(q.prev_close)-1)
 type Close = {symbol:string;close:number;tradeDate:string;low:number;high:number;distanceText:string;note:string}
 function row(s:Stock|undefined,p:Position|undefined,date?:string,close?:Close){
