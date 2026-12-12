@@ -23,6 +23,13 @@ jobs:
     steps:
       - name: Check out site files
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - name: Test trading sessions, lists, distance calculations and local imports
+        run: npm test
+      - name: Verify UI and snapshot consistency
+        run: python3 -B scripts/verify-ui.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stage approved public files

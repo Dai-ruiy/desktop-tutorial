@@ -1,13 +1,17 @@
+import {Calendar,Market,board,phase,localDay,marketOf,pullback,matching} from './session'
+export {board,marketOf,matching}
+let calendar:Calendar={A:{},HK:{}}
+type Previous={close:number;tradeDate:string;low?:number;high?:number;entryLow?:number;entryHigh?:number}
 import React from 'react'
 
 export type Quote = {planExpiresAt?:string;symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
 export type Plan = {paused?:boolean;guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
 export type Study = {paused?:boolean;studyExpiresAt:string;permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
-export type Row = Quote & {study?:Study;plan?:Plan}
+export type Row = Quote & {previous?:Previous;study?:Study;plan?:Plan}
 export type PublicRow = Quote & Study
 export const modes = {priority:'先看需要复核的',entry:'离首笔区间最近',watch:'离观察区间最近',risk:'持仓风险优先',rank:'行业内综合排名'}
 export type Mode=keyof typeof modes
-export const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())
+export const day=()=>localDay()
 export function staleStudy(r:Row){
  return !r.study||r.study.paused||!(Date.parse(r.study.studyExpiresAt)>Date.now())
 }
@@ -15,45 +19,42 @@ export function stalePlan(r:Row){
  return !r.plan||r.plan.paused||!(Date.parse(r.planExpiresAt||'')>Date.now())
 }
 export async function source(path:string){
- const response=await fetch(root+'monitor/'+path,{cache:'no-store'})
+ const response=await fetch(root+'monitor/'+path,{cache:'no-store',signal:AbortSignal.timeout(15000)})
  if(!response.ok)throw Error()
  return response
 }
 export const keyName='jybd-report-key-v1'
 export async function openPlans(token:string,version:string,rows:Row[]){
- const decode=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
- const packed=decode((await (await source('strategies.enc')).text()).trim())
- const key=await crypto.subtle.importKey('raw',decode(token.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
- const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12))
- const data:{version:string;guard:string;positions:(Quote&{plan:Plan})[]}=JSON.parse(new TextDecoder().decode(plain))
- if(!data.guard||data.version!==version||data.positions.length!==8||new Set(data.positions.map(p=>p.symbol)).size!==8)throw Error()
+ const data=await sealed<{recent?:Brief[],symbols:string[],overlap:string[],universe:number,previous?:Record<string,Previous>,version:string;guard:string;positions:(Quote&{plan:Plan})[]}>('strategies.enc',token)
+ if(!data.guard||data.version!==version||!matching(data.symbols,data.positions.map(p=>p.symbol))||!matching(data.overlap,rows.filter(r=>data.symbols.includes(r.symbol)).map(r=>r.symbol)))throw Error()
  const map=new Map(rows.map(r=>[r.symbol,r]))
  for(const p of data.positions){
   const r=map.get(p.symbol)
   if(!p.planExpiresAt||!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
   if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
   p.plan.guard=data.guard
-  map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt}:p)
+  map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt}:{...p,previous:data.previous?.[p.symbol]})
  }
- if(map.size!==42)throw Error()
- return Array.from(map.values())
+ if(map.size!==data.universe)throw Error()
+ return {rows:Array.from(map.values()),recent:data.recent}
 }
 export async function studies(){
  const [data,closes]=await Promise.all([
-  source('confirmed.json').then(r=>r.json() as Promise<{stocks:PublicRow[];version:string;schema:number}>),
+  source('confirmed.json').then(r=>r.json() as Promise<{stocks:PublicRow[];symbols:string[];sessions:Calendar;previous?:Record<string,Previous>;version:string;schema:number}>),
   source('closes.json').then(r=>r.json() as Promise<PublicRow[]>)
  ])
- if(data.schema!==6||!data.version||data.stocks.length!==35||closes.length!==35||new Set(data.stocks.map(s=>s.symbol)).size!==35)throw Error()
+ if(data.schema!==6||!data.version||!data.stocks.length||!data.sessions.A||!data.sessions.HK||!matching(data.symbols,data.stocks.map(s=>s.symbol))||!matching(data.symbols,closes.map(c=>c.symbol)))throw Error()
  const rows:Row[]=data.stocks.map(s=>{
   const c=closes.find(c=>c.symbol===s.symbol)
   if(!s.studyExpiresAt||!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
-  return {...s,...c,study:{...s,...c}}
+  return {...s,...c,previous:data.previous?.[s.symbol],study:{...s,...c}}
  })
+ calendar=data.sessions
  return {rows,version:data.version}
 }
 export function gap(r:Row,first:boolean){
  const s=r.study
- if(!s||r.note||staleStudy(r))return Infinity
+ if(!s||!validPrice(r)||staleStudy(r))return Infinity
  const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
  if(l==null||h==null)return Infinity
  return Math.max(0,r.close/h-1,1-r.close/l)
@@ -62,6 +63,7 @@ export function label(r:Row){
  const s=r.study
  if(r.note)return r.note
  if(r.plan)return stalePlan(r)?'持仓待复核':day()<r.plan.validOn?'下个有效日复核':r.plan.priority
+ if(!current(r))return "收盘待核"
  if(!s||staleStudy(r))return '区间待复核'
  if(!s.eligible)return s.entryLow===null?'仅压力测试':'仅研究'
  if(r.close<s.low)return '跌破观察下沿'
@@ -75,56 +77,104 @@ export const root = new URL(/\/us\/holdings\//.test(location.pathname)?'../../':
 export const args=new URLSearchParams(location.search)
 export const monitor=root+'monitor/'
 export const jump=(code:string)=>monitor+'?q='+encodeURIComponent(code)
-export function token(){try{return localStorage.getItem(keyName)||''}catch{return ''}}
+export function token(){try{return sessionStorage.getItem(keyName)||localStorage.getItem(keyName)||''}catch{return ''}}
 export type Firm={symbol:string;name:string;industry:string;rank:number;ind:number;pen:number;star:number|null;raw:number|null;verified:string;sourceCount:string;score:number;price:string;date:string;currency:string;style:string;permission:string;role:string;pe:string;pb:string;forward:string;priced:string;pct:[number,number]|null;next:string;evidence:string;value:string;url:string;alt:string;news:string;newsURL:string;thesis:string;period:string;cash:string;unit:string;income:string;revenue:string}
-export type Hub={version:string;stocks:Firm[];stamp:string;timeline:{symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
+export type Hub={events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
 export async function decrypt(text:string,t:string){
  const bytes=(v:string)=>Uint8Array.from(atob(v),x=>x.charCodeAt(0))
  const buf=bytes(text.trim()),k=await crypto.subtle.importKey('raw',bytes(t.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12))))
 }
+const cache=new Map<string,{raw:string,key:string,value:any}>()
+export async function sealed<T>(name:string,t:string):Promise<T>{
+ const raw=(await (await source(name)).text()).trim(),prior=cache.get(name)
+ if(prior?.raw===raw&&prior.key===t)return prior.value
+ const value=await decrypt(raw,t)
+ if(token()===t)cache.set(name,{raw,key:t,value})
+ return value
+}
 export async function getHub(t:string):Promise<Hub>{
- const o=await decrypt(await (await source('hub.enc')).text(),t)
- if(!o.version||o.stocks?.length!==80||new Set(o.stocks.map((s:Firm)=>s.symbol)).size!==80)throw Error('研究版本')
+ const o=await sealed<Hub>('hub.enc',t)
+ if(!o.version||!o.stocks?.length||!o.ranks||!matching(Object.values(o.ranks).flat(),o.stocks.map(x=>x.symbol))||o.stocks.some(f=>o.ranks[f.industry]?.[f.rank-1]!==f.symbol))throw Error('研究版本')
  return o
 }
-export function useDesk(){
- const [snapshot,set]=React.useState<{rows:Row[],version:string,hub?:Hub,message:string,busy:boolean}>({rows:[],version:'',message:'正在核对收盘与区间版本',busy:true})
- const [,tick]=React.useReducer(n=>n+1,0)
- const seq=React.useRef(0)
- const refresh=React.useCallback(async()=>{
-  const current=++seq.current
-  set(s=>({...s,busy:true}))
-  try{
-   const {rows,version}=await studies()
-   const t=token()
-   let message='公开研究 · 解锁后可查看私人策略和完整排名',shown=rows,hub:Hub|undefined
-   if(t){
-    const [v,b]=await Promise.allSettled([openPlans(t,version,rows),getHub(t)])
-    if(b.status==='fulfilled'&&b.value.version===version)hub=b.value
-    if(v.status==='fulfilled'){
-     shown=v.value;message='已在本机解密持仓策略'+(hub?'':' · 研究版本待核')
-    }else message='持仓未解锁或版本不同，仅展示公开研究'
-   }
-   if(current===seq.current&&token()===t)set({rows:shown,hub,version,message,busy:false})
-  }catch{if(current===seq.current)set({rows:[],version:'',message:'版本不一致或行情读取失败，已暂停显示。请重新核对。',busy:false})}
- },[])
- React.useEffect(()=>{
-  refresh()
-  const timer=window.setInterval(()=>{tick()},30000)
-  const poll=window.setInterval(()=>{if(!document.hidden)refresh()},300000)
-  const visible=()=>{if(!document.hidden)refresh()}
-  const show=(e:PageTransitionEvent)=>{if(e.persisted)refresh()}
-  window.addEventListener('focus',visible);window.addEventListener('pageshow',show)
-  document.addEventListener('visibilitychange',visible)
-  return ()=>{++seq.current;window.clearInterval(timer);window.clearInterval(poll);window.removeEventListener('focus',visible);window.removeEventListener('pageshow',show);document.removeEventListener('visibilitychange',visible)}
- },[refresh])
- return {...snapshot,refresh}
+type Brief=Pick<Hub['events'][number],'symbol'|'time'|'title'|'id'|'revision'>
+type Snapshot={recent?:Brief[],rows:Row[],version:string,hub?:Hub,message:string,busy:boolean,partial?:boolean,error?:boolean,checked?:number}
+let snapshot:Snapshot={rows:[],version:'',message:'正在核对收盘与区间版本',busy:true}
+const listeners=new Set<()=>void>()
+const notify=(s:Snapshot)=>{snapshot=s;listeners.forEach(f=>f())}
+let inflight:Promise<void>|undefined
+let needHub=false
+const start=()=> {
+ if(inflight)return inflight
+ notify({...snapshot,busy:true})
+ inflight=(async()=>{
+ try{
+  const {rows,version}=await studies()
+  const t=token()
+  let recent:Brief[]|undefined
+  let message='公开研究 · 解锁后查看持仓',shown=rows,hub:Hub|undefined,partial=false
+  if(t){
+   const [v,b]=await Promise.allSettled([openPlans(t,version,rows),needHub?getHub(t):Promise.resolve(undefined)])
+   if(b.status==='fulfilled'&&b.value?.version===version&&rows.every(r=>b.value!.stocks.some(x=>x.symbol===r.symbol&&x.rank===r.study!.rank&&x.industry===r.industry)))hub=b.value
+   if(v.status==='fulfilled'){
+    shown=v.value.rows;recent=v.value.recent;message='持仓已解锁'+(needHub&&!hub?' · 研究版本待核':'')
+   }else {message='持仓未解锁或版本不同，仅展示公开研究';partial=true}
+  }
+  if(token()===t)notify({rows:shown,version,recent,hub,message,busy:false,partial,checked:Date.now()})
+ }catch{notify({rows:[],version:'',message:'行情加载失败或版本不一致。请重试。',busy:false,error:true})}
+ })().finally(()=>{inflight=undefined})
+ return inflight
 }
+let stop:()=>void
+function subscribe(f:()=>void){
+ listeners.add(f)
+ if(listeners.size===1){
+  const refresh=()=>{if(!document.hidden)void start()}
+  let debounce:number
+  const wake=()=>{clearTimeout(debounce);debounce=window.setTimeout(refresh,180)}
+  const poll=window.setInterval(refresh,300000)
+  const tick=window.setInterval(()=>notify({...snapshot}),15000)
+  window.addEventListener('focus',wake);document.addEventListener('visibilitychange',wake)
+  stop=()=>{clearTimeout(debounce);clearInterval(poll);clearInterval(tick);window.removeEventListener('focus',wake);document.removeEventListener('visibilitychange',wake)}
+  if(!snapshot.checked||Date.now()-snapshot.checked>60000)void start()
+ }
+ return ()=>{listeners.delete(f);if(!listeners.size)stop()}
+}
+const inactive=()=>()=>{}
+const readSnapshot=()=>snapshot
+export function useDesk(full=false,enabled=true){
+ if(full)needHub=true
+ const value=React.useSyncExternalStore(enabled?subscribe:inactive,readSnapshot)
+ return {...value,refresh:start}
+}
+export const status=(m:Market)=>phase(m,calendar)
+export function current(r:Row){
+ return (!r.note||r.note==='休市')&&r.tradeDate===status(marketOf(r.symbol)).expected
+}
+export const validPrice=(r:Row)=>current(r)&&!r.note
+export function remaining(r:Row){
+ if(staleStudy(r)||!r.study)return '区间待复核'
+ if(!validPrice(r))return r.note||'收盘待核'
+ const s=r.study
+ if(!s.entryLow||!s.entryHigh)return '仅压力测试'
+ if(!s.eligible)return '仅研究'
+ if(r.close<s.entryLow)return '低于下沿 · 核风险'
+ if(r.close<=s.entryHigh)return '首笔区间内 · 待核'
+ return '还需回落 '+pullback(r.close,s.entryHigh)
+}
+export function planLabel(r:Row){
+ if(!r.plan||stalePlan(r))return '原计划到期或暂停'
+ if(r.note)return r.note
+ if(day()<r.plan.validOn)return r.plan.validOn.slice(5)+' 待复核'
+ const x=status(marketOf(r.symbol))
+ return !x.live?x.label+' · 待核':!current(r)?'收盘待核':'盘中待核'
+}
+
 export const inside=(r:Row,first=false)=>gap(r,first)===0
-export const enabled=(r:Row)=>!!r.study?.eligible&&!r.note&&!staleStudy(r)
+export const enabled=(r:Row)=>!!r.study?.eligible&&validPrice(r)&&!staleStudy(r)
 export const waiting=(r:Row)=>enabled(r)&&!r.plan
-export const inDate=(r:Row)=>!!r.plan&&day()>=r.plan.validOn&&!stalePlan(r)&&!r.note
+export const inDate=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&validPrice(r)&&status(marketOf(r.symbol)).live
 export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);return m?[+m[1],+m[2]]:null}
 export function distance(r:Row,axis:'reduce'|'cover'){
  const b=band(r.plan?.[axis])
@@ -134,9 +184,9 @@ export function distance(r:Row,axis:'reduce'|'cover'){
 }
 export const localDate=(date:string)=>!date?'尚无记录':date.length===10?date:isNaN(Date.parse(date))?'待核':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(date))
 export function usePref(k:string,first:string,force?:string|null){
- const key='desk.v2.'+k
+ const key='desk.v3.'+k
  const [v,sv]=React.useState(()=>{try{return force??sessionStorage.getItem(key)??first}catch{return first}})
- const change=(next:string)=>{sv(next);try{sessionStorage.setItem(key,next)}catch{}}
+ const change=(next:string)=>{sv(next);try{if(force==null)sessionStorage.setItem(key,next)}catch{}}
  return [v,change] as const
 }
 export function useOutlook(){

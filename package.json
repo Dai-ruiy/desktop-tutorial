@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "公开静态图表：20 个 A 股核心行业的近一年走势与距阶段高点回撤。",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && python3 -B scripts/verify-ui.py --record",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"
   },
   "keywords": [],

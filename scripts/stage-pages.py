@@ -2,16 +2,70 @@
 from pathlib import Path
 import shutil
 import sys
+import re
+import json
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-index.html mobile-holdings.html h/index.html
+index.html industry-data.json mobile-holdings.html h/index.html
 assets-ui/ui.css assets-ui/ui.js
 monitor/index.html monitor/review.html monitor/research-summary.js
 monitor/hub.enc monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
 us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 925ad6f2bd04abfbba21b0bc5489d9cb.txt
 """.split()
+# Each chunk must have an approved role, a Vite content hash and a reference
+# reachable from the entry point. Never deploy an entire work directory.
+CHUNKS = set("""access client createLucideIcon holdings-app industry-view jsx-runtime
+lightweight-charts.production lock-keyhole monitor nav research review sectors select us-app""".split())
+def ui_files():
+    found = set()
+    todo = ['ui.js']
+    seen = set()
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        if name != 'ui.js':
+            match = re.fullmatch(r'([A-Za-z.-]+)-[a-zA-Z0-9_-]{8}\.js', name)
+            if not match or match[1] not in CHUNKS or match[1] in found:
+                raise ValueError('Unapproved UI dependency')
+            found.add(match[1])
+        src = ROOT/'assets-ui'/name
+        if src.resolve() != src or not src.is_file():
+            raise ValueError('Missing or linked UI dependency')
+        seen.add(name)
+        todo.extend(re.findall(r"""(?:from\s*|import\s*\(?\s*)["']\./([^"']+)["']""", src.read_text()))
+    if found != CHUNKS:
+        raise ValueError('UI dependency list changed; review before deploying')
+    return ['assets-ui/'+name for name in sorted(seen-{'ui.js'})]
+FILES += ui_files()
+
+def validate():
+    meta=json.loads((ROOT/'monitor/confirmed.json').read_text())
+    prices=json.loads((ROOT/'monitor/closes.json').read_text())
+    symbols=sorted(meta['symbols'])
+    if not symbols or not meta['version'] or symbols!=sorted(set(symbols)):
+        raise ValueError('Empty or duplicate approved list')
+    for rows in (prices,meta['stocks']):
+        if sorted(r['symbol'] for r in rows)!=symbols:
+            raise ValueError('Mismatched public lists')
+    stocks={r['symbol']:r for r in meta['stocks']}
+    for r in prices:
+        if r['version']!=meta['version'] or not r['close']>0 or not r['tradeDate']:
+            raise ValueError('Incomplete or mixed snapshots')
+        if any(r[k]!=stocks[r['symbol']][k] for k in ('low','high','entryLow','entryHigh')):
+            raise ValueError('Inconsistent boundaries')
+    snap=json.loads((ROOT/'industry-data.json').read_text())
+    if len(snap['series'])!=21 or len({r['code'] for r in snap['series']})!=21:
+        raise ValueError('Incomplete sector list')
+    dates=[d for d,_ in snap['series'][0]['daily']]
+    if dates!=sorted(set(dates)) or len(dates)<200 or dates[-1]!=snap['asOf']:
+        raise ValueError('Invalid historical dates')
+    for r in snap['series']:
+        if [d for d,_ in r['daily']]!=dates or r['end']!=dates[-1] or r['current']!=r['daily'][-1][1]:
+            raise ValueError('Mixed sector snapshots')
 def stage(out):
+    validate()
     out.mkdir(parents=True, exist_ok=False)
     for name in FILES:
         src = ROOT / name

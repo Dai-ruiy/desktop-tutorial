@@ -1,5 +1,6 @@
+import {unlockLink} from './access'
 import React from 'react'
-import {Hub,Row,root,monitor,jump,localDate,token,decrypt} from './desk-data'
+import {Hub,Row,root,monitor,jump,localDate,token,decrypt,args} from './desk-data'
 type Asset={symbol:string,name:string,group:string,value:number,pnl:number|null,source:string}
 const sum=(a:Asset[])=>a.reduce((n,r)=>n+r.value,0)
 const fmt=(n:number)=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
@@ -27,13 +28,14 @@ function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
 export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:string,message:string}){
  const [a,A]=React.useState<any>(),[u,U]=React.useState<any>()
  React.useEffect(()=>{
- const t=token();if(!t)return;let active=true
+ const t=token();if(!t||!version)return;let active=true
  const load=async(url:string)=>{const r=await fetch(root+url,{cache:'no-store'});if(!r.ok)throw Error();return r.text()}
  load('h/').then(s=>decrypt(s.match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1]||'',t)).then(x=>{if(active)A(x)}).catch(()=>{if(active)A(null)})
  load('us/portfolio.enc').then(s=>decrypt(s,t)).then(x=>{if(active)U(x)}).catch(()=>{if(active)U(null)})
  return ()=>{active=false}
  },[version])
- if(!hub)return <section className="ds-panel"><h1>投资复盘</h1><p>{message}</p><a href={root+'h/'}>解锁持仓 ↗</a></section>
+ if(!hub&&token())return <section className="ds-panel"><h1>投资复盘</h1><p>{message}</p><button className="retry" onClick={()=>location.reload()}>重新检查</button></section>
+ if(!hub)return <section className="ds-panel"><h1>投资复盘</h1><p>{message}</p><a href={unlockLink()}>解锁持仓 ↗</a></section>
  const status=hub.status
  const pos:any[]=a?[...a.stocks,...a.etfs]:[]
  const holdings=rows.filter(r=>r.plan)
@@ -53,12 +55,54 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const baseline=hub.stocks.filter(r=>r.news&&r.newsURL&&rows.some(q=>q.symbol===r.symbol)).map(r=>({symbol:r.symbol,name:r.name,time:r.date,kind:'公告复核快照',note:r.news,url:r.newsURL}))
  const events=[...changes,...baseline].sort((a,b)=>b.time.localeCompare(a.time))
  const trades=[...(a?.trades||[]),...(u?.chartTrades||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+ const event=args.get('event')
+ const logs=[...(hub.events||[])].sort((a,b)=>Number(b.id===event)-Number(a.id===event))
+ function compareTrade(t:any){
+  const sym=String(t.symbol).replace(/\.US$/,'')
+  const domestic=pos.find(x=>x.symbol===t.symbol)
+  const quote=u?.quotes?.find((q:any)=>q.symbol.replace(/\.US$/,'')===sym)
+  const date=domestic?a?.snapshotDate:u?.asOf
+  const close=Number(domestic?.price??quote?.last_done)
+  if(!t.date||!date||date<=t.date||!(Number(t.price)>0)||!Number.isFinite(close)||!(close>0))return <small className="trade-move">暂无可比的后续收盘</small>
+  if(!domestic){
+   if(!Number.isFinite(Date.parse(quote?.timestamp)))return <small className="trade-move">行情日期待核</small>
+   const eastern=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(quote.timestamp))
+   if(eastern!==date)return <small className="trade-move">行情日期待核</small>
+  }
+  const delta=100*(close/Number(t.price)-1)
+  return <small className={'trade-move '+(delta>0?'up':delta<0?'down':'')}>{date} 收盘 {close} {domestic?'元':'美元'} · 较成交价 {delta>0?'+':''}{delta.toFixed(2)}%</small>
+ }
+ const confirmed=changes.filter(e=>e.kind==='已核实送达')
+ const companies=new Set([...events,...logs].map(x=>x.symbol))
+ const ids=new Set(logs.map(e=>e.symbol+'|'+e.id))
+ const unlinked=events.filter(e=>!('event_id'in e)||!ids.has(e.symbol+'|'+e.event_id))
+ const local=holdings.filter(r=>!r.symbol.endsWith('.HK')).length
+ const eventRow=(e:typeof events[number],i:number)=><div key={i}><small>{localDate(e.time)} · {e.kind}</small><p>{e.note}</p>{'url' in e&&<a href={String(e.url)} rel="noreferrer" target="_blank">原公告 ↗</a>}</div>
  return <><div className="ds-kicker">个人资料　/　本机解密</div><h1>投资复盘</h1>
- <section className="ds-panel"><div className="ds-title"><h2>数据与任务状态</h2><small>{version}</small></div>
- <div className="ds-split"><div><p>最近回读核对　{status.checked||'待核'} · {status.coverage??'—'} 只</p>
- <p>持仓与跟踪价　{!a||holdings.length!==8?'暂不可比':mismatches.length||pos.length!==7?'版本或日期不同，待核':'A 股 7 只一致'}</p>
- <p>最近盘中核验　{localDate(hub.lastQuote)} · 公告有记录 {hub.checked} 只</p><small>按收盘上传的状态显示，盘中消息以 Codex 为准。</small></div>
- <div><p>私人备份　{status.backup||'待核'} · {status.backupVerified?'已验证恢复':'恢复待核'}</p><small>{status.backupFiles} 个文件 · {status.backupId} · 仅表示该版本</small><p>{status.mode}</p><a href={status.backupLink} target="_blank" rel="noreferrer">查看私人备份记录 ↗</a></div></div></section>
+ <section className="ds-panel"><div className="ds-title"><h2>最近变化与待核事项</h2><a href={monitor}>查看跟踪 ↗</a></div>
+ <p>{logs.length} 条有编号事件 · {companies.size} 只证券有记录 · {confirmed.length} 条提醒有送达凭证</p>
+ <small>{event&&logs[0]?.id===event?'已打开所选事件，其余按最近记录排序。':'按最近记录时间排列。'}只按同一证券和事件编号关联，缺少凭证时不推断已成交。</small>
+ {logs.map((e,i)=>{
+ const thread=changes.filter(r=>r.event_id===e.id&&r.symbol===e.symbol)
+ const deals=trades.filter(t=>t.symbol===e.symbol&&t.event_id===e.id)
+ const name=rows.find(r=>r.symbol===e.symbol)?.name||hub.stocks.find(r=>r.symbol===e.symbol)?.name
+ return <details key={e.id} className="event-group" open={i===0||undefined}><summary><div><small>{e.time} · {name}（{e.symbol}） · {e.closed?'已结束':'待跟进'}</small><b>{e.title}</b></div></summary>
+ <div className="event-list"><p>原判断　{e.origin||'待核'}</p><p>本次记录　{e.result||'暂无新结论'}</p>
+ {e.verify&&<p>核实条件　{e.verify}</p>}{thread.map(eventRow)}
+ {!thread.some(r=>r.kind==='已核实送达')&&<small>送达未确认</small>}
+ {deals.length?deals.map((t,j)=><p key={j}>{t.date} · {t.side==='BUY'?'买入':'卖出'} {t.quantity} × {t.price}{compareTrade(t)}</p>):<small>关联成交未确认</small>}
+ <small>{e.id} · 第 {e.revision} 版</small><a href={jump(e.symbol)}>当前跟踪 ↗</a></div></details>
+ }).slice(0,4)}
+ </section>
+ <section className="ds-panel"><details><summary>全部事件与公告 · 选股票查看</summary>
+ {Array.from(companies).map(s=><details className="event-group" key={s}><summary>{rows.find(r=>r.symbol===s)?.name}（{s}）</summary>
+ {logs.filter(e=>e.symbol===s).map(e=><div className="event-list" key={e.id}><small>{e.time} · {e.id} · 第 {e.revision} 版</small><b>{e.title}</b><p>原判断　{e.origin||'待核'}</p><p>最新记录　{e.result||'待核'}</p>
+ {e.verify&&<p>{e.verify}</p>}{changes.filter(r=>r.event_id===e.id&&r.symbol===s).map(eventRow)}
+ <small>{changes.some(r=>r.event_id===e.id&&r.symbol===s&&r.kind==='已核实送达')?'有送达凭证':'送达未确认'} · {trades.some(t=>t.event_id===e.id&&t.symbol===s)?'已关联成交':'关联成交未确认'}</small></div>)}
+ {unlinked.some(x=>x.symbol===s)&&<div className="event-list"><b>独立记录 · 未关联事件</b>{unlinked.filter(x=>x.symbol===s).map(eventRow)}</div>}
+ <a href={jump(s)}>当前跟踪 ↗</a></details>)}
+ </details><details><summary>已送达提醒与区间复核 · {changes.length} 条</summary>{!changes.length&&<p>暂无已核实记录。</p>}{changes.map((e,i)=><div key={i}><b>{e.name}（{e.symbol}）</b>{eventRow(e,i)}</div>)}</details></section>
+
  <div className="ds-flash">分市场查看，不合计为总资产。A 股持仓确认 {a?.holdingsConfirmedAt||'待核'} · 行情 {a?.snapshotDate||'待核'}。美股收盘 {u?.asOf||'待核'}，盈透美元现金（{localDate(u?.cashAsOf?.IBKR||'')} 读取）{cash!=null?fmt(Number(cash)):'待核'}。其他账户、现金和基金份额未完整确认。</div>
  <Assets rows={cn} title="A 股与场内 ETF" unit="元"/>
  <Assets rows={us} title="美股 · 盈透与长桥已覆盖部分" unit="美元"/>
@@ -66,9 +110,11 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  {holdings.filter(r=>r.symbol.endsWith('.HK')).map(r=><p key={r.symbol}><a href={jump(r.symbol)}>{r.name}（{r.symbol}）</a>　{r.tradeDate} · {r.close} 港元，数量和市值待核。</p>)}
  <details><summary>场外基金 · {hub.funds.length} 只，单列净值与日期</summary>{hub.funds.map(f=><p key={f['代码']}>{f['名称']}（{f['代码']}） · {f['净值日']} 净值 {f['单位净值']} · {f['复核']}</p>)}</details></section>
  <Compare hub={hub} rows={rows}/>
- <section className="ds-panel"><h2>公告、提醒与区间变化</h2><p className="ds-note">公告按复核日期归档。仅显示有送达凭证的提醒，早期未留凭证的记录不计入。</p>
- {events.length===0&&<p>暂无可核实的新事件。</p>}
- {events.map((e,i)=><details key={i}><summary>{localDate(e.time)} · {e.kind} · {e.name}（{e.symbol}）</summary><p>{e.note}</p>{'url' in e&&<a href={String(e.url)} rel="noreferrer" target="_blank">原公告 ↗</a>}　<a href={jump(e.symbol)}>当前跟踪 ↗</a></details>)}</section>
- <section className="ds-panel"><details><summary>已确认日期的成交记录 · {trades.length} 条</summary><p className="ds-note">A 股已确认至 {a?.tradeAsOf||'待核'}，美股成交读取于北京时间 {localDate(u?.chartTradeCheckedAt||'')}。记录按交易所当地日期排列，部分账户未覆盖。</p>
- {trades.map((t,i)=><p key={i}>{t.date} {t.time?.includes('T')&&Number.isFinite(Date.parse(t.time))?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(t.time))+' 美东':t.time} · {t.symbol} · {t.side==='BUY'?'买入':t.side==='SELL'?'卖出':'方向待核'} {t.quantity} × {t.price}</p>)}</details></section></>
+ <section className="ds-panel"><details><summary>已确认日期的成交记录 · {trades.length} 条</summary><p className="ds-note">A 股已确认至 {a?.tradeAsOf||'待核'}，美股成交读取于北京时间 {localDate(u?.chartTradeCheckedAt||'')}。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。</p>
+ {trades.map((t,i)=><p key={i}>{t.date} {t.time?.includes('T')&&Number.isFinite(Date.parse(t.time))?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(t.time))+' 美东':t.time} · {t.symbol} · {t.side==='BUY'?'买入':t.side==='SELL'?'卖出':'方向待核'} {t.quantity} × {t.price}{compareTrade(t)}</p>)}</details></section><details className="ds-panel system-review"><summary>数据检查、账户覆盖与备份状态</summary><div className="ds-title"><h2>数据与任务状态</h2><small>{version}</small></div>
+ <div className="ds-split"><div><p>最近回读核对　{status.checked||'待核'} · {status.coverage??'—'} 只</p>
+ <p>持仓与跟踪价　{!a||!local?'暂不可比':mismatches.length||pos.length!==local?'版本或日期不同，待核':'A 股 '+local+' 只一致'}</p>
+ <p>最近盘中核验　{localDate(hub.lastQuote)} · 公告有记录 {hub.checked} 只</p><small>按收盘上传的状态显示，盘中消息以 Codex 为准。</small></div>
+ <div><p>私人备份　{status.backup||'待核'} · {status.backupVerified?'已验证恢复':'恢复待核'}</p><small>{status.backupFiles} 个文件 · {status.backupId} · 仅表示该版本</small><p>{status.mode}</p><a href={status.backupLink} target="_blank" rel="noreferrer">查看私人备份记录 ↗</a></div></div></details>
+</>
 }

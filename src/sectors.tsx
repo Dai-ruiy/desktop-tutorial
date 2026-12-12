@@ -12,7 +12,7 @@ function gain(xs:[string,number][],n:number){
 }
 const palette=['#1d7557','#ba6819','#536dbc','#995378','#21919c','#738277']
 export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?:(name:string)=>void}){
- const {hub,rows}=useDesk()
+ const {hub,rows}=useDesk(!us,!us)
  const [n,N]=React.useState(2),[len,L]=React.useState(60)
  const baseline=data.find(r=>r.name==='沪深300'||r.code==='SPY')!
  const items=data.filter(r=>r!==baseline&&r.code!=='QQQ')
@@ -30,12 +30,12 @@ export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?
  return <section className="ds-panel ds-sector">
  <div className="ds-title"><h2>行业强弱与轮动</h2><small>{baseline.daily.at(-1)?.[0]} · 相对{baseline.name}</small></div>
  {!us&&rows.some(r=>/\.(SH|SZ)$/.test(r.symbol)&&r.tradeDate>baseline.daily.at(-1)![0])&&<p className="ds-alert">行业数据落后于 A 股跟踪页。仅展示上次核准的收盘结果，请勿当作最新行情。</p>}
- <p className="ds-note">按相对基准的涨跌幅排序。红涨绿跌，颜色越深幅度越大。趋势依据收盘与 20、60 日均线排列。{us?'数据为 ETF 代理。':'行业为指数口径，主题股单独查看。'}</p>
+ <p className="ds-note">红涨绿跌，按所选周期排序。点任一行看走势。{us?'数据为 ETF 代理。':'行业为指数口径，主题股单独查看。'}</p>
  <div className="ds-tabs">{periods.map((s,i)=><button key={s} onClick={()=>N(i)} aria-pressed={i===n}>{s}</button>)}</div>
- <div className="ds-over ds-heat"><table><thead><tr><th>排名 · 点名称看走势</th>{periods.map(s=><th key={s}>{s}</th>)}<th>超额百分点</th><th>均线趋势</th>{!us&&<th>相关主题</th>}</tr></thead><tbody>
- {body.map((s,i)=><tr key={s.name}><td><button onClick={()=>onJump?.(s.name)}>{i+1}　{s.name}</button></td>
- {s.vals.map((v,k)=><td key={k} style={{background:!Number.isFinite(v)?'transparent':'rgba('+(v>0?'206,77,49':'17,137,93')+','+Math.min(.38,.045+Math.abs(v)/(k===0?10:50))+')'}}>{format(v)}</td>)}
- <td>{Number.isFinite(s.rel)?s.rel.toFixed(1):'—'}</td><td>{s.trend}</td>{!us&&<td>{s.links.map(l=><a key={l} href={monitor+'?sector='+encodeURIComponent(l)}>{l} ↗　</a>)}</td>}</tr>)}
+ <div key={n} className="ds-over ds-heat"><table aria-label={'行业排名 · '+periods[n]}><thead><tr><th>行业</th>{periods.map((s,k)=><th className={n===k?'active-period':''} aria-sort={n===k?'descending':undefined} key={s}>{s}</th>)}<th className="excess">超额百分点</th><th>均线趋势</th>{!us&&<th>相关主题</th>}</tr></thead><tbody>
+ {body.map((s,i)=><tr key={s.name} onClick={e=>{if(!(e.target as Element).closest('a'))onJump?.(s.name)}}><td><button type="button">{i+1}　{s.name}</button></td>
+ {s.vals.map((v,k)=><td key={k} className={(n===k?'active-period ':'')+(v>0?'up':v<0?'down':'')} style={{background:!Number.isFinite(v)||Math.abs(v)<.05?'transparent':'rgba('+(v>0?'206,77,49':'17,137,93')+','+Math.min(.38,.045+Math.abs(v)/(k===0?10:50))+')'}}>{format(v)}</td>)}
+ <td className={'excess '+(s.rel>0?'up':s.rel<0?'down':'')}>{Number.isFinite(s.rel)?(s.rel>=.05?'+':'')+s.rel.toFixed(1):'—'}</td><td>{s.trend}</td>{!us&&<td>{s.links.map(l=><a key={l} href={monitor+'?sector='+encodeURIComponent(l)}>{l} ↗　</a>)}</td>}</tr>)}
  </tbody></table></div>
  <details className="ds-expand"><summary>自选对比 · 最多五个行业和基准</summary>
  <div className="ds-tabs">{items.map(s=><button key={s.name} disabled={chosen.length>=5&&!chosen.includes(s.name)} aria-pressed={chosen.includes(s.name)} onClick={()=>choose(chosen.includes(s.name)?chosen.filter(x=>x!==s.name):[...chosen,s.name])}>{s.name}</button>)}</div>
@@ -53,18 +53,4 @@ export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?
  return <a key={t} href={monitor+'?sector='+encodeURIComponent(t)}><b>{t} ↗</b><small>跟踪 {a.length} 只{a.some(r=>r.plan)?' · 已持有':''}</small><span>{median!=null?'分位 '+median+'% · '+rates.length+' 家':'分位待核'}</span></a>})}</div>
  {rows.some(r=>r.plan)&&<p className="ds-note">持仓涉及　{[...new Set(rows.filter(r=>r.plan).map(r=>r.industry))].join('、')}</p>}</>}
  </section>
-}
-export function IndustryTop({frame}:{frame:HTMLIFrameElement}){
- const [data,setData]=React.useState<Serie[]>([])
- React.useEffect(()=>{
- const read=()=>{const doc=frame.contentDocument
- const script=[...doc?.scripts||[]].find(s=>s.textContent?.includes('const payload = {'))
- const raw=script?.textContent?.match(/const payload = (\{.*?\});\s*\n/)?.[1]
- if(raw)try{const d=JSON.parse(raw);if(d.series?.length===21)setData(d.series)}catch{}}
- read();frame.addEventListener('load',read);return()=>frame.removeEventListener('load',read)
- },[frame])
- return data.length?<div className="ds-main ds-sector-outer"><Sectors data={data} onJump={name=>{
- const doc=frame.contentDocument!,select=doc.querySelector('select')!
- select.value=name;select.dispatchEvent(new Event('change',{bubbles:true}));doc.querySelector('.hero-panel')?.scrollIntoView({behavior:'smooth'})
- }}/></div>:null
 }
