@@ -7,7 +7,7 @@ FILES = """
 index.html mobile-holdings.html h/index.html
 assets-ui/ui.css assets-ui/ui.js
 monitor/index.html monitor/review.html monitor/research-summary.js
-monitor/closes.json monitor/confirmed.json monitor/outlook.json
+monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
 us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 925ad6f2bd04abfbba21b0bc5489d9cb.txt
 """.split()

@@ -1,76 +1,136 @@
 import React from 'react'
-import confirmed from '../monitor/confirmed.json'
 
-type Stock = {name:string;symbol:string;industry:string;low:number|null;high:number|null;currency:string;eps:string;check:string;source:string;businessStatus:string;businessDate:string;businessEvidence:string}
-const stocks:Stock[] = confirmed.stocks
-import quotes from './monitor-quotes.json'
-
-
-type Position = {symbol:string;name:string;price:number;positionDate:string;tag?:string;analysis?:string;check?:string;technical?:{low:number}}
-type Report = {stocks:Position[];etfs:Position[];snapshotDate:string}
-async function readHoldings():Promise<Report|null>{
- const token=localStorage.getItem('jybd-report-key-v1')
- if (!token) return null
- const response=await fetch('../h/',{cache:'no-store'})
- if (!response.ok) throw Error()
- const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+type Quote = {symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
+type Plan = {order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
+type Study = {permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
+type Row = Quote & {study?:Study;plan?:Plan}
+type PublicRow = Quote & Study
+const modes = {priority:'先看需要复核的',entry:'离首笔区间最近',watch:'离观察区间最近',risk:'持仓风险优先',rank:'行业内综合排名'}
+type Mode=keyof typeof modes
+const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())
+async function source(path:string){
+ const response=await fetch('./'+path,{cache:'no-store'})
+ if(!response.ok)throw Error()
+ return response
+}
+const keyName='jybd-report-key-v1'
+async function openPlans(token:string,version:string,rows:Row[]){
  const decode=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
- const packed=decode(doc.querySelector('#mobile-ciphertext')?.textContent?.trim()||'')
+ const packed=decode((await (await source('strategies.enc')).text()).trim())
  const key=await crypto.subtle.importKey('raw',decode(token.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12))
- return JSON.parse(new TextDecoder().decode(plain))
+ const data:{version:string;positions:(Quote&{plan:Plan})[]}=JSON.parse(new TextDecoder().decode(plain))
+ if(data.version!==version||data.positions.length!==8||new Set(data.positions.map(p=>p.symbol)).size!==8)throw Error()
+ const map=new Map(rows.map(r=>[r.symbol,r]))
+ for(const p of data.positions){
+  const r=map.get(p.symbol)
+  if(!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
+  if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
+  map.set(p.symbol,r?{...r,plan:p.plan}:p)
+ }
+ if(map.size!==42)throw Error()
+ return Array.from(map.values())
 }
-const sources:Record<string,string>=Object.fromEntries(stocks.map(s=>[s.symbol,s.source]))
-const modes={priority:'综合关注优先级',distance:'距离观察区间最近',news:'四家公告专项跟踪',market:'大盘环境适配度（相对涨幅）',risk:'持仓风险优先',code:'股票代码',name:'股票名称'}
-const review=new Set(['603893.SH','688099.SH','001270.SZ','688333.SH'])
-const returnPct=(q:typeof quotes[number])=>100*(Number(q.last_done)/Number(q.prev_close)-1)
-type Close = {symbol:string;close:number;tradeDate:string;low:number|null;high:number|null;distanceText:string;note:string}
-function row(s:Stock|undefined,p:Position|undefined,date?:string,close?:Close){
-
- const symbol=s?.symbol||p!.symbol
- const hk=symbol.endsWith('.HK')
- const q=quotes.find(v=>v.symbol===symbol && v.trade_status==='Normal')
- const benchmark=quotes.find(v=>v.symbol===(hk?'HSI.HK':'000001.SH'))
- const price=close?.close ?? (q?Number(q.last_done):p?.price)
- const gap=s&&s.low!=null&&s.high!=null&&price!=null?100*(price>s.high?price/s.high-1:price<s.low?price/s.low-1:0):undefined
- const relative=(!close || (close.tradeDate===q?.timestamp.slice(0,10) && close.close===Number(q?.last_done)))&&q&&benchmark&&q.timestamp.slice(0,10)===benchmark.timestamp.slice(0,10)?returnPct(q)-returnPct(benchmark):undefined
- const risk=!!(p?.technical?.low && price!=null && price<=p.technical.low)
- const near=gap!==undefined && gap>0 && gap<=3
- const status=risk?'复核持仓风险':gap===undefined?(s&&s.low==null?'观察区间待核定':'核对行情与持仓'):gap<0?'低于观察区间':gap===0?'已在观察区间':near?'距上沿不足或等于 3%，待验证承接':'等待回落'
- const priority=risk?0:gap!==undefined && gap<0?1:gap===0?2:near?3:p?4:5
- return {s,p,close,name:s?.name||p!.name,symbol,industry:s?.industry||p?.tag||'持仓',price,time:q?.timestamp.slice(0,19).replace('T',' ')||date,currency:hk?'港元':'元',gap,relative,risk,priority,status,check:s?.check||p?.check||p?.analysis||'复核持仓计划和最新披露'}
-}
-
-export function Monitor(){
- const [closeRows,setCloseRows]=React.useState<Close[]>([])
- React.useEffect(()=>{fetch('./closes.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then((data:Close[])=>{if(Array.isArray(data)&&data.length===stocks.length&&stocks.every(s=>data.some(c=>c.symbol===s.symbol&&Number.isFinite(c.close)&&c.close>0&&c.low===s.low&&c.high===s.high&&/^\d{4}-\d{2}-\d{2}$/.test(c.tradeDate)&&typeof c.distanceText==='string'&&c.distanceText.length>0))) setCloseRows(data)}).catch(()=>{})},[])
- const dates=[...new Set(closeRows.map(c=>c.tradeDate))].sort(); const lastDate=dates.at(-1); const kept=closeRows.filter(c=>c.tradeDate!==lastDate||c.note);
- const [mode,setMode]=React.useState<keyof typeof modes>('priority')
- const [industry,setIndustry]=React.useState('')
- const [report,setReport]=React.useState<Report|null>(null)
- const [message,setMessage]=React.useState('正在读取本机持仓')
- React.useEffect(()=>{readHoldings().then(data=>{setReport(data);setMessage(data?'已加载 A 股账户快照':'解锁 A 股持仓后返回此页即可合并查看')}).catch(()=>setMessage('持仓读取失败，请重新解锁后返回'))},[])
- const positions=[...(report?.stocks||[]),...(report?.etfs||[])]
- const all=[...stocks.map(s=>row(s,positions.find(p=>p.symbol===s.symbol),undefined,closeRows.find(c=>c.symbol===s.symbol))),...positions.filter(p=>!stocks.some(s=>s.symbol===p.symbol)).map(p=>row(undefined,p,report?.snapshotDate))]
- const dist=(r:typeof all[number])=>Math.abs(r.gap??Infinity)
- const rows=all.filter(r=>!industry||r.industry===industry).sort((a,b)=>{
-  const fallback=a.priority-b.priority||dist(a)-dist(b)||a.symbol.localeCompare(b.symbol)
-  switch(mode){
-   case 'distance':return dist(a)-dist(b)||fallback
-   case 'news':return Number(review.has(b.symbol))-Number(review.has(a.symbol))||fallback
-   case 'market':return (b.relative??-Infinity)-(a.relative??-Infinity)||fallback
-   case 'risk':return Number(b.risk)-Number(a.risk)||Number(!!b.p)-Number(!!a.p)||fallback
-   case 'name':return a.name.localeCompare(b.name,'zh-CN')
-   case 'code':return a.symbol.localeCompare(b.symbol)
-   default:return fallback
-  }
+async function studies(){
+ const [data,closes]:[{stocks:PublicRow[];version:string;schema:number},PublicRow[]]=await Promise.all(['confirmed.json','closes.json'].map(async n=>(await source(n)).json())) as any
+ if(data.schema!==6||!data.version||data.stocks.length!==35||closes.length!==35||new Set(data.stocks.map(s=>s.symbol)).size!==35)throw Error()
+ const rows:Row[]=data.stocks.map(s=>{
+  const c=closes.find(c=>c.symbol===s.symbol)
+  if(!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
+  return {...s,...c,study:{...s,...c}}
  })
- return <main className="monitor-main"><p className="monitor-kicker">A 股与港股</p><h1>建仓与持仓跟踪</h1><p className="monitor-subtitle">18 只日常观察股 · 长桥行情快照 · 北京时间</p>
- <div className="monitor-callout" role="status"><b>收盘更新</b><span>{lastDate?`行情截至 ${lastDate} · 该日有效收盘 ${closeRows.length-kept.length}/18 · 沿用旧价或有备注 ${kept.length} 只`:"尚未载入有效收盘表，以下为旧快照，请核对逐只日期"}{kept.length>0?" · "+kept.map(c=>c.symbol).join("、"):""}</span></div>
- <section className="monitor-callout"><b>研究日期与观点</b>{React.createElement('research-summary')}</section>
- <p><a href="./review.html">2027 股市预期 · 四行业 40 股排名与复核 ↗</a></p><p>{message} · <a href="../h/">查看持仓报告 ↗</a></p>
- <section className="monitor-controls"><label>排序<select value={mode} onChange={e=>setMode(e.target.value as keyof typeof modes)}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><label>行业<select value={industry} onChange={e=>setIndustry(e.target.value)}><option value="">全部行业</option>{[...new Set(all.map(r=>r.industry))].map(v=><option key={v}>{v}</option>)}</select></label><span>{rows.length} 只</span></section>
- <details><summary>怎么看这个排序</summary><p>综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。</p></details>
- <section className="monitor-grid">{rows.map((r,i)=><article className="monitor-card" key={r.symbol}><div className="monitor-card-top"><span className="monitor-position">{i+1}</span><span className="monitor-industry">{r.industry}</span><b className="monitor-status">{r.status}</b></div><h2>{r.name}<small>{r.symbol}{r.symbol.startsWith('688')?' · 科创板':''}</small></h2>{r.p&&<p>已持有 · 持仓确认 {r.p.positionDate}</p>}<div className="monitor-quote"><span>{r.close?'收盘价':'快照价格'}</span><b>{r.price??'待核'} {r.currency}</b></div><div className="monitor-range"><span>价格位置 · 观察区间</span><strong>{r.s&&r.s.low!=null&&r.s.high!=null?r.s.low+' – '+r.s.high+' '+r.currency:r.s?'待核定':'尚无建仓区间'}</strong><small>{r.close?r.close.distanceText:r.gap===undefined?'':r.gap===0?'已在区间内':(r.gap>0?'高于上沿 ':'低于下沿 ')+Math.abs(r.gap).toFixed(1)+'%'}　{r.s?.eps}</small></div>
- <p className="monitor-action">{r.s?'经营核验 · '+r.s.businessStatus+' · ':''}{r.check}{r.s?.businessDate?' · '+r.s.businessDate:''}{r.s?.businessEvidence&&<a href={r.s.businessEvidence}> 核验依据 ↗</a>}</p>{r.relative!==undefined&&<p>相对大盘 {r.relative.toFixed(2)} 个百分点</p>}{sources[r.symbol]&&<a href={sources[r.symbol]} target="_blank" rel="noreferrer">{r.s?.low==null?'经营依据':'区间依据'} · 公司披露 ↗</a>}<footer>{r.close?'交易日期　'+r.close.tradeDate+(r.close.note?' · '+r.close.note:''):'行情时间　'+(r.time||'待核')}</footer></article>)}</section></main>
+ return {rows,version:data.version}
+}
+function gap(r:Row,first:boolean){
+ const s=r.study
+ if(!s||r.note||day()>s.validThrough)return Infinity
+ const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
+ if(l==null||h==null)return Infinity
+ return Math.max(0,r.close/h-1,1-r.close/l)
+}
+function label(r:Row){
+ const s=r.study
+ if(r.note)return r.note
+ if(r.plan)return day()>r.plan.validOn?'持仓待复核':r.plan.priority
+ if(!s||day()>s.validThrough)return '区间待复核'
+ if(!s.eligible)return s.entryLow===null?'仅压力测试':'仅研究'
+ if(r.close<s.low)return '跌破观察下沿'
+ if(gap(r,true)===0)return '首笔待核'
+ if(s.entryLow&&r.close<s.entryLow)return '低于首笔 · 先核风险'
+ if(gap(r,false)===0)return '观察区间内'
+ return gap(r,false)<=0.0300001?'接近观察位':'等价格'
+}
+function Card({r,index}:{r:Row;index:number}){
+ const s=r.study,p=r.plan
+ return <article className="monitor-card" data-code={r.symbol}>
+  <div className="monitor-card-top"><span className="monitor-position">{index}</span><span className="monitor-industry">{r.industry}</span><b className="monitor-status">{label(r)}</b></div>
+  <h2>{r.name}<small>{r.symbol}</small></h2>
+  {s&&<p className="watch-meta">{s.permission} · {s.style} · 行业内第 {s.rank} 名</p>}
+  <div className="monitor-quote"><span>{r.tradeDate} 收盘</span><b>{r.close} {r.currency}</b></div>
+  {r.note&&<p>保留原收盘 · {r.note}</p>}
+  {p&&<section className="watch-held"><b>持仓复核 · 仅 {p.validOn} 有效</b>
+   <p><strong>减仓</strong>　{p.reduce}</p><p>{p.trigger}</p>
+   <p><strong>回补</strong>　{p.cover}</p><p><strong>做 T</strong>　{p.t}</p>
+   <p>{p.cancel}</p><details><summary>加仓限制与经营条件</summary><p>{p.limit}</p><p>{p.business}</p></details>
+  </section>}
+  {s&&<>
+   <div className="monitor-range"><span>观察区间</span><strong>{s.watch}</strong><small>{s.distanceText}</small></div>
+   <div className="monitor-range"><span>首笔建仓{!s.eligible&&' · 仅研究'}</span><strong>{s.entry}</strong>{s.entryLow!==null&&<small>{s.entryDistanceText}</small>}</div>
+   <p className="monitor-action">{s.check}</p>
+   {s.alternative&&<p className="watch-meta">主板候补 · {s.alternative}</p>}
+   <footer>有效至 {s.validThrough}　<a href={s.businessEvidence} target="_blank" rel="noreferrer">核验依据 ↗</a></footer>
+   <details><summary>复核日期与失效条件</summary>经营核对 {s.businessDate} · {s.review}</details>
+  </>}
+ </article>
+}
+export function Monitor(){
+ const [mode,setMode]=React.useState<Mode>('priority')
+ const [industry,setIndustry]=React.useState(''),[filter,setFilter]=React.useState(''),[q,setQ]=React.useState('')
+ const [all,setAll]=React.useState<Row[]>([]),[message,setMessage]=React.useState('正在核对收盘与区间版本')
+ React.useEffect(()=>{
+  let seq=0
+  const refresh=async()=>{
+   const current=++seq
+   setAll([]);setFilter('');setIndustry('');setQ('')
+   try{
+    const {rows,version}=await studies()
+    if(current!==seq)return
+    setAll(rows)
+    try{
+     const token=localStorage.getItem(keyName)
+     if(!token){setMessage('仅显示公开研究。请在本机解锁 A 股持仓后返回，合并查看私人策略。');return}
+     const merged=await openPlans(token,version,rows)
+     if(current===seq){setAll(merged);setMessage('已在本机解密持仓策略，重合证券合并显示。持仓请以实际账户为准。')}
+    }catch{if(current===seq)setMessage('持仓未解锁或版本不同，暂时只展示公开研究。请刷新或重新解锁。')}
+   }catch{if(current===seq)setMessage('收盘和区间版本不一致或暂未载入，请刷新后再看。')}
+  }
+  const change=(e:StorageEvent)=>{if(!e.key||e.key===keyName)refresh()}
+  const page=(e:PageTransitionEvent)=>{if(e.persisted)refresh()}
+  refresh();window.addEventListener('storage',change);window.addEventListener('pageshow',page)
+  return ()=>{seq++;window.removeEventListener('storage',change);window.removeEventListener('pageshow',page)}
+ },[])
+ const lastDate=all.map(r=>r.tradeDate).sort().at(-1)
+ const valid=all.filter(r=>!r.note&&r.tradeDate===lastDate)
+ const inBand=(r:Row,first:boolean)=>{
+  const s=r.study
+  if(!s)return false
+  const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
+  return l!=null&&h!=null&&r.close>=l&&r.close<=h
+ }
+ const held=all.filter(r=>r.plan).length
+ const weight=(r:Row)=>r.plan?r.plan.order:!r.study?.eligible?100:r.note||day()>r.study.validThrough?80:r.close<r.study.low?10:gap(r,true)===0?11:gap(r,false)===0?12:gap(r,false)<=.0300001?13:14
+ const sort=(r:Row)=>mode==='rank'?r.study?.rank??99:mode==='risk'?r.plan?.order??99:mode==='priority'?weight(r):gap(r,mode==='entry')
+ const rows=all.filter(r=>(!industry||r.industry===industry)&&(!filter||(filter==='held'?r.plan:filter==='eligible'?r.study?.eligible:filter==='research'?r.study:filter==='inside'?valid.includes(r)&&inBand(r,false):r.study&&!r.study.eligible))&&(r.name+r.symbol).toLowerCase().includes(q.trim().toLowerCase()))
+ .sort((a,b)=>(mode==='rank'?a.industry.localeCompare(b.industry,'zh'):0)||sort(a)-sort(b)||weight(a)-weight(b)||gap(a,true)-gap(b,true)||a.symbol.localeCompare(b.symbol))
+ return <main className="monitor-main"><p className="monitor-kicker">2027 股市预期　/　A 股与港股</p><h1>建仓与持仓跟踪</h1>
+ <p className="monitor-subtitle">八行业研究 · 收盘快照 · 北京时间</p>
+ {all.length>0&&<section className="watch-summary">{[['同日收盘',valid.length+' / '+all.length],['观察区间内',valid.filter(r=>inBand(r,false)).length],['首笔区间内',valid.filter(r=>inBand(r,true)).length],['行情截至',lastDate]].map(([name,v])=><div key={name}><span>{name}</span><b>{v}</b></div>)}</section>}
+ <div role="status" className="monitor-callout"><span>{message}　<a href="../h/">A 股持仓 ↗</a></span></div>
+ <p className="watch-tip">进入观察区间先核实经营情况。触及首笔区间还要确认止跌和风险预算。港股与受限股不提示新买入。过期价位仅供回看。</p>
+ <section className="monitor-controls"><label>排序<select value={mode} onChange={e=>setMode(e.target.value as Mode)}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
+ <label>范围<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">全部</option>{!!held&&<option value="held">持仓复核</option>}<option value="research">行业研究</option><option value="eligible">主板有首笔区间</option><option value="inside">收盘在观察区间</option><option value="only">仅研究或压力测试</option></select></label>
+ <label>行业<select value={industry} onChange={e=>setIndustry(e.target.value)}><option value="">全部行业</option>{[...new Set(all.map(r=>r.industry))].map(v=><option key={v}>{v}</option>)}</select></label>
+ <input aria-label="搜索名称或代码" placeholder="名称或代码" value={q} onChange={e=>setQ(e.target.value)}/><span>显示 {rows.length} 只</span></section>
+ <details className="watch-tip"><summary>排序说明、市场观点和历史排名</summary><p>先按持仓复核顺序，再看跌破观察区间、触及首笔和接近观察价的主板股。距离排序按最近边界计算，区间内为零。</p>{React.createElement('research-summary')}<p><a href="./review.html">查看历史四行业排名 ↗</a></p></details>
+ <section className="monitor-grid">{rows.map((r,i)=><Card key={r.symbol} r={r} index={i+1}/>)}</section></main>
 }

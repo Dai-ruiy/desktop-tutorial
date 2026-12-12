@@ -27850,621 +27850,345 @@ function Tv({ stock: e, bars: t, payload: n, onReady: r }) {
 		]
 	});
 }
+// src/monitor.tsx
 var Ev = {
-	baselineAsOf: "2026-12-09",
-	stocks: [
-		{
-			name: "瑞声科技",
-			symbol: "2018.HK",
-			industry: "AI 端侧",
-			low: 29.4,
-			high: 34.3,
-			currency: "HK$",
-			eps: "正常化 EPS 2.45 × 12–14 倍",
-			check: "声学、光学分部利润和自由现金流能否企稳",
-			source: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092400356_c.pdf",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "晶晨股份",
-			symbol: "688099.SH",
-			industry: "AI 端侧",
-			low: 71.4,
-			high: 81.6,
-			currency: "¥",
-			eps: "EPS 3.40 × 21–24 倍",
-			check: "新品量产、经营现金流和存货改善",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645326.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "瑞芯微",
-			symbol: "603893.SH",
-			industry: "AI 端侧",
-			low: null,
-			high: null,
-			currency: "¥",
-			eps: "",
-			check: "端侧 SoC 批量交付、毛利率和经营现金流",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225627336.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: [],
-			rangeStatus: "pending"
-		},
-		{
-			name: "药明康德",
-			symbol: "603259.SH",
-			industry: "CXO",
-			low: 128,
-			high: 143,
-			currency: "¥",
-			eps: "调整后滚动 EPS 7.54 × 17–19 倍",
-			check: "持续经营订单和自由现金流，复核跨境政策及客户项目",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "九洲药业",
-			symbol: "603456.SH",
-			industry: "CXO",
-			low: 12.2,
-			high: 14.3,
-			currency: "¥",
-			eps: "EPS 0.68 × 18–21 倍",
-			check: "单季恢复、新项目商业化和回款",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-22/1225613789.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "康龙化成",
-			symbol: "3759.HK",
-			industry: "CXO",
-			low: 21.3,
-			high: 25.8,
-			currency: "HK$",
-			eps: "EPS 1.12 × 19–23 倍",
-			check: "新签订单转收入、海外产能利用率及经营现金流",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629302.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "药明生物",
-			symbol: "2269.HK",
-			industry: "CXO",
-			low: 35,
-			high: 40.6,
-			currency: "HK$",
-			eps: "EPS 1.40 × 25–29 倍",
-			check: "剔除潜在里程碑，跟踪服务订单转商业化生产",
-			source: "https://www.wuxibiologics.com.cn/press-release/wuxi-biologics-reports-strong-profitable-growth-in-h1-2026/",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "浪潮信息",
-			symbol: "000977.SZ",
-			industry: "国产算力",
-			low: 44.8,
-			high: 49.6,
-			currency: "¥",
-			eps: "EPS 3.20 × 14–15.5 倍",
-			check: "预收转验收收入、毛利率和经营现金流同步改善",
-			source: "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-29/641b9429-ac3e-4a77-bda1-4fdb1491a276.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "中芯国际",
-			symbol: "981.HK",
-			industry: "国产算力",
-			low: 39.8,
-			high: 46.8,
-			currency: "HK$",
-			eps: "EPS 1.17 × 34–40 倍",
-			check: "产能利用率、毛利率和资本开支覆盖率",
-			source: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200682.pdf",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "紫光股份",
-			symbol: "000938.SZ",
-			industry: "国产算力",
-			low: 19,
-			high: 23,
-			currency: "¥",
-			eps: "EPS 1.00 × 19–23 倍",
-			check: "新华三智算及网络交付、集团经营现金流",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643427.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "中科曙光",
-			symbol: "603019.SH",
-			industry: "国产算力",
-			low: 57.4,
-			high: 66.6,
-			currency: "¥",
-			eps: "EPS 1.85 × 31–36 倍",
-			check: "国产集群验收、主营增长和现金转化",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225631343.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "亚太卫星",
-			symbol: "1045.HK",
-			industry: "商业航天",
-			low: 1.47,
-			high: 1.74,
-			currency: "HK$",
-			eps: "每股净资产约 HK$6.69 × 0.22–0.26 倍",
-			check: "实际续租、经营现金趋势、换星承诺和担保",
-			source: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "铖昌科技",
-			symbol: "001270.SZ",
-			industry: "商业航天",
-			low: 36.1,
-			high: 47.5,
-			currency: "¥",
-			eps: "2027 EPS 情景 0.95 × 38–50 倍",
-			check: "低轨芯片持续批量复购和回款",
-			source: "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "铂力特",
-			symbol: "688333.SH",
-			industry: "商业航天",
-			low: 29.8,
-			high: 38.3,
-			currency: "¥",
-			eps: "2027 EPS 情景 0.85 × 35–45 倍",
-			check: "批量复购、扣非盈利和经营现金流修复",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632070.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "水晶光电",
-			symbol: "002273.SZ",
-			industry: "AI 端侧",
-			low: 15.97,
-			high: 19.51,
-			currency: "¥",
-			eps: "行业第 5 · 滚动 EPS 约 0.887 × 18–22 倍情景",
-			check: "眼镜光学是否由小批出货转为可重复订单及回款",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628181.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "中国卫通",
-			symbol: "601698.SH",
-			industry: "商业航天",
-			low: 5.66,
-			high: 7.54,
-			currency: "¥",
-			eps: "主板备选 · 每股净资产约 3.77 × 1.5–2 倍情景",
-			check: "仅估值观察，核实带宽业务利润和换星资本开支",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641693.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "立讯精密",
-			symbol: "002475.SZ",
-			industry: "AI 端侧",
-			low: 35.12,
-			high: 42.14,
-			currency: "¥",
-			eps: "A 股 · EPS 约 2.34 × 15–18 倍情景",
-			check: "交付增长能否伴随营运资金回收，避免库存与应收占款",
-			source: "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645369.PDF",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		},
-		{
-			name: "通富微电",
-			symbol: "002156.SZ",
-			industry: "国产算力",
-			low: 24.1,
-			high: 30.9,
-			currency: "¥",
-			eps: "敏感性观察 · EPS 约 0.965 × 25–32 倍",
-			check: "剔除一次性收益，先进封装订单、经营现金和资本开支需同时验证",
-			source: "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676620",
-			businessStatus: "待核实",
-			businessDate: "",
-			businessEvidence: "",
-			changes: []
-		}
-	]
-}, Dv = [
-	{
-		symbol: "2018.HK",
-		last_done: "33.84",
-		prev_close: "34.64",
-		timestamp: "2026-12-09T16:08:36+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "688099.SH",
-		last_done: "86.4",
-		prev_close: "86.62",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "301536.SZ",
-		last_done: "86.33",
-		prev_close: "89.92",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "603259.SH",
-		last_done: "149.66",
-		prev_close: "155.92",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "603456.SH",
-		last_done: "15.7",
-		prev_close: "15.97",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "3759.HK",
-		last_done: "32.32",
-		prev_close: "32.44",
-		timestamp: "2026-12-09T16:08:36+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "2269.HK",
-		last_done: "45.76",
-		prev_close: "47.68",
-		timestamp: "2026-12-09T16:08:36+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "000977.SZ",
-		last_done: "49.05",
-		prev_close: "48.66",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "981.HK",
-		last_done: "52",
-		prev_close: "51.9",
-		timestamp: "2026-12-09T16:08:36+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "000938.SZ",
-		last_done: "26.04",
-		prev_close: "26.05",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "603019.SH",
-		last_done: "86.15",
-		prev_close: "82.65",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "1045.HK",
-		last_done: "1.68",
-		prev_close: "1.695",
-		timestamp: "2026-12-09T16:08:36+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "001270.SZ",
-		last_done: "81.25",
-		prev_close: "80.4",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "688333.SH",
-		last_done: "60.09",
-		prev_close: "61.15",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "000001.SH",
-		last_done: "3635.07",
-		prev_close: "3639.59",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "HSI.HK",
-		last_done: "22443.29",
-		prev_close: "22552.78",
-		timestamp: "2026-12-09T16:09:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "002273.SZ",
-		last_done: "21.46",
-		prev_close: "21.44",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "601698.SH",
-		last_done: "20.9",
-		prev_close: "20.7",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal"
-	},
-	{
-		symbol: "002156.SZ",
-		last_done: "43.54",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal",
-		prev_close: "43.1"
-	},
-	{
-		symbol: "002475.SZ",
-		last_done: "46.19",
-		timestamp: "2026-12-09T15:00:00+08:00",
-		trade_status: "Normal",
-		prev_close: "47.23"
-	}
-], Ov = Ev.stocks;
-async function kv() {
-	let e = localStorage.getItem("jybd-report-key-v1");
-	if (!e) return null;
-	let t = await fetch("../h/", { cache: "no-store" });
+	priority: "先看需要复核的",
+	entry: "离首笔区间最近",
+	watch: "离观察区间最近",
+	risk: "持仓风险优先",
+	rank: "行业内综合排名"
+}, Dv = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format(/* @__PURE__ */ new Date());
+async function Ov(e) {
+	let t = await fetch("./" + e, { cache: "no-store" });
 	if (!t.ok) throw Error();
-	let n = new DOMParser().parseFromString(await t.text(), "text/html"), r = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), i = r(n.querySelector("#mobile-ciphertext")?.textContent?.trim() || ""), a = await crypto.subtle.importKey("raw", r(e.replace(/-/g, "+").replace(/_/g, "/")), "AES-GCM", !1, ["decrypt"]), o = await crypto.subtle.decrypt({
+	return t;
+}
+var kv = "jybd-report-key-v1";
+async function Av(e, t, n) {
+	let r = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), i = r((await (await Ov("strategies.enc")).text()).trim()), a = await crypto.subtle.importKey("raw", r(e.replace(/-/g, "+").replace(/_/g, "/")), "AES-GCM", !1, ["decrypt"]), o = await crypto.subtle.decrypt({
 		name: "AES-GCM",
 		iv: i.slice(0, 12)
-	}, a, i.slice(12));
-	return JSON.parse(new TextDecoder().decode(o));
+	}, a, i.slice(12)), s = JSON.parse(new TextDecoder().decode(o));
+	if (s.version !== t || s.positions.length !== 8 || new Set(s.positions.map((e) => e.symbol)).size !== 8) throw Error();
+	let c = new Map(n.map((e) => [e.symbol, e]));
+	for (let e of s.positions) {
+		let t = c.get(e.symbol);
+		if (!e.plan || !e.plan.validOn || !e.plan.t || !e.plan.cover || !e.plan.reduce || !(e.close > 0) || !e.tradeDate || t && (t.close !== e.close || t.tradeDate !== e.tradeDate || t.name !== e.name || t.currency !== e.currency)) throw Error();
+		c.set(e.symbol, t ? {
+			...t,
+			plan: e.plan
+		} : e);
+	}
+	if (c.size !== 42) throw Error();
+	return Array.from(c.values());
 }
-var Av = Object.fromEntries(Ov.map((e) => [e.symbol, e.source])), jv = {
-	priority: "综合关注优先级",
-	distance: "距离观察区间最近",
-	news: "四家公告专项跟踪",
-	market: "大盘环境适配度（相对涨幅）",
-	risk: "持仓风险优先",
-	code: "股票代码",
-	name: "股票名称"
-}, Mv = /* @__PURE__ */ new Set([
-	"603893.SH",
-	"688099.SH",
-	"001270.SZ",
-	"688333.SH"
-]), Nv = (e) => 100 * (Number(e.last_done) / Number(e.prev_close) - 1);
-function Pv(e, t, n, r) {
-	let i = e?.symbol || t.symbol, a = i.endsWith(".HK"), o = Dv.find((e) => e.symbol === i && e.trade_status === "Normal"), s = Dv.find((e) => e.symbol === (a ? "HSI.HK" : "000001.SH")), c = r?.close ?? (o ? Number(o.last_done) : t?.price), l = e && e.low != null && e.high != null && c != null ? 100 * (c > e.high ? c / e.high - 1 : c < e.low ? c / e.low - 1 : 0) : void 0, u = (!r || r.tradeDate === o?.timestamp.slice(0, 10) && r.close === Number(o?.last_done)) && o && s && o.timestamp.slice(0, 10) === s.timestamp.slice(0, 10) ? Nv(o) - Nv(s) : void 0, d = !!(t?.technical?.low && c != null && c <= t.technical.low), f = l !== void 0 && l > 0 && l <= 3, p = d ? "复核持仓风险" : l === void 0 ? e && e.low == null ? "观察区间待核定" : "核对行情与持仓" : l < 0 ? "低于观察区间" : l === 0 ? "已在观察区间" : f ? "距上沿不足或等于 3%，待验证承接" : "等待回落", m = d ? 0 : l !== void 0 && l < 0 ? 1 : l === 0 ? 2 : f ? 3 : t ? 4 : 5;
+async function jv() {
+	let [e, t] = await Promise.all(["confirmed.json", "closes.json"].map(async (e) => (await Ov(e)).json()));
+	if (e.schema !== 6 || !e.version || e.stocks.length !== 35 || t.length !== 35 || new Set(e.stocks.map((e) => e.symbol)).size !== 35) throw Error();
 	return {
-		s: e,
-		p: t,
-		close: r,
-		name: e?.name || t.name,
-		symbol: i,
-		industry: e?.industry || t?.tag || "持仓",
-		price: c,
-		time: o?.timestamp.slice(0, 19).replace("T", " ") || n,
-		currency: a ? "港元" : "元",
-		gap: l,
-		relative: u,
-		risk: d,
-		priority: m,
-		status: p,
-		check: e?.check || t?.check || t?.analysis || "复核持仓计划和最新披露"
+		rows: e.stocks.map((n) => {
+			let r = t.find((e) => e.symbol === n.symbol);
+			if (!r || r.version !== e.version || r.low !== n.low || r.high !== n.high || n.entryLow !== r.entryLow || n.entryHigh !== r.entryHigh || !(r.close > 0) || !r.tradeDate || !n.watch || !n.entry) throw Error();
+			return {
+				...n,
+				...r,
+				study: {
+					...n,
+					...r
+				}
+			};
+		}),
+		version: e.version
 	};
 }
-function Fv() {
-	let [e, t] = D.useState([]);
-	D.useEffect(() => {
-		fetch("./closes.json", { cache: "no-store" }).then((e) => {
-			if (!e.ok) throw Error();
-			return e.json();
-		}).then((e) => {
-			Array.isArray(e) && e.length === Ov.length && Ov.every((t) => e.some((e) => e.symbol === t.symbol && Number.isFinite(e.close) && e.close > 0 && e.low === t.low && e.high === t.high && /^\d{4}-\d{2}-\d{2}$/.test(e.tradeDate) && typeof e.distanceText == "string" && e.distanceText.length > 0)) && t(e);
-		}).catch(() => {});
-	}, []);
-	let n = [...new Set(e.map((e) => e.tradeDate))].sort().at(-1), r = e.filter((e) => e.tradeDate !== n || e.note), [i, a] = D.useState("priority"), [o, s] = D.useState(""), [c, l] = D.useState(null), [u, d] = D.useState("正在读取本机持仓");
-	D.useEffect(() => {
-		kv().then((e) => {
-			l(e), d(e ? "已加载 A 股账户快照" : "解锁 A 股持仓后返回此页即可合并查看");
-		}).catch(() => d("持仓读取失败，请重新解锁后返回"));
-	}, []);
-	let f = [...c?.stocks || [], ...c?.etfs || []], p = [...Ov.map((t) => Pv(t, f.find((e) => e.symbol === t.symbol), void 0, e.find((e) => e.symbol === t.symbol))), ...f.filter((e) => !Ov.some((t) => t.symbol === e.symbol)).map((e) => Pv(void 0, e, c?.snapshotDate))], m = (e) => Math.abs(e.gap ?? Infinity), h = p.filter((e) => !o || e.industry === o).sort((e, t) => {
-		let n = e.priority - t.priority || m(e) - m(t) || e.symbol.localeCompare(t.symbol);
-		switch (i) {
-			case "distance": return m(e) - m(t) || n;
-			case "news": return Number(Mv.has(t.symbol)) - Number(Mv.has(e.symbol)) || n;
-			case "market": return (t.relative ?? -Infinity) - (e.relative ?? -Infinity) || n;
-			case "risk": return Number(t.risk) - Number(e.risk) || Number(!!t.p) - Number(!!e.p) || n;
-			case "name": return e.name.localeCompare(t.name, "zh-CN");
-			case "code": return e.symbol.localeCompare(t.symbol);
-			default: return n;
-		}
+function Mv(e, t) {
+	let n = e.study;
+	if (!n || e.note || Dv() > n.validThrough) return Infinity;
+	let [r, i] = t ? [n.entryLow, n.entryHigh] : [n.low, n.high];
+	return r == null || i == null ? Infinity : Math.max(0, e.close / i - 1, 1 - e.close / r);
+}
+function Nv(e) {
+	let t = e.study;
+	return e.note ? e.note : e.plan ? Dv() > e.plan.validOn ? "持仓待复核" : e.plan.priority : !t || Dv() > t.validThrough ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : Mv(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : Mv(e, !1) === 0 ? "观察区间内" : Mv(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究";
+}
+function Pv({ r: e, index: t }) {
+	let n = e.study, r = e.plan;
+	return /* @__PURE__ */ (0, K.jsxs)("article", {
+		className: "monitor-card",
+		"data-code": e.symbol,
+		children: [
+			/* @__PURE__ */ (0, K.jsxs)("div", {
+				className: "monitor-card-top",
+				children: [
+					/* @__PURE__ */ (0, K.jsx)("span", {
+						className: "monitor-position",
+						children: t
+					}),
+					/* @__PURE__ */ (0, K.jsx)("span", {
+						className: "monitor-industry",
+						children: e.industry
+					}),
+					/* @__PURE__ */ (0, K.jsx)("b", {
+						className: "monitor-status",
+						children: Nv(e)
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("h2", { children: [e.name, /* @__PURE__ */ (0, K.jsx)("small", { children: e.symbol })] }),
+			n && /* @__PURE__ */ (0, K.jsxs)("p", {
+				className: "watch-meta",
+				children: [
+					n.permission,
+					" · ",
+					n.style,
+					" · 行业内第 ",
+					n.rank,
+					" 名"
+				]
+			}),
+			/* @__PURE__ */ (0, K.jsxs)("div", {
+				className: "monitor-quote",
+				children: [/* @__PURE__ */ (0, K.jsxs)("span", { children: [e.tradeDate, " 收盘"] }), /* @__PURE__ */ (0, K.jsxs)("b", { children: [
+					e.close,
+					" ",
+					e.currency
+				] })]
+			}),
+			e.note && /* @__PURE__ */ (0, K.jsxs)("p", { children: ["保留原收盘 · ", e.note] }),
+			r && /* @__PURE__ */ (0, K.jsxs)("section", {
+				className: "watch-held",
+				children: [
+					/* @__PURE__ */ (0, K.jsxs)("b", { children: [
+						"持仓复核 · 仅 ",
+						r.validOn,
+						" 有效"
+					] }),
+					/* @__PURE__ */ (0, K.jsxs)("p", { children: [
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: "减仓" }),
+						"　",
+						r.reduce
+					] }),
+					/* @__PURE__ */ (0, K.jsx)("p", { children: r.trigger }),
+					/* @__PURE__ */ (0, K.jsxs)("p", { children: [
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: "回补" }),
+						"　",
+						r.cover
+					] }),
+					/* @__PURE__ */ (0, K.jsxs)("p", { children: [
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: "做 T" }),
+						"　",
+						r.t
+					] }),
+					/* @__PURE__ */ (0, K.jsx)("p", { children: r.cancel }),
+					/* @__PURE__ */ (0, K.jsxs)("details", { children: [
+						/* @__PURE__ */ (0, K.jsx)("summary", { children: "加仓限制与经营条件" }),
+						/* @__PURE__ */ (0, K.jsx)("p", { children: r.limit }),
+						/* @__PURE__ */ (0, K.jsx)("p", { children: r.business })
+					] })
+				]
+			}),
+			n && /* @__PURE__ */ (0, K.jsxs)(K.Fragment, { children: [
+				/* @__PURE__ */ (0, K.jsxs)("div", {
+					className: "monitor-range",
+					children: [
+						/* @__PURE__ */ (0, K.jsx)("span", { children: "观察区间" }),
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: n.watch }),
+						/* @__PURE__ */ (0, K.jsx)("small", { children: n.distanceText })
+					]
+				}),
+				/* @__PURE__ */ (0, K.jsxs)("div", {
+					className: "monitor-range",
+					children: [
+						/* @__PURE__ */ (0, K.jsxs)("span", { children: ["首笔建仓", !n.eligible && " · 仅研究"] }),
+						/* @__PURE__ */ (0, K.jsx)("strong", { children: n.entry }),
+						n.entryLow !== null && /* @__PURE__ */ (0, K.jsx)("small", { children: n.entryDistanceText })
+					]
+				}),
+				/* @__PURE__ */ (0, K.jsx)("p", {
+					className: "monitor-action",
+					children: n.check
+				}),
+				n.alternative && /* @__PURE__ */ (0, K.jsxs)("p", {
+					className: "watch-meta",
+					children: ["主板候补 · ", n.alternative]
+				}),
+				/* @__PURE__ */ (0, K.jsxs)("footer", { children: [
+					"有效至 ",
+					n.validThrough,
+					"　",
+					/* @__PURE__ */ (0, K.jsx)("a", {
+						href: n.businessEvidence,
+						target: "_blank",
+						rel: "noreferrer",
+						children: "核验依据 ↗"
+					})
+				] }),
+				/* @__PURE__ */ (0, K.jsxs)("details", { children: [
+					/* @__PURE__ */ (0, K.jsx)("summary", { children: "复核日期与失效条件" }),
+					"经营核对 ",
+					n.businessDate,
+					" · ",
+					n.review
+				] })
+			] })
+		]
 	});
+}
+function Fv() {
+	let [e, t] = D.useState("priority"), [n, r] = D.useState(""), [i, a] = D.useState(""), [o, s] = D.useState(""), [c, l] = D.useState([]), [u, d] = D.useState("正在核对收盘与区间版本");
+	D.useEffect(() => {
+		let e = 0, t = async () => {
+			let t = ++e;
+			l([]), a(""), r(""), s("");
+			try {
+				let { rows: n, version: r } = await jv();
+				if (t !== e) return;
+				l(n);
+				try {
+					let i = localStorage.getItem(kv);
+					if (!i) {
+						d("仅显示公开研究。请在本机解锁 A 股持仓后返回，合并查看私人策略。");
+						return;
+					}
+					let a = await Av(i, r, n);
+					t === e && (l(a), d("已在本机解密持仓策略，重合证券合并显示。持仓请以实际账户为准。"));
+				} catch {
+					t === e && d("持仓未解锁或版本不同，暂时只展示公开研究。请刷新或重新解锁。");
+				}
+			} catch {
+				t === e && d("收盘和区间版本不一致或暂未载入，请刷新后再看。");
+			}
+		}, n = (e) => {
+			e.key && e.key !== kv || t();
+		}, i = (e) => {
+			e.persisted && t();
+		};
+		return t(), window.addEventListener("storage", n), window.addEventListener("pageshow", i), () => {
+			e++, window.removeEventListener("storage", n), window.removeEventListener("pageshow", i);
+		};
+	}, []);
+	let f = c.map((e) => e.tradeDate).sort().at(-1), p = c.filter((e) => !e.note && e.tradeDate === f), m = (e, t) => {
+		let n = e.study;
+		if (!n) return !1;
+		let [r, i] = t ? [n.entryLow, n.entryHigh] : [n.low, n.high];
+		return r != null && i != null && e.close >= r && e.close <= i;
+	}, h = c.filter((e) => e.plan).length, g = (e) => e.plan ? e.plan.order : e.study?.eligible ? e.note || Dv() > e.study.validThrough ? 80 : e.close < e.study.low ? 10 : Mv(e, !0) === 0 ? 11 : Mv(e, !1) === 0 ? 12 : Mv(e, !1) <= .0300001 ? 13 : 14 : 100, _ = (t) => e === "rank" ? t.study?.rank ?? 99 : e === "risk" ? t.plan?.order ?? 99 : e === "priority" ? g(t) : Mv(t, e === "entry"), v = c.filter((e) => (!n || e.industry === n) && (!i || (i === "held" ? e.plan : i === "eligible" ? e.study?.eligible : i === "research" ? e.study : i === "inside" ? p.includes(e) && m(e, !1) : e.study && !e.study.eligible)) && (e.name + e.symbol).toLowerCase().includes(o.trim().toLowerCase())).sort((t, n) => (e === "rank" ? t.industry.localeCompare(n.industry, "zh") : 0) || _(t) - _(n) || g(t) - g(n) || Mv(t, !0) - Mv(n, !0) || t.symbol.localeCompare(n.symbol));
 	return /* @__PURE__ */ (0, K.jsxs)("main", {
 		className: "monitor-main",
 		children: [
 			/* @__PURE__ */ (0, K.jsx)("p", {
 				className: "monitor-kicker",
-				children: "A 股与港股"
+				children: "2027 股市预期　/　A 股与港股"
 			}),
 			/* @__PURE__ */ (0, K.jsx)("h1", { children: "建仓与持仓跟踪" }),
 			/* @__PURE__ */ (0, K.jsx)("p", {
 				className: "monitor-subtitle",
-				children: "18 只日常观察股 · 长桥行情快照 · 北京时间"
+				children: "八行业研究 · 收盘快照 · 北京时间"
 			}),
-			/* @__PURE__ */ (0, K.jsxs)("div", {
-				className: "monitor-callout",
+			c.length > 0 && /* @__PURE__ */ (0, K.jsx)("section", {
+				className: "watch-summary",
+				children: [
+					["同日收盘", p.length + " / " + c.length],
+					["观察区间内", p.filter((e) => m(e, !1)).length],
+					["首笔区间内", p.filter((e) => m(e, !0)).length],
+					["行情截至", f]
+				].map(([e, t]) => /* @__PURE__ */ (0, K.jsxs)("div", { children: [/* @__PURE__ */ (0, K.jsx)("span", { children: e }), /* @__PURE__ */ (0, K.jsx)("b", { children: t })] }, e))
+			}),
+			/* @__PURE__ */ (0, K.jsx)("div", {
 				role: "status",
-				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "收盘更新" }), /* @__PURE__ */ (0, K.jsxs)("span", { children: [n ? `行情截至 ${n} · 该日有效收盘 ${e.length - r.length}/18 · 沿用旧价或有备注 ${r.length} 只` : "尚未载入有效收盘表，以下为旧快照，请核对逐只日期", r.length > 0 ? " · " + r.map((e) => e.symbol).join("、") : ""] })]
-			}),
-			/* @__PURE__ */ (0, K.jsxs)("section", {
 				className: "monitor-callout",
-				children: [/* @__PURE__ */ (0, K.jsx)("b", { children: "研究日期与观点" }), D.createElement("research-summary")]
+				children: /* @__PURE__ */ (0, K.jsxs)("span", { children: [
+					u,
+					"　",
+					/* @__PURE__ */ (0, K.jsx)("a", {
+						href: "../h/",
+						children: "A 股持仓 ↗"
+					})
+				] })
 			}),
-			/* @__PURE__ */ (0, K.jsx)("p", { children: /* @__PURE__ */ (0, K.jsx)("a", {
-				href: "./review.html",
-				children: "2027 股市预期 · 四行业 40 股排名与复核 ↗"
-			}) }),
-			/* @__PURE__ */ (0, K.jsxs)("p", { children: [
-				u,
-				" · ",
-				/* @__PURE__ */ (0, K.jsx)("a", {
-					href: "../h/",
-					children: "查看持仓报告 ↗"
-				})
-			] }),
+			/* @__PURE__ */ (0, K.jsx)("p", {
+				className: "watch-tip",
+				children: "进入观察区间先核实经营情况。触及首笔区间还要确认止跌和风险预算。港股与受限股不提示新买入。过期价位仅供回看。"
+			}),
 			/* @__PURE__ */ (0, K.jsxs)("section", {
 				className: "monitor-controls",
 				children: [
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["排序", /* @__PURE__ */ (0, K.jsx)("select", {
-						value: i,
-						onChange: (e) => a(e.target.value),
-						children: Object.entries(jv).map(([e, t]) => /* @__PURE__ */ (0, K.jsx)("option", {
+						value: e,
+						onChange: (e) => t(e.target.value),
+						children: Object.entries(Ev).map(([e, t]) => /* @__PURE__ */ (0, K.jsx)("option", {
 							value: e,
 							children: t
 						}, e))
 					})] }),
+					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["范围", /* @__PURE__ */ (0, K.jsxs)("select", {
+						value: i,
+						onChange: (e) => a(e.target.value),
+						children: [
+							/* @__PURE__ */ (0, K.jsx)("option", {
+								value: "",
+								children: "全部"
+							}),
+							!!h && /* @__PURE__ */ (0, K.jsx)("option", {
+								value: "held",
+								children: "持仓复核"
+							}),
+							/* @__PURE__ */ (0, K.jsx)("option", {
+								value: "research",
+								children: "行业研究"
+							}),
+							/* @__PURE__ */ (0, K.jsx)("option", {
+								value: "eligible",
+								children: "主板有首笔区间"
+							}),
+							/* @__PURE__ */ (0, K.jsx)("option", {
+								value: "inside",
+								children: "收盘在观察区间"
+							}),
+							/* @__PURE__ */ (0, K.jsx)("option", {
+								value: "only",
+								children: "仅研究或压力测试"
+							})
+						]
+					})] }),
 					/* @__PURE__ */ (0, K.jsxs)("label", { children: ["行业", /* @__PURE__ */ (0, K.jsxs)("select", {
-						value: o,
-						onChange: (e) => s(e.target.value),
+						value: n,
+						onChange: (e) => r(e.target.value),
 						children: [/* @__PURE__ */ (0, K.jsx)("option", {
 							value: "",
 							children: "全部行业"
-						}), [...new Set(p.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
+						}), [...new Set(c.map((e) => e.industry))].map((e) => /* @__PURE__ */ (0, K.jsx)("option", { children: e }, e))]
 					})] }),
-					/* @__PURE__ */ (0, K.jsxs)("span", { children: [h.length, " 只"] })
+					/* @__PURE__ */ (0, K.jsx)("input", {
+						"aria-label": "搜索名称或代码",
+						placeholder: "名称或代码",
+						value: o,
+						onChange: (e) => s(e.target.value)
+					}),
+					/* @__PURE__ */ (0, K.jsxs)("span", { children: [
+						"显示 ",
+						v.length,
+						" 只"
+					] })
 				]
 			}),
-			/* @__PURE__ */ (0, K.jsxs)("details", { children: [/* @__PURE__ */ (0, K.jsx)("summary", { children: "怎么看这个排序" }), /* @__PURE__ */ (0, K.jsx)("p", { children: "综合排序先看跌至近期低点的已确认持仓，再看跌破区间、已到区间和距上沿 3% 以内的标的。其余持仓优先，同组按距离排序。公告复核优先列出专项跟踪的四家公司。相对涨幅比较股票与同日上证指数或恒生指数的涨跌幅。" })] }),
+			/* @__PURE__ */ (0, K.jsxs)("details", {
+				className: "watch-tip",
+				children: [
+					/* @__PURE__ */ (0, K.jsx)("summary", { children: "排序说明、市场观点和历史排名" }),
+					/* @__PURE__ */ (0, K.jsx)("p", { children: "先按持仓复核顺序，再看跌破观察区间、触及首笔和接近观察价的主板股。距离排序按最近边界计算，区间内为零。" }),
+					D.createElement("research-summary"),
+					/* @__PURE__ */ (0, K.jsx)("p", { children: /* @__PURE__ */ (0, K.jsx)("a", {
+						href: "./review.html",
+						children: "查看历史四行业排名 ↗"
+					}) })
+				]
+			}),
 			/* @__PURE__ */ (0, K.jsx)("section", {
 				className: "monitor-grid",
-				children: h.map((e, t) => /* @__PURE__ */ (0, K.jsxs)("article", {
-					className: "monitor-card",
-					children: [
-						/* @__PURE__ */ (0, K.jsxs)("div", {
-							className: "monitor-card-top",
-							children: [
-								/* @__PURE__ */ (0, K.jsx)("span", {
-									className: "monitor-position",
-									children: t + 1
-								}),
-								/* @__PURE__ */ (0, K.jsx)("span", {
-									className: "monitor-industry",
-									children: e.industry
-								}),
-								/* @__PURE__ */ (0, K.jsx)("b", {
-									className: "monitor-status",
-									children: e.status
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, K.jsxs)("h2", { children: [e.name, /* @__PURE__ */ (0, K.jsxs)("small", { children: [e.symbol, e.symbol.startsWith("688") ? " · 科创板" : ""] })] }),
-						e.p && /* @__PURE__ */ (0, K.jsxs)("p", { children: ["已持有 · 持仓确认 ", e.p.positionDate] }),
-						/* @__PURE__ */ (0, K.jsxs)("div", {
-							className: "monitor-quote",
-							children: [/* @__PURE__ */ (0, K.jsx)("span", { children: e.close ? "收盘价" : "快照价格" }), /* @__PURE__ */ (0, K.jsxs)("b", { children: [
-								e.price ?? "待核",
-								" ",
-								e.currency
-							] })]
-						}),
-						/* @__PURE__ */ (0, K.jsxs)("div", {
-							className: "monitor-range",
-							children: [
-								/* @__PURE__ */ (0, K.jsx)("span", { children: "价格位置 · 观察区间" }),
-								/* @__PURE__ */ (0, K.jsx)("strong", { children: e.s && e.s.low != null && e.s.high != null ? e.s.low + " – " + e.s.high + " " + e.currency : e.s ? "待核定" : "尚无建仓区间" }),
-								/* @__PURE__ */ (0, K.jsxs)("small", { children: [
-									e.close ? e.close.distanceText : e.gap === void 0 ? "" : e.gap === 0 ? "已在区间内" : (e.gap > 0 ? "高于上沿 " : "低于下沿 ") + Math.abs(e.gap).toFixed(1) + "%",
-									"　",
-									e.s?.eps
-								] })
-							]
-						}),
-						/* @__PURE__ */ (0, K.jsxs)("p", {
-							className: "monitor-action",
-							children: [
-								e.s ? "经营核验 · " + e.s.businessStatus + " · " : "",
-								e.check,
-								e.s?.businessDate ? " · " + e.s.businessDate : "",
-								e.s?.businessEvidence && /* @__PURE__ */ (0, K.jsx)("a", {
-									href: e.s.businessEvidence,
-									children: " 核验依据 ↗"
-								})
-							]
-						}),
-						e.relative !== void 0 && /* @__PURE__ */ (0, K.jsxs)("p", { children: [
-							"相对大盘 ",
-							e.relative.toFixed(2),
-							" 个百分点"
-						] }),
-						Av[e.symbol] && /* @__PURE__ */ (0, K.jsxs)("a", {
-							href: Av[e.symbol],
-							target: "_blank",
-							rel: "noreferrer",
-							children: [e.s?.low == null ? "经营依据" : "区间依据", " · 公司披露 ↗"]
-						}),
-						/* @__PURE__ */ (0, K.jsx)("footer", { children: e.close ? "交易日期　" + e.close.tradeDate + (e.close.note ? " · " + e.close.note : "") : "行情时间　" + (e.time || "待核") })
-					]
+				children: v.map((e, t) => /* @__PURE__ */ (0, K.jsx)(Pv, {
+					r: e,
+					index: t + 1
 				}, e.symbol))
 			})
 		]
