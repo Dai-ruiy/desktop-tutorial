@@ -16,6 +16,7 @@ function Assets({rows,title,unit}:{rows:Asset[],title:string,unit:string}){
  </tbody></table></div></section>
 }
 function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
+ const [active,setActive]=React.useState('')
  const [a,A]=React.useState(''),[b,B]=React.useState('')
  const left=rows.filter(x=>x.plan),right=hub.stocks
  return <section className="ds-panel"><h2>持仓和候选股对比</h2><div className="ds-split">
@@ -26,6 +27,7 @@ function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
  </div></section>
 }
 export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:string,message:string}){
+ const [active,setActive]=React.useState('')
  const [a,A]=React.useState<any>(),[u,U]=React.useState<any>()
  React.useEffect(()=>{
  const t=token();if(!t||!version)return;let active=true
@@ -57,6 +59,7 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const trades=[...(a?.trades||[]),...(u?.chartTrades||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))
  const event=args.get('event')
  const logs=[...(hub.events||[])].sort((a,b)=>Number(b.id===event)-Number(a.id===event))
+ const selected=logs.slice(0,4).find(e=>e.id===active)?.id||logs[0]?.id
  function compareTrade(t:any){
   const sym=String(t.symbol).replace(/\.US$/,'')
   const domestic=pos.find(x=>x.symbol===t.symbol)
@@ -78,21 +81,35 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const unlinked=events.filter(e=>!('event_id'in e)||!ids.has(e.symbol+'|'+e.event_id))
  const local=holdings.filter(r=>!r.symbol.endsWith('.HK')).length
  const eventRow=(e:typeof events[number],i:number)=><div key={i}><small>{localDate(e.time)} · {e.kind}</small><p>{e.note}</p>{'url' in e&&<a href={String(e.url)} rel="noreferrer" target="_blank">原公告 ↗</a>}</div>
- return <><div className="ds-kicker">个人资料　/　本机解密</div><h1>投资复盘</h1>
+ return <><h1>投资复盘</h1><div className="is-personal review-content">
  <section className="ds-panel"><div className="ds-title"><h2>最近变化与待核事项</h2><a href={monitor}>查看跟踪 ↗</a></div>
  <p>{logs.length} 条有编号事件 · {companies.size} 只证券有记录 · {confirmed.length} 条提醒有送达凭证</p>
  <small>{event&&logs[0]?.id===event?'已打开所选事件，其余按最近记录排序。':'按最近记录时间排列。'}只按同一证券和事件编号关联，缺少凭证时不推断已成交。</small>
- {logs.map((e,i)=>{
+ <div className="event-desk">
+ <div className="event-index" aria-label="近期事件">{logs.slice(0,4).map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>{
+ setActive(e.id)
+ requestAnimationFrame(()=>{
+  const group=document.querySelector<HTMLDetailsElement>('.event-desk .event-group')
+  if(group)group.open=true
+  if(innerWidth<=800)group?.scrollIntoView({block:'start'})
+ })
+ }}>
+ <span><b>{e.title}</b><small>{e.time} · {e.symbol}</small></span><span className={'ds-tag '+(e.closed?'quiet':'amber')}>{e.closed?'已结束':'待跟进'}</span>
+ </button>)}</div>
+ {logs.filter(e=>e.id===selected).map(e=>{
  const thread=changes.filter(r=>r.event_id===e.id&&r.symbol===e.symbol)
  const deals=trades.filter(t=>t.symbol===e.symbol&&t.event_id===e.id)
  const name=rows.find(r=>r.symbol===e.symbol)?.name||hub.stocks.find(r=>r.symbol===e.symbol)?.name
- return <details key={e.id} className="event-group" open={i===0||undefined}><summary><div><small>{e.time} · {name}（{e.symbol}） · {e.closed?'已结束':'待跟进'}</small><b>{e.title}</b></div></summary>
- <div className="event-list"><p>原判断　{e.origin||'待核'}</p><p>本次记录　{e.result||'暂无新结论'}</p>
- {e.verify&&<p>核实条件　{e.verify}</p>}{thread.map(eventRow)}
+ return <details key={e.id} className="event-group" open><summary><div><small>{e.time} · {name}（{e.symbol}） · {e.closed?'已结束':'待跟进'}</small><b>{e.title}</b></div></summary>
+ <div className="event-list"><div className="milestone"><b>原判断</b><p>{e.origin||'待核'}</p></div><div className="milestone"><b>本次变化</b><p>{e.result||'暂无新结论'}</p></div>
+ {e.verify&&<div className="milestone"><b>下一步核实</b><p>{e.verify}</p></div>}
+ <div className="milestone"><b>提醒与成交</b>{thread.map(eventRow)}
  {!thread.some(r=>r.kind==='已核实送达')&&<small>送达未确认</small>}
- {deals.length?deals.map((t,j)=><p key={j}>{t.date} · {t.side==='BUY'?'买入':'卖出'} {t.quantity} × {t.price}{compareTrade(t)}</p>):<small>关联成交未确认</small>}
+ {deals.length?deals.map((t,j)=><p key={j}>{t.date} · {t.side==='BUY'?'买入':'卖出'} {t.quantity} × {t.price}{compareTrade(t)}</p>):<small>关联成交未确认</small>}</div>
  <small>{e.id} · 第 {e.revision} 版</small><a href={jump(e.symbol)}>当前跟踪 ↗</a></div></details>
- }).slice(0,4)}
+ })}
+ </div>
+
  </section>
  <section className="ds-panel"><details><summary>全部事件与公告 · 选股票查看</summary>
  {Array.from(companies).map(s=><details className="event-group" key={s}><summary>{rows.find(r=>r.symbol===s)?.name}（{s}）</summary>
@@ -116,5 +133,5 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  <p>持仓与跟踪价　{!a||!local?'暂不可比':mismatches.length||pos.length!==local?'版本或日期不同，待核':'A 股 '+local+' 只一致'}</p>
  <p>最近盘中核验　{localDate(hub.lastQuote)} · 公告有记录 {hub.checked} 只</p><small>按收盘上传的状态显示，盘中消息以 Codex 为准。</small></div>
  <div><p>私人备份　{status.backup||'待核'} · {status.backupVerified?'已验证恢复':'恢复待核'}</p><small>{status.backupFiles} 个文件 · {status.backupId} · 仅表示该版本</small><p>{status.mode}</p><a href={status.backupLink} target="_blank" rel="noreferrer">查看私人备份记录 ↗</a></div></div></details>
-</>
+</div></>
 }

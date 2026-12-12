@@ -16,7 +16,7 @@ us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 # Each chunk must have an approved role, a Vite content hash and a reference
 # reachable from the entry point. Never deploy an entire work directory.
 CHUNKS = set("""access check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view jsx-runtime
-lightweight-charts.production lock-keyhole monitor nav research review sectors select us-app""".split())
+plot-theme clock-3 smartphone lock-keyhole monitor nav research review sectors select us-app""".split())
 def ui_files():
     found = set()
     todo = ['ui.js']
@@ -26,7 +26,7 @@ def ui_files():
         if name in seen:
             continue
         if name != 'ui.js':
-            match = re.fullmatch(r'([A-Za-z.-]+)-[a-zA-Z0-9_-]{8}\.js', name)
+            match = re.fullmatch(r'(clock-3|[A-Za-z.-]+)-[a-zA-Z0-9_-]{8}\.js', name)
             if not match or match[1] not in CHUNKS or match[1] in found:
                 raise ValueError('Unapproved UI dependency')
             found.add(match[1])

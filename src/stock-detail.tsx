@@ -1,3 +1,4 @@
+import {followTheme} from './plot-theme'
 import {useDesk,inDate,band} from './desk-data'
 import React from 'react'
 import { createChart, CandlestickSeries, createSeriesMarkers, ColorType, CrosshairMode, LineStyle, type Time, type IChartApi } from 'lightweight-charts'
@@ -26,7 +27,7 @@ function PriceChart({stock,bars,days,trades,snapshotDate}:{stock:Stock;bars:Bar[
     if(!el.current) return
     const element=el.current
     const chart=createChart(element,{height:300,autoSize:true,layout:{background:{type:ColorType.Solid,color:'#ffffff'},textColor:'#7c8984',fontFamily:'-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif',fontSize:11,attributionLogo:true},grid:{vertLines:{color:'#f4f6f3'},horzLines:{color:'#edf1ed'}},crosshair:{mode:CrosshairMode.Normal},rightPriceScale:{borderVisible:false,scaleMargins:{top:.15,bottom:.12}},timeScale:{borderVisible:false,timeVisible:false,rightOffset:3},handleScale:{mouseWheel:true,pinch:true,axisPressedMouseMove:true},handleScroll:{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false}})
-    chartRef.current=chart
+    const stopTheme=followTheme(chart);chartRef.current=chart
     const series=chart.addSeries(CandlestickSeries,{upColor:'#d55b54',downColor:'#15936e',borderUpColor:'#d55b54',borderDownColor:'#15936e',wickUpColor:'#d55b54',wickDownColor:'#15936e',priceLineVisible:true,lastValueVisible:true})
     const visible=bars.slice(-days)
     series.setData(visible.map(([time,open,high,low,close])=>({time:time as Time,open,high,low,close})))
@@ -51,7 +52,7 @@ function PriceChart({stock,bars,days,trades,snapshotDate}:{stock:Stock;bars:Bar[
     let width=-1, pending=0
     const resize=new ResizeObserver(entries=>{const next=Math.round(entries[0].contentRect.width);if(next===width||next<=0)return;width=next;cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{})})
     resize.observe(element)
-    return ()=>{resize.disconnect();cancelAnimationFrame(pending);chartRef.current=null;chart.remove()}
+    return ()=>{resize.disconnect();cancelAnimationFrame(pending);chartRef.current=null;stopTheme();chart.remove()}
 
   },[stock,bars,days,trades,snapshotDate,plan?.plan?.reduce,plan?.plan?.cover])
   const last=hover??bars.at(-1)!

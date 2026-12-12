@@ -3,10 +3,12 @@ import { P as t, T as n, b as r, o as i, t as a, x as o } from "./jsx-runtime-Br
 import { t as s } from "./client-kuQSsi6O.js";
 import { t as c } from "./createLucideIcon-CPzdrEcD.js";
 import { t as l } from "./check-CcNdTyRW.js";
-import { t as u } from "./shield-check-hvDHzXAr.js";
-import { n as d, r as f } from "./access-CBx4oLs8.js";
+import { t as u } from "./clock-3-CbinCOzO.js";
+import { t as d } from "./shield-check-hvDHzXAr.js";
+import { t as f } from "./smartphone-CmEftgS6.js";
+import { n as p, r as m } from "./access-CBx4oLs8.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
-var p = {
+var h = {
 	name: "arrow-left",
 	size: 24,
 	node: [["path", {
@@ -17,8 +19,8 @@ var p = {
 		key: "x3x0zl"
 	}]]
 };
-p.node;
-var m = c(p), h = {
+h.node;
+var g = c(h), _ = {
 	name: "camera",
 	size: 24,
 	node: [["path", {
@@ -29,20 +31,6 @@ var m = c(p), h = {
 		cy: "13",
 		r: "3",
 		key: "1vg3eu"
-	}]]
-};
-h.node;
-var g = c(h), _ = {
-	name: "clock-3",
-	size: 24,
-	node: [["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}], ["path", {
-		d: "M12 6v6h4",
-		key: "135r8i"
 	}]]
 };
 _.node;
@@ -92,25 +80,8 @@ var b = c(y), x = {
 	]
 };
 x.node;
-var ee = c(x), S = {
-	name: "smartphone",
-	size: 24,
-	node: [["rect", {
-		width: "14",
-		height: "20",
-		x: "5",
-		y: "2",
-		rx: "2",
-		ry: "2",
-		key: "1yt0o3"
-	}], ["path", {
-		d: "M12 18h.01",
-		key: "mhygvu"
-	}]]
-};
-S.node;
-var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
-	let n = e, r = E[t], i = null, a = 0, o = null, s = [], c = {}, l = function(e, t) {
+var ee = c(x), S = /* @__PURE__ */ e(t()), te = s(), C = function(e, t) {
+	let n = e, r = T[t], i = null, a = 0, o = null, s = [], c = {}, l = function(e, t) {
 		a = n * 4 + 17, i = function(e) {
 			let t = Array(e);
 			for (let n = 0; n < e; n += 1) {
@@ -125,7 +96,7 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		let e = 0, t = 0;
 		for (let n = 0; n < 8; n += 1) {
 			l(!0, n);
-			let r = O.getLostPoint(c);
+			let r = D.getLostPoint(c);
 			(n == 0 || e > r) && (e = r, t = n);
 		}
 		return t;
@@ -133,13 +104,13 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		for (let e = 8; e < a - 8; e += 1) i[e][6] ?? (i[e][6] = e % 2 == 0);
 		for (let e = 8; e < a - 8; e += 1) i[6][e] ?? (i[6][e] = e % 2 == 0);
 	}, p = function() {
-		let e = O.getPatternPosition(n);
+		let e = D.getPatternPosition(n);
 		for (let t = 0; t < e.length; t += 1) for (let n = 0; n < e.length; n += 1) {
 			let r = e[t], a = e[n];
 			if (i[r][a] == null) for (let e = -2; e <= 2; e += 1) for (let t = -2; t <= 2; t += 1) e == -2 || e == 2 || t == -2 || t == 2 || e == 0 && t == 0 ? i[r + e][a + t] = !0 : i[r + e][a + t] = !1;
 		}
 	}, m = function(e) {
-		let t = O.getBCHTypeNumber(n);
+		let t = D.getBCHTypeNumber(n);
 		for (let n = 0; n < 18; n += 1) {
 			let r = !e && (t >> n & 1) == 1;
 			i[Math.floor(n / 3)][n % 3 + a - 8 - 3] = r;
@@ -149,7 +120,7 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 			i[n % 3 + a - 8 - 3][Math.floor(n / 3)] = r;
 		}
 	}, h = function(e, t) {
-		let n = r << 3 | t, o = O.getBCHTypeInfo(n);
+		let n = r << 3 | t, o = D.getBCHTypeInfo(n);
 		for (let t = 0; t < 15; t += 1) {
 			let n = !e && (o >> t & 1) == 1;
 			t < 6 ? i[t][8] = n : t < 8 ? i[t + 1][8] = n : i[a - 15 + t][8] = n;
@@ -160,7 +131,7 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		}
 		i[a - 8][8] = !e;
 	}, g = function(e, t) {
-		let n = -1, r = a - 1, o = 7, s = 0, c = O.getMaskFunction(t);
+		let n = -1, r = a - 1, o = 7, s = 0, c = D.getMaskFunction(t);
 		for (let t = a - 1; t > 0; t -= 2) for (t == 6 && --t;;) {
 			for (let n = 0; n < 2; n += 1) if (i[r][t - n] == null) {
 				let a = !1;
@@ -178,7 +149,7 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 			r = Math.max(r, c), i = Math.max(i, l), a[s] = Array(c);
 			for (let t = 0; t < a[s].length; t += 1) a[s][t] = 255 & e.getBuffer()[t + n];
 			n += c;
-			let u = O.getErrorCorrectPolynomial(l), d = A(a[s], u.getLength() - 1).mod(u);
+			let u = D.getErrorCorrectPolynomial(l), d = k(a[s], u.getLength() - 1).mod(u);
 			o[s] = Array(u.getLength() - 1);
 			for (let e = 0; e < o[s].length; e += 1) {
 				let t = e + d.getLength() - o[s].length;
@@ -192,10 +163,10 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		for (let e = 0; e < i; e += 1) for (let n = 0; n < t.length; n += 1) e < o[n].length && (c[l] = o[n][e], l += 1);
 		return c;
 	}, v = function(e, t, n) {
-		let r = re.getRSBlocks(e, t), i = ie();
+		let r = A.getRSBlocks(e, t), i = ne();
 		for (let t = 0; t < n.length; t += 1) {
 			let r = n[t];
-			i.put(r.getMode(), 4), i.put(r.getLength(), O.getLengthInBits(r.getMode(), e)), r.write(i);
+			i.put(r.getMode(), 4), i.put(r.getLength(), D.getLengthInBits(r.getMode(), e)), r.write(i);
 		}
 		let a = 0;
 		for (let e = 0; e < r.length; e += 1) a += r[e].dataCount;
@@ -209,16 +180,16 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		let n = null;
 		switch (t) {
 			case "Numeric":
-				n = ae(e);
+				n = re(e);
 				break;
 			case "Alphanumeric":
-				n = oe(e);
+				n = ie(e);
 				break;
 			case "Byte":
-				n = se(e);
+				n = ae(e);
 				break;
 			case "Kanji":
-				n = ce(e);
+				n = oe(e);
 				break;
 			default: throw "mode:" + t;
 		}
@@ -232,10 +203,10 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		if (n < 1) {
 			let e = 1;
 			for (; e < 40; e++) {
-				let t = re.getRSBlocks(e, r), n = ie();
+				let t = A.getRSBlocks(e, r), n = ne();
 				for (let t = 0; t < s.length; t++) {
 					let r = s[t];
-					n.put(r.getMode(), 4), n.put(r.getLength(), O.getLengthInBits(r.getMode(), e)), r.write(n);
+					n.put(r.getMode(), 4), n.put(r.getLength(), D.getLengthInBits(r.getMode(), e)), r.write(n);
 				}
 				let i = 0;
 				for (let e = 0; e < t.length; e++) i += t[e].dataCount;
@@ -263,7 +234,7 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 	}, c.createDataURL = function(e, t) {
 		e ||= 2, t = t === void 0 ? e * 4 : t;
 		let n = c.getModuleCount() * e + t * 2, r = t, i = n - t;
-		return fe(n, n, function(t, n) {
+		return ue(n, n, function(t, n) {
 			if (r <= t && t < i && r <= n && n < i) {
 				let i = Math.floor((t - r) / e), a = Math.floor((n - r) / e);
 				return +!c.isDark(a, i);
@@ -330,16 +301,16 @@ var te = c(S), C = /* @__PURE__ */ e(t()), ne = s(), w = function(e, t) {
 		for (let r = 0; r < n; r++) for (let i = 0; i < n; i++) e.fillStyle = c.isDark(r, i) ? "black" : "white", e.fillRect(i * t, r * t, t, t);
 	}, c;
 };
-w.stringToBytes = function(e) {
+C.stringToBytes = function(e) {
 	let t = [];
 	for (let n = 0; n < e.length; n += 1) {
 		let r = e.charCodeAt(n);
 		t.push(r & 255);
 	}
 	return t;
-}, w.createStringToBytes = function(e, t) {
+}, C.createStringToBytes = function(e, t) {
 	let n = function() {
-		let n = ue(e), r = function() {
+		let n = ce(e), r = function() {
 			let e = n.read();
 			if (e == -1) throw "eof";
 			return e;
@@ -366,17 +337,17 @@ w.stringToBytes = function(e) {
 		return t;
 	};
 };
-var T = {
+var w = {
 	MODE_NUMBER: 1,
 	MODE_ALPHA_NUM: 2,
 	MODE_8BIT_BYTE: 4,
 	MODE_KANJI: 8
-}, E = {
+}, T = {
 	L: 1,
 	M: 0,
 	Q: 3,
 	H: 2
-}, D = {
+}, E = {
 	PATTERN000: 0,
 	PATTERN001: 1,
 	PATTERN010: 2,
@@ -385,7 +356,7 @@ var T = {
 	PATTERN101: 5,
 	PATTERN110: 6,
 	PATTERN111: 7
-}, O = function() {
+}, D = function() {
 	let e = [
 		[],
 		[6, 18],
@@ -646,56 +617,56 @@ var T = {
 		return e[t - 1];
 	}, r.getMaskFunction = function(e) {
 		switch (e) {
-			case D.PATTERN000: return function(e, t) {
+			case E.PATTERN000: return function(e, t) {
 				return (e + t) % 2 == 0;
 			};
-			case D.PATTERN001: return function(e, t) {
+			case E.PATTERN001: return function(e, t) {
 				return e % 2 == 0;
 			};
-			case D.PATTERN010: return function(e, t) {
+			case E.PATTERN010: return function(e, t) {
 				return t % 3 == 0;
 			};
-			case D.PATTERN011: return function(e, t) {
+			case E.PATTERN011: return function(e, t) {
 				return (e + t) % 3 == 0;
 			};
-			case D.PATTERN100: return function(e, t) {
+			case E.PATTERN100: return function(e, t) {
 				return (Math.floor(e / 2) + Math.floor(t / 3)) % 2 == 0;
 			};
-			case D.PATTERN101: return function(e, t) {
+			case E.PATTERN101: return function(e, t) {
 				return e * t % 2 + e * t % 3 == 0;
 			};
-			case D.PATTERN110: return function(e, t) {
+			case E.PATTERN110: return function(e, t) {
 				return (e * t % 2 + e * t % 3) % 2 == 0;
 			};
-			case D.PATTERN111: return function(e, t) {
+			case E.PATTERN111: return function(e, t) {
 				return (e * t % 3 + (e + t) % 2) % 2 == 0;
 			};
 			default: throw "bad maskPattern:" + e;
 		}
 	}, r.getErrorCorrectPolynomial = function(e) {
-		let t = A([1], 0);
-		for (let n = 0; n < e; n += 1) t = t.multiply(A([1, k.gexp(n)], 0));
+		let t = k([1], 0);
+		for (let n = 0; n < e; n += 1) t = t.multiply(k([1, O.gexp(n)], 0));
 		return t;
 	}, r.getLengthInBits = function(e, t) {
 		if (1 <= t && t < 10) switch (e) {
-			case T.MODE_NUMBER: return 10;
-			case T.MODE_ALPHA_NUM: return 9;
-			case T.MODE_8BIT_BYTE: return 8;
-			case T.MODE_KANJI: return 8;
+			case w.MODE_NUMBER: return 10;
+			case w.MODE_ALPHA_NUM: return 9;
+			case w.MODE_8BIT_BYTE: return 8;
+			case w.MODE_KANJI: return 8;
 			default: throw "mode:" + e;
 		}
 		else if (t < 27) switch (e) {
-			case T.MODE_NUMBER: return 12;
-			case T.MODE_ALPHA_NUM: return 11;
-			case T.MODE_8BIT_BYTE: return 16;
-			case T.MODE_KANJI: return 10;
+			case w.MODE_NUMBER: return 12;
+			case w.MODE_ALPHA_NUM: return 11;
+			case w.MODE_8BIT_BYTE: return 16;
+			case w.MODE_KANJI: return 10;
 			default: throw "mode:" + e;
 		}
 		else if (t < 41) switch (e) {
-			case T.MODE_NUMBER: return 14;
-			case T.MODE_ALPHA_NUM: return 13;
-			case T.MODE_8BIT_BYTE: return 16;
-			case T.MODE_KANJI: return 12;
+			case w.MODE_NUMBER: return 14;
+			case w.MODE_ALPHA_NUM: return 13;
+			case w.MODE_8BIT_BYTE: return 16;
+			case w.MODE_KANJI: return 12;
 			default: throw "mode:" + e;
 		}
 		else throw "type:" + t;
@@ -717,7 +688,7 @@ var T = {
 		let i = Math.abs(100 * r / t / t - 50) / 5;
 		return n += i * 10, n;
 	}, r;
-}(), k = function() {
+}(), O = function() {
 	let e = Array(256), t = Array(256);
 	for (let t = 0; t < 8; t += 1) e[t] = 1 << t;
 	for (let t = 8; t < 256; t += 1) e[t] = e[t - 4] ^ e[t - 5] ^ e[t - 6] ^ e[t - 8];
@@ -731,7 +702,7 @@ var T = {
 		for (; t >= 256;) t -= 255;
 		return e[t];
 	}, n;
-}(), A = function(e, t) {
+}(), k = function(e, t) {
 	if (e.length === void 0) throw e.length + "/" + t;
 	let n = function() {
 		let n = 0;
@@ -746,16 +717,16 @@ var T = {
 		return n.length;
 	}, r.multiply = function(e) {
 		let t = Array(r.getLength() + e.getLength() - 1);
-		for (let n = 0; n < r.getLength(); n += 1) for (let i = 0; i < e.getLength(); i += 1) t[n + i] ^= k.gexp(k.glog(r.getAt(n)) + k.glog(e.getAt(i)));
-		return A(t, 0);
+		for (let n = 0; n < r.getLength(); n += 1) for (let i = 0; i < e.getLength(); i += 1) t[n + i] ^= O.gexp(O.glog(r.getAt(n)) + O.glog(e.getAt(i)));
+		return k(t, 0);
 	}, r.mod = function(e) {
 		if (r.getLength() - e.getLength() < 0) return r;
-		let t = k.glog(r.getAt(0)) - k.glog(e.getAt(0)), n = Array(r.getLength());
+		let t = O.glog(r.getAt(0)) - O.glog(e.getAt(0)), n = Array(r.getLength());
 		for (let e = 0; e < r.getLength(); e += 1) n[e] = r.getAt(e);
-		for (let r = 0; r < e.getLength(); r += 1) n[r] ^= k.gexp(k.glog(e.getAt(r)) + t);
-		return A(n, 0).mod(e);
+		for (let r = 0; r < e.getLength(); r += 1) n[r] ^= O.gexp(O.glog(e.getAt(r)) + t);
+		return k(n, 0).mod(e);
 	}, r;
-}, re = function() {
+}, A = function() {
 	let e = [
 		[
 			1,
@@ -1946,10 +1917,10 @@ var T = {
 		return n.totalCount = e, n.dataCount = t, n;
 	}, n = {}, r = function(t, n) {
 		switch (n) {
-			case E.L: return e[(t - 1) * 4 + 0];
-			case E.M: return e[(t - 1) * 4 + 1];
-			case E.Q: return e[(t - 1) * 4 + 2];
-			case E.H: return e[(t - 1) * 4 + 3];
+			case T.L: return e[(t - 1) * 4 + 0];
+			case T.M: return e[(t - 1) * 4 + 1];
+			case T.Q: return e[(t - 1) * 4 + 2];
+			case T.H: return e[(t - 1) * 4 + 3];
 			default: return;
 		}
 	};
@@ -1963,7 +1934,7 @@ var T = {
 		}
 		return o;
 	}, n;
-}(), ie = function() {
+}(), ne = function() {
 	let e = [], t = 0, n = {};
 	return n.getBuffer = function() {
 		return e;
@@ -1978,8 +1949,8 @@ var T = {
 		let r = Math.floor(t / 8);
 		e.length <= r && e.push(0), n && (e[r] |= 128 >>> t % 8), t += 1;
 	}, n;
-}, ae = function(e) {
-	let t = T.MODE_NUMBER, n = e, r = {};
+}, re = function(e) {
+	let t = w.MODE_NUMBER, n = e, r = {};
 	r.getMode = function() {
 		return t;
 	}, r.getLength = function(e) {
@@ -1998,8 +1969,8 @@ var T = {
 		throw "illegal char :" + e;
 	};
 	return r;
-}, oe = function(e) {
-	let t = T.MODE_ALPHA_NUM, n = e, r = {};
+}, ie = function(e) {
+	let t = w.MODE_ALPHA_NUM, n = e, r = {};
 	r.getMode = function() {
 		return t;
 	}, r.getLength = function(e) {
@@ -2026,8 +1997,8 @@ var T = {
 		}
 	};
 	return r;
-}, se = function(e) {
-	let t = T.MODE_8BIT_BYTE, n = w.stringToBytes(e), r = {};
+}, ae = function(e) {
+	let t = w.MODE_8BIT_BYTE, n = C.stringToBytes(e), r = {};
 	return r.getMode = function() {
 		return t;
 	}, r.getLength = function(e) {
@@ -2035,8 +2006,8 @@ var T = {
 	}, r.write = function(e) {
 		for (let t = 0; t < n.length; t += 1) e.put(n[t], 8);
 	}, r;
-}, ce = function(e) {
-	let t = T.MODE_KANJI, n = w.stringToBytes;
+}, oe = function(e) {
+	let t = w.MODE_KANJI, n = C.stringToBytes;
 	(function(e, t) {
 		let r = n(e);
 		if (r.length != 2 || (r[0] << 8 | r[1]) != t) throw "sjis not supported.";
@@ -2076,7 +2047,7 @@ var T = {
 		for (let n = 0; n < e.length; n += 1) n > 0 && (t += ","), t += e[n];
 		return t += "]", t;
 	}, t;
-}, le = function() {
+}, se = function() {
 	let e = 0, t = 0, n = 0, r = "", i = {}, a = function(e) {
 		r += String.fromCharCode(o(e & 63));
 	}, o = function(e) {
@@ -2098,7 +2069,7 @@ var T = {
 	}, i.toString = function() {
 		return r;
 	}, i;
-}, ue = function(e) {
+}, ce = function(e) {
 	let t = e, n = 0, r = 0, i = 0, a = {};
 	a.read = function() {
 		for (; i < 8;) {
@@ -2122,7 +2093,7 @@ var T = {
 		throw "c:" + e;
 	};
 	return a;
-}, de = function(e, t) {
+}, le = function(e, t) {
 	let n = e, r = t, i = Array(e * t), a = {};
 	a.setPixel = function(e, t, r) {
 		i[t * n + e] = r;
@@ -2169,21 +2140,21 @@ var T = {
 		}, n;
 	};
 	return a;
-}, fe = function(e, t, n) {
-	let r = de(e, t);
+}, ue = function(e, t, n) {
+	let r = le(e, t);
 	for (let i = 0; i < t; i += 1) for (let t = 0; t < e; t += 1) r.setPixel(t, i, n(t, i));
 	let i = j();
 	r.write(i);
-	let a = le(), o = i.toByteArray();
+	let a = se(), o = i.toByteArray();
 	for (let e = 0; e < o.length; e += 1) a.writeByte(o[e]);
 	return a.flush(), "data:image/gif;base64," + a;
 };
-w.stringToBytes;
+C.stringToBytes;
 // src/pair-camera.tsx
 var M = a();
 function N({ value: e, label: t }) {
-	let { d: n, size: r } = C.useMemo(() => {
-		let t = w(0, "M");
+	let { d: n, size: r } = S.useMemo(() => {
+		let t = C(0, "M");
 		t.addData(e, "Byte"), t.make();
 		let n = t.getModuleCount(), r = "";
 		for (let e = 0; e < n; e++) for (let i = 0; i < n; i++) t.isDark(e, i) && (r += "M" + (i + 4) + " " + (e + 4) + "h1v1h-1Z");
@@ -2219,8 +2190,8 @@ async function P(t, n) {
 	return l(c.getImageData(0, 0, o, s).data, o, s, { inversionAttempts: "dontInvert" })?.data;
 }
 function F({ front: e, accept: t, off: n }) {
-	let [r, i] = C.useState(!1), [a, o] = C.useState(""), s = C.useRef(null), c = C.useRef(t);
-	c.current = t, C.useEffect(() => {
+	let [r, i] = S.useState(!1), [a, o] = S.useState(""), s = S.useRef(null), c = S.useRef(t);
+	c.current = t, S.useEffect(() => {
 		if (!r || n) return;
 		let t = s.current, a = document.createElement("canvas"), l, u, d = !1, f = () => {
 			d = !0, clearTimeout(u), l?.getTracks().forEach((e) => e.stop()), t.srcObject = null;
@@ -2303,7 +2274,7 @@ function F({ front: e, accept: t, off: n }) {
 				onClick: () => {
 					o(""), i(!r);
 				},
-				children: [/* @__PURE__ */ (0, M.jsx)(g, { size: 18 }), r ? "停止扫描" : e ? "用电脑扫描手机设备码" : "扫描电脑授权码"]
+				children: [/* @__PURE__ */ (0, M.jsx)(v, { size: 18 }), r ? "停止扫描" : e ? "用电脑扫描手机设备码" : "扫描电脑授权码"]
 			}),
 			!r && /* @__PURE__ */ (0, M.jsxs)("label", {
 				className: "pair-photo",
@@ -2330,7 +2301,7 @@ function F({ front: e, accept: t, off: n }) {
 	});
 }
 // src/pair-code.ts
-var pe = 18e4, I = {
+var de = 18e4, I = {
 	name: "ECDH",
 	namedCurve: "P-256"
 }, L = new TextEncoder(), R = (e) => btoa(String.fromCharCode(...new Uint8Array(e))).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
@@ -2370,10 +2341,10 @@ async function U(e) {
 		pin: (new DataView(o).getUint32(16) % 1e6).toString().padStart(6, "0")
 	};
 }
-async function me(e) {
+async function fe(e) {
 	let { pub: t, privateKey: n } = await V();
 	return {
-		...await U("jyreq1." + (Date.now() + pe) + "." + t),
+		...await U("jyreq1." + (Date.now() + de) + "." + t),
 		privateKey: n,
 		epoch: e
 	};
@@ -2393,7 +2364,7 @@ async function W(e, t, n, r) {
 		length: 256
 	}, !1, ["encrypt", "decrypt"]);
 }
-async function he(e, t) {
+async function pe(e, t) {
 	let { id: n, expires: r, pub: i } = await U(e.code);
 	if (n !== e.id || e.expires !== r || i !== e.pub) throw Error("mismatch");
 	let a = await V(), o = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(12)), s = [
@@ -2409,7 +2380,7 @@ async function he(e, t) {
 	}, c, z(t, 32));
 	return B(r), s + "." + R(l);
 }
-async function ge(e, t) {
+async function me(e, t) {
 	if (B(e.expires), t.length > 240) throw Error("format");
 	let [n, r, i, a, o, s, ...c] = t.split(".");
 	if (n !== "jyok1" || c.length || r !== e.id || i !== String(e.expires) || !o || !a || !s) throw Error("mismatch");
@@ -2422,14 +2393,14 @@ async function ge(e, t) {
 }
 // src/pair-store.ts
 var G = "active";
-function _e() {
+function he() {
 	return new Promise((e, t) => {
 		let n = indexedDB.open("jybd-device-v1", 1);
 		n.onupgradeneeded = () => n.result.createObjectStore("pending"), n.onerror = n.onblocked = () => t(Error("storage")), n.onsuccess = () => e(n.result);
 	});
 }
 async function K(e) {
-	let t = await _e();
+	let t = await he();
 	try {
 		return await new Promise((n, r) => {
 			let i = t.transaction("pending", "readwrite"), a = i.objectStore("pending"), o = a.get(G), s;
@@ -2446,37 +2417,37 @@ async function K(e) {
 	}
 }
 var q = () => localStorage.getItem("desk.lock") || "";
-async function ve() {
-	let e = await me(q());
+async function ge() {
+	let e = await fe(q());
 	return await K((t, n) => {
 		n.put(e, G);
 	}), e;
 }
-var ye = () => K((e, t) => {
+var _e = () => K((e, t) => {
 	if (e) {
 		if (e.epoch !== q() || e.expires <= Date.now()) t.delete(G);
 		else return e;
 	}
-}), be = (e) => K((t, n) => {
+}), ve = (e) => K((t, n) => {
 	t?.id === e && n.delete(G);
-}), xe = (e) => K((t, n) => {
+}), ye = (e) => K((t, n) => {
 	if (!t || t.id !== e || t.epoch !== q()) throw Error("consumed");
 	B(t.expires), n.delete(G);
 });
-function Se(e) {
+function be(e) {
 	if (e.epoch !== q()) throw Error("cancelled");
 	B(e.expires);
 }
 // src/pairing.tsx
-var Ce = r + "pair/", J = r + "h/", we = Ce + "#start", Y = Ce + "#", X = () => location.replace(J), Te = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
+var xe = r + "pair/", J = r + "h/", Se = xe + "#start", Y = xe + "#", X = () => location.replace(J), Ce = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
 async function Z(e) {
 	if (!/^[A-Za-z0-9_-]{43}$/.test(e)) throw Error("key");
 	let t = await (await o("strategies.enc")).text(), n = await i(t, e);
 	if (!n?.guard || !n.version || !Array.isArray(n.positions)) throw Error("key");
 }
-function Ee(e) {
-	let [t, n] = C.useState(Date.now);
-	return C.useEffect(() => {
+function we(e) {
+	let [t, n] = S.useState(Date.now);
+	return S.useEffect(() => {
 		if (!e) return;
 		let t = () => n(Date.now());
 		t();
@@ -2490,7 +2461,7 @@ function Q({ left: e }) {
 	return /* @__PURE__ */ (0, M.jsxs)("span", {
 		className: "pair-time",
 		children: [
-			/* @__PURE__ */ (0, M.jsx)(v, { size: 14 }),
+			/* @__PURE__ */ (0, M.jsx)(u, { size: 14 }),
 			Math.floor(e / 60),
 			":",
 			String(e % 60).padStart(2, "0"),
@@ -2508,15 +2479,15 @@ function $({ request: e }) {
 		] })]
 	});
 }
-function De() {
-	let [e, t] = C.useState(), [r, i] = C.useState(""), [a, o] = C.useState(""), [s, c] = C.useState(!1), l = Ee(e?.expires), d = C.useRef(null), f = () => {
+function Te() {
+	let [e, t] = S.useState(), [r, i] = S.useState(""), [a, o] = S.useState(""), [s, c] = S.useState(!1), l = we(e?.expires), u = S.useRef(null), f = () => {
 		t(void 0), i(""), o("");
 	}, p = async (e) => {
 		c(!0), o("");
 		try {
 			t(await U(e.trim()));
 		} catch (e) {
-			o(e instanceof Error && e.message === "expired" ? Te : "没有识别到手机设备码。请扫描手机上的方形码，或粘贴完整设备码。");
+			o(e instanceof Error && e.message === "expired" ? Ce : "没有识别到手机设备码。请扫描手机上的方形码，或粘贴完整设备码。");
 		} finally {
 			c(!1);
 		}
@@ -2527,7 +2498,7 @@ function De() {
 			try {
 				let t = n();
 				await Z(t);
-				let r = await he(e, t);
+				let r = await pe(e, t);
 				if (n() !== t) throw Error();
 				i(Y + r);
 			} catch {
@@ -2537,7 +2508,7 @@ function De() {
 			}
 		}
 	}
-	return C.useEffect(() => {
+	return S.useEffect(() => {
 		e && Date.now() >= e.expires && i("");
 	}, [e, l]), e && Date.now() >= e.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "配对已到期" }),
@@ -2592,7 +2563,7 @@ function De() {
 			className: "pair-action",
 			disabled: s,
 			onClick: m,
-			children: [/* @__PURE__ */ (0, M.jsx)(u, { size: 19 }), s ? "正在核实…" : "数字一致，授权此手机"]
+			children: [/* @__PURE__ */ (0, M.jsx)(d, { size: 19 }), s ? "正在核实…" : "数字一致，授权此手机"]
 		}),
 		/* @__PURE__ */ (0, M.jsx)("button", {
 			className: "pair-text",
@@ -2614,7 +2585,7 @@ function De() {
 		/* @__PURE__ */ (0, M.jsxs)("div", {
 			className: "pair-start",
 			children: [/* @__PURE__ */ (0, M.jsx)(N, {
-				value: we,
+				value: Se,
 				label: "手机配对入口"
 			}), /* @__PURE__ */ (0, M.jsxs)("div", { children: [/* @__PURE__ */ (0, M.jsx)("h2", { children: "1　手机打开配对页" }), /* @__PURE__ */ (0, M.jsx)("p", { children: "用手机相机扫左侧入口码，选择常用浏览器。也可以在手机的持仓解锁页点「扫码配对」。" })] })]
 		}),
@@ -2632,10 +2603,10 @@ function De() {
 				/* @__PURE__ */ (0, M.jsx)("p", { children: "在手机上点「复制设备码」，用跨设备剪贴板或自己的设备传到这里。" }),
 				/* @__PURE__ */ (0, M.jsxs)("form", {
 					onSubmit: (e) => {
-						e.preventDefault(), p(d.current.value);
+						e.preventDefault(), p(u.current.value);
 					},
 					children: [/* @__PURE__ */ (0, M.jsx)("input", {
-						ref: d,
+						ref: u,
 						placeholder: "粘贴以 jyreq1. 开头的设备码",
 						"aria-label": "手机设备码",
 						autoComplete: "off",
@@ -2654,17 +2625,17 @@ function De() {
 		})
 	] });
 }
-function Oe({ incoming: e }) {
-	let [t, r] = C.useState(), [i, a] = C.useState(!0), [o, s] = C.useState(""), [c, l] = C.useState(""), [u, d] = C.useState(!1), p = Ee(t?.expires), m = C.useRef(!0), h = C.useRef(!1);
+function Ee({ incoming: e }) {
+	let [t, r] = S.useState(), [i, a] = S.useState(!0), [o, s] = S.useState(""), [c, l] = S.useState(""), [u, d] = S.useState(!1), f = we(t?.expires), p = S.useRef(!0), h = S.useRef(!1);
 	async function g(e = !1) {
 		a(!0), s(""), l(""), d(!1);
 		try {
-			let t = !e && await ye() || await ve();
-			m.current && r(t);
+			let t = !e && await _e() || await ge();
+			p.current && r(t);
 		} catch {
 			s("无法保存临时配对信息。请用系统浏览器的普通窗口打开，并允许网站存储。");
 		} finally {
-			m.current && a(!1);
+			p.current && a(!1);
 		}
 	}
 	async function _(e, r = !1) {
@@ -2673,23 +2644,23 @@ function Oe({ incoming: e }) {
 		let i = "授权码无效或与本机不匹配。请使用刚才生成设备码的浏览器。";
 		try {
 			if (!e.startsWith(Y + "jyok1.")) throw Error();
-			let a = await ye();
+			let a = await _e();
 			if (!a) throw i = "此授权码已使用、已过期，或当前浏览器没有申请。请回到原浏览器扫码。", Error();
 			if (!r && a.id !== t?.id) throw Error();
-			let o = await ge(a, e.slice(Y.length));
-			if (i = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !m.current || n() || (i = "此配对已失效，请重新申请。", await xe(a.id), !m.current || n())) throw Error();
-			Se(a), i = "浏览器未能保存密钥。请允许网站存储后重新配对。", f(o), X();
+			let o = await me(a, e.slice(Y.length));
+			if (i = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !p.current || n() || (i = "此配对已失效，请重新申请。", await ye(a.id), !p.current || n())) throw Error();
+			be(a), i = "浏览器未能保存密钥。请允许网站存储后重新配对。", m(o), X();
 		} catch (e) {
-			m.current && (s(e instanceof Error && e.message === "expired" ? Te : i), a(!1));
+			p.current && (s(e instanceof Error && e.message === "expired" ? Ce : i), a(!1));
 		} finally {
 			h.current = !1;
 		}
 	}
-	return C.useEffect(() => (e ? _(Y + e, !0) : g(), () => {
-		m.current = !1;
-	}), []), C.useEffect(() => {
-		!t || Date.now() < t.expires || be(t.id).catch(() => {});
-	}, [t, p]), t ? Date.now() >= t.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	return S.useEffect(() => (e ? _(Y + e, !0) : g(), () => {
+		p.current = !1;
+	}), []), S.useEffect(() => {
+		!t || Date.now() < t.expires || ve(t.id).catch(() => {});
+	}, [t, f]), t ? Date.now() >= t.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "设备码已到期" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "旧授权码无法继续使用。重新生成后请用电脑扫描新码。" }),
 		/* @__PURE__ */ (0, M.jsx)("button", {
@@ -2709,7 +2680,7 @@ function Oe({ incoming: e }) {
 			children: [/* @__PURE__ */ (0, M.jsx)("span", {
 				className: "pair-kicker",
 				children: "新设备"
-			}), /* @__PURE__ */ (0, M.jsx)(Q, { left: p })]
+			}), /* @__PURE__ */ (0, M.jsx)(Q, { left: f })]
 		}),
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "让电脑扫这个设备码" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "在已解锁的电脑上点「授权手机」，用电脑摄像头扫下方设备码。" }),
@@ -2755,11 +2726,11 @@ function Oe({ incoming: e }) {
 			className: "pair-text",
 			disabled: i,
 			onClick: async () => {
-				m.current = !1;
+				p.current = !1;
 				try {
-					t && await be(t.id), X();
+					t && await ve(t.id), X();
 				} catch {
-					m.current = !0, s("取消失败，请等设备码到期后重试。");
+					p.current = !0, s("取消失败，请等设备码到期后重试。");
 				}
 			},
 			children: "取消配对"
@@ -2782,9 +2753,9 @@ function Oe({ incoming: e }) {
 		})
 	] });
 }
-function ke({ fragment: e }) {
-	let [t, r] = C.useState(n() ? "checking" : "new");
-	if (C.useEffect(() => {
+function De({ fragment: e }) {
+	let [t, r] = S.useState(n() ? "checking" : "new");
+	if (S.useEffect(() => {
 		let e = n();
 		e && Z(e).then(() => r("ready"), () => r("bad"));
 	}, []), window.top !== window.self || !window.isSecureContext) return /* @__PURE__ */ (0, M.jsx)("p", {
@@ -2802,7 +2773,7 @@ function ke({ fragment: e }) {
 		}),
 		/* @__PURE__ */ (0, M.jsx)("button", {
 			className: "pair-text",
-			onClick: d,
+			onClick: p,
 			children: "锁定本机，重新配对"
 		})
 	] }) : t === "ready" && i ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
@@ -2814,28 +2785,28 @@ function ke({ fragment: e }) {
 			href: J,
 			children: "查看持仓"
 		})
-	] }) : t === "ready" ? /* @__PURE__ */ (0, M.jsx)(De, {}) : /* @__PURE__ */ (0, M.jsx)(Oe, { incoming: i ? e : "" });
+	] }) : t === "ready" ? /* @__PURE__ */ (0, M.jsx)(Te, {}) : /* @__PURE__ */ (0, M.jsx)(Ee, { incoming: i ? e : "" });
 }
-function Ae(e, t) {
-	document.body.classList.add("pair-page"), (0, ne.createRoot)(e).render(/* @__PURE__ */ (0, M.jsxs)("main", {
+function Oe(e, t) {
+	document.body.classList.add("pair-page"), (0, te.createRoot)(e).render(/* @__PURE__ */ (0, M.jsxs)("main", {
 		className: "pair-wrap",
 		children: [
 			/* @__PURE__ */ (0, M.jsxs)("div", {
 				className: "pair-top",
 				children: [/* @__PURE__ */ (0, M.jsxs)("a", {
 					href: J,
-					children: [/* @__PURE__ */ (0, M.jsx)(m, { size: 16 }), " 我的持仓"]
-				}), /* @__PURE__ */ (0, M.jsxs)("span", { children: [/* @__PURE__ */ (0, M.jsx)(te, { size: 17 }), " 投资观察"] })]
+					children: [/* @__PURE__ */ (0, M.jsx)(g, { size: 16 }), " 我的持仓"]
+				}), /* @__PURE__ */ (0, M.jsxs)("span", { children: [/* @__PURE__ */ (0, M.jsx)(f, { size: 17 }), " 投资观察"] })]
 			}),
 			/* @__PURE__ */ (0, M.jsx)("section", {
 				className: "pair-sheet",
-				children: /* @__PURE__ */ (0, M.jsx)(ke, { fragment: t })
+				children: /* @__PURE__ */ (0, M.jsx)(De, { fragment: t })
 			}),
 			/* @__PURE__ */ (0, M.jsxs)("p", {
 				className: "pair-privacy",
-				children: [/* @__PURE__ */ (0, M.jsx)(u, { size: 16 }), "两台设备在本地配对，摄像头画面不上传。"]
+				children: [/* @__PURE__ */ (0, M.jsx)(d, { size: 16 }), "两台设备在本地配对，摄像头画面不上传。"]
 			})
 		]
 	}));
 }
-export { Ae as mount };
+export { Oe as mount };

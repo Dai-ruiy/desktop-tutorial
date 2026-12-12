@@ -13,6 +13,45 @@ var t = {
 };
 t.node;
 var n = e(t), r = {
+	name: "layout-grid",
+	size: 24,
+	node: [
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "3",
+			rx: "1",
+			key: "1g98yp"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "3",
+			rx: "1",
+			key: "6d4xhi"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "14",
+			y: "14",
+			rx: "1",
+			key: "nxv5o0"
+		}],
+		["rect", {
+			width: "7",
+			height: "7",
+			x: "3",
+			y: "14",
+			rx: "1",
+			key: "1bb6yr"
+		}]
+	]
+};
+r.node;
+var i = e(r), a = {
 	name: "lock-keyhole",
 	size: 24,
 	node: [
@@ -36,6 +75,6 @@ var n = e(t), r = {
 		}]
 	]
 };
-r.node;
-var i = e(r);
-export { n, i as t };
+a.node;
+var o = e(a);
+export { i as n, n as r, o as t };

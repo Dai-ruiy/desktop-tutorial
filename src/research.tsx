@@ -1,3 +1,4 @@
+import {Sheet} from './visual'
 import React from 'react'
 import {token,type Firm,monitor,jump,usePref,useOutlook,args} from './desk-data'
 import {alternatives} from './session'
@@ -30,14 +31,19 @@ export default function Research({d}:{d:Desk}){
  const score=(f:Firm)=>sort==='star'?f.star??999:sort==='ind'?f.ind:sort==='pen'?f.pen:f.rank
  const coverage=items.filter(x=>x.star!=null).length
  const reset=()=>{for(const f of [set,sect,setP,setS,setPending])f('');k('rank');if(deep)location.replace(monitor+'?view=research')}
- return <><Head d={d} note="2027　/　市场与公司" title="2027 投资研究"/>
+ return <><Head d={d} note="2027　/　市场与公司" title="2027 研究"/>
  <details className="ds-panel research-summary"><summary><b>春季行情与跟踪条件</b><span>{out?.date||'观点待核'}</span></summary>
  {out?<><p>{out.summary}</p><a href={out.source} target="_blank" rel="noreferrer">{out.date} · 弛策原文 ↗</a><p>{out.impact} 海外利率预期缓和、国内流动性改善时再评估提前启动的可能。具体公司仍查订单、交付和回款。</p></>:<p>市场观点未载入，请稍后重试。</p>}
  <a href="./review.html">历史归档 · 12 月 9 日四行业榜 ↗</a></details>
  {!hub?!d.busy&&!d.error&&(token()?<p className="ds-alert">研究包加载失败或与跟踪版本不符。请检查更新。</p>:<Unlock/>):<>
  <div className="ds-title ranking-top"><b>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</b><small>{hub.stamp} 研究 · {items[0].date} 估值</small></div>
- <div className={'ds-controls research-tools '+(more?'show':'')}>
+ <div className="industry-pick">
  <Select name="行业" v={sector} change={sect} options={opts('全部行业',items.map(x=>x.industry))}/>
+ <div className="ds-tabs" aria-label="按行业筛选">{unique(items.map(x=>x.industry)).map(x=>
+ <button key={x} type="button" aria-pressed={sector===x} onClick={()=>sect(sector===x?'':x)}>{x}</button>)}</div>
+ <button type="button" className="only-main" aria-pressed={perm==='主板'} onClick={()=>setP(perm==='主板'?'':'主板')}><i aria-hidden="true"/>仅主板</button>
+ </div>
+ <div className={'ds-controls research-tools '+(more?'show':'')}>
  <label>排序<select value={sort} onChange={e=>k(e.target.value)}><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'弛策评分':'弛策暂无原分'}</option></select></label>
  <Select name="市场" v={perm} change={setP} options={opts('全部市场',items.map(x=>x.permission))}/>
  <Select name="投资风格" v={style} change={v=>{setS(v);if(v)setPending('')}} options={opts('全部风格',styles)}/>
@@ -47,7 +53,7 @@ export default function Research({d}:{d:Desk}){
  </div>
  <div className="rank-switch"><button aria-pressed={value==='rank'} onClick={()=>setValue('rank')}>四榜</button><button aria-pressed={value==='value'} onClick={()=>setValue('value')}>估值与风格</button>
  <button onClick={reset}>{deep?'返回研究榜':'重置'}</button><small>{choices.length} 家</small></div>
- {(style||perm||pending)&&<small>{[style,perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
+ {(style||perm||pending||q)&&<small>{[q,style,perm==='主板'?'仅主板 · 保留原名次':perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
  <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零</div>
  {!choices.length&&<p>未找到匹配公司，请重置筛选。</p>}
  {unique(choices.map(f=>f.industry)).map(name=>{
@@ -57,8 +63,8 @@ export default function Research({d}:{d:Desk}){
  <div className="ds-rankrow ds-headrow"><span>股票 / 市场</span><span>综合</span><span>独立</span><span>企鹅</span><span>弛策 / 分</span><span className="wide-value">估值</span><span className="rank-value">估值</span><span className="rank-value">风格</span></div>
  {choices.filter(f=>f.industry===name).sort((a,b)=>score(a)-score(b)||a.rank-b.rank).map(f=>{
  const price=f.pe?'PE '+f.pe:'PB '+(f.pb||'—'),style=f.style==='兑现待验证'?'—':f.style
- return <details key={f.symbol} data-stock={f.symbol} open={choices.length===1||undefined}>
- <summary className="ds-rankrow"><span><b>{f.name}</b><small className="ticker"><span>{f.symbol}</span><span>{f.permission}</span></small></span><span><b>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small>{style}</small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value">{style}{style==='—'&&<small>业绩待验证</small>}</span></summary>
- <div className="ds-body"><b>{f.role} · {style==='—'?'业绩兑现待验证':style}</b><p>{f.thesis}</p><p>弛策原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked}/>{tracked.has(f.symbol)&&<a href={jump(f.symbol)}>查看当前区间 ↗</a>}<Evidence f={f}/></div></details>})}</section>})}
+ return <Sheet key={f.symbol} stock={f.symbol} name={f.name} symbol={f.symbol} single={choices.length===1} summary={
+ <summary className="ds-rankrow"><span><b>{f.name}</b><small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small></span><span><b className={f.rank===1?'number-one':undefined}>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small>{style}</small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value">{style}{style==='—'&&<small>业绩待验证</small>}</span></summary>}>
+ <div className="ds-body"><b>{f.role} · {style==='—'?'业绩兑现待验证':style}</b><p>{f.thesis}</p><p>弛策原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked}/>{tracked.has(f.symbol)&&<a href={jump(f.symbol)}>查看当前区间 ↗</a>}<Evidence f={f}/></div></Sheet>})}</section>})}
  </>}</>
 }

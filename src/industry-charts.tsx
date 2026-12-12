@@ -1,3 +1,4 @@
+import {followTheme} from './plot-theme'
 import React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
@@ -46,14 +47,14 @@ function Detail({item,asOf}:{item:Series;asOf:string}){
   const bars=range==='all'?item.daily:item.daily.slice(-Number(range));const mas=average(item.daily);const available=mas.slice(-bars.length)
   React.useEffect(()=>{
     if(!el.current)return
-    const chart=createChart(el.current,{...chartOptions,autoSize:true,height:310});chartRef.current=chart
+    const chart=createChart(el.current,{...chartOptions,autoSize:true,height:310});const stopTheme=followTheme(chart);chartRef.current=chart
     const line=chart.addSeries(LineSeries,{color:color[0],lineWidth:2,lastValueVisible:true,priceLineVisible:false,title:'收盘',crosshairMarkerVisible:true})
     const ma=chart.addSeries(LineSeries,{color:color[1],lineWidth:2,lineStyle:LineStyle.Dashed,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true})
     line.setData(bars.map(([time,value])=>({time:time as Time,value})));ma.setData(available.map(([time,value])=>({time:time as Time,value})));chart.timeScale().fitContent()
     const values=new Map(bars.map(([d,v],i)=>[d,{date:d,value:v,ma:available[i][1]}]))
     chart.subscribeCrosshairMove(e=>setHover(values.get(dateText(e.time))??null))
     const disposeResize=fitOnResize(el.current,chart)
-    return ()=>{disposeResize();chartRef.current=null;chart.remove()}
+    return ()=>{disposeResize();chartRef.current=null;stopTheme();chart.remove()}
   },[item,range])
   const display=hover??{date:asOf,value:item.current,ma:available.at(-1)?.[1]??0}
   return <div className="ic-detail"><div className="ic-detail-head"><div><div className="ic-caption">INDUSTRY TREND</div><h3>{item.name} <span>{range==='all'?'一年日线':`近 ${range} 个交易日`}</span></h3><div className="ic-selected">{display.date} <span>收盘 <b>{number(display.value)}</b></span><span>20日均线 <b>{number(display.ma)}</b></span></div></div><div><Range value={range} onChange={setRange}/><button className="ic-reset" type="button" onClick={()=>chartRef.current?.timeScale().fitContent()}>恢复图表范围</button></div></div><div className="ic-summary"><div><small>最新收盘</small><strong>{number(item.current)}</strong></div><div><small>一年最高收盘</small><strong>{number(item.high)}</strong><span>{item.highDate}</span></div><div><small>距一年高点</small><strong className="ic-loss">{pct(item.drawdown)}</strong></div><div><small>一年涨跌</small><strong className={item.return1y>=0?'ic-up':'ic-loss'}>{pct(item.return1y)}</strong></div></div><div className="ic-plot" ref={el} role="img" aria-label={`${item.name}日收盘和20日均线图，可拖动和缩放`}/><div className="ic-footer"><div className="ic-key"><span><i style={{background:color[0]}}/>日收盘</span><span><i style={{background:color[1]}}/>20日均线</span><span>拖动或缩放 · 数据截至 {asOf}</span></div><Credit/></div></div>
@@ -64,10 +65,10 @@ function Group({group,items,benchmark,asOf}:{group:string;items:Series[];benchma
   if(!el.current)return
   const chart=createChart(el.current,{...chartOptions,autoSize:true,height:220,layout:{...chartOptions.layout,fontSize:10},rightPriceScale:{...chartOptions.rightPriceScale,scaleMargins:{top:.12,bottom:.1}}})
   const all=[...items,benchmark];const lines=all.map((item,i)=>{if(hidden.includes(item.name))return null;const line=chart.addSeries(LineSeries,{color:color[i],lineWidth:i===5?1:2,lineStyle:i===5?LineStyle.Dashed:LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true,priceFormat:{type:'price',precision:1,minMove:.1}});line.setData(item.daily.map(([time,value])=>({time:time as Time,value:value/item.daily[0][1]*100})));return line})
-  chartRef.current=chart; if(savedRange.current)chart.timeScale().setVisibleLogicalRange(savedRange.current);else chart.timeScale().fitContent();const maps=all.map(item=>new Map(item.daily.map(([date,value])=>[date,value/item.daily[0][1]*100])))
+  const stopTheme=followTheme(chart);chartRef.current=chart; if(savedRange.current)chart.timeScale().setVisibleLogicalRange(savedRange.current);else chart.timeScale().fitContent();const maps=all.map(item=>new Map(item.daily.map(([date,value])=>[date,value/item.daily[0][1]*100])))
   chart.subscribeCrosshairMove(e=>{const date=dateText(e.time);if(!date){setFocus(null);return}const values:Record<string,number>={};all.forEach((item,i)=>{const v=maps[i].get(date);if(v!==undefined&&!hidden.includes(item.name))values[item.name]=v});setFocus({date,values})})
   const disposeResize=fitOnResize(el.current,chart)
-  return ()=>{lines.length;savedRange.current=chart.timeScale().getVisibleLogicalRange();chartRef.current=null;disposeResize();chart.remove()}
+  return ()=>{lines.length;savedRange.current=chart.timeScale().getVisibleLogicalRange();chartRef.current=null;disposeResize();stopTheme();chart.remove()}
  },[items,benchmark,hidden])
  const toggle=(name:string)=>setHidden(h=>h.includes(name)?h.filter(x=>x!==name):[...h,name])
  return <section className="ic-group"><div className="ic-group-head"><div><div className="ic-caption">SECTOR COMPARISON</div><h3>{group}</h3><p>起点 = 100 · 同期比较</p></div><button type="button" className="ic-reset" onClick={()=>chartRef.current?.timeScale().fitContent()}>恢复范围</button></div><div className="ic-group-readout">{focus?`${focus.date} · ${Object.entries(focus.values).map(([name,value])=>`${name} ${value.toFixed(1)}`).join('  /  ')}`:'移动至图表查看当日指数 · 点击图例显示或隐藏'}</div><div className="ic-group-plot" ref={el} role="img" aria-label={`${group}五个行业与沪深300的近一年标准化走势，可拖动和缩放`}/><div className="ic-legend">{[...items,benchmark].map((item,i)=><button key={item.name} type="button" className={hidden.includes(item.name)?'is-muted':''} aria-pressed={!hidden.includes(item.name)} onClick={()=>toggle(item.name)}><i style={{background:color[i]}}/><span>{item.name}</span><b>{pct(item.return1y)}</b></button>)}</div><div className="ic-group-foot"><span>图例涨跌为完整一年 · {asOf} 收盘</span><Credit/></div></section>

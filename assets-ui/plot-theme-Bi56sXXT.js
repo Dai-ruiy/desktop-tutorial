@@ -8202,4 +8202,29 @@ function ia(e, t, n) {
 	return t && r.setMarkers(t), r;
 }
 ({ ...d });
-export { p as a, xi as i, Ii as n, ia as o, un as r, Bi as s, Ce as t };
+// src/plot-theme.ts
+function aa(e) {
+	let t = () => {
+		let t = document.documentElement.classList.contains("night"), n = t ? "#2b3c40" : "#ecf2f1";
+		e.applyOptions({
+			layout: {
+				background: {
+					type: un.Solid,
+					color: t ? "#162226" : "#ffffff"
+				},
+				textColor: t ? "#b8cbcd" : "#5d706c"
+			},
+			grid: {
+				horzLines: { color: n },
+				vertLines: { color: n }
+			}
+		});
+	};
+	t();
+	let n = new MutationObserver(t);
+	return n.observe(document.documentElement, {
+		attributes: !0,
+		attributeFilter: ["class"]
+	}), () => n.disconnect();
+}
+export { xi as a, Bi as c, un as i, Ce as n, p as o, Ii as r, ia as s, aa as t };

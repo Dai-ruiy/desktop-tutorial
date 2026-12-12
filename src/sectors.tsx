@@ -10,7 +10,33 @@ function gain(xs:[string,number][],n:number){
  const start=n<0?xs.filter(x=>x[0].slice(0,4)<last[0].slice(0,4)).at(-1):xs.at(-1-n)
  return start?(last[1]/start[1]-1)*100:NaN
 }
-const palette=['#1d7557','#ba6819','#536dbc','#995378','#21919c','#738277']
+const palette=['var(--green)','var(--gold)','var(--blue)','var(--violet)','var(--cyan)','var(--fade)']
+function Trend({series,benchmark,period,onJump}:{series:Serie,benchmark:Serie,period:number,onJump?:()=>void}){
+ const count=horizons[period]
+ const data=series.daily
+ const last=data.at(-1)!
+ const offset=count<0?data.filter(p=>p[0].slice(0,4)<last[0].slice(0,4)).length-1:data.length-1-count
+ const windowed=offset>=0?data.slice(offset):[]
+ const base=new Map(benchmark.daily)
+ const aligned=windowed.length>1&&windowed.every(([d])=>base.has(d))&&windowed[0][0]===benchmark.daily.at(count<0?-windowed.length:-1-count)?.[0]
+ const pct=gain(data,count),delta=pct-gain(benchmark.daily,count)
+ const lines=aligned?[windowed.map(x=>x[1]),windowed.map(x=>base.get(x[0])!)].map(values=>values.map(x=>(x/values[0]-1)*100)):[]
+ const low=Math.min(...lines.flat(),0),high=Math.max(...lines.flat(),0)
+ const y=(n:number)=>158-136*(n-low)/(high-low||1)
+ return <section className="sector-peek" aria-live="polite">
+ <div className="ds-title"><h3>{series.name}</h3><small>{periods[period]}涨跌幅</small></div>
+ <strong className={pct>0?'up':pct<0?'down':''}>{format(pct)}</strong>
+ <p>相对{benchmark.name} {Number.isFinite(delta)?(delta>=.05?'+':'')+delta.toFixed(1)+' 个百分点':'待核'}</p>
+ {aligned&&Number.isFinite(delta)?<>
+ <svg viewBox="0 0 310 196" role="img" aria-label={series.name+'与'+benchmark.name+'同起点累计涨跌幅'}>
+ {[22,68,113,158].map(v=><path key={v} d={'M12 '+v+'H298'} stroke="var(--edge)" strokeDasharray="3 4"/>)}
+ {lines.map((line,i)=><g key={i} stroke={i?'var(--fade)':'var(--accent)'}><polyline fill="none" strokeWidth="2.5" strokeLinejoin="round" strokeDasharray={i?'5 3':undefined} points={line.map((v,j)=>(12+286*j/(line.length-1))+','+y(v)).join(' ')}/><circle cx="298" cy={y(line.at(-1)!)} r="3" fill={i?'var(--fade)':'var(--accent)'}/></g>)}
+ <g fontSize="11" fill="var(--fade)"><text x="10" y="185">{windowed[0][0]}</text><text x="298" y="185" textAnchor="end">{last[0]}</text></g></svg>
+ <div className="trend-label"><span>{series.name}</span><span>{benchmark.name}</span></div></>:<p>缺少同口径的日期，暂不绘制对比。</p>}
+ <button className="go-chart" onClick={onJump}>展开完整走势 ↗</button>
+ </section>
+}
+
 export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?:(name:string)=>void}){
  const {hub,rows}=useDesk(!us,!us)
  const [n,N]=React.useState(2),[len,L]=React.useState(60)
@@ -24,6 +50,8 @@ export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?
  const trend=last>avg(20)&&avg(20)>avg(60)?'上行':last<avg(20)&&avg(20)<avg(60)?'下行':vals[1]>0&&vals[2]<0?'反弹待核':'震荡'
  return {...s,vals,links,trend,rel:vals[n]-gain(baseline.daily,horizons[n])}
  }).sort((a,b)=>b.rel-a.rel)
+ const [focus,select]=React.useState('')
+ const current=body.find(s=>s.name===focus)||body[0]
  const traces=[...items.filter(r=>chosen.includes(r.name)),baseline].map(s=>{const a=s.daily.slice(-len);return {name:s.name,points:a.map(x=>100*x[1]/a[0][1])}})
  const values=traces.flatMap(t=>t.points),min=Math.min(...values)-1,max=Math.max(...values)+1
  const y=(v:number)=>14+162*(max-v)/(max-min)
@@ -31,17 +59,21 @@ export function Sectors({data,us=false,onJump}:{data:Serie[],us?:boolean,onJump?
  <div className="ds-title"><h2>行业强弱与轮动</h2><small>{baseline.daily.at(-1)?.[0]} · 相对{baseline.name}</small></div>
  {!us&&rows.some(r=>/\.(SH|SZ)$/.test(r.symbol)&&r.tradeDate>baseline.daily.at(-1)![0])&&<p className="ds-alert">行业数据落后于 A 股跟踪页。仅展示上次核准的收盘结果，请勿当作最新行情。</p>}
  <p className="ds-note">红涨绿跌，按所选周期排序。点任一行看走势。{us?'数据为 ETF 代理。':'行业为指数口径，主题股单独查看。'}</p>
- <div className="ds-tabs">{periods.map((s,i)=><button key={s} onClick={()=>N(i)} aria-pressed={i===n}>{s}</button>)}</div>
- <div key={n} className="ds-over ds-heat"><table aria-label={'行业排名 · '+periods[n]}><thead><tr><th>行业</th>{periods.map((s,k)=><th className={n===k?'active-period':''} aria-sort={n===k?'descending':undefined} key={s}>{s}</th>)}<th className="excess">超额百分点</th><th>均线趋势</th>{!us&&<th>相关主题</th>}</tr></thead><tbody>
- {body.map((s,i)=><tr key={s.name} onClick={e=>{if(!(e.target as Element).closest('a'))onJump?.(s.name)}}><td><button type="button">{i+1}　{s.name}</button></td>
+ <div className="ds-tabs">{periods.map((s,i)=><button key={s} onClick={()=>{N(i);select('')}} aria-pressed={i===n}>{s}</button>)}</div>
+ <div className="market-grid"><div key={n} className="ds-over ds-heat"><table aria-label={'行业排名 · '+periods[n]}><thead><tr><th>行业</th>{periods.map((s,k)=><th className={n===k?'active-period':''} aria-sort={n===k?'descending':undefined} key={s}>{s}</th>)}<th className="excess">超额百分点</th><th>均线趋势</th>{!us&&<th>相关主题</th>}</tr></thead><tbody>
+ {body.map((s,i)=><tr key={s.name} aria-selected={s.name===current?.name} onClick={e=>{
+ if((e.target as Element).closest('a'))return
+ select(s.name)
+ if(matchMedia('(max-width: 800px)').matches)onJump?.(s.name)
+ }}><td><button type="button">{i+1}　{s.name}</button></td>
  {s.vals.map((v,k)=><td key={k} className={(n===k?'active-period ':'')+(v>0?'up':v<0?'down':'')} style={{background:!Number.isFinite(v)||Math.abs(v)<.05?'transparent':'rgba('+(v>0?'206,77,49':'17,137,93')+','+Math.min(.38,.045+Math.abs(v)/(k===0?10:50))+')'}}>{format(v)}</td>)}
- <td className={'excess '+(s.rel>0?'up':s.rel<0?'down':'')}>{Number.isFinite(s.rel)?(s.rel>=.05?'+':'')+s.rel.toFixed(1):'—'}</td><td>{s.trend}</td>{!us&&<td>{s.links.map(l=><a key={l} href={monitor+'?sector='+encodeURIComponent(l)}>{l} ↗　</a>)}</td>}</tr>)}
- </tbody></table></div>
+ <td className={'excess '+(s.rel>0?'up':s.rel<0?'down':'')}>{Number.isFinite(s.rel)?(s.rel>=.05?'+':'')+s.rel.toFixed(1):'—'}</td><td>{s.trend}</td>{!us&&<td className="topic-links">{s.links.map(l=><a key={l} href={monitor+'?sector='+encodeURIComponent(l)}>{l} ↗</a>)}</td>}</tr>)}
+ </tbody></table></div>{current&&<Trend series={current} benchmark={baseline} period={n} onJump={()=>onJump?.(current.name)}/>}</div>
  <details className="ds-expand"><summary>自选对比 · 最多五个行业和基准</summary>
  <div className="ds-tabs">{items.map(s=><button key={s.name} disabled={chosen.length>=5&&!chosen.includes(s.name)} aria-pressed={chosen.includes(s.name)} onClick={()=>choose(chosen.includes(s.name)?chosen.filter(x=>x!==s.name):[...chosen,s.name])}>{s.name}</button>)}</div>
  <div className="ds-tools"><b>起点 100</b>{[20,60,120,250].map(x=><button key={x} aria-pressed={x===len} onClick={()=>L(x)}>{x===250?'一年':x+'日'}</button>)}</div>
  <svg viewBox="0 0 730 192" width="100%" role="img" aria-label="行业价格同起点比较">
- {[min,100,max].map(v=><g key={v}><text x="0" y={y(v)+4} fill="#688278" fontSize={12}>{v.toFixed(1)}</text><path d={'M42 '+y(v)+' H728'} stroke="#cfded7" strokeDasharray="4 4"/></g>)}
+ {[min,100,max].map(v=><g key={v}><text x="0" y={y(v)+4} fill="var(--fade)" fontSize={12}>{v.toFixed(1)}</text><path d={'M42 '+y(v)+' H728'} stroke="var(--edge)" strokeDasharray="4 4"/></g>)}
  {traces.map((t,i)=><polyline key={t.name} points={t.points.map((v,j)=>(42+j*685/(t.points.length-1))+','+y(v)).join(' ')} fill="none" stroke={palette[i]} strokeWidth="2" strokeDasharray={i===traces.length-1?'5 3':undefined}/>)}
  </svg><div className="ds-facts">{traces.map((t,i)=><b key={t.name} style={{color:palette[i]}}>{t.name} {format(t.points.at(-1)!-100)}</b>)}</div></details>
  {!us&&<><div className="ds-title"><h2>2027 研究主题</h2><a href={monitor+'?view=research'}>完整排名 ↗</a></div>

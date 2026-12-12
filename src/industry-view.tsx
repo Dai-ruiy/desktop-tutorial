@@ -25,7 +25,13 @@ export async function mount(host:HTMLElement){
   const doc=frame.contentDocument
   if(!doc?.querySelector('#sector-select'))return
   const style=doc.createElement('style')
-  style.textContent=`:root{--page:#f4f6f2;--ink:#1c3933;--line:#e1e9e3;--panel:#fff} .snapshot-card,.asof-card,.hero-panel,.section-block{box-shadow:0 4px 18px #173d2b08} .trend-grid section{background:#f8fbf8} .dashboard-header h1{color:#193d33}`
+  style.textContent=`:root{--page:#f3f6f7;--ink:#1c3933;--line:#e1e9e3;--panel:#fff} .snapshot-card,.asof-card,.hero-panel,.section-block{box-shadow:0 4px 18px #173d2b08} .trend-grid section{background:#f8fbf8} .dashboard-header h1{color:#193d33}`
+  doc.documentElement.classList.toggle('night',document.documentElement.classList.contains('night'))
+  style.textContent+=`html.night{color-scheme:dark;--page:#0d161a;--ink:#ecf7f2;--muted:#aabfbd;--line:#2b3c40;--panel:#162226;--green:#76debf}
+ .night body,.night main{background:var(--page)!important;color:var(--ink)}
+ .night :is(.snapshot-card,.asof-card,.hero-panel,.section-block,.trend-grid section,.industry-card,.trend-card,.panel,table,th,td,button,select,input,.ic-box,.ic-card,.ic-shell){background:#162226!important;border-color:#304445!important;color:#dcece9!important}
+ .night :is(p,h1,h2,h3,h4,span,small,strong,label,a,summary,.dashboard-header h1){color:#cedfdb!important}.night .ic-loss{color:#60d8ad!important}.night .ic-gain{color:#ff9393!important}
+ `
   doc.head.append(style)
   mountIndustryCharts(frame,data)
   createRoot(box).render(<div className="ds-main ds-sector-outer"><Sectors data={data.series} onJump={name=>{

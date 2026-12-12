@@ -5,6 +5,7 @@ import {Monitor} from './monitor'
 import {Navigation,home} from './nav'
 import './styles.css'
 import './desk.css'
+import './studio.css'
 
 function retry(target:HTMLElement){
  const button=document.createElement('button')
