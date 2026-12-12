@@ -24,7 +24,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF#page=4",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "02269.HK",
@@ -48,7 +49,8 @@
       "businessEvidence": "https://www.wuxibiologics.com.cn/four-drivers-power-wuxi-biologics-next-phase-of-commercial-manufacturing-growth/",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "03759.HK",
@@ -72,7 +74,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629302.PDF#page=3",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "603456.SH",
@@ -96,7 +99,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-04/1225454249.PDF#page=11",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002821.SZ",
@@ -120,7 +124,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225496301.PDF#page=4",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "600276.SH",
@@ -144,7 +149,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629197.PDF#page=4",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "02096.HK",
@@ -168,7 +174,8 @@
       "businessEvidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001846_c.pdf#page=1",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "000963.SZ",
@@ -192,7 +199,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225637393.PDF#page=6",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "600196.SH",
@@ -216,7 +224,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225628889.PDF#page=2",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002028.SZ",
@@ -240,7 +249,8 @@
       "businessEvidence": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-15/ef9f19b9-f0eb-48cf-8eef-05c2c8d8f6cc.PDF#page=10",
       "validThrough": "2026-12-17",
       "review": "12/17 收盘后重算，12/18 除息前禁用旧线",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-17T15:00:00+08:00"
     },
     {
       "symbol": "03393.HK",
@@ -264,7 +274,8 @@
       "businessEvidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1012/2026101200043.pdf#page=1",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "600406.SH",
@@ -288,7 +299,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508099.PDF#page=19",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "600312.SH",
@@ -312,7 +324,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-11-04/1225654664.PDF#page=1",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "603893.SH",
@@ -336,7 +349,8 @@
       "businessEvidence": "https://sns.sseinfo.com/resources/images/upload/202611/2026113016420221612935223.pdf",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "02382.HK",
@@ -360,7 +374,8 @@
       "businessEvidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601116_c.pdf",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "301536.SZ",
@@ -384,7 +399,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225632814.PDF",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002475.SZ",
@@ -408,7 +424,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-11-02/1225651350.PDF#page=5",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002273.SZ",
@@ -432,7 +449,8 @@
       "businessEvidence": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12677114&stockid=002273",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "603019.SH",
@@ -456,7 +474,8 @@
       "businessEvidence": "https://www.sugon.com/cut?id=2802&nav_id=48",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "06809.HK",
@@ -480,7 +499,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643270.PDF#page=2",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "000977.SZ",
@@ -504,7 +524,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530925.PDF",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "000938.SZ",
@@ -528,7 +549,8 @@
       "businessEvidence": "https://pdf.dfcfw.com/pdf/H2_AN202611011831285970_1.pdf",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "603596.SH",
@@ -552,7 +574,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645419.PDF#page=5",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002920.SZ",
@@ -576,7 +599,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472735.PDF#page=11",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "02525.HK",
@@ -600,7 +624,8 @@
       "businessEvidence": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111001054_c.pdf#page=6",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "002594.SZ",
@@ -624,7 +649,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701659.PDF#page=1",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002906.SZ",
@@ -648,7 +674,8 @@
       "businessEvidence": "https://paper.cnstock.com/html/2026-08/20/content_2256669.htm",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "601899.SH",
@@ -672,7 +699,8 @@
       "businessEvidence": "https://dataclouds.cninfo.com.cn/shgonggao/hsomarket/2026/20261023/937c5b968da244669ba055539b78c11c.PDF#page=6",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "000975.SZ",
@@ -696,7 +724,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225621291.PDF#page=3",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "600489.SH",
@@ -720,7 +749,8 @@
       "businessEvidence": "https://zjgold.chinagoldgroup.com/zjgold/content_file/xxgk/dqgg/2026/10/5f1caa7d029c4d30b43be85b6f88f7bb.pdf#page=5",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "001270.SZ",
@@ -744,7 +774,8 @@
       "businessEvidence": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-11/e1d97d2c-1d40-41ec-bf14-0cd4be85b5d5.PDF#page=13",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "01045.HK",
@@ -768,7 +799,8 @@
       "businessEvidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600733_c.pdf",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
     },
     {
       "symbol": "688102.SH",
@@ -792,7 +824,8 @@
       "businessEvidence": "https://sns.sseinfo.com/company.do?uid=243583",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "002025.SZ",
@@ -816,7 +849,8 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225524135.PDF#page=140",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": true
+      "eligible": true,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     },
     {
       "symbol": "601698.SH",
@@ -840,8 +874,9 @@
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498426.PDF#page=9",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
-      "eligible": false
+      "eligible": false,
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
     }
   ],
-  "version": "0d5fcc63ca912e12"
+  "version": "7afbf15c0bfb5496"
 }

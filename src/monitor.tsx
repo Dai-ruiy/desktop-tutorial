@@ -1,13 +1,19 @@
 import React from 'react'
 
-type Quote = {symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
-type Plan = {guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
-type Study = {permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
+type Quote = {planExpiresAt?:string;symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
+type Plan = {paused?:boolean;guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
+type Study = {paused?:boolean;studyExpiresAt:string;permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
 type Row = Quote & {study?:Study;plan?:Plan}
 type PublicRow = Quote & Study
 const modes = {priority:'先看需要复核的',entry:'离首笔区间最近',watch:'离观察区间最近',risk:'持仓风险优先',rank:'行业内综合排名'}
 type Mode=keyof typeof modes
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())
+function staleStudy(r:Row){
+ return !r.study||r.study.paused||!(Date.parse(r.study.studyExpiresAt)>Date.now())
+}
+function stalePlan(r:Row){
+ return !r.plan||r.plan.paused||!(Date.parse(r.planExpiresAt||'')>Date.now())
+}
 async function source(path:string){
  const response=await fetch('./'+path,{cache:'no-store'})
  if(!response.ok)throw Error()
@@ -24,10 +30,10 @@ async function openPlans(token:string,version:string,rows:Row[]){
  const map=new Map(rows.map(r=>[r.symbol,r]))
  for(const p of data.positions){
   const r=map.get(p.symbol)
-  if(!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
+  if(!p.planExpiresAt||!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
   if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
   p.plan.guard=data.guard
-  map.set(p.symbol,r?{...r,plan:p.plan}:p)
+  map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt}:p)
  }
  if(map.size!==42)throw Error()
  return Array.from(map.values())
@@ -40,14 +46,14 @@ async function studies(){
  if(data.schema!==6||!data.version||data.stocks.length!==35||closes.length!==35||new Set(data.stocks.map(s=>s.symbol)).size!==35)throw Error()
  const rows:Row[]=data.stocks.map(s=>{
   const c=closes.find(c=>c.symbol===s.symbol)
-  if(!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
+  if(!s.studyExpiresAt||!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
   return {...s,...c,study:{...s,...c}}
  })
  return {rows,version:data.version}
 }
 function gap(r:Row,first:boolean){
  const s=r.study
- if(!s||r.note||day()>s.validThrough)return Infinity
+ if(!s||r.note||staleStudy(r))return Infinity
  const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
  if(l==null||h==null)return Infinity
  return Math.max(0,r.close/h-1,1-r.close/l)
@@ -55,8 +61,8 @@ function gap(r:Row,first:boolean){
 function label(r:Row){
  const s=r.study
  if(r.note)return r.note
- if(r.plan)return day()>r.plan.validOn?'持仓待复核':r.plan.priority
- if(!s||day()>s.validThrough)return '区间待复核'
+ if(r.plan)return stalePlan(r)?'持仓待复核':day()<r.plan.validOn?'下个有效日复核':r.plan.priority
+ if(!s||staleStudy(r))return '区间待复核'
  if(!s.eligible)return s.entryLow===null?'仅压力测试':'仅研究'
  if(r.close<s.low)return '跌破观察下沿'
  if(gap(r,true)===0)return '首笔待核'
@@ -72,14 +78,16 @@ function Card({r,index}:{r:Row;index:number}){
   {s&&<p className="watch-meta">{s.permission} · {s.style} · 行业内第 {s.rank} 名</p>}
   <div className="monitor-quote"><span>{r.tradeDate} 收盘</span><b>{r.close} {r.currency}</b></div>
   {r.note&&<p>保留原收盘 · {r.note}</p>}
-  {p&&<section className="watch-held"><b>持仓复核 · 仅 {p.validOn} 有效</b>
+  {p&&<section className="watch-held"><b>{stalePlan(r)?'原计划已到期或暂停 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':'持仓复核 · 仅 '+p.validOn+' 有效'}</b>
+   {stalePlan(r)&&<p>原价位不再发出操作提示，仍跟踪新增风险。</p>}
+   <small>计划日 {p.validOn} · {p.priority}</small>
    <p><strong>减仓</strong>　{p.reduce}</p><p>{p.trigger}</p>
    <p><strong>回补</strong>　{p.cover}</p><p><strong>做 T</strong>　{p.t}</p>
    <p>{p.cancel}</p><details><summary>加仓限制与经营条件</summary><p>{p.limit}</p><p>{p.business}</p></details>
   </section>}
   {s&&<>
-   <div className="monitor-range"><span>观察区间</span><strong>{s.watch}</strong><small>{s.distanceText}</small></div>
-   <div className="monitor-range"><span>首笔建仓{!s.eligible&&' · 仅研究'}</span><strong>{s.entry}</strong>{s.entryLow!==null&&<small>{s.entryDistanceText}</small>}</div>
+   <div className="monitor-range"><span>{staleStudy(r)?'历史观察区间 · 已停用':'观察区间'}</span><strong>{s.watch}</strong><small>{s.distanceText}</small></div>
+   <div className="monitor-range"><span>{staleStudy(r)?'历史首笔区间 · 已停用':'首笔建仓'}{!s.eligible&&' · 仅研究'}</span><strong>{s.entry}</strong>{s.entryLow!==null&&<small>{s.entryDistanceText}</small>}</div>
    <p className="monitor-action">{s.check}</p>
    {s.alternative&&<p className="watch-meta">主板候补 · {s.alternative}</p>}
    <footer>有效至 {s.validThrough}　<a href={s.businessEvidence} target="_blank" rel="noreferrer">核验依据 ↗</a></footer>
@@ -88,6 +96,12 @@ function Card({r,index}:{r:Row;index:number}){
  </article>
 }
 export function Monitor(){
+ const [,tick]=React.useReducer((n:number)=>n+1,0)
+ React.useEffect(()=>{
+  const handle=window.setInterval(tick,30000)
+  window.addEventListener('focus',tick)
+  return ()=>{window.clearInterval(handle);window.removeEventListener('focus',tick)}
+ },[])
  const [mode,setMode]=React.useState<Mode>('priority')
  const [industry,setIndustry]=React.useState(''),[filter,setFilter]=React.useState(''),[q,setQ]=React.useState('')
  const [all,setAll]=React.useState<Row[]>([]),[message,setMessage]=React.useState('正在核对收盘与区间版本')
@@ -117,18 +131,19 @@ export function Monitor(){
  const valid=all.filter(r=>!r.note&&r.tradeDate===lastDate)
  const inBand=(r:Row,first:boolean)=>{
   const s=r.study
-  if(!s)return false
+  if(!s||staleStudy(r))return false
   const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
   return l!=null&&h!=null&&r.close>=l&&r.close<=h
  }
  const held=all.filter(r=>r.plan).length
- const weight=(r:Row)=>r.plan?r.plan.order:!r.study?.eligible?100:r.note||day()>r.study.validThrough?80:r.close<r.study.low?10:gap(r,true)===0?11:gap(r,false)===0?12:gap(r,false)<=.0300001?13:14
+ const weight=(r:Row)=>r.plan?r.plan.order:!r.study?.eligible?100:r.note||staleStudy(r)?80:r.close<r.study.low?10:gap(r,true)===0?11:gap(r,false)===0?12:gap(r,false)<=.0300001?13:14
  const sort=(r:Row)=>mode==='rank'?r.study?.rank??99:mode==='risk'?r.plan?.order??99:mode==='priority'?weight(r):gap(r,mode==='entry')
- const rows=all.filter(r=>(!industry||r.industry===industry)&&(!filter||(filter==='held'?r.plan:filter==='eligible'?r.study?.eligible:filter==='research'?r.study:filter==='inside'?valid.includes(r)&&inBand(r,false):r.study&&!r.study.eligible))&&(r.name+r.symbol).toLowerCase().includes(q.trim().toLowerCase()))
+ const rows=all.filter(r=>(!industry||r.industry===industry)&&(!filter||(filter==='held'?r.plan:filter==='eligible'?r.study?.eligible&&!staleStudy(r)&&!r.note:filter==='research'?r.study:filter==='inside'?valid.includes(r)&&inBand(r,false):r.study&&!r.study.eligible))&&(r.name+r.symbol).toLowerCase().includes(q.trim().toLowerCase()))
  .sort((a,b)=>(mode==='rank'?a.industry.localeCompare(b.industry,'zh'):0)||sort(a)-sort(b)||weight(a)-weight(b)||gap(a,true)-gap(b,true)||a.symbol.localeCompare(b.symbol))
  return <main className="monitor-main"><p className="monitor-kicker">2027 股市预期　/　A 股与港股</p><h1>建仓与持仓跟踪</h1>
  <p className="monitor-subtitle">八行业研究 · 收盘快照 · 北京时间</p>
  {all.length>0&&<section className="watch-summary">{[['同日收盘',valid.length+' / '+all.length],['观察区间内',valid.filter(r=>inBand(r,false)).length],['首笔区间内',valid.filter(r=>inBand(r,true)).length],['行情截至',lastDate]].map(([name,v])=><div key={name}><span>{name}</span><b>{v}</b></div>)}</section>}
+ {all.length>0&&<p className="watch-tip">到期或暂停 · 研究 {all.filter(r=>r.study&&staleStudy(r)).length} 只{held>0&&' · 持仓 '+all.filter(r=>r.plan&&stalePlan(r)).length+' 只'}。已停用区间不计入到价统计。</p>}
  <div role="status" className="monitor-callout"><span>{message}　<a href="../h/">A 股持仓 ↗</a></span></div>
  {!!held&&<details className="watch-tip"><summary>持仓减仓、回补与做 T 的共同条件</summary><p>{all.find(r=>r.plan)?.plan?.guard}</p></details>}
  <p className="watch-tip">进入观察区间先核实经营情况。触及首笔区间还要确认止跌和风险预算。港股与受限股不提示新买入。过期价位仅供回看。</p>
