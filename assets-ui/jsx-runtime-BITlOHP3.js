@@ -463,7 +463,7 @@ var M = {
 		let { rows: e, version: t } = await b(), n = D(), r, i = "公开研究 · 解锁后查看持仓", a = e, o, s = !1;
 		if (n) {
 			let [c, l] = await Promise.allSettled([y(n, t, e), I ? j(n) : Promise.resolve(void 0)]);
-			l.status === "fulfilled" && l.value?.version === t && e.every((e) => l.value.stocks.some((t) => t.symbol === e.symbol && t.rank === e.study.rank && t.industry === e.industry)) && (o = l.value), c.status === "fulfilled" ? (a = c.value.rows, r = c.value.recent, i = "持仓已解锁" + (I && !o ? " · 研究版本待核" : "")) : (i = "持仓未解锁或版本不同，仅展示公开研究", s = !0);
+			l.status === "fulfilled" && l.value?.version === t && e.every((e) => l.value.stocks.some((t) => t.symbol === e.symbol && t.rank === e.study.rank && t.industry === e.industry)) && (o = l.value), c.status === "fulfilled" ? (a = c.value.rows, r = c.value.recent, i = "持仓已解锁" + (I && !o ? " · 研究版本待核" : "")) : (i = /^[A-Za-z0-9_-]{43}$/.test(n) ? "持仓读取失败或版本不符 · 仅展示公开研究" : "访问密钥无效，请锁定后重新解锁", s = !0);
 		}
 		D() === n && P({
 			rows: a,
@@ -532,13 +532,15 @@ function Q(e = "") {
 	let t = e.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);
 	return t ? [+t[1], +t[2]] : null;
 }
-function $(e, t) {
-	let n = Q(e.plan?.[t]);
-	if (!Z(e) || !n || !e.plan || e.note) return "—";
-	let [r, i] = n;
-	return e.close >= r && e.close <= i ? "区间内" : (e.close < r ? "低 " : "高 ") + Math.abs(e.close - (e.close < r ? r : i)).toFixed(3) + " · " + (100 * Math.abs(e.close - (e.close < r ? r : i)) / e.close).toFixed(1) + "%";
+var $ = (e) => g(e) ? "已到期或暂停" : Z(e) ? "盘中看提醒" : W(e) ? "计划日 " + e.plan.validOn.slice(5) : "收盘待核", ee = (e) => T + "?view=research&q=" + encodeURIComponent(e), te = (e, t = "") => T + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : "");
+function ne() {
+	try {
+		return !!localStorage.getItem("desk.remember");
+	} catch {
+		return !1;
+	}
 }
-var ee = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
+var re = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
 	timeZone: "Asia/Shanghai",
 	month: "2-digit",
 	day: "2-digit",
@@ -546,7 +548,7 @@ var ee = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new 
 	minute: "2-digit",
 	hour12: !1
 }).format(new Date(e)) : "尚无记录";
-function te(e, t, n) {
+function ie(e, t, n) {
 	let r = "desk.v3." + e, [i, a] = d.useState(() => {
 		try {
 			return n ?? sessionStorage.getItem(r) ?? t;
@@ -561,14 +563,14 @@ function te(e, t, n) {
 		} catch {}
 	}];
 }
-function ne() {
+function ae() {
 	let [e, t] = d.useState();
 	return d.useEffect(() => {
 		_("outlook.json").then((e) => e.json()).then(t).catch(() => {});
 	}, []), e;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var re = /* @__PURE__ */ t(((e) => {
+var oe = /* @__PURE__ */ t(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -583,7 +585,7 @@ var re = /* @__PURE__ */ t(((e) => {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), ie = /* @__PURE__ */ t(((e, t) => {
-	t.exports = re();
+})), se = /* @__PURE__ */ t(((e, t) => {
+	t.exports = oe();
 }));
-export { X as A, h as C, ne as D, H as E, o as M, a as N, te as O, r as P, g as S, D as T, T as _, m as a, C as b, Y as c, J as d, E as f, p as g, ee as h, W as i, u as j, G as k, x as l, S as m, w as n, O as o, v as p, Q as r, $ as s, ie as t, Z as u, q as v, U as w, _ as x, K as y };
+export { ae as A, te as C, U as D, h as E, o as F, a as I, r as L, G as M, X as N, D as O, u as P, C as S, g as T, T as _, W as a, K as b, Y as c, J as d, E as f, p as g, re as h, Q as i, ie as j, H as k, x as l, S as m, ne as n, m as o, v as p, w as r, O as s, se as t, Z as u, $ as v, _ as w, ee as x, q as y };

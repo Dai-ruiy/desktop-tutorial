@@ -1,7 +1,7 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
 import { a as t, c as n, i as r, n as i, o as a, r as o, s, t as c } from "./plot-theme-Bi56sXXT.js";
-import { t as l } from "./sectors-BDT050KI.js";
-import { P as u, T as d, h as f, t as p } from "./jsx-runtime-BrO8z7I2.js";
+import { t as l } from "./sectors-DgAvwYsN.js";
+import { L as u, O as d, h as f, t as p } from "./jsx-runtime-BITlOHP3.js";
 // src/trade-import.ts
 function m(e) {
 	let t = [], n = [], r = "", i = !1, a = !1;
@@ -978,7 +978,11 @@ function N({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 	});
 }
 function P({ payload: e }) {
-	let [t, n] = C.useState(""), [r, i] = C.useState("rank"), [a, o] = C.useState("holdings"), [s, c] = C.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
+	let [t, n] = C.useState(new URLSearchParams(location.search).get("stock") || "");
+	C.useEffect(() => {
+		t && ["#funds", "#stock-detail"].includes(location.hash) && requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+	}, []);
+	let [r, i] = C.useState("rank"), [a, o] = C.useState("holdings"), [s, c] = C.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
 		...e.ibkr.positions.filter((e) => e.currency === "USD").map((e) => ({
 			symbol: e.contract_description,
 			name: l[e.contract_description] || e.contract_description,

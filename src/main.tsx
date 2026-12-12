@@ -6,6 +6,7 @@ import {Navigation,home} from './nav'
 import './styles.css'
 import './desk.css'
 import './studio.css'
+import './next.css'
 
 function retry(target:HTMLElement){
  const button=document.createElement('button')
@@ -24,7 +25,7 @@ if(pairing){
 const nav=document.querySelector<HTMLElement>('.site-tabs')
 if(nav){
  const mount=document.createElement('div')
- nav.before(mount)
+ mount.className='navigation-root';nav.before(mount)
  createRoot(mount).render(<Navigation/>)
  nav.hidden=true
 }

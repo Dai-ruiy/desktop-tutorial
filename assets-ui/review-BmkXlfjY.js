@@ -1,6 +1,6 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { i as t } from "./access-CBx4oLs8.js";
-import { P as n, T as r, _ as i, b as a, f as o, h as s, n as c, o as l, t as u } from "./jsx-runtime-BrO8z7I2.js";
+import { i as t } from "./access-Ckk2VYlQ.js";
+import { L as n, O as r, S as i, _ as a, f as o, h as s, r as c, s as l, t as u } from "./jsx-runtime-BITlOHP3.js";
 // src/review.tsx
 var d = /* @__PURE__ */ e(n()), f = u(), p = (e) => e.reduce((e, t) => e + t.value, 0), m = (e) => e.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 function h({ rows: e, title: t, unit: n }) {
@@ -51,19 +51,19 @@ function h({ rows: e, title: t, unit: n }) {
 	});
 }
 function g({ hub: e, rows: t }) {
-	let [n, r] = d.useState(""), [a, s] = d.useState(""), [c, l] = d.useState(""), u = t.filter((e) => e.plan), p = e.stocks;
+	let [n, r] = d.useState(""), [i, s] = d.useState(""), c = t.filter((e) => e.plan), l = e.stocks;
 	return /* @__PURE__ */ (0, f.jsxs)("section", {
 		className: "ds-panel",
 		children: [/* @__PURE__ */ (0, f.jsx)("h2", { children: "持仓和候选股对比" }), /* @__PURE__ */ (0, f.jsxs)("div", {
 			className: "ds-split",
 			children: [/* @__PURE__ */ (0, f.jsxs)("div", { children: [/* @__PURE__ */ (0, f.jsxs)("select", {
 				"aria-label": "选择持仓",
-				value: a,
-				onChange: (e) => s(e.target.value),
+				value: n,
+				onChange: (e) => r(e.target.value),
 				children: [/* @__PURE__ */ (0, f.jsx)("option", {
 					value: "",
 					children: "选择持仓"
-				}), u.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
+				}), c.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
 					value: e.symbol,
 					children: [
 						e.name,
@@ -71,7 +71,7 @@ function g({ hub: e, rows: t }) {
 						e.symbol
 					]
 				}, e.symbol))]
-			}), u.filter((e) => e.symbol === a).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
+			}), c.filter((e) => e.symbol === n).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
 				/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 					e.industry,
 					" · ",
@@ -84,17 +84,17 @@ function g({ hub: e, rows: t }) {
 				/* @__PURE__ */ (0, f.jsx)("p", { children: e.plan?.business }),
 				/* @__PURE__ */ (0, f.jsx)("p", { children: e.plan?.cancel }),
 				/* @__PURE__ */ (0, f.jsx)("a", {
-					href: o(a),
+					href: o(n),
 					children: "复核持仓计划 ↗"
 				})
-			] }, a))] }), /* @__PURE__ */ (0, f.jsxs)("div", { children: [/* @__PURE__ */ (0, f.jsxs)("select", {
+			] }, n))] }), /* @__PURE__ */ (0, f.jsxs)("div", { children: [/* @__PURE__ */ (0, f.jsxs)("select", {
 				"aria-label": "选择候选",
-				value: c,
-				onChange: (e) => l(e.target.value),
+				value: i,
+				onChange: (e) => s(e.target.value),
 				children: [/* @__PURE__ */ (0, f.jsx)("option", {
 					value: "",
 					children: "选择候选股"
-				}), p.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
+				}), l.map((e) => /* @__PURE__ */ (0, f.jsxs)("option", {
 					value: e.symbol,
 					children: [
 						e.industry,
@@ -104,7 +104,7 @@ function g({ hub: e, rows: t }) {
 						e.symbol
 					]
 				}, e.symbol))]
-			}), p.filter((e) => e.symbol === c).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
+			}), l.filter((e) => e.symbol === i).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
 				/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 					e.permission,
 					" · ",
@@ -117,20 +117,23 @@ function g({ hub: e, rows: t }) {
 				/* @__PURE__ */ (0, f.jsx)("p", { children: e.thesis }),
 				/* @__PURE__ */ (0, f.jsx)("p", { children: e.next }),
 				/* @__PURE__ */ (0, f.jsx)("a", {
-					href: i + "?view=research&q=" + c,
+					href: a + "?view=research&q=" + i,
 					children: "复核估值与订单 ↗"
 				})
-			] }, c))] })]
+			] }, i))] })]
 		})]
 	});
 }
 function _({ rows: e, hub: n, version: u, message: p }) {
+	d.useEffect(() => {
+		n && location.hash === "#system" && document.getElementById("system")?.scrollIntoView();
+	}, [n]);
 	let [_, v] = d.useState(""), [y, b] = d.useState(), [x, S] = d.useState();
 	if (d.useEffect(() => {
 		let e = r();
 		if (!e || !u) return;
 		let t = !0, n = async (e) => {
-			let t = await fetch(a + e, { cache: "no-store" });
+			let t = await fetch(i + e, { cache: "no-store" });
 			if (!t.ok) throw Error();
 			return t.text();
 		};
@@ -191,18 +194,18 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 		for (let t of x.ibkr.positions) t.currency === "USD" && t.asset_class === "STK" && e(t.contract_description, Number(t.position), t.average_price, "盈透");
 		for (let t of x.longbridge.list.flatMap((e) => e.stock_info)) t.market === "US" && e(t.symbol, Number(t.quantity), t.cost_price, "长桥");
 	}
-	let k = x?.ibkrBalances?.balances?.find((e) => e.currency === "USD")?.cash_balance, A = n.timeline.map((t) => ({
+	let k = x?.ibkrBalances?.balances?.find((e) => e.currency === "USD")?.cash_balance, A = c.get("stock"), j = A ? e.find((e) => e.symbol === A) : null, M = (e) => !A || e === A, N = n.timeline.filter((e) => M(e.symbol)).map((t) => ({
 		...t,
 		name: e.find((e) => e.symbol === t.symbol)?.name
-	})), j = n.stocks.filter((t) => t.news && t.newsURL && e.some((e) => e.symbol === t.symbol)).map((e) => ({
+	})), P = n.stocks.filter((t) => M(t.symbol) && t.news && t.newsURL && e.some((e) => e.symbol === t.symbol)).map((e) => ({
 		symbol: e.symbol,
 		name: e.name,
 		time: e.date,
 		kind: "公告复核快照",
 		note: e.news,
 		url: e.newsURL
-	})), M = [...A, ...j].sort((e, t) => t.time.localeCompare(e.time)), N = [...y?.trades || [], ...x?.chartTrades || []].sort((e, t) => String(t.date).localeCompare(String(e.date))), P = c.get("event"), F = [...n.events || []].sort((e, t) => Number(t.id === P) - Number(e.id === P)), I = F.slice(0, 4).find((e) => e.id === _)?.id || F[0]?.id;
-	function L(e) {
+	})), F = [...N, ...P].sort((e, t) => t.time.localeCompare(e.time)), I = [...y?.trades || [], ...x?.chartTrades || []].filter((e) => M(e.symbol)).sort((e, t) => String(t.date).localeCompare(String(e.date))), L = c.get("event"), R = [...n.events || []].filter((e) => M(e.symbol)).sort((e, t) => Number(t.id === L) - Number(e.id === L)), z = R.slice(0, 4).find((e) => e.id === _)?.id || R[0]?.id;
+	function B(e) {
 		let t = String(e.symbol).replace(/\.US$/, ""), n = w.find((t) => t.symbol === e.symbol), r = x?.quotes?.find((e) => e.symbol.replace(/\.US$/, "") === t), i = n ? y?.snapshotDate : x?.asOf, a = Number(n?.price ?? r?.last_done);
 		if (!e.date || !i || i <= e.date || !(Number(e.price) > 0) || !Number.isFinite(a) || !(a > 0)) return /* @__PURE__ */ (0, f.jsx)("small", {
 			className: "trade-move",
@@ -233,7 +236,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 			]
 		});
 	}
-	let R = A.filter((e) => e.kind === "已核实送达"), z = new Set([...M, ...F].map((e) => e.symbol)), B = new Set(F.map((e) => e.symbol + "|" + e.id)), V = M.filter((e) => !("event_id" in e) || !B.has(e.symbol + "|" + e.event_id)), H = T.filter((e) => !e.symbol.endsWith(".HK")).length, U = (e, t) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
+	let V = N.filter((e) => e.kind === "已核实送达"), H = new Set([...F, ...R].map((e) => e.symbol)), U = new Set(R.map((e) => e.symbol + "|" + e.id)), W = F.filter((e) => !("event_id" in e) || !U.has(e.symbol + "|" + e.event_id)), G = T.filter((e) => !e.symbol.endsWith(".HK")).length, K = (e, t) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, f.jsxs)("small", { children: [
 			s(e.time),
 			" · ",
@@ -256,29 +259,48 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 					/* @__PURE__ */ (0, f.jsxs)("div", {
 						className: "ds-title",
 						children: [/* @__PURE__ */ (0, f.jsx)("h2", { children: "最近变化与待核事项" }), /* @__PURE__ */ (0, f.jsx)("a", {
-							href: i,
+							href: a,
 							children: "查看跟踪 ↗"
 						})]
 					}),
+					A && /* @__PURE__ */ (0, f.jsxs)("div", {
+						className: "review-focus",
+						children: [
+							/* @__PURE__ */ (0, f.jsx)("b", { children: j ? j.name + " · " + j.symbol : "该证券不在跟踪池" }),
+							"　",
+							/* @__PURE__ */ (0, f.jsx)("a", {
+								href: a + "?view=review",
+								children: "全部复盘"
+							}),
+							/* @__PURE__ */ (0, f.jsx)("p", { children: "仅显示该股事件、提醒与成交。下方资产概览仍为全账户范围。" }),
+							!R.length && /* @__PURE__ */ (0, f.jsxs)("p", { children: ["该股票没有已关联的编号事件。", N.length ? "请查看下方提醒与复核记录。" : "未查到已核实的提醒。"] }),
+							/* @__PURE__ */ (0, f.jsx)("a", {
+								href: "#deals",
+								children: "查看该股成交 ↓"
+							})
+						]
+					}),
 					/* @__PURE__ */ (0, f.jsxs)("p", { children: [
-						F.length,
-						" 条有编号事件 · ",
-						z.size,
-						" 只证券有记录 · ",
 						R.length,
+						" 条有编号事件 · ",
+						H.size,
+						" 只证券有记录 · ",
+						V.length,
 						" 条提醒有送达凭证"
 					] }),
-					/* @__PURE__ */ (0, f.jsxs)("small", { children: [P && F[0]?.id === P ? "已打开所选事件，其余按最近记录排序。" : "按最近记录时间排列。", "只按同一证券和事件编号关联，缺少凭证时不推断已成交。"] }),
+					/* @__PURE__ */ (0, f.jsxs)("small", { children: [L && R[0]?.id === L ? "已打开所选事件，其余按最近记录排序。" : "按最近记录时间排列。", "只按同一证券和事件编号关联，缺少凭证时不推断已成交。"] }),
 					/* @__PURE__ */ (0, f.jsxs)("div", {
 						className: "event-desk",
 						children: [/* @__PURE__ */ (0, f.jsx)("div", {
 							className: "event-index",
 							"aria-label": "近期事件",
-							children: F.slice(0, 4).map((e) => /* @__PURE__ */ (0, f.jsxs)("button", {
+							children: R.slice(0, 4).map((e) => /* @__PURE__ */ (0, f.jsxs)("button", {
 								type: "button",
-								"aria-pressed": I === e.id,
+								"aria-pressed": z === e.id,
 								onClick: () => {
-									v(e.id), requestAnimationFrame(() => {
+									v(e.id);
+									let t = new URL(location.href);
+									t.searchParams.set("event", e.id), history.replaceState(history.state, "", t), requestAnimationFrame(() => {
 										let e = document.querySelector(".event-desk .event-group");
 										e && (e.open = !0), innerWidth <= 800 && e?.scrollIntoView({ block: "start" });
 									});
@@ -292,8 +314,8 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 									children: e.closed ? "已结束" : "待跟进"
 								})]
 							}, e.id))
-						}), F.filter((e) => e.id === I).map((t) => {
-							let r = A.filter((e) => e.event_id === t.id && e.symbol === t.symbol), i = N.filter((e) => e.symbol === t.symbol && e.event_id === t.id), a = e.find((e) => e.symbol === t.symbol)?.name || n.stocks.find((e) => e.symbol === t.symbol)?.name;
+						}), R.filter((e) => e.id === z).map((t) => {
+							let r = N.filter((e) => e.event_id === t.id && e.symbol === t.symbol), i = I.filter((e) => e.symbol === t.symbol && e.event_id === t.id), a = e.find((e) => e.symbol === t.symbol)?.name || n.stocks.find((e) => e.symbol === t.symbol)?.name;
 							return /* @__PURE__ */ (0, f.jsxs)("details", {
 								className: "event-group",
 								open: !0,
@@ -324,7 +346,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 											className: "milestone",
 											children: [
 												/* @__PURE__ */ (0, f.jsx)("b", { children: "提醒与成交" }),
-												r.map(U),
+												r.map(K),
 												!r.some((e) => e.kind === "已核实送达") && /* @__PURE__ */ (0, f.jsx)("small", { children: "送达未确认" }),
 												i.length ? i.map((e, t) => /* @__PURE__ */ (0, f.jsxs)("p", { children: [
 													e.date,
@@ -334,7 +356,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 													e.quantity,
 													" × ",
 													e.price,
-													L(e)
+													B(e)
 												] }, t)) : /* @__PURE__ */ (0, f.jsx)("small", { children: "关联成交未确认" })
 											]
 										}),
@@ -357,7 +379,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 			}),
 			/* @__PURE__ */ (0, f.jsxs)("section", {
 				className: "ds-panel",
-				children: [/* @__PURE__ */ (0, f.jsxs)("details", { children: [/* @__PURE__ */ (0, f.jsx)("summary", { children: "全部事件与公告 · 选股票查看" }), Array.from(z).map((t) => /* @__PURE__ */ (0, f.jsxs)("details", {
+				children: [/* @__PURE__ */ (0, f.jsxs)("details", { children: [/* @__PURE__ */ (0, f.jsx)("summary", { children: "全部事件与公告 · 选股票查看" }), Array.from(H).map((t) => /* @__PURE__ */ (0, f.jsxs)("details", {
 					className: "event-group",
 					children: [
 						/* @__PURE__ */ (0, f.jsxs)("summary", { children: [
@@ -366,7 +388,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 							t,
 							"）"
 						] }),
-						F.filter((e) => e.symbol === t).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", {
+						R.filter((e) => e.symbol === t).map((e) => /* @__PURE__ */ (0, f.jsxs)("div", {
 							className: "event-list",
 							children: [
 								/* @__PURE__ */ (0, f.jsxs)("small", { children: [
@@ -381,17 +403,17 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 								/* @__PURE__ */ (0, f.jsxs)("p", { children: ["原判断　", e.origin || "待核"] }),
 								/* @__PURE__ */ (0, f.jsxs)("p", { children: ["最新记录　", e.result || "待核"] }),
 								e.verify && /* @__PURE__ */ (0, f.jsx)("p", { children: e.verify }),
-								A.filter((n) => n.event_id === e.id && n.symbol === t).map(U),
+								N.filter((n) => n.event_id === e.id && n.symbol === t).map(K),
 								/* @__PURE__ */ (0, f.jsxs)("small", { children: [
-									A.some((n) => n.event_id === e.id && n.symbol === t && n.kind === "已核实送达") ? "有送达凭证" : "送达未确认",
+									N.some((n) => n.event_id === e.id && n.symbol === t && n.kind === "已核实送达") ? "有送达凭证" : "送达未确认",
 									" · ",
-									N.some((n) => n.event_id === e.id && n.symbol === t) ? "已关联成交" : "关联成交未确认"
+									I.some((n) => n.event_id === e.id && n.symbol === t) ? "已关联成交" : "关联成交未确认"
 								] })
 							]
 						}, e.id)),
-						V.some((e) => e.symbol === t) && /* @__PURE__ */ (0, f.jsxs)("div", {
+						W.some((e) => e.symbol === t) && /* @__PURE__ */ (0, f.jsxs)("div", {
 							className: "event-list",
-							children: [/* @__PURE__ */ (0, f.jsx)("b", { children: "独立记录 · 未关联事件" }), V.filter((e) => e.symbol === t).map(U)]
+							children: [/* @__PURE__ */ (0, f.jsx)("b", { children: "独立记录 · 未关联事件" }), W.filter((e) => e.symbol === t).map(K)]
 						}),
 						/* @__PURE__ */ (0, f.jsx)("a", {
 							href: o(t),
@@ -401,16 +423,16 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 				}, t))] }), /* @__PURE__ */ (0, f.jsxs)("details", { children: [
 					/* @__PURE__ */ (0, f.jsxs)("summary", { children: [
 						"已送达提醒与区间复核 · ",
-						A.length,
+						N.length,
 						" 条"
 					] }),
-					!A.length && /* @__PURE__ */ (0, f.jsx)("p", { children: "暂无已核实记录。" }),
-					A.map((e, t) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [/* @__PURE__ */ (0, f.jsxs)("b", { children: [
+					!N.length && /* @__PURE__ */ (0, f.jsx)("p", { children: "暂无已核实记录。" }),
+					N.map((e, t) => /* @__PURE__ */ (0, f.jsxs)("div", { children: [/* @__PURE__ */ (0, f.jsxs)("b", { children: [
 						e.name,
 						"（",
 						e.symbol,
 						"）"
-					] }), U(e, t)] }, t))
+					] }), K(e, t)] }, t))
 				] })]
 			}),
 			/* @__PURE__ */ (0, f.jsxs)("div", {
@@ -481,46 +503,53 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 				rows: e
 			}),
 			/* @__PURE__ */ (0, f.jsx)("section", {
+				id: "deals",
 				className: "ds-panel",
-				children: /* @__PURE__ */ (0, f.jsxs)("details", { children: [
-					/* @__PURE__ */ (0, f.jsxs)("summary", { children: [
-						"已确认日期的成交记录 · ",
-						N.length,
-						" 条"
-					] }),
-					/* @__PURE__ */ (0, f.jsxs)("p", {
-						className: "ds-note",
-						children: [
-							"A 股已确认至 ",
-							y?.tradeAsOf || "待核",
-							"，美股成交读取于北京时间 ",
-							s(x?.chartTradeCheckedAt || ""),
-							"。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。"
-						]
-					}),
-					N.map((e, t) => /* @__PURE__ */ (0, f.jsxs)("p", { children: [
-						e.date,
-						" ",
-						e.time?.includes("T") && Number.isFinite(Date.parse(e.time)) ? new Intl.DateTimeFormat("zh-CN", {
-							timeZone: "America/New_York",
-							hour: "2-digit",
-							minute: "2-digit",
-							second: "2-digit",
-							hour12: !1
-						}).format(new Date(e.time)) + " 美东" : e.time,
-						" · ",
-						e.symbol,
-						" · ",
-						e.side === "BUY" ? "买入" : e.side === "SELL" ? "卖出" : "方向待核",
-						" ",
-						e.quantity,
-						" × ",
-						e.price,
-						L(e)
-					] }, t))
-				] })
+				children: /* @__PURE__ */ (0, f.jsxs)("details", {
+					open: !!A,
+					children: [
+						/* @__PURE__ */ (0, f.jsxs)("summary", { children: [
+							"已确认日期的成交记录 · ",
+							I.length,
+							" 条"
+						] }),
+						/* @__PURE__ */ (0, f.jsxs)("p", {
+							className: "ds-note",
+							children: [
+								"A 股已确认至 ",
+								y?.tradeAsOf || "待核",
+								"，美股成交读取于北京时间 ",
+								s(x?.chartTradeCheckedAt || ""),
+								"。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。"
+							]
+						}),
+						A && !I.length && /* @__PURE__ */ (0, f.jsx)("p", { children: "已读取记录里未找到这只股票的成交。" }),
+						I.map((e, t) => /* @__PURE__ */ (0, f.jsxs)("p", { children: [
+							e.date,
+							" ",
+							e.time?.includes("T") && Number.isFinite(Date.parse(e.time)) ? new Intl.DateTimeFormat("zh-CN", {
+								timeZone: "America/New_York",
+								hour: "2-digit",
+								minute: "2-digit",
+								second: "2-digit",
+								hour12: !1
+							}).format(new Date(e.time)) + " 美东" : e.time,
+							" · ",
+							e.symbol,
+							" · ",
+							e.side === "BUY" ? "买入" : e.side === "SELL" ? "卖出" : "方向待核",
+							" ",
+							e.quantity,
+							" × ",
+							e.price,
+							B(e)
+						] }, t))
+					]
+				})
 			}),
 			/* @__PURE__ */ (0, f.jsxs)("details", {
+				id: "system",
+				open: location.hash === "#system",
 				className: "ds-panel system-review",
 				children: [
 					/* @__PURE__ */ (0, f.jsx)("summary", { children: "数据检查、账户覆盖与备份状态" }),
@@ -538,7 +567,7 @@ function _({ rows: e, hub: n, version: u, message: p }) {
 								C.coverage ?? "—",
 								" 只"
 							] }),
-							/* @__PURE__ */ (0, f.jsxs)("p", { children: ["持仓与跟踪价　", !y || !H ? "暂不可比" : E.length || w.length !== H ? "版本或日期不同，待核" : "A 股 " + H + " 只一致"] }),
+							/* @__PURE__ */ (0, f.jsxs)("p", { children: ["持仓与跟踪价　", !y || !G ? "暂不可比" : E.length || w.length !== G ? "版本或日期不同，待核" : "A 股 " + G + " 只一致"] }),
 							/* @__PURE__ */ (0, f.jsxs)("p", { children: [
 								"最近盘中核验　",
 								s(n.lastQuote),

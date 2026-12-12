@@ -1,4 +1,4 @@
-import { t as e } from "./createLucideIcon-CPzdrEcD.js";
+import { t as e } from "./createLucideIcon-igDCm0sN.js";
 // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
 var t = {
 	name: "shield-check",

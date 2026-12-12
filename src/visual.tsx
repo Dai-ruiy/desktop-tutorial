@@ -100,11 +100,15 @@ export function Lead({
   title,
   note,
   link,
+  retry,
+  emphasis,
   action,
 }: {
   title: string
   note: string
-  link: string
+  link?: string
+  retry: () =>void
+  emphasis: string
   action: string
 }) {
   return (
@@ -115,11 +119,11 @@ export function Lead({
         收盘摘要
       </span>
       <h2>{title}</h2>
-      <p>{note}</p>
-      <a href={link}>
+      <p>{note}</p><span className="lead-next">{emphasis}</span>
+      {link?<a href={link}>
         {action}
         <ArrowRight size={15} />
-      </a>
+      </a>:<button onClick={retry}>{action}</button>}
     </div>
   )
 }
@@ -152,7 +156,11 @@ export function Pool({ counts, total, known }: { counts: number[]; total: number
     </section>
   )
 }
-export function PriceScale({ r }: { r: Row }) {
+export function StyleFlag({value}:{value:string}){
+ if(!value)return null
+ return <span className="style-flag" data-style={value}>{value}</span>
+}
+export function PriceScale({ r,expanded=false }: { r: Row,expanded?:boolean }) {
   const s = r.study
   if (!s || !validPrice(r) || staleStudy(r)) return null
   const start = s.entryLow,
@@ -166,16 +174,18 @@ export function PriceScale({ r }: { r: Row }) {
   if (ceiling <= floor) return null
   const pos = (v: number) => 4 + (92 * (v - floor)) / (ceiling - floor)
   const area = (l: number, h: number) => ({ left: pos(l) + '%', width: pos(h) - pos(l) + '%' })
-  return (
+  const hint='观察 '+s.watch+'　'+(start!=null&&end!=null?'首笔 '+s.entry+'　':'')+'收盘 '+r.close+' '+r.currency
+  return (<>
     <span
-      className="price-scale"
+      className="price-scale" title={hint}
       role="img"
-      aria-label={'收盘 ' + r.close + '，观察 ' + s.watch + '，首笔 ' + s.entry}
+      aria-label={hint}
     >
       <i style={area(s.low, s.high)} />
       {start != null && end != null && <i className="entry" style={area(start, end)} />}
       <b style={{ left: pos(r.close) + '%' }} />
     </span>
+    {expanded&&<span className="scale-values"><span>观察 {s.watch}</span>{start!=null&&end!=null&&<span>首笔 {s.entry}</span>}<span>收盘 {r.close}</span></span>}</>
   )
 }
 export function Legend() {
@@ -206,7 +216,7 @@ export function Proximity({
           {risk ? '优先核对下沿风险' : '距首笔最近'}{' '}
           <small>{known ? '主板 · 不含已持有' : '主板 · 持仓重合待核'}</small>
         </h2>
-        <a href={monitor + '?scope=open&sort=entry'}>
+        <a href={monitor+'?scope=all'}>
           全部跟踪 <ArrowRight size={15} />
         </a>
       </div>

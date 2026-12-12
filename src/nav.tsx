@@ -1,7 +1,8 @@
+import {Finder} from './finder'
 import {useChoice} from './preferences'
 import React from 'react'
 import {LayoutGrid,ChartColumn,Wallet,BookOpen,Crosshair,History,LockKeyhole,QrCode,Moon,Sun,Eye,EyeOff,Smartphone} from 'lucide-react'
-import {root,keyName,token,monitor,args,useDesk,inDate,stalePlan,jump,distance,planLabel} from './desk-data'
+import {root,keyName,token,monitor,args,useDesk,inDate,stalePlan,jump,planLabel,accessState} from './desk-data'
 const href=location.pathname
 const holdings=/\/(h|us\/holdings)\/|mobile-holdings\.html/.test(href)
 const us=href.includes('/us/')
@@ -33,11 +34,11 @@ export function Navigation(){
  },[])
  return <><header className="ds-bar"><div><a className="ds-logo" href={root}><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#086650"/><g fill="none" strokeWidth="3.3" strokeLinecap="round"><path d="M8 23 14 13" stroke="#a6f6c9"/><path d="M15 25 24 10" stroke="white"/><path d="M24 23 28 16" stroke="#8fdbbc"/></g></svg>投资观察</a>
  <nav aria-label="网站导航">{entries.map(([val,title,short,url,Icon])=><a href={url} key={val} aria-current={val===code?'page':undefined}><Icon size={17} strokeWidth={1.75}/><span>{title}</span><small>{short}</small></a>)}</nav>
- <div className="pair-tools">
+ <div className="pair-tools"><Finder/>
  <button type="button" className="toolbar-icon" aria-pressed={night} aria-label="深色模式" title={night?'切换浅色':'切换深色'} onClick={theme}>{night?<Sun/>:<Moon/>}</button>
  {saved&&<><button type="button" className="toolbar-icon" aria-pressed={privateView} aria-label="隐藏私人数据" title={privateView?'显示私人数据':'隐藏金额、数量和盈亏'} onClick={hide}>{privateView?<EyeOff/>:<Eye/>}</button>
  <details ref={menu} className="device-menu"><summary aria-label="设备管理" title="设备管理"><Smartphone/></summary><div>
- <b>当前浏览器</b><small>{localStorage.getItem('desk.remember')?'已在本机记住密钥':'仅本次会话'}</small>
+ <b>当前浏览器</b><small>{accessState()?'已在本机记住密钥':'仅本次会话'}</small>
  <a href={root+'pair/'}><QrCode size={16}/>授权手机</a>
  <small>锁定只影响当前浏览器</small></div></details></>}
  {saved?<button onClick={forget} className="ds-lock" title="清除本机保存的解锁凭据"><LockKeyhole size={14}/>锁定</button>:<a className="ds-lock" href={holdings?location.pathname:unlockLink()}><LockKeyhole size={14}/>解锁</a>}</div></div></header>
@@ -54,11 +55,16 @@ export function HeldSummary(){
  const [mode,choose]=React.useState<''|'reduce'|'cover'|'t'>('')
  const focus=rows.find(r=>r.symbol===symbol)||rows.find(r=>r.symbol===new URLSearchParams(location.search).get('stock'))||rows[0]
  const plan=focus?.plan
+ const switchAction=(v:typeof mode)=>{
+  choose(v)
+  if(innerWidth<=800)requestAnimationFrame(()=>document.querySelector(v?'.hold-action':'.held-picks')?.scrollIntoView({block:'start'}))
+ }
  const modes={reduce:'减仓',cover:'回补',t:'做 T'} as const
  return <section className="ds-held">
  <div className="ds-title"><h2>持仓复核</h2><a href={monitor+'?scope=held'}>全部计划 ↗</a></div>
  <p className={mismatch||status?.state!=='success'?'ds-alert':'ds-note'}>行情 {t.snapshotDate}　持仓确认 {t.holdingsConfirmedAt}　研究 {t.researchDate}。{mismatch?'跟踪页与持仓页日期或价格不同，先核对再操作。':status?.reason}{!rows.length&&!d.busy?'跟踪计划未加载。':''}</p>
- {plan&&<><div className="ds-tabs"><button aria-pressed={!mode} onClick={()=>choose('')}>全部持仓</button>{(Object.keys(modes) as (keyof typeof modes)[]).map(k=><button key={k} aria-pressed={mode===k} onClick={()=>choose(k)}>{modes[k]}</button>)}</div>
+ {t.holdingsConfirmedAt!==t.snapshotDate&&<aside className="freshness"><b>持仓与行情日期不同</b> 仓位按 {t.holdingsConfirmedAt||'未确认'} 的记录。请先核对此后成交和可用数量。{t.researchDate!==t.snapshotDate?'研究日期也早于行情，排名仅供参考。':''}</aside>}
+ {plan&&<><div className="ds-tabs"><button aria-pressed={!mode} onClick={()=>switchAction('')}>全部持仓</button>{(Object.keys(modes) as (keyof typeof modes)[]).map(k=><button key={k} aria-pressed={mode===k} onClick={()=>switchAction(k)}>{modes[k]}</button>)}</div>
  <div className="hold-layout"><section className="ds-panel"><h3>复核顺序</h3>
  <div className="ds-themes held-picks">{rows.map(r=><a key={r.symbol} href={jump(r.symbol)} aria-current={focus===r?'true':undefined} onClick={e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
@@ -68,10 +74,12 @@ export function HeldSummary(){
  <section className="ds-panel hold-action" aria-live="polite"><div className="ds-title"><h2>{focus.name}</h2><small>{focus.symbol}</small></div>
  <div className="ds-facts"><span>{focus.tradeDate} 收盘 {focus.close} {focus.currency}</span><span>{planLabel(focus)} · {plan.validOn}</span></div>
  <div className="is-personal"><h3>{plan.priority}</h3><p>{plan.trigger}</p>
+ {inDate(focus)&&<p className="ds-alert">盘中请看已核实的提醒，收盘快照不能确认是否触发。</p>}
  {stalePlan(focus)&&<p className="ds-alert">计划已过期或暂停，仅供回看。</p>}
- {(Object.keys(modes) as (keyof typeof modes)[]).filter(k=>!mode||k===mode).map(k=><div key={k} className="hold-line"><b>{modes[k]}</b><span>{plan[k]} {inDate(focus)&&!mismatch&&k!=='t'?distance(focus,k):''}</span></div>)}
+ {(Object.keys(modes) as (keyof typeof modes)[]).filter(k=>!mode||k===mode).map(k=><div key={k} className="hold-line"><b>{modes[k]}</b><span>{plan[k]}</span></div>)}
  <div className="hold-line"><b>取消</b><span>{plan.cancel}</span></div></div>
- <div className="ds-title"><a href={jump(focus.symbol)}>核对完整计划 ↗</a><a href={root+'h/?stock='+focus.symbol}>{t.stocks.some((s:{symbol:string})=>s.symbol===focus.symbol)?'个股与 K 线':'基金详情'} ↗</a></div>
+ <div className="ds-title"><a href={jump(focus.symbol)}>核对完整计划 ↗</a><a href={monitor+'?view=review&stock='+focus.symbol}>该股复盘 ↗</a><a href={root+'h/?stock='+focus.symbol}>{t.stocks.some((s:{symbol:string})=>s.symbol===focus.symbol)?'个股与 K 线':'基金详情'} ↗</a></div>
+ <button className="back-to-hold" onClick={()=>document.querySelector('.ds-held .ds-tabs')?.scrollIntoView({block:'start'})}>↑ 返回持仓和操作选择</button>
  </section></div></>}
  </section>
 }

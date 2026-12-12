@@ -79,7 +79,7 @@ export const monitor=root+'monitor/'
 export const jump=(code:string)=>monitor+'?q='+encodeURIComponent(code)
 export function token(){try{return sessionStorage.getItem(keyName)||localStorage.getItem(keyName)||''}catch{return ''}}
 export type Firm={symbol:string;name:string;industry:string;rank:number;ind:number;pen:number;star:number|null;raw:number|null;verified:string;sourceCount:string;score:number;price:string;date:string;currency:string;style:string;permission:string;role:string;pe:string;pb:string;forward:string;priced:string;pct:[number,number]|null;next:string;evidence:string;value:string;url:string;alt:string;news:string;newsURL:string;thesis:string;period:string;cash:string;unit:string;income:string;revenue:string}
-export type Hub={events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
+export type Hub={agenda?:import('./agenda').Appointment[];events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
 export async function decrypt(text:string,t:string){
  const bytes=(v:string)=>Uint8Array.from(atob(v),x=>x.charCodeAt(0))
  const buf=bytes(text.trim()),k=await crypto.subtle.importKey('raw',bytes(t.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
@@ -119,7 +119,7 @@ const start=()=> {
    if(b.status==='fulfilled'&&b.value?.version===version&&rows.every(r=>b.value!.stocks.some(x=>x.symbol===r.symbol&&x.rank===r.study!.rank&&x.industry===r.industry)))hub=b.value
    if(v.status==='fulfilled'){
     shown=v.value.rows;recent=v.value.recent;message='持仓已解锁'+(needHub&&!hub?' · 研究版本待核':'')
-   }else {message='持仓未解锁或版本不同，仅展示公开研究';partial=true}
+   }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'访问密钥无效，请锁定后重新解锁';partial=true}
   }
   if(token()===t)notify({rows:shown,version,recent,hub,message,busy:false,partial,checked:Date.now()})
  }catch{notify({rows:[],version:'',message:'行情加载失败或版本不一致。请重试。',busy:false,error:true})}
@@ -176,11 +176,12 @@ export const enabled=(r:Row)=>!!r.study?.eligible&&validPrice(r)&&!staleStudy(r)
 export const waiting=(r:Row)=>enabled(r)&&!r.plan
 export const inDate=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&validPrice(r)&&status(marketOf(r.symbol)).live
 export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);return m?[+m[1],+m[2]]:null}
-export function distance(r:Row,axis:'reduce'|'cover'){
- const b=band(r.plan?.[axis])
- if(!inDate(r)||!b||!r.plan||r.note)return '—'
- const [lo,hi]=b
- return r.close>=lo&&r.close<=hi?'区间内':(r.close<lo?'低 ':'高 ')+Math.abs(r.close-(r.close<lo?lo:hi)).toFixed(3)+' · '+(100*Math.abs(r.close-(r.close<lo?lo:hi))/r.close).toFixed(1)+'%'
+// A verified close is historical during the next session. Never compute a live trade distance from it.
+export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?'收盘待核':'计划日 '+r.plan!.validOn.slice(5)
+export const researchLink=(symbol:string)=>monitor+'?view=research&q='+encodeURIComponent(symbol)
+export const sectorLink=(sector:string,permission='')=>monitor+'?sector='+encodeURIComponent(sector)+(permission?'&perm='+encodeURIComponent(permission):'')
+export function accessState(){
+ try{return !!localStorage.getItem('desk.remember')}catch{return false}
 }
 export const localDate=(date:string)=>!date?'尚无记录':date.length===10?date:isNaN(Date.parse(date))?'待核':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(date))
 export function usePref(k:string,first:string,force?:string|null){

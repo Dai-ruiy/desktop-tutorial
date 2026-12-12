@@ -16,7 +16,6 @@ function Assets({rows,title,unit}:{rows:Asset[],title:string,unit:string}){
  </tbody></table></div></section>
 }
 function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
- const [active,setActive]=React.useState('')
  const [a,A]=React.useState(''),[b,B]=React.useState('')
  const left=rows.filter(x=>x.plan),right=hub.stocks
  return <section className="ds-panel"><h2>持仓和候选股对比</h2><div className="ds-split">
@@ -27,6 +26,9 @@ function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
  </div></section>
 }
 export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:string,message:string}){
+ React.useEffect(()=>{
+   if(hub&&location.hash==='#system')document.getElementById('system')?.scrollIntoView()
+ },[hub])
  const [active,setActive]=React.useState('')
  const [a,A]=React.useState<any>(),[u,U]=React.useState<any>()
  React.useEffect(()=>{
@@ -53,12 +55,15 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  for(const p of u.longbridge.list.flatMap((l:any)=>l.stock_info))if(p.market==='US')add(p.symbol,Number(p.quantity),p.cost_price,'长桥')
  }
  const cash=u?.ibkrBalances?.balances?.find((x:any)=>x.currency==='USD')?.cash_balance
- const changes=hub.timeline.map(t=>({...t,name:rows.find(r=>r.symbol===t.symbol)?.name}))
- const baseline=hub.stocks.filter(r=>r.news&&r.newsURL&&rows.some(q=>q.symbol===r.symbol)).map(r=>({symbol:r.symbol,name:r.name,time:r.date,kind:'公告复核快照',note:r.news,url:r.newsURL}))
+ const target=args.get('stock')
+ const focused=target?rows.find(x=>x.symbol===target):null
+ const match=(s:string)=>!target||s===target
+ const changes=hub.timeline.filter(t=>match(t.symbol)).map(t=>({...t,name:rows.find(r=>r.symbol===t.symbol)?.name}))
+ const baseline=hub.stocks.filter(r=>match(r.symbol)&&r.news&&r.newsURL&&rows.some(q=>q.symbol===r.symbol)).map(r=>({symbol:r.symbol,name:r.name,time:r.date,kind:'公告复核快照',note:r.news,url:r.newsURL}))
  const events=[...changes,...baseline].sort((a,b)=>b.time.localeCompare(a.time))
- const trades=[...(a?.trades||[]),...(u?.chartTrades||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+ const trades=[...(a?.trades||[]),...(u?.chartTrades||[])].filter(t=>match(t.symbol)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))
  const event=args.get('event')
- const logs=[...(hub.events||[])].sort((a,b)=>Number(b.id===event)-Number(a.id===event))
+ const logs=[...(hub.events||[])].filter(e=>match(e.symbol)).sort((a,b)=>Number(b.id===event)-Number(a.id===event))
  const selected=logs.slice(0,4).find(e=>e.id===active)?.id||logs[0]?.id
  function compareTrade(t:any){
   const sym=String(t.symbol).replace(/\.US$/,'')
@@ -83,11 +88,16 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const eventRow=(e:typeof events[number],i:number)=><div key={i}><small>{localDate(e.time)} · {e.kind}</small><p>{e.note}</p>{'url' in e&&<a href={String(e.url)} rel="noreferrer" target="_blank">原公告 ↗</a>}</div>
  return <><h1>投资复盘</h1><div className="is-personal review-content">
  <section className="ds-panel"><div className="ds-title"><h2>最近变化与待核事项</h2><a href={monitor}>查看跟踪 ↗</a></div>
+ {target&&<div className="review-focus"><b>{focused?focused.name+' · '+focused.symbol:'该证券不在跟踪池'}</b>　<a href={monitor+'?view=review'}>全部复盘</a>
+ <p>仅显示该股事件、提醒与成交。下方资产概览仍为全账户范围。</p>
+ {!logs.length&&<p>该股票没有已关联的编号事件。{changes.length?'请查看下方提醒与复核记录。':'未查到已核实的提醒。'}</p>}
+ <a href="#deals">查看该股成交 ↓</a></div>}
  <p>{logs.length} 条有编号事件 · {companies.size} 只证券有记录 · {confirmed.length} 条提醒有送达凭证</p>
  <small>{event&&logs[0]?.id===event?'已打开所选事件，其余按最近记录排序。':'按最近记录时间排列。'}只按同一证券和事件编号关联，缺少凭证时不推断已成交。</small>
  <div className="event-desk">
  <div className="event-index" aria-label="近期事件">{logs.slice(0,4).map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>{
  setActive(e.id)
+ const url=new URL(location.href);url.searchParams.set('event',e.id);history.replaceState(history.state,'',url)
  requestAnimationFrame(()=>{
   const group=document.querySelector<HTMLDetailsElement>('.event-desk .event-group')
   if(group)group.open=true
@@ -127,8 +137,9 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  {holdings.filter(r=>r.symbol.endsWith('.HK')).map(r=><p key={r.symbol}><a href={jump(r.symbol)}>{r.name}（{r.symbol}）</a>　{r.tradeDate} · {r.close} 港元，数量和市值待核。</p>)}
  <details><summary>场外基金 · {hub.funds.length} 只，单列净值与日期</summary>{hub.funds.map(f=><p key={f['代码']}>{f['名称']}（{f['代码']}） · {f['净值日']} 净值 {f['单位净值']} · {f['复核']}</p>)}</details></section>
  <Compare hub={hub} rows={rows}/>
- <section className="ds-panel"><details><summary>已确认日期的成交记录 · {trades.length} 条</summary><p className="ds-note">A 股已确认至 {a?.tradeAsOf||'待核'}，美股成交读取于北京时间 {localDate(u?.chartTradeCheckedAt||'')}。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。</p>
- {trades.map((t,i)=><p key={i}>{t.date} {t.time?.includes('T')&&Number.isFinite(Date.parse(t.time))?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(t.time))+' 美东':t.time} · {t.symbol} · {t.side==='BUY'?'买入':t.side==='SELL'?'卖出':'方向待核'} {t.quantity} × {t.price}{compareTrade(t)}</p>)}</details></section><details className="ds-panel system-review"><summary>数据检查、账户覆盖与备份状态</summary><div className="ds-title"><h2>数据与任务状态</h2><small>{version}</small></div>
+ <section id="deals" className="ds-panel"><details open={!!target}><summary>已确认日期的成交记录 · {trades.length} 条</summary><p className="ds-note">A 股已确认至 {a?.tradeAsOf||'待核'}，美股成交读取于北京时间 {localDate(u?.chartTradeCheckedAt||'')}。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。</p>
+ {target&&!trades.length&&<p>已读取记录里未找到这只股票的成交。</p>}
+ {trades.map((t,i)=><p key={i}>{t.date} {t.time?.includes('T')&&Number.isFinite(Date.parse(t.time))?new Intl.DateTimeFormat('zh-CN',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(t.time))+' 美东':t.time} · {t.symbol} · {t.side==='BUY'?'买入':t.side==='SELL'?'卖出':'方向待核'} {t.quantity} × {t.price}{compareTrade(t)}</p>)}</details></section><details id="system" open={location.hash==='#system'} className="ds-panel system-review"><summary>数据检查、账户覆盖与备份状态</summary><div className="ds-title"><h2>数据与任务状态</h2><small>{version}</small></div>
  <div className="ds-split"><div><p>最近回读核对　{status.checked||'待核'} · {status.coverage??'—'} 只</p>
  <p>持仓与跟踪价　{!a||!local?'暂不可比':mismatches.length||pos.length!==local?'版本或日期不同，待核':'A 股 '+local+' 只一致'}</p>
  <p>最近盘中核验　{localDate(hub.lastQuote)} · 公告有记录 {hub.checked} 只</p><small>按收盘上传的状态显示，盘中消息以 Codex 为准。</small></div>

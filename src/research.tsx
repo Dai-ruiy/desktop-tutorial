@@ -1,8 +1,9 @@
-import {Sheet} from './visual'
+import {Controls,useChanges} from './organize'
+import {Sheet,StyleFlag} from './visual'
 import React from 'react'
-import {token,type Firm,monitor,jump,usePref,useOutlook,args} from './desk-data'
+import {token,type Firm,monitor,jump,sectorLink,usePref,useOutlook,args} from './desk-data'
 import {alternatives} from './session'
-import {Alt,Evidence,Head,Select,Unlock,unique,opts,useReturnPosition,type Desk} from './monitor'
+import {intervalChanged,Body,Connections,Alt,Evidence,Head,Select,Unlock,unique,opts,useReturnPosition,type Desk} from './monitor'
 
 function Substitute({f,items,tracked}:{f:Firm;items:Firm[];tracked:Set<string>}){
  if(f.permission==='主板')return null
@@ -16,6 +17,7 @@ function Substitute({f,items,tracked}:{f:Firm;items:Firm[];tracked:Set<string>})
 }
 export default function Research({d}:{d:Desk}){
  const out=useOutlook(),hub=d.hub,items=hub?.stocks||[],tracked=new Set(d.rows.map(x=>x.symbol))
+ const baseline=useChanges(hub)
  useReturnPosition(!!hub)
  const deep=args.has('q')||args.has('sector')
  const option=(s:string,defaultValue='')=>deep?args.get(s)||defaultValue:null
@@ -54,17 +56,22 @@ export default function Research({d}:{d:Desk}){
  <div className="rank-switch"><button aria-pressed={value==='rank'} onClick={()=>setValue('rank')}>四榜</button><button aria-pressed={value==='value'} onClick={()=>setValue('value')}>估值与风格</button>
  <button onClick={reset}>{deep?'返回研究榜':'重置'}</button><small>{choices.length} 家</small></div>
  {(style||perm||pending||q)&&<small>{[q,style,perm==='主板'?'仅主板 · 保留原名次':perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
- <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零</div>
+ <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零{baseline&&' · 变化对比本机 '+baseline.date+' 版本'}</div>
  {!choices.length&&<p>未找到匹配公司，请重置筛选。</p>}
  {unique(choices.map(f=>f.industry)).map(name=>{
  const group=items.filter(f=>f.industry===name)
  const n=group.filter(x=>x.star!=null).length
- return <section className={'ds-panel ds-ranking '+value} key={name}><div className="ds-title"><div><h2>{name}</h2><small>{n?'弛策原分 '+n+' / '+group.length:'无原分 · 采用两榜'}{!n&&sort==='star'?' · 按综合排序':''}</small></div><a href={monitor+'?sector='+encodeURIComponent(name)}>日常跟踪 ↗</a></div>
+ return <section className={'ds-panel ds-ranking '+value} key={name}><div className="ds-title"><div><h2>{name}</h2><small>{n?'弛策原分 '+n+' / '+group.length:'无原分 · 采用两榜'}{!n&&sort==='star'?' · 按综合排序':''}</small></div><a href={sectorLink(name,perm==='主板'||perm==='港股'?perm:/创业/.test(perm)?'创业板':/科创/.test(perm)?'科创板':/港股/.test(perm)?'港股':'')}>日常跟踪 ↗</a></div>
  <div className="ds-rankrow ds-headrow"><span>股票 / 市场</span><span>综合</span><span>独立</span><span>企鹅</span><span>弛策 / 分</span><span className="wide-value">估值</span><span className="rank-value">估值</span><span className="rank-value">风格</span></div>
  {choices.filter(f=>f.industry===name).sort((a,b)=>score(a)-score(b)||a.rank-b.rank).map(f=>{
  const price=f.pe?'PE '+f.pe:'PB '+(f.pb||'—'),style=f.style==='兑现待验证'?'—':f.style
+ const r=d.rows.find(x=>x.symbol===f.symbol)
+ const last=baseline?.items[f.symbol]
+ const movement=last&&last.industry===f.industry?last.rank-f.rank:0
+ const changed=last&&f.newsURL&&last.news!==f.newsURL
+ const extra=<><b>{f.role} · {style==='—'?'业绩兑现待验证':style}</b><p>{f.thesis}</p><p>弛策原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked}/></>
  return <Sheet key={f.symbol} stock={f.symbol} name={f.name} symbol={f.symbol} single={choices.length===1} summary={
- <summary className="ds-rankrow"><span><b>{f.name}</b><small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small></span><span><b className={f.rank===1?'number-one':undefined}>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small>{style}</small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value">{style}{style==='—'&&<small>业绩待验证</small>}</span></summary>}>
- <div className="ds-body"><b>{f.role} · {style==='—'?'业绩兑现待验证':style}</b><p>{f.thesis}</p><p>弛策原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked}/>{tracked.has(f.symbol)&&<a href={jump(f.symbol)}>查看当前区间 ↗</a>}<Evidence f={f}/></div></Sheet>})}</section>})}
+ <summary className="ds-rankrow"><span><b>{f.name}</b>{!!movement&&<em className="change-badge">{movement>0?'升':'降'}{Math.abs(movement)}名</em>}{changed&&<em className="change-badge">公告更新</em>}{r&&intervalChanged(r)&&<em className="change-badge">区间有调整</em>}<small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small></span><span><b className={f.rank===1?'number-one':undefined}>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small><StyleFlag value={f.style}/></small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value"><StyleFlag value={f.style}/></span></summary>}>
+ {r?<><Body r={r} f={f} extra={extra}/><Connections r={r} d={d}/></>:<div className="ds-body"><Controls code={f.symbol} tracked={false} held={false} canCompare/>{extra}<Evidence f={f}/></div>}</Sheet>})}</section>})}
  </>}</>
 }

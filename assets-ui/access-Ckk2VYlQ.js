@@ -1,12 +1,12 @@
 import "./rolldown-runtime-CYdcPHCu.js";
-import { P as e, T as t, b as n, o as r, p as i, t as a } from "./jsx-runtime-BrO8z7I2.js";
-import { t as o } from "./client-kuQSsi6O.js";
+import { L as e, O as t, S as n, p as r, s as i, t as a } from "./jsx-runtime-BITlOHP3.js";
+import { t as o } from "./client-CZlgZGG-.js";
 e();
 var s = o(), c = a(), l = "desk.lock", u = "desk.remember", d = location.hash.slice(1), f = /^[A-Za-z0-9_-]{43}$/.test(d) ? d : "";
 f && history.replaceState(null, "", location.pathname + location.search);
 var p = 0;
 function m() {
-	p++, sessionStorage.removeItem(i);
+	p++, sessionStorage.removeItem(r);
 	for (let e of Object.keys(sessionStorage)) e.startsWith("desk.") && sessionStorage.removeItem(e);
 }
 function h() {
@@ -16,24 +16,24 @@ function h() {
 	location.replace(e.href);
 }
 function g() {
-	localStorage.removeItem(i), localStorage.removeItem(u), localStorage.setItem(l, crypto.randomUUID()), h();
+	localStorage.removeItem(r), localStorage.removeItem(u), localStorage.setItem(l, crypto.randomUUID()), h();
 }
 function _() {
 	try {
 		sessionStorage.getItem("desk.epoch") !== (localStorage.getItem(l) || "") && (m(), sessionStorage.setItem("desk.epoch", localStorage.getItem(l) || ""));
-		let e = localStorage.getItem(i);
-		e && !localStorage.getItem(u) && (sessionStorage.setItem(i, e), localStorage.removeItem(i));
+		let e = localStorage.getItem(r);
+		e && !localStorage.getItem(u) && (sessionStorage.setItem(r, e), localStorage.removeItem(r));
 	} catch {}
 }
 _(), window.addEventListener("storage", (e) => {
-	e.key === l || e.key === null ? h() : e.key === "jybd-report-key-v1" && e.newValue && (sessionStorage.removeItem(i), document.getElementById("pair-app") ? location.replace(n + "h/") : location.reload());
+	e.key === l || e.key === null ? h() : e.key === "jybd-report-key-v1" && e.newValue && (sessionStorage.removeItem(r), document.getElementById("pair-app") ? location.replace(n + "h/") : location.reload());
 });
 var v = t();
 window.addEventListener("pageshow", (e) => {
 	e.persisted && (_(), v !== t() && location.reload());
 });
 function y(e) {
-	sessionStorage.removeItem(i), localStorage.setItem(u, "1"), localStorage.setItem(i, e);
+	sessionStorage.removeItem(r), localStorage.setItem(u, "1"), localStorage.setItem(r, e);
 }
 function b() {
 	return n + "h/?back=" + encodeURIComponent(location.pathname + location.search + location.hash);
@@ -49,10 +49,10 @@ function x(e, a, o) {
 				if (!e.ok) throw Error();
 				return e.text();
 			}) : document.querySelector("#mobile-ciphertext")?.textContent;
-			if (m = await r(h?.trim() || "", d), f !== p || o !== localStorage.getItem(l)) return;
+			if (m = await i(h?.trim() || "", d), f !== p || o !== localStorage.getItem(l)) return;
 			if (c) {
 				if (t() !== d) return;
-			} else s ? y(d) : (sessionStorage.setItem(i, d), localStorage.removeItem(i), localStorage.removeItem(u));
+			} else s ? y(d) : (sessionStorage.setItem(r, d), localStorage.removeItem(r), localStorage.removeItem(u));
 		} catch {
 			f === p && h("未能解锁，请检查密钥、网络和浏览器存储权限后重试。");
 			return;

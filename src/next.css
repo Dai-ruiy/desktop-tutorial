@@ -1,0 +1,841 @@
+/* The wrapper must not bound the sticky navigation. */
+.navigation-root {
+  display: contents;
+}
+body .ds-bar {
+  z-index: 60;
+}
+:root {
+  scroll-padding-top: 85px;
+}
+:is(.us-main, #holdings-map) :is(#stock-detail, #funds, #map-stock-detail) {
+  scroll-margin-top: 12px;
+}
+.ds-main .feature > button {
+  display: flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #dcf9ed;
+  color: #073830;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 14px;
+}
+.freshness,
+.session-note,
+.review-focus,
+.retired {
+  padding: 10px 14px;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin: 10px 0 14px;
+  font-size: 13px;
+}
+.freshness,
+.retired {
+  color: var(--gold);
+  background: var(--sand);
+}
+.session-note,
+.review-focus {
+  color: var(--green);
+  background: var(--mint);
+}
+.ds-main .retired > summary {
+  color: var(--gold);
+}
+.back-to-hold {
+  display: none;
+}
+dialog.finder,
+dialog.compare-box {
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 26px 100px #0019153d;
+  max-height: 86dvh;
+  width: min(630px, 95vw);
+  max-width: 95vw;
+  margin: 8dvh auto auto;
+  text-align: left;
+  white-space: normal;
+  overscroll-behavior: contain;
+}
+dialog.finder::backdrop,
+dialog.compare-box::backdrop {
+  background: #031d1963;
+  backdrop-filter: blur(4px);
+}
+html:has(:is(.finder, .compare-box)[open]) {
+  overflow: hidden;
+}
+.finder > div {
+  padding: 18px 22px 12px;
+}
+.find-bar,
+.choices,
+.find-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.finder input {
+  color: var(--ink);
+  background: var(--wash);
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  min-width: 0;
+  padding: 13px 16px;
+  flex: 1;
+}
+.finder button,
+.ds-main .choices button,
+.compare-box button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--green);
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 13px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+.choices {
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.choices button[aria-pressed='true'],
+.ds-main .choices button[aria-pressed='true'],
+.ds-main .choices button.compare-go {
+  background: var(--mint);
+  color: var(--green);
+}
+.finder .choices small {
+  margin-left: auto;
+}
+.finder small,
+.finder p,
+.organize small {
+  color: var(--fade);
+  font-size: 12px;
+}
+.find-list {
+  max-height: 55dvh;
+  overflow: auto;
+}
+.find-list > div {
+  border-top: 1px solid var(--edge);
+  gap: 14px;
+}
+.find-list > div:hover {
+  background: var(--wash);
+}
+.find-list > div a {
+  display: block;
+  padding: 12px 4px;
+  font-size: 14px;
+}
+.find-list > div a:first-child {
+  color: var(--ink);
+  flex: 1;
+}
+.find-list > div a small {
+  display: block;
+  line-height: 1.75;
+}
+.organize .choices {
+  margin: 7px 0 3px;
+}
+.organize {
+  margin: 12px 0 16px;
+}
+.ds-main .choices button:hover,
+.finder button:hover {
+  background: var(--wash);
+  border-color: var(--accent);
+}
+.custom-tabs {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.pin-label {
+  display: inline-block;
+  margin-left: 5px;
+  background: var(--sand);
+  padding: 0 3px;
+  font: 600 11px/1.65 sans-serif;
+  border-radius: 4px;
+  color: var(--gold);
+}
+.ds-main .quick-filter .applied {
+  font-size: 12px;
+}
+.ds-main .ds-list,
+.ds-main .ds-ranking {
+  scroll-margin-top: 12px;
+}
+@media (min-width: 801px) {
+  .quick-filter {
+    padding: 8px 0;
+    gap: 5px 12px;
+  }
+  .quick-filter .ds-controls {
+    margin: 0;
+  }
+  .quick-filter .ds-controls label:not(.pending) {
+    flex-basis: 120px;
+  }
+  .quick-filter .ds-tools button {
+    min-height: 34px;
+    padding-block: 4px;
+  }
+  .quick-filter .ds-controls .pending {
+    flex: 0 1 auto;
+  }
+  .ds-bar nav {
+    gap: clamp(12px, 1.45vw, 26px);
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    scroll-padding-top: 8px;
+  }
+  .ds-bar .pair-tools {
+    gap: 0;
+  }
+  .ds-bar .toolbar-icon,
+  .ds-bar .device-menu summary {
+    width: 36px;
+  }
+  .ds-bar .ds-lock {
+    margin-left: 2px;
+  }
+  .hold-action .back-to-hold {
+    display: block;
+    border: 0;
+    padding: 10px 0;
+    min-height: 40px;
+    font: inherit;
+    color: var(--green);
+    background: transparent;
+  }
+  .quick-filter:not(:has(.show)) .ds-tools {
+    margin-block: 4px 0;
+  }
+  .quick-filter .searchline {
+    margin-block: 4px;
+  }
+  .quick-filter .searchline input,
+  .quick-filter .searchline button {
+    height: 38px;
+    min-height: 38px;
+  }
+  .quick-filter .ds-tools button {
+    min-height: 36px;
+  }
+  .quick-filter .custom-tabs {
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .quick-filter .custom-tabs button {
+    padding: 5px 9px;
+  }
+  .ds-main .ds-line .ds-tag {
+    white-space: normal;
+  }
+  .finder > div {
+    padding: 14px;
+  }
+  .finder input {
+    padding-inline: 10px;
+  }
+  .choices {
+    gap: 5px;
+  }
+  .ds-main .choices button {
+    min-height: 40px;
+  }
+  .ds-main .organize button {
+    font-size: 12.5px;
+    padding: 7px 9px;
+  }
+  .freshness {
+    font-size: 12px;
+    margin: 6px 0;
+  }
+}
+@media (max-width: 370px) {
+  .ds-bar .toolbar-icon,
+  .ds-bar .device-menu summary {
+    width: 31px;
+  }
+  .ds-bar .ds-lock {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .ds-bar .ds-logo {
+    font-size: 14px;
+  }
+  .ds-bar .ds-logo svg {
+    width: 23px;
+    height: 23px;
+  }
+  .ds-bar .pair-tools {
+    gap: 0;
+  }
+}
+
+.lead-next {
+  order: 1;
+  color: #d3fabf;
+  font-weight: 550;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.feature p {
+  order: 2;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #c2ded6;
+}
+.ds-main .feature > :is(a, button) {
+  order: 3;
+  margin-top: 15px;
+}
+.ds-main .feature h2 {
+  margin: 7px 0 2px;
+}
+.ds-main .style-flag,
+.compare-box .style-flag,
+.change-badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-radius: 6px;
+  padding: 2px 7px;
+  line-height: 1.45;
+  font-size: 11.5px;
+  font-weight: 550;
+  font-style: normal;
+  background: var(--wash);
+  color: var(--fade) !important;
+}
+body .style-flag[data-style='稳健型'] {
+  color: var(--green) !important;
+  background: var(--mint);
+}
+body .style-flag[data-style='成长型'] {
+  color: var(--blue) !important;
+  background: var(--sky);
+}
+body .style-flag[data-style='高弹性型'] {
+  color: var(--gold) !important;
+  background: var(--sand);
+}
+.ds-main .change-badge {
+  background: var(--sky);
+  color: var(--blue) !important;
+  margin-left: 5px;
+}
+.ds-main .price-scale {
+  isolation: auto;
+}
+.ds-main .detail-scale {
+  margin: 16px 0;
+}
+.ds-main .detail-scale .scale-key {
+  display: none;
+}
+.scale-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: var(--tone);
+  font-size: 12px;
+}
+.scale-values span:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 5px;
+  background: var(--accent);
+  margin-right: 5px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+.scale-values span:nth-child(2):not(:last-child):before {
+  background: var(--blue);
+}
+.scale-values span:last-child:before {
+  background: var(--ink);
+  width: 2px;
+  height: 10px;
+}
+@media (min-width: 801px) {
+  :is(.range-row, .ds-line):hover .price-scale:after,
+  :is(.range-row, summary):focus-visible .price-scale:after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 320px;
+    z-index: 4;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 5px 12px #001b1730;
+    padding: 9px 13px;
+    line-height: 1.7;
+    pointer-events: none;
+  }
+  .ds-cards .ds-line:hover .price-scale:after {
+    max-width: 163px;
+  }
+}
+@media (max-width: 800px) {
+  .lead-next {
+    font-size: 12.5px;
+  }
+  .ds-main .feature p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    max-width: 80%;
+    margin: 0;
+  }
+  .ds-main .feature > a {
+    margin-top: 8px;
+    min-height: 36px;
+  }
+  .ds-main .feature {
+    padding: 15px 17px;
+  }
+  .ds-main .feature h2 {
+    font-size: clamp(17px, 5.2vw, 23px);
+    margin: 5px 0 1px;
+  }
+  .ds-main .ds-controls input,
+  .ds-main .ds-controls select,
+  .industry-pick select,
+  .searchline input {
+    font-size: 16px;
+  }
+  .ds-main .ds-line .style-flag,
+  .ds-main .ds-rankrow .style-flag {
+    font-size: 10.5px;
+    padding: 1px 3px;
+  }
+  .ds-main .ds-line .change-badge,
+  .ds-main .ds-rankrow .change-badge {
+    font-size: 10px;
+    padding: 1px 4px;
+    margin-left: 3px;
+  }
+  .ds-main .ds-line:not(.ds-headrow) {
+    padding-block: 9px;
+    line-height: 1.46;
+  }
+  .ds-main .ds-line > span:first-child small {
+    line-height: 1.45;
+  }
+  .watch-page .quick-filter {
+    padding-block: 3px;
+    transition: none;
+  }
+  .watch-page .quick-filter .ds-controls.show {
+    max-height: 47dvh;
+    overflow: auto;
+  }
+  .watch-page .quick-filter .applied {
+    margin: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .watch-page .quick-filter .pills button {
+    min-height: 38px;
+  }
+  .watch-page .ds-main .ds-tools {
+    gap: 4px;
+  }
+  .scale-values {
+    font-size: 11.5px;
+  }
+}
+
+/* Today's queue opens in place. Only one panel takes vertical space at a time. */
+.ds-main section.daily {
+  padding: 0;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.daily-nav,
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.daily-nav button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  align-items: center;
+  background: var(--paper);
+  color: var(--tone);
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  gap: 4px;
+  padding: 17px 22px;
+  cursor: pointer;
+}
+.daily-nav button + button {
+  border-left: 1px solid var(--edge);
+}
+.daily-nav button:hover,
+.daily-nav [aria-expanded='true'] {
+  background: var(--mint);
+  color: var(--green);
+}
+.daily-nav span {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  line-height: 1;
+  color: var(--green);
+}
+.daily-nav button[aria-expanded='true'] span {
+  transform: rotate(180deg);
+}
+.daily small,
+.compare-box small {
+  font-size: 12px;
+  display: block;
+  line-height: 1.5;
+  color: var(--fade);
+}
+.agenda-block {
+  padding: 16px 22px;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+}
+.agenda-block p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fade);
+  margin: 6px 0 14px;
+}
+.agenda-block .choices {
+  margin: 0 0 12px;
+}
+.agenda-block details + details {
+  border-top: 1px solid var(--edge);
+}
+.agenda-block details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--tone);
+  font-weight: 600;
+  list-style: none;
+}
+.agenda-block details > summary:after {
+  content: '＋';
+  margin-left: auto;
+  color: var(--green);
+}
+.agenda-block details[open] > summary:after {
+  content: '－';
+}
+.agenda-block details > summary::-webkit-details-marker {
+  display: none;
+}
+.queue summary b,
+.calendar summary small {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--wash);
+  color: var(--green);
+  font-size: 13px;
+}
+.queue summary i {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--fade);
+}
+.queue summary .priority-0 {
+  background: var(--red);
+}
+.queue summary .priority-1 {
+  background: var(--gold);
+}
+.queue summary .priority-2 {
+  background: var(--accent);
+}
+.queue summary .priority-3 {
+  background: var(--blue);
+}
+.agenda-block details a {
+  display: grid;
+  grid-template-columns: minmax(115px, 22%) 1fr 16px;
+  align-items: center;
+  gap: 14px;
+  color: var(--tone);
+  padding: 14px 12px;
+  border-top: 1px solid var(--edge);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.agenda-block details a:hover {
+  background: var(--wash);
+}
+.agenda-block details a small {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.op-grid {
+  gap: 12px;
+}
+.op-grid > div {
+  padding: 14px;
+  background: var(--wash);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.op-grid b {
+  display: block;
+  margin: 7px 0;
+  line-height: 1.45;
+}
+.op-grid .op-check {
+  background: var(--sand);
+  color: var(--gold);
+}
+.operations p {
+  margin-top: 16px;
+}
+.desk-tools,
+.cmp-title,
+.compare-pick,
+.cmp-hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ds-main button.compare-trigger,
+.compare-box button[aria-pressed='true'] {
+  cursor: pointer;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 14px;
+  background: var(--mint);
+  color: var(--green);
+  min-height: 36px;
+}
+.ds-main dialog.compare-box {
+  width: min(1150px, 96vw);
+  margin: 4dvh auto auto;
+  max-height: 92dvh;
+}
+.compare-box > div {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+.cmp-title {
+  padding: 16px 20px 12px;
+}
+.cmp-title h2 {
+  font-size: 18px;
+  margin: 0 auto 0 0;
+}
+.compare-box .find-bar,
+.compare-pick,
+.cmp-hint {
+  margin: 0 20px 12px;
+}
+.compare-box .find-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--wash);
+  color: var(--ink);
+}
+.compare-pick {
+  overflow-x: auto;
+  flex: none;
+  font-size: 13px;
+}
+.compare-box button:hover {
+  background: var(--mint);
+}
+.cmp-hint {
+  color: var(--fade);
+  font-size: 13px;
+}
+.compare-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--edge);
+  --label-w: 124px;
+  --company-w: 216px;
+  min-height: 120px;
+}
+.compare-scroll table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.compare-scroll :is(th, td) {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-right: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--tone);
+  background: var(--paper);
+}
+.compare-scroll th {
+  position: sticky;
+  left: 0;
+  width: var(--label-w);
+  box-sizing: border-box;
+  background: var(--wash);
+  font-size: 13px;
+}
+.compare-scroll thead th {
+  top: 0;
+  left: auto;
+  width: auto;
+  z-index: 1;
+  background: var(--mint);
+  font-size: 15px;
+}
+.compare-scroll thead th:first-child {
+  z-index: 2;
+  left: 0;
+  width: var(--label-w);
+}
+.compare-scroll th button {
+  float: right;
+  border: 0;
+  margin: -6px -8px 0 0;
+  padding: 5px 10px;
+  font-size: 18px;
+}
+.compare-scroll td a {
+  display: inline-block;
+  margin-right: 14px;
+}
+@media (max-width: 700px) {
+  .ds-main section.daily {
+    margin: 10px 0;
+  }
+  .daily-nav button {
+    padding: 12px 8px;
+    font-size: 14px;
+    gap: 4px 2px;
+    position: relative;
+  }
+  .daily-nav span {
+    position: absolute;
+    right: 10px;
+    top: 3px;
+  }
+  .daily-nav small {
+    grid-column: 1/3;
+    font-size: 11px;
+  }
+  .agenda-block {
+    padding: 10px 12px;
+  }
+  .agenda-block details a {
+    grid-template-columns: 82px 1fr 10px;
+    gap: 6px;
+    font-size: 13px;
+    padding-inline: 0;
+  }
+  .agenda-block details a small {
+    font-size: 12px;
+  }
+  .agenda-block .choices {
+    gap: 5px;
+  }
+  .ds-main .agenda-block .choices button {
+    padding: 5px 7px;
+  }
+  .op-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .op-grid > div {
+    padding: 10px;
+  }
+  .desk-tools {
+    gap: 6px;
+  }
+  .ds-main button.compare-trigger,
+  .ds-main .desk-tools .ds-refresh {
+    padding: 7px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .cmp-title {
+    padding: 12px;
+  }
+  .compare-box .find-bar,
+  .compare-pick,
+  .cmp-hint {
+    margin: 0 12px 9px;
+  }
+  .compare-scroll {
+    --label-w: 76px;
+    --company-w: max(130px, 36vw);
+  }
+  .compare-scroll :is(th, td) {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .compare-scroll thead th {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .daily-nav span,
+  .desk-tools .ds-refresh svg {
+    display: none;
+  }
+  .daily-nav button {
+    font-size: 13px;
+  }
+}

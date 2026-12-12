@@ -1,13 +1,13 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { E as t, P as n, r, t as i, u as a } from "./jsx-runtime-BrO8z7I2.js";
-import { t as o } from "./access-CBx4oLs8.js";
-import { t as s } from "./client-kuQSsi6O.js";
-import { A as c, B as l, C as u, D as d, E as f, F as p, G as m, H as h, I as g, K as _, L as v, M as y, N as b, O as x, P as S, R as C, S as w, T, U as E, V as D, W as O, _ as k, a as A, b as j, c as M, d as N, f as P, g as F, h as I, i as L, j as R, k as z, l as B, n as V, o as H, p as U, q as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-flgKPYAE.js";
+import { L as t, i as n, k as r, t as i, u as a } from "./jsx-runtime-BITlOHP3.js";
+import { t as o } from "./access-Ckk2VYlQ.js";
+import { t as s } from "./client-CZlgZGG-.js";
+import { A as c, B as l, C as u, D as d, E as f, F as p, G as m, H as h, I as g, K as _, L as v, M as y, N as b, O as x, P as S, R as C, S as w, T, U as E, V as D, W as O, _ as k, a as A, b as j, c as M, d as N, f as P, g as F, h as I, i as L, j as R, k as z, l as B, n as V, o as H, p as U, q as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-CkQY-bh7.js";
 import { a as ae, c as oe, i as se, n as ce, o as Y, s as le, t as ue } from "./plot-theme-Bi56sXXT.js";
-import { t as de } from "./createLucideIcon-CPzdrEcD.js";
-import { r as fe } from "./lock-keyhole-C4Y-wpvH.js";
-import { t as pe } from "./shield-check-hvDHzXAr.js";
-import { t as me } from "./nav-BqtZIPko.js";
+import { t as de } from "./createLucideIcon-igDCm0sN.js";
+import { r as fe } from "./lock-keyhole-D1AaJ6bQ.js";
+import { t as pe } from "./shield-check-FC53D7t_.js";
+import { t as me } from "./nav-BlBC8UwS.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-down-right.mjs
 var he = {
 	name: "arrow-down-right",
@@ -62,7 +62,7 @@ var ve = de(_e), ye = {
 	]
 };
 ye.node;
-var be = de(ye), X = /* @__PURE__ */ e(n(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
+var be = de(ye), X = /* @__PURE__ */ e(t(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
 function Se() {
 	let e = X.useContext(xe);
 	if (e === void 0) throw Error(D(64));
@@ -585,11 +585,11 @@ function Ge({ className: e, ...t }) {
 }
 // src/stock-detail.tsx
 var Q = (e) => e.toFixed(2), $ = (e) => (e >= 0 ? "+" : "") + e.toFixed(2) + "%";
-function Ke({ stock: e, bars: n, days: i, trades: o, snapshotDate: s }) {
-	let c = X.useRef(null), l = X.useRef(null), u = t().rows.find((t) => t.symbol === e.symbol && t.plan && a(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
+function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
+	let c = X.useRef(null), l = X.useRef(null), u = r().rows.find((t) => t.symbol === e.symbol && t.plan && a(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
 	X.useEffect(() => {
 		if (!c.current) return;
-		let t = c.current, a = ae(t, {
+		let r = c.current, a = ae(r, {
 			height: 300,
 			autoSize: !0,
 			layout: {
@@ -641,7 +641,7 @@ function Ke({ stock: e, bars: n, days: i, trades: o, snapshotDate: s }) {
 			wickDownColor: "#15936e",
 			priceLineVisible: !0,
 			lastValueVisible: !0
-		}), h = n.slice(-i);
+		}), h = t.slice(-i);
 		p.setData(h.map(([e, t, n, r, i]) => ({
 			time: e,
 			open: t,
@@ -675,7 +675,7 @@ function Ke({ stock: e, bars: n, days: i, trades: o, snapshotDate: s }) {
 			lineStyle: Y.Dashed,
 			axisLabelVisible: !0,
 			title: "成本"
-		}), u?.plan && u.tradeDate === s) for (let [e, t, n] of [[
+		}), u?.plan && u.tradeDate === s) for (let [e, t, r] of [[
 			"减仓复核",
 			u.plan.reduce,
 			"#ba7143"
@@ -683,9 +683,9 @@ function Ke({ stock: e, bars: n, days: i, trades: o, snapshotDate: s }) {
 			"回补复核",
 			u.plan.cover,
 			"#347d68"
-		]]) for (let i of r(t) || []) p.createPriceLine({
+		]]) for (let i of n(t) || []) p.createPriceLine({
 			price: i,
-			color: n,
+			color: r,
 			lineWidth: 1,
 			lineStyle: Y.Dotted,
 			title: e,
@@ -715,19 +715,19 @@ function Ke({ stock: e, bars: n, days: i, trades: o, snapshotDate: s }) {
 			let t = Math.round(e[0].contentRect.width);
 			t === b || t <= 0 || (b = t, cancelAnimationFrame(x), x = requestAnimationFrame(() => {}));
 		});
-		return S.observe(t), () => {
+		return S.observe(r), () => {
 			S.disconnect(), cancelAnimationFrame(x), l.current = null, d(), a.remove();
 		};
 	}, [
 		e,
-		n,
+		t,
 		i,
 		o,
 		s,
 		u?.plan?.reduce,
 		u?.plan?.cover
 	]);
-	let h = d ?? n.at(-1);
+	let h = d ?? t.at(-1);
 	return /* @__PURE__ */ (0, Z.jsxs)(Z.Fragment, { children: [
 		/* @__PURE__ */ (0, Z.jsxs)("div", {
 			className: "sd-ohlc",

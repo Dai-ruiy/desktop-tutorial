@@ -1,7 +1,7 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { E as t, P as n, _ as r, t as i } from "./jsx-runtime-BrO8z7I2.js";
+import { L as t, _ as n, k as r, t as i } from "./jsx-runtime-BITlOHP3.js";
 // src/sectors.tsx
-var a = /* @__PURE__ */ e(n()), o = i(), s = {
+var a = /* @__PURE__ */ e(t()), o = i(), s = {
 	CXO: ["医疗服务", "化学制药"],
 	创新药: ["化学制药"],
 	电网设备: ["电网设备"],
@@ -120,8 +120,8 @@ function p({ series: e, benchmark: t, period: n, onJump: r }) {
 		]
 	});
 }
-function m({ data: e, us: n = !1, onJump: i }) {
-	let { hub: m, rows: h } = t(!n, !n), [g, _] = a.useState(2), [v, y] = a.useState(60), b = e.find((e) => e.name === "沪深300" || e.code === "SPY"), x = e.filter((e) => e !== b && e.code !== "QQQ"), [S, C] = a.useState(() => x.slice(0, 2).map((e) => e.name)), w = x.map((e) => {
+function m({ data: e, us: t = !1, onJump: i }) {
+	let { hub: m, rows: h } = r(!t, !t), [g, _] = a.useState(2), [v, y] = a.useState(60), b = e.find((e) => e.name === "沪深300" || e.code === "SPY"), x = e.filter((e) => e !== b && e.code !== "QQQ"), [S, C] = a.useState(() => x.slice(0, 2).map((e) => e.name)), w = x.map((e) => {
 		let t = e.daily, n = t.at(-1)[1], r = (e) => t.slice(-e).reduce((e, t) => e + t[1], 0) / e, i = c.map((e) => d(t, e)), a = Object.keys(s).filter((t) => s[t].includes(e.name)), o = n > r(20) && r(20) > r(60) ? "上行" : n < r(20) && r(20) < r(60) ? "下行" : i[1] > 0 && i[2] < 0 ? "反弹待核" : "震荡";
 		return {
 			...e,
@@ -148,13 +148,13 @@ function m({ data: e, us: n = !1, onJump: i }) {
 					b.name
 				] })]
 			}),
-			!n && h.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > b.daily.at(-1)[0]) && /* @__PURE__ */ (0, o.jsx)("p", {
+			!t && h.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > b.daily.at(-1)[0]) && /* @__PURE__ */ (0, o.jsx)("p", {
 				className: "ds-alert",
 				children: "行业数据落后于 A 股跟踪页。仅展示上次核准的收盘结果，请勿当作最新行情。"
 			}),
 			/* @__PURE__ */ (0, o.jsxs)("p", {
 				className: "ds-note",
-				children: ["红涨绿跌，按所选周期排序。点任一行看走势。", n ? "数据为 ETF 代理。" : "行业为指数口径，主题股单独查看。"]
+				children: ["红涨绿跌，按所选周期排序。点任一行看走势。", t ? "数据为 ETF 代理。" : "行业为指数口径，主题股单独查看。"]
 			}),
 			/* @__PURE__ */ (0, o.jsx)("div", {
 				className: "ds-tabs",
@@ -184,8 +184,8 @@ function m({ data: e, us: n = !1, onJump: i }) {
 								children: "超额百分点"
 							}),
 							/* @__PURE__ */ (0, o.jsx)("th", { children: "均线趋势" }),
-							!n && /* @__PURE__ */ (0, o.jsx)("th", { children: "相关主题" })
-						] }) }), /* @__PURE__ */ (0, o.jsx)("tbody", { children: w.map((e, t) => /* @__PURE__ */ (0, o.jsxs)("tr", {
+							!t && /* @__PURE__ */ (0, o.jsx)("th", { children: "相关主题" })
+						] }) }), /* @__PURE__ */ (0, o.jsx)("tbody", { children: w.map((e, r) => /* @__PURE__ */ (0, o.jsxs)("tr", {
 							"aria-selected": e.name === D?.name,
 							onClick: (t) => {
 								t.target.closest("a") || (E(e.name), matchMedia("(max-width: 800px)").matches && i?.(e.name));
@@ -194,7 +194,7 @@ function m({ data: e, us: n = !1, onJump: i }) {
 								/* @__PURE__ */ (0, o.jsx)("td", { children: /* @__PURE__ */ (0, o.jsxs)("button", {
 									type: "button",
 									children: [
-										t + 1,
+										r + 1,
 										"　",
 										e.name
 									]
@@ -209,10 +209,10 @@ function m({ data: e, us: n = !1, onJump: i }) {
 									children: Number.isFinite(e.rel) ? (e.rel >= .05 ? "+" : "") + e.rel.toFixed(1) : "—"
 								}),
 								/* @__PURE__ */ (0, o.jsx)("td", { children: e.trend }),
-								!n && /* @__PURE__ */ (0, o.jsx)("td", {
+								!t && /* @__PURE__ */ (0, o.jsx)("td", {
 									className: "topic-links",
 									children: e.links.map((e) => /* @__PURE__ */ (0, o.jsxs)("a", {
-										href: r + "?sector=" + encodeURIComponent(e),
+										href: n + "?sector=" + encodeURIComponent(e),
 										children: [e, " ↗"]
 									}, e))
 								})
@@ -292,11 +292,11 @@ function m({ data: e, us: n = !1, onJump: i }) {
 					})
 				]
 			}),
-			!n && /* @__PURE__ */ (0, o.jsxs)(o.Fragment, { children: [
+			!t && /* @__PURE__ */ (0, o.jsxs)(o.Fragment, { children: [
 				/* @__PURE__ */ (0, o.jsxs)("div", {
 					className: "ds-title",
 					children: [/* @__PURE__ */ (0, o.jsx)("h2", { children: "2027 研究主题" }), /* @__PURE__ */ (0, o.jsx)("a", {
-						href: r + "?view=research",
+						href: n + "?view=research",
 						children: "完整排名 ↗"
 					})]
 				}),
@@ -307,9 +307,9 @@ function m({ data: e, us: n = !1, onJump: i }) {
 				/* @__PURE__ */ (0, o.jsx)("div", {
 					className: "ds-themes",
 					children: Object.keys(s).map((e) => {
-						let t = m?.stocks.filter((t) => t.industry === e && t.pct).map((e) => e.pct[0]).sort((e, t) => e - t) || [], n = t.length ? (t[Math.floor(t.length / 2)] + t[Math.floor((t.length - 1) / 2)]) / 2 : null, i = h.filter((t) => t.industry === e);
+						let t = m?.stocks.filter((t) => t.industry === e && t.pct).map((e) => e.pct[0]).sort((e, t) => e - t) || [], r = t.length ? (t[Math.floor(t.length / 2)] + t[Math.floor((t.length - 1) / 2)]) / 2 : null, i = h.filter((t) => t.industry === e);
 						return /* @__PURE__ */ (0, o.jsxs)("a", {
-							href: r + "?sector=" + encodeURIComponent(e),
+							href: n + "?sector=" + encodeURIComponent(e),
 							children: [
 								/* @__PURE__ */ (0, o.jsxs)("b", { children: [e, " ↗"] }),
 								/* @__PURE__ */ (0, o.jsxs)("small", { children: [
@@ -318,7 +318,7 @@ function m({ data: e, us: n = !1, onJump: i }) {
 									" 只",
 									i.some((e) => e.plan) ? " · 已持有" : ""
 								] }),
-								/* @__PURE__ */ (0, o.jsx)("span", { children: n == null ? "分位待核" : "分位 " + n + "% · " + t.length + " 家" })
+								/* @__PURE__ */ (0, o.jsx)("span", { children: r == null ? "分位待核" : "分位 " + r + "% · " + t.length + " 家" })
 							]
 						}, e);
 					})
