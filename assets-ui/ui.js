@@ -27869,12 +27869,12 @@ async function Av(e, t, n) {
 		name: "AES-GCM",
 		iv: i.slice(0, 12)
 	}, a, i.slice(12)), s = JSON.parse(new TextDecoder().decode(o));
-	if (s.version !== t || s.positions.length !== 8 || new Set(s.positions.map((e) => e.symbol)).size !== 8) throw Error();
+	if (!s.guard || s.version !== t || s.positions.length !== 8 || new Set(s.positions.map((e) => e.symbol)).size !== 8) throw Error();
 	let c = new Map(n.map((e) => [e.symbol, e]));
 	for (let e of s.positions) {
 		let t = c.get(e.symbol);
 		if (!e.plan || !e.plan.validOn || !e.plan.t || !e.plan.cover || !e.plan.reduce || !(e.close > 0) || !e.tradeDate || t && (t.close !== e.close || t.tradeDate !== e.tradeDate || t.name !== e.name || t.currency !== e.currency)) throw Error();
-		c.set(e.symbol, t ? {
+		e.plan.guard = s.guard, c.set(e.symbol, t ? {
 			...t,
 			plan: e.plan
 		} : e);
@@ -27883,7 +27883,7 @@ async function Av(e, t, n) {
 	return Array.from(c.values());
 }
 async function jv() {
-	let [e, t] = await Promise.all(["confirmed.json", "closes.json"].map(async (e) => (await Ov(e)).json()));
+	let [e, t] = await Promise.all([Ov("confirmed.json").then((e) => e.json()), Ov("closes.json").then((e) => e.json())]);
 	if (e.schema !== 6 || !e.version || e.stocks.length !== 35 || t.length !== 35 || new Set(e.stocks.map((e) => e.symbol)).size !== 35) throw Error();
 	return {
 		rows: e.stocks.map((n) => {
@@ -28105,6 +28105,10 @@ function Fv() {
 						children: "A 股持仓 ↗"
 					})
 				] })
+			}),
+			!!h && /* @__PURE__ */ (0, K.jsxs)("details", {
+				className: "watch-tip",
+				children: [/* @__PURE__ */ (0, K.jsx)("summary", { children: "持仓减仓、回补与做 T 的共同条件" }), /* @__PURE__ */ (0, K.jsx)("p", { children: c.find((e) => e.plan)?.plan?.guard })]
 			}),
 			/* @__PURE__ */ (0, K.jsx)("p", {
 				className: "watch-tip",

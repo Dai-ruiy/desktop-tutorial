@@ -1,7 +1,7 @@
 import React from 'react'
 
 type Quote = {symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
-type Plan = {order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
+type Plan = {guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
 type Study = {permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
 type Row = Quote & {study?:Study;plan?:Plan}
 type PublicRow = Quote & Study
@@ -19,20 +19,24 @@ async function openPlans(token:string,version:string,rows:Row[]){
  const packed=decode((await (await source('strategies.enc')).text()).trim())
  const key=await crypto.subtle.importKey('raw',decode(token.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},key,packed.slice(12))
- const data:{version:string;positions:(Quote&{plan:Plan})[]}=JSON.parse(new TextDecoder().decode(plain))
- if(data.version!==version||data.positions.length!==8||new Set(data.positions.map(p=>p.symbol)).size!==8)throw Error()
+ const data:{version:string;guard:string;positions:(Quote&{plan:Plan})[]}=JSON.parse(new TextDecoder().decode(plain))
+ if(!data.guard||data.version!==version||data.positions.length!==8||new Set(data.positions.map(p=>p.symbol)).size!==8)throw Error()
  const map=new Map(rows.map(r=>[r.symbol,r]))
  for(const p of data.positions){
   const r=map.get(p.symbol)
   if(!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
   if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
+  p.plan.guard=data.guard
   map.set(p.symbol,r?{...r,plan:p.plan}:p)
  }
  if(map.size!==42)throw Error()
  return Array.from(map.values())
 }
 async function studies(){
- const [data,closes]:[{stocks:PublicRow[];version:string;schema:number},PublicRow[]]=await Promise.all(['confirmed.json','closes.json'].map(async n=>(await source(n)).json())) as any
+ const [data,closes]=await Promise.all([
+  source('confirmed.json').then(r=>r.json() as Promise<{stocks:PublicRow[];version:string;schema:number}>),
+  source('closes.json').then(r=>r.json() as Promise<PublicRow[]>)
+ ])
  if(data.schema!==6||!data.version||data.stocks.length!==35||closes.length!==35||new Set(data.stocks.map(s=>s.symbol)).size!==35)throw Error()
  const rows:Row[]=data.stocks.map(s=>{
   const c=closes.find(c=>c.symbol===s.symbol)
@@ -126,6 +130,7 @@ export function Monitor(){
  <p className="monitor-subtitle">八行业研究 · 收盘快照 · 北京时间</p>
  {all.length>0&&<section className="watch-summary">{[['同日收盘',valid.length+' / '+all.length],['观察区间内',valid.filter(r=>inBand(r,false)).length],['首笔区间内',valid.filter(r=>inBand(r,true)).length],['行情截至',lastDate]].map(([name,v])=><div key={name}><span>{name}</span><b>{v}</b></div>)}</section>}
  <div role="status" className="monitor-callout"><span>{message}　<a href="../h/">A 股持仓 ↗</a></span></div>
+ {!!held&&<details className="watch-tip"><summary>持仓减仓、回补与做 T 的共同条件</summary><p>{all.find(r=>r.plan)?.plan?.guard}</p></details>}
  <p className="watch-tip">进入观察区间先核实经营情况。触及首笔区间还要确认止跌和风险预算。港股与受限股不提示新买入。过期价位仅供回看。</p>
  <section className="monitor-controls"><label>排序<select value={mode} onChange={e=>setMode(e.target.value as Mode)}>{Object.entries(modes).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
  <label>范围<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">全部</option>{!!held&&<option value="held">持仓复核</option>}<option value="research">行业研究</option><option value="eligible">主板有首笔区间</option><option value="inside">收盘在观察区间</option><option value="only">仅研究或压力测试</option></select></label>
