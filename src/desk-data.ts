@@ -73,7 +73,7 @@ export function label(r:Row){
  return gap(r,false)<=0.0300001?'接近观察位':'等价格'
 }
 
-export const root = new URL(/\/us\/holdings\//.test(location.pathname)?'../../':/\/(h|us|monitor)\//.test(location.pathname)?'../':'./', location.href).href
+export const root = new URL(/\/us\/holdings\//.test(location.pathname)?'../../':/\/(h|us|monitor|pair)\//.test(location.pathname)?'../':'./', location.href).href
 export const args=new URLSearchParams(location.search)
 export const monitor=root+'monitor/'
 export const jump=(code:string)=>monitor+'?q='+encodeURIComponent(code)

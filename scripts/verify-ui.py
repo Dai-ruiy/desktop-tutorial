@@ -31,7 +31,7 @@ if json.loads(LOCK.read_text()) != value:
     raise ValueError('Stale UI build. Check, rebuild, and test before publishing.')
 stage['validate']()
 versions=set()
-for page in ['index.html','h/index.html','mobile-holdings.html','monitor/index.html','us/index.html','us/holdings/index.html']:
+for page in ['index.html','pair/index.html','h/index.html','mobile-holdings.html','monitor/index.html','us/index.html','us/holdings/index.html']:
     doc=(ROOT/page).read_text()
     for ext in ['js','css']:
         hits=re.findall(r'assets-ui/ui\.'+ext+r'\?v=([\w-]+)',doc)

@@ -12,6 +12,14 @@ function retry(target:HTMLElement){
  button.onclick=()=>location.reload()
  target.replaceChildren(button)
 }
+const pairing=document.getElementById('pair-app')
+if(pairing){
+ // A camera can hand its link back to the existing pairing tab.
+ window.addEventListener('hashchange',()=>{if(location.hash)location.reload()})
+ const fragment=location.hash.slice(1)
+ if(fragment)history.replaceState(null,'',location.pathname)
+ void import('./pairing').then(m=>m.mount(pairing,fragment)).catch(()=>retry(pairing))
+}
 const nav=document.querySelector<HTMLElement>('.site-tabs')
 if(nav){
  const mount=document.createElement('div')

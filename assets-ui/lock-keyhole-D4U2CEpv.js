@@ -1,4 +1,4 @@
-import { t as e } from "./createLucideIcon-COt9KUrW.js";
+import { t as e } from "./createLucideIcon-CPzdrEcD.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
 var t = {
 	name: "arrow-up-right",

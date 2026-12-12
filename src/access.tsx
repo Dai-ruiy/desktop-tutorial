@@ -42,26 +42,39 @@ function sync(){
 sync()
 window.addEventListener('storage',e=>{
  if(e.key===signal||e.key===null)reloadLocked()
- else if(e.key===keyName&&e.newValue){sessionStorage.removeItem(keyName);location.reload()}
+ else if(e.key===keyName&&e.newValue){
+  sessionStorage.removeItem(keyName)
+  if(document.getElementById('pair-app'))location.replace(root+'h/')
+  else location.reload()
+ }
 })
 const loaded=token()
 window.addEventListener('pageshow',e=>{if(e.persisted){sync();if(loaded!==token()) location.reload()}})
+export function rememberDevice(t:string){
+ sessionStorage.removeItem(keyName)
+ localStorage.setItem(remembered,'1')
+ localStorage.setItem(keyName,t)
+}
 export function unlockLink(){
  return root+'h/?back='+encodeURIComponent(location.pathname+location.search+location.hash)
 }
 export function access(mount:HTMLElement,us:boolean,ready:(payload:any)=>void){
  const dom=createRoot(mount)
- async function submit(value:string,persist:boolean){
+ async function submit(value:string,persist:boolean,fromStore=false){
   const run=generation
   let data
   try{
+   const epoch=localStorage.getItem(signal)
    let t=value.trim()
    if(/^https?:/.test(t))t=new URL(t).hash.slice(1)
    if(!/^[A-Za-z0-9_-]{43}$/.test(t))throw Error()
    const blob=us?await fetch(root+'us/portfolio.enc',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.text()}):document.querySelector('#mobile-ciphertext')?.textContent
    data=await decrypt(blob?.trim()||'',t)
-   if(run!==generation)return
-   if(persist){localStorage.setItem(remembered,'1');localStorage.setItem(keyName,t);sessionStorage.removeItem(keyName)}
+   if(run!==generation||epoch!==localStorage.getItem(signal))return
+   // An automatic decrypt may finish after a lock in another tab. Never write its old key back.
+   if(fromStore){
+    if(token()!==t)return
+   }else if(persist)rememberDevice(t)
    else {sessionStorage.setItem(keyName,t);localStorage.removeItem(keyName);localStorage.removeItem(remembered)}
   }catch{
    if(run===generation)show('未能解锁，请检查密钥、网络和浏览器存储权限后重试。')
@@ -89,10 +102,11 @@ export function access(mount:HTMLElement,us:boolean,ready:(payload:any)=>void){
     e.currentTarget.disabled=true
     void submit(raw,inputs[1].checked).finally(()=>{const button=mount.querySelector('button');if(button)button.disabled=false})
    }}>{us?'打开持仓报告':'打开报告'}</button>
+   <a className="pair-link" href={root+'pair/'}>扫码配对</a>
    {message&&<p role="alert">{message}</p>}
   </section>)
  }
  const t=linkKey||token()
- if(t)void submit(t,!linkKey&&localStorage.getItem(remembered)==='1')
+ if(t)void submit(t,false,!linkKey)
  else show()
 }

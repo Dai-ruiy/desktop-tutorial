@@ -6,7 +6,7 @@ import re
 import json
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-index.html industry-data.json mobile-holdings.html h/index.html
+index.html pair/index.html pair/licenses.txt industry-data.json mobile-holdings.html h/index.html
 assets-ui/ui.css assets-ui/ui.js
 monitor/index.html monitor/review.html monitor/research-summary.js
 monitor/hub.enc monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
@@ -15,7 +15,7 @@ us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 """.split()
 # Each chunk must have an approved role, a Vite content hash and a reference
 # reachable from the entry point. Never deploy an entire work directory.
-CHUNKS = set("""access client createLucideIcon holdings-app industry-view jsx-runtime
+CHUNKS = set("""access check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view jsx-runtime
 lightweight-charts.production lock-keyhole monitor nav research review sectors select us-app""".split())
 def ui_files():
     found = set()

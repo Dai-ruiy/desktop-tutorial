@@ -1,6 +1,7 @@
-import { F as e, N as t, T as n, _ as r, t as i } from "./jsx-runtime-CgoqkWF3.js";
+import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
+import { E as t, P as n, _ as r, t as i } from "./jsx-runtime-BrO8z7I2.js";
 // src/sectors.tsx
-var a = /* @__PURE__ */ e(t()), o = i(), s = {
+var a = /* @__PURE__ */ e(n()), o = i(), s = {
 	CXO: ["医疗服务", "化学制药"],
 	创新药: ["化学制药"],
 	电网设备: ["电网设备"],
@@ -42,8 +43,8 @@ var f = [
 	"#21919c",
 	"#738277"
 ];
-function p({ data: e, us: t = !1, onJump: i }) {
-	let { hub: p, rows: m } = n(!t, !t), [h, g] = a.useState(2), [_, v] = a.useState(60), y = e.find((e) => e.name === "沪深300" || e.code === "SPY"), b = e.filter((e) => e !== y && e.code !== "QQQ"), [x, S] = a.useState(() => b.slice(0, 2).map((e) => e.name)), C = b.map((e) => {
+function p({ data: e, us: n = !1, onJump: i }) {
+	let { hub: p, rows: m } = t(!n, !n), [h, g] = a.useState(2), [_, v] = a.useState(60), y = e.find((e) => e.name === "沪深300" || e.code === "SPY"), b = e.filter((e) => e !== y && e.code !== "QQQ"), [x, S] = a.useState(() => b.slice(0, 2).map((e) => e.name)), C = b.map((e) => {
 		let t = e.daily, n = t.at(-1)[1], r = (e) => t.slice(-e).reduce((e, t) => e + t[1], 0) / e, i = c.map((e) => d(t, e)), a = Object.keys(s).filter((t) => s[t].includes(e.name)), o = n > r(20) && r(20) > r(60) ? "上行" : n < r(20) && r(20) < r(60) ? "下行" : i[1] > 0 && i[2] < 0 ? "反弹待核" : "震荡";
 		return {
 			...e,
@@ -70,13 +71,13 @@ function p({ data: e, us: t = !1, onJump: i }) {
 					y.name
 				] })]
 			}),
-			!t && m.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > y.daily.at(-1)[0]) && /* @__PURE__ */ (0, o.jsx)("p", {
+			!n && m.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > y.daily.at(-1)[0]) && /* @__PURE__ */ (0, o.jsx)("p", {
 				className: "ds-alert",
 				children: "行业数据落后于 A 股跟踪页。仅展示上次核准的收盘结果，请勿当作最新行情。"
 			}),
 			/* @__PURE__ */ (0, o.jsxs)("p", {
 				className: "ds-note",
-				children: ["红涨绿跌，按所选周期排序。点任一行看走势。", t ? "数据为 ETF 代理。" : "行业为指数口径，主题股单独查看。"]
+				children: ["红涨绿跌，按所选周期排序。点任一行看走势。", n ? "数据为 ETF 代理。" : "行业为指数口径，主题股单独查看。"]
 			}),
 			/* @__PURE__ */ (0, o.jsx)("div", {
 				className: "ds-tabs",
@@ -102,8 +103,8 @@ function p({ data: e, us: t = !1, onJump: i }) {
 							children: "超额百分点"
 						}),
 						/* @__PURE__ */ (0, o.jsx)("th", { children: "均线趋势" }),
-						!t && /* @__PURE__ */ (0, o.jsx)("th", { children: "相关主题" })
-					] }) }), /* @__PURE__ */ (0, o.jsx)("tbody", { children: C.map((e, n) => /* @__PURE__ */ (0, o.jsxs)("tr", {
+						!n && /* @__PURE__ */ (0, o.jsx)("th", { children: "相关主题" })
+					] }) }), /* @__PURE__ */ (0, o.jsx)("tbody", { children: C.map((e, t) => /* @__PURE__ */ (0, o.jsxs)("tr", {
 						onClick: (t) => {
 							t.target.closest("a") || i?.(e.name);
 						},
@@ -111,7 +112,7 @@ function p({ data: e, us: t = !1, onJump: i }) {
 							/* @__PURE__ */ (0, o.jsx)("td", { children: /* @__PURE__ */ (0, o.jsxs)("button", {
 								type: "button",
 								children: [
-									n + 1,
+									t + 1,
 									"　",
 									e.name
 								]
@@ -126,7 +127,7 @@ function p({ data: e, us: t = !1, onJump: i }) {
 								children: Number.isFinite(e.rel) ? (e.rel >= .05 ? "+" : "") + e.rel.toFixed(1) : "—"
 							}),
 							/* @__PURE__ */ (0, o.jsx)("td", { children: e.trend }),
-							!t && /* @__PURE__ */ (0, o.jsx)("td", { children: e.links.map((e) => /* @__PURE__ */ (0, o.jsxs)("a", {
+							!n && /* @__PURE__ */ (0, o.jsx)("td", { children: e.links.map((e) => /* @__PURE__ */ (0, o.jsxs)("a", {
 								href: r + "?sector=" + encodeURIComponent(e),
 								children: [e, " ↗　"]
 							}, e)) })
@@ -200,7 +201,7 @@ function p({ data: e, us: t = !1, onJump: i }) {
 					})
 				]
 			}),
-			!t && /* @__PURE__ */ (0, o.jsxs)(o.Fragment, { children: [
+			!n && /* @__PURE__ */ (0, o.jsxs)(o.Fragment, { children: [
 				/* @__PURE__ */ (0, o.jsxs)("div", {
 					className: "ds-title",
 					children: [/* @__PURE__ */ (0, o.jsx)("h2", { children: "2027 研究主题" }), /* @__PURE__ */ (0, o.jsx)("a", {

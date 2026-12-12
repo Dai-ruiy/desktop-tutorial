@@ -1,14 +1,6 @@
-// \0rolldown/runtime.js
-var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
-	if (i && typeof i == "object" || typeof i == "function") for (var c = r(i), l = 0, u = c.length, d; l < u; l++) d = c[l], !a.call(e, d) && d !== o && t(e, d, {
-		get: ((e) => i[e]).bind(null, d),
-		enumerable: !(s = n(i, d)) || s.enumerable
-	});
-	return e;
-}, c = (n, r, o) => (o = n == null ? {} : e(i(n)), s(r || !n || !n.__esModule || !a.call(n, "default") ? t(o, "default", {
-	value: n,
-	enumerable: !0
-}) : o, n)), l = /* @__PURE__ */ o(((e) => {
+import { n as e, t } from "./rolldown-runtime-CYdcPHCu.js";
+// node_modules/react/cjs/react.production.js
+var n = /* @__PURE__ */ t(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.portal"), r = Symbol.for("react.fragment"), i = Symbol.for("react.strict_mode"), a = Symbol.for("react.profiler"), o = Symbol.for("react.consumer"), s = Symbol.for("react.context"), c = Symbol.for("react.forward_ref"), l = Symbol.for("react.suspense"), u = Symbol.for("react.memo"), d = Symbol.for("react.lazy"), f = Symbol.for("react.activity"), p = Symbol.for("react.view_transition"), m = Symbol.iterator;
 	function h(e) {
 		return typeof e != "object" || !e ? null : (e = m && e[m] || e["@@iterator"], typeof e == "function" ? e : null);
@@ -303,78 +295,78 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	}, e.useTransition = function() {
 		return T.H.useTransition();
 	}, e.version = "19.3.1";
-})), u = /* @__PURE__ */ o(((e, t) => {
-	t.exports = l();
-})), d = (e = /* @__PURE__ */ new Date()) => new Date(e.getTime() + 288e5).toISOString().slice(0, 10), f = (e) => e.endsWith(".HK") ? "HK" : "A";
-function p(e) {
+})), r = /* @__PURE__ */ t(((e, t) => {
+	t.exports = n();
+})), i = (e = /* @__PURE__ */ new Date()) => new Date(e.getTime() + 288e5).toISOString().slice(0, 10), a = (e) => e.endsWith(".HK") ? "HK" : "A";
+function o(e) {
 	return e.endsWith(".HK") ? "港股" : /^(5|15|16|18)/.test(e) ? "场内 ETF" : /^30/.test(e) ? "创业板" : /^68/.test(e) ? "科创板" : /^(60|00)/.test(e) ? "主板" : "其他";
 }
-function m(e, t, n = /* @__PURE__ */ new Date()) {
-	let r = d(n), i = (n.getUTCHours() + 8) % 24 * 60 + n.getUTCMinutes(), a = t[e]?.[r];
-	if (a == null) return {
+function s(e, t, n = /* @__PURE__ */ new Date()) {
+	let r = i(n), a = (n.getUTCHours() + 8) % 24 * 60 + n.getUTCMinutes(), o = t[e]?.[r];
+	if (o == null) return {
 		label: "日历待核",
 		live: !1,
 		expected: ""
 	};
-	let o = a ? i < 570 ? "盘前" : i >= a ? "已收盘" : i >= (e === "A" ? 690 : 720) && i < 780 ? "午休" : "盘中" : "休市", s = r;
-	if (!a || i < a) {
-		s = "";
+	let s = o ? a < 570 ? "盘前" : a >= o ? "已收盘" : a >= (e === "A" ? 690 : 720) && a < 780 ? "午休" : "盘中" : "休市", c = r;
+	if (!o || a < o) {
+		c = "";
 		for (let r = 1; r <= 15; r++) {
-			let i = d(/* @__PURE__ */ new Date(n.getTime() - 864e5 * r));
-			if (t[e][i] == null) break;
-			if (t[e][i] > 0) {
-				s = i;
+			let a = i(/* @__PURE__ */ new Date(n.getTime() - 864e5 * r));
+			if (t[e][a] == null) break;
+			if (t[e][a] > 0) {
+				c = a;
 				break;
 			}
 		}
 	}
 	return {
-		label: o,
-		live: o === "盘中",
-		expected: s
+		label: s,
+		live: s === "盘中",
+		expected: c
 	};
 }
-function h(e, t) {
+function c(e, t) {
 	let n = (e - t) * 100 / e;
 	return n > 0 && n < .05 ? "不足 0.1%" : (Math.round((n + 1e-10) * 10) / 10).toFixed(1) + "%";
 }
-function g(e, t) {
+function l(e, t) {
 	if (!Array.isArray(e) || !Array.isArray(t) || e.length !== t.length) return !1;
 	let n = new Set(t);
 	return n.size === t.length && new Set(e).size === n.size && e.every((e) => n.has(e));
 }
-function _(e, t) {
+function u(e, t) {
 	return t.filter((t) => t.industry === e.industry && t.permission === "主板" && t.rank > e.rank).sort((e, t) => e.rank - t.rank);
 }
 // src/desk-data.ts
-var v = /* @__PURE__ */ c(u()), y = {
+var d = /* @__PURE__ */ e(r()), f = {
 	A: {},
 	HK: {}
-}, b = {
+}, p = {
 	priority: "先看需要复核的",
 	entry: "离首笔区间最近",
 	watch: "离观察区间最近",
 	risk: "持仓风险优先",
 	rank: "行业内综合排名"
-}, x = () => d();
-function S(e) {
+}, m = () => i();
+function h(e) {
 	return !e.study || e.study.paused || !(Date.parse(e.study.studyExpiresAt) > Date.now());
 }
-function C(e) {
+function g(e) {
 	return !e.plan || e.plan.paused || !(Date.parse(e.planExpiresAt || "") > Date.now());
 }
-async function w(e) {
-	let t = await fetch(A + "monitor/" + e, {
+async function _(e) {
+	let t = await fetch(C + "monitor/" + e, {
 		cache: "no-store",
 		signal: AbortSignal.timeout(15e3)
 	});
 	if (!t.ok) throw Error();
 	return t;
 }
-var T = "jybd-report-key-v1";
-async function E(e, t, n) {
-	let r = await L("strategies.enc", e);
-	if (!r.guard || r.version !== t || !g(r.symbols, r.positions.map((e) => e.symbol)) || !g(r.overlap, n.filter((e) => r.symbols.includes(e.symbol)).map((e) => e.symbol))) throw Error();
+var v = "jybd-report-key-v1";
+async function y(e, t, n) {
+	let r = await A("strategies.enc", e);
+	if (!r.guard || r.version !== t || !l(r.symbols, r.positions.map((e) => e.symbol)) || !l(r.overlap, n.filter((e) => r.symbols.includes(e.symbol)).map((e) => e.symbol))) throw Error();
 	let i = new Map(n.map((e) => [e.symbol, e]));
 	for (let e of r.positions) {
 		let t = i.get(e.symbol);
@@ -394,9 +386,9 @@ async function E(e, t, n) {
 		recent: r.recent
 	};
 }
-async function D() {
-	let [e, t] = await Promise.all([w("confirmed.json").then((e) => e.json()), w("closes.json").then((e) => e.json())]);
-	if (e.schema !== 6 || !e.version || !e.stocks.length || !e.sessions.A || !e.sessions.HK || !g(e.symbols, e.stocks.map((e) => e.symbol)) || !g(e.symbols, t.map((e) => e.symbol))) throw Error();
+async function b() {
+	let [e, t] = await Promise.all([_("confirmed.json").then((e) => e.json()), _("closes.json").then((e) => e.json())]);
+	if (e.schema !== 6 || !e.version || !e.stocks.length || !e.sessions.A || !e.sessions.HK || !l(e.symbols, e.stocks.map((e) => e.symbol)) || !l(e.symbols, t.map((e) => e.symbol))) throw Error();
 	let n = e.stocks.map((n) => {
 		let r = t.find((e) => e.symbol === n.symbol);
 		if (!n.studyExpiresAt || !r || r.version !== e.version || r.low !== n.low || r.high !== n.high || n.entryLow !== r.entryLow || n.entryHigh !== r.entryHigh || !(r.close > 0) || !r.tradeDate || !n.watch || !n.entry) throw Error();
@@ -410,70 +402,70 @@ async function D() {
 			}
 		};
 	});
-	return y = e.sessions, {
+	return f = e.sessions, {
 		rows: n,
 		version: e.version
 	};
 }
-function O(e, t) {
+function x(e, t) {
 	let n = e.study;
-	if (!n || !J(e) || S(e)) return Infinity;
+	if (!n || !G(e) || h(e)) return Infinity;
 	let [r, i] = t ? [n.entryLow, n.entryHigh] : [n.low, n.high];
 	return r == null || i == null ? Infinity : Math.max(0, e.close / i - 1, 1 - e.close / r);
 }
-function k(e) {
+function S(e) {
 	let t = e.study;
-	return e.note ? e.note : e.plan ? C(e) ? "持仓待复核" : x() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : q(e) ? !t || S(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : O(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : O(e, !1) === 0 ? "观察区间内" : O(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
+	return e.note ? e.note : e.plan ? g(e) ? "持仓待复核" : m() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : W(e) ? !t || h(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : x(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : x(e, !1) === 0 ? "观察区间内" : x(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
 }
-var A = new URL(/\/us\/holdings\//.test(location.pathname) ? "../../" : /\/(h|us|monitor)\//.test(location.pathname) ? "../" : "./", location.href).href, j = new URLSearchParams(location.search), M = A + "monitor/", N = (e) => M + "?q=" + encodeURIComponent(e);
-function P() {
+var C = new URL(/\/us\/holdings\//.test(location.pathname) ? "../../" : /\/(h|us|monitor|pair)\//.test(location.pathname) ? "../" : "./", location.href).href, w = new URLSearchParams(location.search), T = C + "monitor/", E = (e) => T + "?q=" + encodeURIComponent(e);
+function D() {
 	try {
 		return sessionStorage.getItem("jybd-report-key-v1") || localStorage.getItem("jybd-report-key-v1") || "";
 	} catch {
 		return "";
 	}
 }
-async function F(e, t) {
+async function O(e, t) {
 	let n = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), r = n(e.trim()), i = await crypto.subtle.importKey("raw", n(t.replace(/-/g, "+").replace(/_/g, "/")), "AES-GCM", !1, ["decrypt"]);
 	return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({
 		name: "AES-GCM",
 		iv: r.slice(0, 12)
 	}, i, r.slice(12))));
 }
-var I = /* @__PURE__ */ new Map();
-async function L(e, t) {
-	let n = (await (await w(e)).text()).trim(), r = I.get(e);
+var k = /* @__PURE__ */ new Map();
+async function A(e, t) {
+	let n = (await (await _(e)).text()).trim(), r = k.get(e);
 	if (r?.raw === n && r.key === t) return r.value;
-	let i = await F(n, t);
-	return P() === t && I.set(e, {
+	let i = await O(n, t);
+	return D() === t && k.set(e, {
 		raw: n,
 		key: t,
 		value: i
 	}), i;
 }
-async function R(e) {
-	let t = await L("hub.enc", e);
-	if (!t.version || !t.stocks?.length || !t.ranks || !g(Object.values(t.ranks).flat(), t.stocks.map((e) => e.symbol)) || t.stocks.some((e) => t.ranks[e.industry]?.[e.rank - 1] !== e.symbol)) throw Error("研究版本");
+async function j(e) {
+	let t = await A("hub.enc", e);
+	if (!t.version || !t.stocks?.length || !t.ranks || !l(Object.values(t.ranks).flat(), t.stocks.map((e) => e.symbol)) || t.stocks.some((e) => t.ranks[e.industry]?.[e.rank - 1] !== e.symbol)) throw Error("研究版本");
 	return t;
 }
-var z = {
+var M = {
 	rows: [],
 	version: "",
 	message: "正在核对收盘与区间版本",
 	busy: !0
-}, B = /* @__PURE__ */ new Set(), V = (e) => {
-	z = e, B.forEach((e) => e());
-}, H, U = !1, W = () => H || (V({
-	...z,
+}, N = /* @__PURE__ */ new Set(), P = (e) => {
+	M = e, N.forEach((e) => e());
+}, F, I = !1, L = () => F || (P({
+	...M,
 	busy: !0
-}), H = (async () => {
+}), F = (async () => {
 	try {
-		let { rows: e, version: t } = await D(), n = P(), r, i = "公开研究 · 解锁后查看持仓", a = e, o, s = !1;
+		let { rows: e, version: t } = await b(), n = D(), r, i = "公开研究 · 解锁后查看持仓", a = e, o, s = !1;
 		if (n) {
-			let [c, l] = await Promise.allSettled([E(n, t, e), U ? R(n) : Promise.resolve(void 0)]);
-			l.status === "fulfilled" && l.value?.version === t && e.every((e) => l.value.stocks.some((t) => t.symbol === e.symbol && t.rank === e.study.rank && t.industry === e.industry)) && (o = l.value), c.status === "fulfilled" ? (a = c.value.rows, r = c.value.recent, i = "持仓已解锁" + (U && !o ? " · 研究版本待核" : "")) : (i = "持仓未解锁或版本不同，仅展示公开研究", s = !0);
+			let [c, l] = await Promise.allSettled([y(n, t, e), I ? j(n) : Promise.resolve(void 0)]);
+			l.status === "fulfilled" && l.value?.version === t && e.every((e) => l.value.stocks.some((t) => t.symbol === e.symbol && t.rank === e.study.rank && t.industry === e.industry)) && (o = l.value), c.status === "fulfilled" ? (a = c.value.rows, r = c.value.recent, i = "持仓已解锁" + (I && !o ? " · 研究版本待核" : "")) : (i = "持仓未解锁或版本不同，仅展示公开研究", s = !0);
 		}
-		P() === n && V({
+		D() === n && P({
 			rows: a,
 			version: t,
 			recent: r,
@@ -484,7 +476,7 @@ var z = {
 			checked: Date.now()
 		});
 	} catch {
-		V({
+		P({
 			rows: [],
 			version: "",
 			message: "行情加载失败或版本不一致。请重试。",
@@ -493,60 +485,60 @@ var z = {
 		});
 	}
 })().finally(() => {
-	H = void 0;
-}), H), G;
-function ee(e) {
-	if (B.add(e), B.size === 1) {
+	F = void 0;
+}), F), R;
+function z(e) {
+	if (N.add(e), N.size === 1) {
 		let e = () => {
-			document.hidden || W();
+			document.hidden || L();
 		}, t, n = () => {
 			clearTimeout(t), t = window.setTimeout(e, 180);
-		}, r = window.setInterval(e, 3e5), i = window.setInterval(() => V({ ...z }), 15e3);
-		window.addEventListener("focus", n), document.addEventListener("visibilitychange", n), G = () => {
+		}, r = window.setInterval(e, 3e5), i = window.setInterval(() => P({ ...M }), 15e3);
+		window.addEventListener("focus", n), document.addEventListener("visibilitychange", n), R = () => {
 			clearTimeout(t), clearInterval(r), clearInterval(i), window.removeEventListener("focus", n), document.removeEventListener("visibilitychange", n);
-		}, (!z.checked || Date.now() - z.checked > 6e4) && W();
+		}, (!M.checked || Date.now() - M.checked > 6e4) && L();
 	}
 	return () => {
-		B.delete(e), B.size || G();
+		N.delete(e), N.size || R();
 	};
 }
-var te = () => () => {}, ne = () => z;
-function re(e = !1, t = !0) {
-	return e && (U = !0), {
-		...v.useSyncExternalStore(t ? ee : te, ne),
-		refresh: W
+var B = () => () => {}, V = () => M;
+function H(e = !1, t = !0) {
+	return e && (I = !0), {
+		...d.useSyncExternalStore(t ? z : B, V),
+		refresh: L
 	};
 }
-var K = (e) => m(e, y);
-function q(e) {
-	return (!e.note || e.note === "休市") && e.tradeDate === K(f(e.symbol)).expected;
+var U = (e) => s(e, f);
+function W(e) {
+	return (!e.note || e.note === "休市") && e.tradeDate === U(a(e.symbol)).expected;
 }
-var J = (e) => q(e) && !e.note;
-function Y(e) {
-	if (S(e) || !e.study) return "区间待复核";
-	if (!J(e)) return e.note || "收盘待核";
+var G = (e) => W(e) && !e.note;
+function K(e) {
+	if (h(e) || !e.study) return "区间待复核";
+	if (!G(e)) return e.note || "收盘待核";
 	let t = e.study;
-	return !t.entryLow || !t.entryHigh ? "仅压力测试" : t.eligible ? e.close < t.entryLow ? "低于下沿 · 核风险" : e.close <= t.entryHigh ? "首笔区间内 · 待核" : "还需回落 " + h(e.close, t.entryHigh) : "仅研究";
+	return !t.entryLow || !t.entryHigh ? "仅压力测试" : t.eligible ? e.close < t.entryLow ? "低于下沿 · 核风险" : e.close <= t.entryHigh ? "首笔区间内 · 待核" : "还需回落 " + c(e.close, t.entryHigh) : "仅研究";
 }
-function ie(e) {
-	if (!e.plan || C(e)) return "原计划到期或暂停";
+function q(e) {
+	if (!e.plan || g(e)) return "原计划到期或暂停";
 	if (e.note) return e.note;
-	if (x() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
-	let t = K(f(e.symbol));
-	return t.live ? q(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
+	if (m() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
+	let t = U(a(e.symbol));
+	return t.live ? W(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
 }
-var ae = (e, t = !1) => O(e, t) === 0, X = (e) => !!e.study?.eligible && J(e) && !S(e), oe = (e) => X(e) && !e.plan, Z = (e) => !!e.plan && x() === e.plan.validOn && !C(e) && J(e) && K(f(e.symbol)).live;
+var J = (e, t = !1) => x(e, t) === 0, Y = (e) => !!e.study?.eligible && G(e) && !h(e), X = (e) => Y(e) && !e.plan, Z = (e) => !!e.plan && m() === e.plan.validOn && !g(e) && G(e) && U(a(e.symbol)).live;
 function Q(e = "") {
 	let t = e.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);
 	return t ? [+t[1], +t[2]] : null;
 }
-function se(e, t) {
+function $(e, t) {
 	let n = Q(e.plan?.[t]);
 	if (!Z(e) || !n || !e.plan || e.note) return "—";
 	let [r, i] = n;
 	return e.close >= r && e.close <= i ? "区间内" : (e.close < r ? "低 " : "高 ") + Math.abs(e.close - (e.close < r ? r : i)).toFixed(3) + " · " + (100 * Math.abs(e.close - (e.close < r ? r : i)) / e.close).toFixed(1) + "%";
 }
-var $ = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
+var ee = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
 	timeZone: "Asia/Shanghai",
 	month: "2-digit",
 	day: "2-digit",
@@ -554,8 +546,8 @@ var $ = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new I
 	minute: "2-digit",
 	hour12: !1
 }).format(new Date(e)) : "尚无记录";
-function ce(e, t, n) {
-	let r = "desk.v3." + e, [i, a] = v.useState(() => {
+function te(e, t, n) {
+	let r = "desk.v3." + e, [i, a] = d.useState(() => {
 		try {
 			return n ?? sessionStorage.getItem(r) ?? t;
 		} catch {
@@ -569,14 +561,14 @@ function ce(e, t, n) {
 		} catch {}
 	}];
 }
-function le() {
-	let [e, t] = v.useState();
-	return v.useEffect(() => {
-		w("outlook.json").then((e) => e.json()).then(t).catch(() => {});
+function ne() {
+	let [e, t] = d.useState();
+	return d.useEffect(() => {
+		_("outlook.json").then((e) => e.json()).then(t).catch(() => {});
 	}, []), e;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var ue = /* @__PURE__ */ o(((e) => {
+var re = /* @__PURE__ */ t(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -591,7 +583,7 @@ var ue = /* @__PURE__ */ o(((e) => {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), de = /* @__PURE__ */ o(((e, t) => {
-	t.exports = ue();
+})), ie = /* @__PURE__ */ t(((e, t) => {
+	t.exports = re();
 }));
-export { _ as A, K as C, ce as D, le as E, c as F, f as M, u as N, J as O, o as P, S, re as T, M as _, x as a, A as b, X as c, ae as d, N as f, b as g, $ as h, q as i, p as j, oe as k, O as l, k as m, j as n, F as o, T as p, Q as r, se as s, de as t, Z as u, ie as v, P as w, C as x, Y as y };
+export { X as A, h as C, ne as D, H as E, o as M, a as N, te as O, r as P, g as S, D as T, T as _, m as a, C as b, Y as c, J as d, E as f, p as g, ee as h, W as i, u as j, G as k, x as l, S as m, w as n, O as o, v as p, Q as r, $ as s, ie as t, Z as u, q as v, U as w, _ as x, K as y };

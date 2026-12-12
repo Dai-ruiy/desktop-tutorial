@@ -1,5 +1,5 @@
 import React from 'react'
-import {Home,BarChart3,Wallet,BookOpen,Bell,ChartPie,LockKeyhole} from 'lucide-react'
+import {Home,BarChart3,Wallet,BookOpen,Bell,ChartPie,LockKeyhole,QrCode} from 'lucide-react'
 import {root,keyName,token,monitor,args,useDesk,inDate,stalePlan,jump,distance,planLabel} from './desk-data'
 const href=location.pathname
 const holdings=/\/(h|us\/holdings)\/|mobile-holdings\.html/.test(href)
@@ -24,7 +24,8 @@ export function Navigation(){
  React.useEffect(()=>{const timer=setInterval(()=>update(!!token()),800);return()=>clearInterval(timer)},[])
  return <><header className="ds-bar"><div><a className="ds-logo" href={root}><BarChart3 size={21}/>投资观察</a>
  <nav aria-label="网站导航">{entries.map(([val,title,short,url,Icon])=><a href={url} key={val} aria-current={val===code?'page':undefined}><Icon size={16}/><span>{title}</span><small>{short}</small></a>)}</nav>
- {saved?<button onClick={forget} className="ds-lock" title="清除本机保存的解锁凭据"><LockKeyhole size={14}/>锁定</button>:<a className="ds-lock" href={holdings?location.pathname:unlockLink()}><LockKeyhole size={14}/>解锁</a>}</div></header>
+ <div className="pair-tools">{saved&&<a href={root+'pair/'} className="pair-open"><QrCode size={16}/>授权手机</a>}
+ {saved?<button onClick={forget} className="ds-lock" title="清除本机保存的解锁凭据"><LockKeyhole size={14}/>锁定</button>:<a className="ds-lock" href={holdings?location.pathname:unlockLink()}><LockKeyhole size={14}/>解锁</a>}</div></div></header>
  {(code==='sector'||holdings)&&<nav className="ds-sub"><a aria-current={!us?'page':undefined} href={root+(holdings?'h/':'#industry')}>A 股{holdings?'持仓':'行业'}</a><a aria-current={us?'page':undefined} href={root+'us/'+(holdings?'holdings/':'')}>美股{holdings?'持仓':'行业'}</a>{holdings&&<a href={monitor+'?view=review'}>资产与复盘 ↗</a>}</nav>}
  </>
 }

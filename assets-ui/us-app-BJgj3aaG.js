@@ -1,5 +1,6 @@
-import { t as e } from "./sectors-Bd3HS1kU.js";
-import { F as t, N as n, h as r, t as i, w as a } from "./jsx-runtime-CgoqkWF3.js";
+import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
+import { t } from "./sectors-De1cQw1N.js";
+import { P as n, T as r, h as i, t as a } from "./jsx-runtime-BrO8z7I2.js";
 import { a as o, i as s, n as c, o as l, r as u, s as d, t as f } from "./lightweight-charts.production-BW34mTXP.js";
 // src/trade-import.ts
 function p(e) {
@@ -174,7 +175,7 @@ function x(e, t) {
 	};
 }
 // src/TradeImport.tsx
-var S = /* @__PURE__ */ t(n()), C = i(), w = "jybd-imported-trades-v1", T = {
+var S = /* @__PURE__ */ e(n()), C = a(), w = "jybd-imported-trades-v1", T = {
 	symbol: "股票代码",
 	side: "买卖方向",
 	quantity: "成交数量",
@@ -183,7 +184,7 @@ var S = /* @__PURE__ */ t(n()), C = i(), w = "jybd-imported-trades-v1", T = {
 	id: "成交编号（可选）"
 };
 function E({ brokerTrades: e, onChange: t }) {
-	let [n, r] = S.useState([]), [i, o] = S.useState([]), [s, c] = S.useState({
+	let [n, i] = S.useState([]), [a, o] = S.useState([]), [s, c] = S.useState({
 		symbol: -1,
 		side: -1,
 		quantity: -1,
@@ -195,10 +196,10 @@ function E({ brokerTrades: e, onChange: t }) {
 		let e = !1;
 		return (async () => {
 			try {
-				let n = localStorage.getItem(w), i = a();
-				if (n && !i) throw Error("本机成交记录密钥不可用");
-				let o = n ? await b(n, i) : [];
-				e || (r(o), t(o), g(!0));
+				let n = localStorage.getItem(w), a = r();
+				if (n && !a) throw Error("本机成交记录密钥不可用");
+				let o = n ? await b(n, a) : [];
+				e || (i(o), t(o), g(!0));
 			} catch {
 				e || f("本机成交记录解密失败；已保留原数据，请检查解锁密钥。");
 			}
@@ -221,18 +222,18 @@ function E({ brokerTrades: e, onChange: t }) {
 	}, A = () => {
 		try {
 			f("");
-			let t = _(i, s, l), r = v(n, t), a = t.filter((t) => e.some((e) => e.source === t.source && e.symbol === t.symbol && e.side === t.side && e.quantity === t.quantity && e.price === t.price && Date.parse(e.time) === Date.parse(t.time)));
-			if (a.length) throw Error(`发现 ${a.length} 笔与已读取券商记录完全相同，请移除重复行后重试；不同来源不会自动合并。`);
+			let t = _(a, s, l), r = v(n, t), i = t.filter((t) => e.some((e) => e.source === t.source && e.symbol === t.symbol && e.side === t.side && e.quantity === t.quantity && e.price === t.price && Date.parse(e.time) === Date.parse(t.time)));
+			if (i.length) throw Error(`发现 ${i.length} 笔与已读取券商记录完全相同，请移除重复行后重试；不同来源不会自动合并。`);
 			E(t), O(`共 ${t.length} 笔，其中 ${r.duplicates} 笔与本机记录重复；保存后新增 ${t.length - r.duplicates} 笔。没有成交编号时，同账户、代码、方向、数量、价格及时间完全相同会视为重复，请核对。`);
 		} catch (e) {
 			E(null), f(e instanceof Error ? e.message : "校验失败");
 		}
 	}, j = async () => {
 		if (x && m) try {
-			let e = a();
+			let e = r();
 			if (!e) throw Error("请先解锁报告");
-			let i = v(n, x), s = await y(i.trades, e);
-			localStorage.setItem(w, s), r(i.trades), t(i.trades), E(null), o([]), f(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
+			let a = v(n, x), s = await y(a.trades, e);
+			localStorage.setItem(w, s), i(a.trades), t(a.trades), E(null), o([]), f(""), O(`已加密保存到当前浏览器，共 ${a.trades.length} 笔。`);
 		} catch (e) {
 			f(e instanceof Error ? e.message : "加密保存失败，原记录未变");
 		}
@@ -278,7 +279,7 @@ function E({ brokerTrades: e, onChange: t }) {
 					})]
 				})]
 			}),
-			i.length > 0 && /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [/* @__PURE__ */ (0, C.jsx)("div", {
+			a.length > 0 && /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [/* @__PURE__ */ (0, C.jsx)("div", {
 				className: "import-map",
 				children: Object.keys(T).map((e) => /* @__PURE__ */ (0, C.jsxs)("label", { children: [T[e], /* @__PURE__ */ (0, C.jsxs)("select", {
 					value: s[e],
@@ -291,7 +292,7 @@ function E({ brokerTrades: e, onChange: t }) {
 					children: [/* @__PURE__ */ (0, C.jsx)("option", {
 						value: -1,
 						children: "请选择"
-					}), i[0].map((e, t) => /* @__PURE__ */ (0, C.jsx)("option", {
+					}), a[0].map((e, t) => /* @__PURE__ */ (0, C.jsx)("option", {
 						value: t,
 						children: e || `第 ${t + 1} 列`
 					}, t))]
@@ -433,7 +434,7 @@ function k({ series: e }) {
 	})] });
 }
 function A() {
-	let [t, n] = S.useState(!1), [r, i] = S.useState(), [a, o] = S.useState("XLK"), [s, c] = S.useState(250);
+	let [e, n] = S.useState(!1), [r, i] = S.useState(), [a, o] = S.useState("XLK"), [s, c] = S.useState(250);
 	if (S.useEffect(() => {
 		fetch("./industry-data.json", { cache: "no-store" }).then((e) => {
 			if (!e.ok) throw Error();
@@ -442,7 +443,7 @@ function A() {
 			...e,
 			series: Object.fromEntries(Object.entries(e.series).map(([e, t]) => [e, t.slice(-250)]))
 		})).catch(() => n(!0));
-	}, []), t) return /* @__PURE__ */ (0, C.jsxs)("main", {
+	}, []), e) return /* @__PURE__ */ (0, C.jsxs)("main", {
 		className: "us-main",
 		children: [/* @__PURE__ */ (0, C.jsx)("p", {
 			role: "alert",
@@ -488,7 +489,7 @@ function A() {
 					" · 历史快照，不是实时行情。ETF 包含费用和成分差异，不能等同整个行业；前复权价格走势不等于含分红总回报。"
 				]
 			}),
-			/* @__PURE__ */ (0, C.jsx)(e, {
+			/* @__PURE__ */ (0, C.jsx)(t, {
 				us: !0,
 				data: Object.entries(r.series).map(([e, t]) => ({
 					code: e,
@@ -976,7 +977,7 @@ function M({ symbol: e, bars: t, trades: n, asOf: r, session: i, coverage: a, ch
 	});
 }
 function N({ payload: e }) {
-	let [t, n] = S.useState(""), [i, a] = S.useState("rank"), [o, s] = S.useState("holdings"), [c, l] = S.useState([]), u = e.display || {}, d = e.research || {}, f = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
+	let [t, n] = S.useState(""), [r, a] = S.useState("rank"), [o, s] = S.useState("holdings"), [c, l] = S.useState([]), u = e.display || {}, d = e.research || {}, f = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
 		...e.ibkr.positions.filter((e) => e.currency === "USD").map((e) => ({
 			symbol: e.contract_description,
 			name: u[e.contract_description] || e.contract_description,
@@ -1013,15 +1014,15 @@ function N({ payload: e }) {
 	};
 	h.some((e) => e.symbol === "CRM") || h.push(g);
 	let _ = (t) => {
-		let n = e.sortResearch?.[t.symbol]?.[i];
+		let n = e.sortResearch?.[t.symbol]?.[r];
 		if ([
 			"buy",
 			"add",
 			"risk",
 			"support"
-		].includes(i)) {
+		].includes(r)) {
 			if (!n || !Number.isFinite(n.value) || !n.asOf || !n.basis) return null;
-			if (i === "support") {
+			if (r === "support") {
 				if (!t.price || n.value <= 0) return null;
 				let e = (t.price - n.value) / t.price * 100;
 				return {
@@ -1034,7 +1035,7 @@ function N({ payload: e }) {
 				label: `第 ${n.value} 位 · ${n.asOf} · ${n.basis}`
 			};
 		}
-		if (i === "drawdown") {
+		if (r === "drawdown") {
 			let n = e.oneYear?.[t.symbol];
 			if (!n || n.count < 200 || Date.parse(n.last.slice(0, 10)) - Date.parse(n.first.slice(0, 10)) < 30672e6 || n.last.slice(0, 10) !== e.historyAsOf || !Number(n.high) || !Number(n.close)) return null;
 			let r = (Number(n.close) / Number(n.high) - 1) * 100;
@@ -1043,7 +1044,7 @@ function N({ payload: e }) {
 				label: `${r.toFixed(1)}% · 高点 $${Number(n.high).toFixed(2)}（${n.highDate.slice(0, 10)}） · ${n.last.slice(0, 10)} 收盘`
 			};
 		}
-		if (i === "pnl") {
+		if (r === "pnl") {
 			if (t.account === "观察" || t.quantity === null || !t.price) return null;
 			let n = [...e.ibkr.positions.filter((e) => e.currency === "USD" && e.contract_description === t.symbol).map((e) => ({
 				qty: Number(e.position),
@@ -1068,12 +1069,12 @@ function N({ payload: e }) {
 		"drawdown",
 		"pnl"
 	];
-	i === "rank" ? h.sort((t, n) => (e.comparison?.[t.symbol]?.rank || 999) - (e.comparison?.[n.symbol]?.rank || 999)) : i === "value" ? h.sort((e, t) => {
+	r === "rank" ? h.sort((t, n) => (e.comparison?.[t.symbol]?.rank || 999) - (e.comparison?.[n.symbol]?.rank || 999)) : r === "value" ? h.sort((e, t) => {
 		let n = e.price && e.quantity !== null ? e.price * e.quantity : null, r = t.price && t.quantity !== null ? t.price * t.quantity : null;
 		return n === null ? r === null ? 0 : 1 : r === null ? -1 : r - n;
-	}) : v.includes(i) ? h.sort((e, t) => {
-		let n = _(e), r = _(t);
-		return !n && !r ? e.name.localeCompare(t.name, "zh") : n ? r ? i === "pnl" ? r.value - n.value : n.value - r.value : -1 : 1;
+	}) : v.includes(r) ? h.sort((e, t) => {
+		let n = _(e), i = _(t);
+		return !n && !i ? e.name.localeCompare(t.name, "zh") : n ? i ? r === "pnl" ? i.value - n.value : n.value - i.value : -1 : 1;
 	}) : h.sort((e, t) => e.name.localeCompare(t.name, "zh"));
 	let y = h.some((e) => e.symbol === t) || t === "CRM" ? t : h[0]?.symbol || "CRM", b = x(e.chartTrades || [], c), w = e.history[y] || [], T = f[y], D = e.valuationData?.[y], k = (e) => D?.cash?.fields.find((t) => t.field === e)?.value, A = e.financialReports?.[y], j = (e) => A?.indicators.find((t) => t.field_name === e), N = w.slice(-20), P = N.length >= 20 ? Math.min(...N.map((e) => e[3])) : null, F = N.length >= 20 ? Math.max(...N.map((e) => e[2])) : null, I = e.ibkrBalances.balances.find((e) => e.currency === "USD");
 	return /* @__PURE__ */ (0, C.jsxs)("main", {
@@ -1099,8 +1100,8 @@ function N({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, C.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, C.jsx)("small", { children: "持仓读取 · 北京时间" }),
-						/* @__PURE__ */ (0, C.jsxs)("b", { children: ["盈透 ", r(e.positionAsOf?.IBKR || "")] }),
-						/* @__PURE__ */ (0, C.jsxs)("span", { children: ["长桥 ", r(e.positionAsOf?.Longbridge || "")] })
+						/* @__PURE__ */ (0, C.jsxs)("b", { children: ["盈透 ", i(e.positionAsOf?.IBKR || "")] }),
+						/* @__PURE__ */ (0, C.jsxs)("span", { children: ["长桥 ", i(e.positionAsOf?.Longbridge || "")] })
 					] }),
 					/* @__PURE__ */ (0, C.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, C.jsx)("small", { children: "K 线" }),
@@ -1109,7 +1110,7 @@ function N({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, C.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, C.jsx)("small", { children: "成交读取" }),
-						/* @__PURE__ */ (0, C.jsx)("b", { children: r(e.chartTradeCheckedAt || "") }),
+						/* @__PURE__ */ (0, C.jsx)("b", { children: i(e.chartTradeCheckedAt || "") }),
 						/* @__PURE__ */ (0, C.jsx)("span", { children: "部分账户待补充" })
 					] }),
 					/* @__PURE__ */ (0, C.jsxs)("div", { children: [
@@ -1201,7 +1202,7 @@ function N({ payload: e }) {
 						className: "summary-grid",
 						children: [
 							/* @__PURE__ */ (0, C.jsxs)("div", { children: [
-								/* @__PURE__ */ (0, C.jsxs)("small", { children: ["盈透美元现金 · ", r(e.cashAsOf?.IBKR || "")] }),
+								/* @__PURE__ */ (0, C.jsxs)("small", { children: ["盈透美元现金 · ", i(e.cashAsOf?.IBKR || "")] }),
 								/* @__PURE__ */ (0, C.jsx)("strong", { children: I ? `$${Number(I.cash_balance).toFixed(2)}` : "待核验" }),
 								/* @__PURE__ */ (0, C.jsx)("span", { children: I && Number(I.cash_balance) < 0 ? "现金为负，需核对融资" : "以账户实际状态为准" })
 							] }),
@@ -1223,9 +1224,9 @@ function N({ payload: e }) {
 							/* @__PURE__ */ (0, C.jsx)("summary", { children: "查看账户覆盖" }),
 							/* @__PURE__ */ (0, C.jsxs)("p", { children: [
 								"本次仅含连接账户。盈透持仓读取于 ",
-								r(e.positionAsOf?.IBKR || ""),
+								i(e.positionAsOf?.IBKR || ""),
 								"，长桥持仓读取于 ",
-								r(e.positionAsOf?.Longbridge || ""),
+								i(e.positionAsOf?.Longbridge || ""),
 								"，均为北京时间。"
 							] }),
 							/* @__PURE__ */ (0, C.jsx)("p", { children: "富途、BBAE：沿用历史确认，现金与融资未完整读取；PATH 数量未知。未确认项目不计为零。" })
@@ -1299,7 +1300,7 @@ function N({ payload: e }) {
 								]
 							})
 						] }), /* @__PURE__ */ (0, C.jsxs)("label", { children: ["排序 ", /* @__PURE__ */ (0, C.jsxs)("select", {
-							value: i,
+							value: r,
 							onChange: (e) => a(e.target.value),
 							children: [
 								/* @__PURE__ */ (0, C.jsx)("option", {
@@ -1337,9 +1338,9 @@ function N({ payload: e }) {
 							]
 						})] })]
 					}),
-					v.includes(i) && /* @__PURE__ */ (0, C.jsx)("p", {
+					v.includes(r) && /* @__PURE__ */ (0, C.jsx)("p", {
 						className: "us-muted",
-						children: i === "drawdown" ? "按前复权日线计算：（截至日收盘价 ÷ 近一年盘中最高价 − 1）；数据不足一年则待核验，日期和高点见逐项依据。" : i === "pnl" ? "按已知账户成本加权计算，仅覆盖已核验成本的完整持仓，费用及税务口径待核验；未覆盖账户不参与。" : i === "support" ? "各股观察位的窗口与复权方式见逐项依据；距离＝（参考价−观察位）÷参考价，跌破不等于卖出信号。" : i === "add" ? "这是现金与账户条件满足后的相对研究顺序，不代表当前适合加仓；盈透及长桥美元现金为负，其他账户现金未核实。" : i === "risk" ? "优先检查经营、估值、已知集中度及融资风险；数据不完整时仅标记“优先检查”，不能据此确定减仓数量或直接归类为减仓候选。" : "依据最近财报、估值参考与下行风险的主观比较；数据及估值口径仍有缺口，不能等同交易指令。"
+						children: r === "drawdown" ? "按前复权日线计算：（截至日收盘价 ÷ 近一年盘中最高价 − 1）；数据不足一年则待核验，日期和高点见逐项依据。" : r === "pnl" ? "按已知账户成本加权计算，仅覆盖已核验成本的完整持仓，费用及税务口径待核验；未覆盖账户不参与。" : r === "support" ? "各股观察位的窗口与复权方式见逐项依据；距离＝（参考价−观察位）÷参考价，跌破不等于卖出信号。" : r === "add" ? "这是现金与账户条件满足后的相对研究顺序，不代表当前适合加仓；盈透及长桥美元现金为负，其他账户现金未核实。" : r === "risk" ? "优先检查经营、估值、已知集中度及融资风险；数据不完整时仅标记“优先检查”，不能据此确定减仓数量或直接归类为减仓候选。" : "依据最近财报、估值参考与下行风险的主观比较；数据及估值口径仍有缺口，不能等同交易指令。"
 					}),
 					/* @__PURE__ */ (0, C.jsx)("div", {
 						className: "scope-tabs",
@@ -1365,13 +1366,13 @@ function N({ payload: e }) {
 							/* @__PURE__ */ (0, C.jsx)("th", { children: "参考价" }),
 							/* @__PURE__ */ (0, C.jsx)("th", { children: "市值参考" }),
 							/* @__PURE__ */ (0, C.jsx)("th", { children: "研究建议" }),
-							v.includes(i) && /* @__PURE__ */ (0, C.jsx)("th", { children: "排序依据" })
-						] }) }), /* @__PURE__ */ (0, C.jsx)("tbody", { children: h.filter((e) => o === "all" || (o === "watch" ? e.account === "观察" : e.account !== "观察")).map((t, r) => /* @__PURE__ */ (0, C.jsxs)("tr", { children: [
-							/* @__PURE__ */ (0, C.jsx)("td", { children: i === "rank" ? e.comparison?.[t.symbol]?.rank || "—" : v.includes(i) ? _(t) ? [
+							v.includes(r) && /* @__PURE__ */ (0, C.jsx)("th", { children: "排序依据" })
+						] }) }), /* @__PURE__ */ (0, C.jsx)("tbody", { children: h.filter((e) => o === "all" || (o === "watch" ? e.account === "观察" : e.account !== "观察")).map((t, i) => /* @__PURE__ */ (0, C.jsxs)("tr", { children: [
+							/* @__PURE__ */ (0, C.jsx)("td", { children: r === "rank" ? e.comparison?.[t.symbol]?.rank || "—" : v.includes(r) ? _(t) ? [
 								"buy",
 								"add",
 								"risk"
-							].includes(i) ? e.sortResearch?.[t.symbol]?.[i]?.value : r + 1 : "—" : r + 1 }),
+							].includes(r) ? e.sortResearch?.[t.symbol]?.[r]?.value : i + 1 : "—" : i + 1 }),
 							/* @__PURE__ */ (0, C.jsx)("td", { children: /* @__PURE__ */ (0, C.jsxs)("button", {
 								className: "us-link",
 								onClick: () => {
@@ -1392,13 +1393,13 @@ function N({ payload: e }) {
 							/* @__PURE__ */ (0, C.jsx)("td", { children: t.price ? `$${t.price.toFixed(2)}` : "待核验" }),
 							/* @__PURE__ */ (0, C.jsx)("td", { children: t.price && t.quantity !== null ? `$${(t.price * t.quantity).toFixed(2)}` : t.account === "观察" ? "—" : "待核验" }),
 							/* @__PURE__ */ (0, C.jsx)("td", { children: e.comparison?.[t.symbol]?.action || "待复核" }),
-							v.includes(i) && /* @__PURE__ */ (0, C.jsx)("td", { children: _(t) ? /* @__PURE__ */ (0, C.jsxs)("details", {
+							v.includes(r) && /* @__PURE__ */ (0, C.jsx)("td", { children: _(t) ? /* @__PURE__ */ (0, C.jsxs)("details", {
 								className: "row-evidence",
 								children: [
 									/* @__PURE__ */ (0, C.jsx)("summary", { children: "查看依据" }),
 									/* @__PURE__ */ (0, C.jsx)("p", { children: _(t)?.label }),
-									e.sortResearch?.[t.symbol]?.[i]?.url && /* @__PURE__ */ (0, C.jsx)("a", {
-										href: e.sortResearch[t.symbol][i].url,
+									e.sortResearch?.[t.symbol]?.[r]?.url && /* @__PURE__ */ (0, C.jsx)("a", {
+										href: e.sortResearch[t.symbol][r].url,
 										target: "_blank",
 										rel: "noreferrer",
 										children: "资料来源 ↗"
