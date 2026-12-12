@@ -15,28 +15,29 @@ const isUS = /\/us(?:\/|$)/.test(location.pathname)
 const isUSHoldings = /\/us\/holdings(?:\/|$)/.test(location.pathname)
 const isMobileAlias = /\/mobile-holdings\.html$/.test(location.pathname)
 const isHoldings = /\/h\/?$|\/mobile-holdings\.html$/.test(location.pathname)
-function Navigation() {
-  const isMonitor = /\/monitor(?:\/|$)/.test(location.pathname)
-  const [current, setCurrent] = React.useState(isMonitor ? 'monitor' : isUS ? (isUSHoldings ? 'us-holdings' : 'us-industry') : (isHoldings ? 'holdings' : 'industry'))
-  function navigate(value: string | number | null) {
-    const root = isUSHoldings ? '../../' : isMonitor || isUS ? '../' : isHoldings && !isMobileAlias ? '../' : './'
-    const dest: Record<string,string> = {industry: root + '#industry', holdings: root + 'h/', 'us-industry': root + 'us/', 'us-holdings': root + 'us/holdings/', monitor: root + 'monitor/'}
-    if (value && String(value) !== current && dest[String(value)]) location.assign(dest[String(value)])
-    setCurrent(String(value))
-  }
-  return <div className="workspace-nav"><div className="workspace-nav-inner">
-    <a className="workspace-brand" href={isUSHoldings ? '../../#industry' : isUS || isMonitor || (isHoldings && !isMobileAlias) ? '../#industry' : './#industry'} aria-label="投资观察首页"><span className="workspace-logo"><BarChart3 size={18}/></span><span><b>投资观察</b><small>INVESTMENT RESEARCH</small></span></a>
-    <Tabs value={current} onValueChange={navigate} className="workspace-tabs"><TabsList aria-label="网站导航" className="workspace-tab-list"><TabsTrigger value="industry" className="workspace-tab"><Layers3 size={15}/>A 股行业</TabsTrigger><TabsTrigger value="holdings" className="workspace-tab"><BarChart3 size={15}/>A 股持仓</TabsTrigger><TabsTrigger value="us-industry" className="workspace-tab"><Layers3 size={15}/>美股行业</TabsTrigger><TabsTrigger value="us-holdings" className="workspace-tab"><BarChart3 size={15}/>美股持仓</TabsTrigger><TabsTrigger value="monitor" className="workspace-tab">建仓与持仓跟踪</TabsTrigger></TabsList></Tabs>
-    <Badge variant="secondary" className="workspace-private"><LockKeyhole size={13}/> 本地解密</Badge>
-  </div></div>
-}
+import {Navigation,home,industry,HeldSummary} from './nav'
+import {IndustryTop} from './sectors'
+import './desk.css'
 const nav = document.querySelector<HTMLElement>('.site-tabs')
 if (nav) {const mount = document.createElement('div'); nav.before(mount); createRoot(mount).render(<Navigation/>); nav.hidden = true}
 if (isHoldings) {
   const report = document.querySelector('#map-report')
   let detailRoot: Root | undefined
   let detailMount: HTMLElement | undefined
+  let sought=false
   const enhance = () => {
+    if(report?.querySelector('#map-stock-detail')&&!report.querySelector('.ds-held-root')){
+      const box=document.createElement('div');box.className='ds-held-root'
+      report.prepend(box);createRoot(box).render(<HeldSummary/>)
+    }
+    if(!sought&&report?.querySelector('#map-stock-detail')){
+      sought=true
+      const q=new URLSearchParams(location.search).get('stock')
+      if(q){const stocks=JSON.parse(document.querySelector('#holdings-map-data')?.textContent||'{}').stocks||[]
+      const i=stocks.findIndex((s:any)=>s.symbol===q)
+      if(i>=0)requestAnimationFrame(()=>{report.querySelector<HTMLElement>('[data-stock-index="'+i+'"]')?.click();report.querySelector('#map-stock-detail')?.scrollIntoView()})
+      else requestAnimationFrame(()=>report.querySelector('#map-etfs')?.scrollIntoView())}
+    }
     if (detailMount && !detailMount.isConnected) { detailRoot?.unmount(); detailRoot = undefined; detailMount = undefined }
     const detail = report?.querySelector<HTMLElement>('#map-stock-detail')
     const active = report?.querySelector<HTMLElement>('[data-stock-index][aria-pressed="true"]')
@@ -95,8 +96,18 @@ const themeIndustry = () => {
   doc.head.append(style)
   mountIndustryCharts(frame!)
 }
-frame?.addEventListener('load', themeIndustry)
-themeIndustry()
+if(frame){
+ const box=document.createElement('div')
+ frame.before(box)
+ if(home){
+  document.body.classList.add('ds-home')
+  document.title='今日关注 · 投资观察'
+  createRoot(box).render(<Monitor home/>)
+ }else{
+  frame.addEventListener('load',themeIndustry);themeIndustry()
+  createRoot(box).render(<IndustryTop frame={frame}/>)
+ }
+}
 void ArrowUpRight
 
 const usRoot = document.getElementById('us-app')

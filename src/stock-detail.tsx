@@ -1,3 +1,4 @@
+import {useDesk,inDate,band} from './desk-data'
 import React from 'react'
 import { createChart, CandlestickSeries, createSeriesMarkers, ColorType, CrosshairMode, LineStyle, type Time, type IChartApi } from 'lightweight-charts'
 import { ArrowDownRight, ArrowUpRight, ChevronDown, CircleHelp, ExternalLink, ShieldCheck } from 'lucide-react'
@@ -19,6 +20,7 @@ const sign=(n:number)=>(n>=0?'+':'')+n.toFixed(2)+'%'
 
 function PriceChart({stock,bars,days,trades,snapshotDate}:{stock:Stock;bars:Bar[];days:number;trades:Trade[];snapshotDate:string}) {
   const el=React.useRef<HTMLDivElement>(null);const chartRef=React.useRef<IChartApi|null>(null)
+  const plan=useDesk().rows.find(r=>r.symbol===stock.symbol&&r.plan&&inDate(r))
   const [hover,setHover]=React.useState<Bar|null>(null);const [tradeHover,setTradeHover]=React.useState('')
   React.useEffect(()=>{
     if(!el.current) return
@@ -28,11 +30,17 @@ function PriceChart({stock,bars,days,trades,snapshotDate}:{stock:Stock;bars:Bar[
     const series=chart.addSeries(CandlestickSeries,{upColor:'#d55b54',downColor:'#15936e',borderUpColor:'#d55b54',borderDownColor:'#15936e',wickUpColor:'#d55b54',wickDownColor:'#15936e',priceLineVisible:true,lastValueVisible:true})
     const visible=bars.slice(-days)
     series.setData(visible.map(([time,open,high,low,close])=>({time:time as Time,open,high,low,close})))
-    // Use only same-date executions: future corporate actions can change historical adjusted K prices.
-    const same=trades.filter(t=>t.date===snapshotDate&&visible.some(b=>b[0]===t.date));const groups=new Map<string,Trade[]>();for(const t of same){const k=t.date+':'+t.side;groups.set(k,[...(groups.get(k)||[]),t])}
-    const markers=[...groups.entries()].map(([id,items])=>{const qty=items.reduce((a,t)=>a+t.quantity,0),price=items.reduce((a,t)=>a+t.price*t.quantity,0)/qty;return {id,time:items[0].date as Time,position:'atPriceMiddle' as const,price,color:items[0].side==='BUY'?'#286dd8':'#9b51c3',shape:items[0].side==='BUY'?'arrowUp' as const:'arrowDown' as const,text:items[0].side==='BUY'?'买':'卖'}});createSeriesMarkers(series,markers)
+    // Prior trades are attached to the date only. Never plot an unadjusted historical fill as an adjusted price.
+    const same=trades.filter(t=>visible.some(b=>b[0]===t.date));const groups=new Map<string,Trade[]>();for(const t of same){const k=t.date+':'+t.side;groups.set(k,[...(groups.get(k)||[]),t])}
+    const markers=[...groups.entries()].map(([id,items])=>{const qty=items.reduce((a,t)=>a+t.quantity,0),price=items.reduce((a,t)=>a+t.price*t.quantity,0)/qty;return {id,time:items[0].date as Time,position:items[0].side==='BUY'?'belowBar' as const:'aboveBar' as const,color:items[0].side==='BUY'?'#286dd8':'#9b51c3',shape:items[0].side==='BUY'?'arrowUp' as const:'arrowDown' as const,text:items[0].side==='BUY'?'买':'卖'}});createSeriesMarkers(series,markers)
     chart.subscribeCrosshairMove(event=>{const id=String(event.hoveredInfo?.objectId??event.hoveredObjectId??'');const items=groups.get(id);setTradeHover(items?items.map(t=>`${t.time} ${t.side==='BUY'?'买入':'卖出'} ${t.quantity}股 @ ${fmt(t.price)}元`).join('；'):'')})
 
+    if(stock.cost&&stock.cost>0)series.createPriceLine({price:stock.cost,color:'#726599',lineWidth:1,lineStyle:LineStyle.Dashed,axisLabelVisible:true,title:'成本'})
+    if(plan?.plan&&plan.tradeDate===snapshotDate){
+     for(const [n,v,c] of [['减仓复核',plan.plan.reduce,'#ba7143'],['回补复核',plan.plan.cover,'#347d68']]){
+      for(const price of band(v)||[])series.createPriceLine({price,color:c,lineWidth:1,lineStyle:LineStyle.Dotted,title:n,axisLabelVisible:false})
+     }
+    }
     if(stock.technical) {
       series.createPriceLine({price:stock.technical.low,color:'#219b79',lineWidth:1,lineStyle:LineStyle.Dashed,axisLabelVisible:true,title:'20日低'})
       series.createPriceLine({price:stock.technical.high,color:'#c2934b',lineWidth:1,lineStyle:LineStyle.Dashed,axisLabelVisible:true,title:'5日高'})
@@ -45,7 +53,7 @@ function PriceChart({stock,bars,days,trades,snapshotDate}:{stock:Stock;bars:Bar[
     resize.observe(element)
     return ()=>{resize.disconnect();cancelAnimationFrame(pending);chartRef.current=null;chart.remove()}
 
-  },[stock,bars,days,trades,snapshotDate])
+  },[stock,bars,days,trades,snapshotDate,plan?.plan?.reduce,plan?.plan?.cover])
   const last=hover??bars.at(-1)!
   return <><div className="sd-ohlc" aria-live="off"><span>{last[0]}</span><span>开 <b>{fmt(last[1])}</b></span><span>高 <b>{fmt(last[2])}</b></span><span>低 <b>{fmt(last[3])}</b></span><span>收 <b>{fmt(last[4])}</b></span></div>{tradeHover&&<div className="sd-trade-note" role="status">{tradeHover}</div>}<div className="sd-chart" ref={el} aria-label={`${stock.name}前复权日K线，可拖动和缩放`} role="img"/><div className="sd-chart-footer"><button type="button" className="sd-reset" onClick={()=>chartRef.current?.timeScale().fitContent()}>恢复图表范围</button><span><i className="sd-legend-support"/>近20日低 <i className="sd-legend-pressure"/>近5日高 <span className="sd-subtle">· 红涨绿跌 · 拖动或缩放查看</span></span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™ · © 2025 TradingView, Inc. ↗</a></div></>
 }
@@ -77,6 +85,6 @@ export function StockDetail({stock:s,bars,payload,onReady}:{stock:Stock;bars:Bar
   return <div className="stock-workspace"><div className="sd-hero"><div className="sd-identity"><div className="sd-overline">STOCK RESEARCH <span> / </span> {s.symbol}</div><div className="sd-name"><h2>{s.name}</h2><span>{s.tag}</span></div><p>{s.role}</p></div><div className="sd-quote"><small>收盘价格 · {payload.snapshotDate}</small><div><strong>{fmt(s.price)}</strong><span> CNY</span><b className={change>=0?'up':'down'}>{change>=0?<ArrowUpRight size={15}/>:<ArrowDownRight size={15}/>} {sign(change)}</b></div><small>收盘 {s.time} · 前复权</small></div></div>
     <div className="sd-metrics"><div><small>综合持有排序</small><strong><em>#{s.holdingRank}</em> / {payload.stocks.length}</strong><span>2–3 年持有视角</span></div><div><small>{s.quantityScope==='ordinary_partial'?'普通账户股数':'持有股数'}</small><strong>{s.shares===null?'待核验':s.shares.toLocaleString()} {s.shares!==null&&<em className="sd-unit">股</em>}</strong><span>{s.positionNote||'数量以记录为准'}{s.positionDate&&` · ${s.positionDate}`}</span></div><div><small>证券占比</small><strong>{s.weight===null?'待核':fmt(s.weight)+'%'}</strong><span>账户不完整，暂不计算</span></div><div><small>券商显示成本</small><strong>{s.cost===null?'待核验':s.cost.toFixed(4)+' 元'}</strong><span>不影响持有价值排序</span></div></div>
     <div className="sd-thesis"><div className="sd-thesis-mark"><ShieldCheck size={19}/></div><div><span>持有判断</span><p>{s.holdingReason}</p><p className="sd-thesis-meta">研究复核：{payload.researchDate || payload.snapshotDate} · 综合经营质量、盈利与现金流、成长、估值和风险；历史估值及同行比较证据有限。以下复核条件变化时重新判断。</p></div></div>
-    <section className="sd-panel sd-chart-panel"><div className="sd-section-heading sd-chart-heading"><div><div className="sd-overline">PRICE HISTORY</div><h3>价格走势 <span>日 K 线</span></h3><p>长桥前复权 · {bars.slice(-Number(days))[0][0]} 至 {payload.snapshotDate}</p></div><Tabs value={days} onValueChange={v=>{if(v)setDays(String(v))}}><TabsList className="sd-range-list" aria-label="K 线时间范围">{['30','60','120'].map(n=><TabsTrigger key={n} value={n} className="sd-range-tab">{n} 日</TabsTrigger>)}</TabsList></Tabs></div><PriceChart stock={s} bars={bars} days={Number(days)} trades={trades} snapshotDate={payload.snapshotDate}/><details className="sd-trades"><summary>截图成交记录 · {trades.length} 笔</summary><p>{payload.tradeCoverage||'暂无可核对的成交记录；不代表没有交易。'}</p>{trades.map((t,i)=><p key={i}>{t.date} {t.time} · {t.side==='SELL'?'卖出':'买入'} {t.quantity} 股 · {fmt(t.price)} 元 · {t.source}</p>)}<p>图中只标注与当前行情快照同日的成交；跨日可能受复权影响，明细仍保留。</p></details></section>
+    <section className="sd-panel sd-chart-panel"><div className="sd-section-heading sd-chart-heading"><div><div className="sd-overline">PRICE HISTORY</div><h3>价格走势 <span>日 K 线</span></h3><p>长桥前复权 · {bars.slice(-Number(days))[0][0]} 至 {payload.snapshotDate}</p></div><Tabs value={days} onValueChange={v=>{if(v)setDays(String(v))}}><TabsList className="sd-range-list" aria-label="K 线时间范围">{['30','60','120'].map(n=><TabsTrigger key={n} value={n} className="sd-range-tab">{n} 日</TabsTrigger>)}</TabsList></Tabs></div><PriceChart stock={s} bars={bars} days={Number(days)} trades={trades} snapshotDate={payload.snapshotDate}/><details className="sd-trades"><summary>截图成交记录 · {trades.length} 笔</summary><p>{payload.tradeCoverage||'暂无可核对的成交记录；不代表没有交易。'}</p>{trades.map((t,i)=><p key={i}>{t.date} {t.time} · {t.side==='SELL'?'卖出':'买入'} {t.quantity} 股 · {fmt(t.price)} 元 · {t.source}</p>)}<p>箭头只标出成交日和方向。历史成交原价与前复权日线可能存在差异。</p></details></section>
     <Valuation stock={s} snapshotDate={payload.snapshotDate} researchDate={payload.researchDate}/><Levels stock={s} snapshotDate={payload.snapshotDate}/><section className="sd-panel sd-research"><div className="sd-section-heading"><div><div className="sd-overline">RESEARCH NOTES</div><h3>经营与复核</h3><p>保留原研究结论和信息来源</p></div></div><div className="sd-research-grid"><article><h4>经营概况</h4><p>{s.facts}</p></article><article><h4>下一次复核</h4><p>{s.check}</p><p className="sd-subtle">{s.invalidate}</p></article></div><div className="sd-source-row"><span>资料来源</span>{sources.filter(([,url])=>url?.startsWith('https://')).map(([name,url],i)=><a key={i} href={url} target="_blank" rel="noopener noreferrer">{name}<ExternalLink size={13}/></a>)}</div></section></div>
 }
