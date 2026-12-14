@@ -1,12 +1,12 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { L as t, O as n, S as r, s as i, t as a, w as o } from "./jsx-runtime-BITlOHP3.js";
-import { t as s } from "./client-CZlgZGG-.js";
-import { t as c } from "./createLucideIcon-igDCm0sN.js";
-import { t as l } from "./check-DKKtke-r.js";
-import { t as u } from "./clock-3-BhAp5xTj.js";
-import { t as d } from "./shield-check-FC53D7t_.js";
-import { t as f } from "./smartphone-C8Nz05mD.js";
-import { n as p, r as m } from "./access-Ckk2VYlQ.js";
+import { O as t, R as n, S as r, s as i, t as a, w as o } from "./jsx-runtime-BInieH1z.js";
+import { t as s } from "./client-BLPMXeb6.js";
+import { t as c } from "./createLucideIcon-SZDkpmG6.js";
+import { t as l } from "./check-eqhEJ8lv.js";
+import { t as u } from "./clock-3-DqBAUreV.js";
+import { t as d } from "./shield-check-lo1Jg9K1.js";
+import { t as f } from "./smartphone-BkOLQDLm.js";
+import { n as p, r as m } from "./access-ClxWX1Un.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var h = {
 	name: "arrow-left",
@@ -80,7 +80,7 @@ var b = c(y), x = {
 	]
 };
 x.node;
-var ee = c(x), S = /* @__PURE__ */ e(t()), te = s(), C = function(e, t) {
+var ee = c(x), S = /* @__PURE__ */ e(n()), te = s(), C = function(e, t) {
 	let n = e, r = T[t], i = null, a = 0, o = null, s = [], c = {}, l = function(e, t) {
 		a = n * 4 + 17, i = function(e) {
 			let t = Array(e);
@@ -2480,12 +2480,12 @@ function $({ request: e }) {
 	});
 }
 function Te() {
-	let [e, t] = S.useState(), [r, i] = S.useState(""), [a, o] = S.useState(""), [s, c] = S.useState(!1), l = we(e?.expires), u = S.useRef(null), f = () => {
-		t(void 0), i(""), o("");
+	let [e, n] = S.useState(), [r, i] = S.useState(""), [a, o] = S.useState(""), [s, c] = S.useState(!1), l = we(e?.expires), u = S.useRef(null), f = () => {
+		n(void 0), i(""), o("");
 	}, p = async (e) => {
 		c(!0), o("");
 		try {
-			t(await U(e.trim()));
+			n(await U(e.trim()));
 		} catch (e) {
 			o(e instanceof Error && e.message === "expired" ? Ce : "没有识别到手机设备码。请扫描手机上的方形码，或粘贴完整设备码。");
 		} finally {
@@ -2496,10 +2496,10 @@ function Te() {
 		if (e && !s) {
 			c(!0), o("");
 			try {
-				let t = n();
-				await Z(t);
-				let r = await pe(e, t);
-				if (n() !== t) throw Error();
+				let n = t();
+				await Z(n);
+				let r = await pe(e, n);
+				if (t() !== n) throw Error();
 				i(Y + r);
 			} catch {
 				o("授权未完成。请检查设备码是否过期、电脑是否仍能打开持仓。");
@@ -2626,7 +2626,7 @@ function Te() {
 	] });
 }
 function Ee({ incoming: e }) {
-	let [t, r] = S.useState(), [i, a] = S.useState(!0), [o, s] = S.useState(""), [c, l] = S.useState(""), [u, d] = S.useState(!1), f = we(t?.expires), p = S.useRef(!0), h = S.useRef(!1);
+	let [n, r] = S.useState(), [i, a] = S.useState(!0), [o, s] = S.useState(""), [c, l] = S.useState(""), [u, d] = S.useState(!1), f = we(n?.expires), p = S.useRef(!0), h = S.useRef(!1);
 	async function g(e = !1) {
 		a(!0), s(""), l(""), d(!1);
 		try {
@@ -2646,9 +2646,9 @@ function Ee({ incoming: e }) {
 			if (!e.startsWith(Y + "jyok1.")) throw Error();
 			let a = await _e();
 			if (!a) throw i = "此授权码已使用、已过期，或当前浏览器没有申请。请回到原浏览器扫码。", Error();
-			if (!r && a.id !== t?.id) throw Error();
+			if (!r && a.id !== n?.id) throw Error();
 			let o = await me(a, e.slice(Y.length));
-			if (i = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !p.current || n() || (i = "此配对已失效，请重新申请。", await ye(a.id), !p.current || n())) throw Error();
+			if (i = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !p.current || t() || (i = "此配对已失效，请重新申请。", await ye(a.id), !p.current || t())) throw Error();
 			be(a), i = "浏览器未能保存密钥。请允许网站存储后重新配对。", m(o), X();
 		} catch (e) {
 			p.current && (s(e instanceof Error && e.message === "expired" ? Ce : i), a(!1));
@@ -2659,8 +2659,8 @@ function Ee({ incoming: e }) {
 	return S.useEffect(() => (e ? _(Y + e, !0) : g(), () => {
 		p.current = !1;
 	}), []), S.useEffect(() => {
-		!t || Date.now() < t.expires || ve(t.id).catch(() => {});
-	}, [t, f]), t ? Date.now() >= t.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+		!n || Date.now() < n.expires || ve(n.id).catch(() => {});
+	}, [n, f]), n ? Date.now() >= n.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "设备码已到期" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "旧授权码无法继续使用。重新生成后请用电脑扫描新码。" }),
 		/* @__PURE__ */ (0, M.jsx)("button", {
@@ -2685,15 +2685,15 @@ function Ee({ incoming: e }) {
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "让电脑扫这个设备码" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "在已解锁的电脑上点「授权手机」，用电脑摄像头扫下方设备码。" }),
 		/* @__PURE__ */ (0, M.jsx)(N, {
-			value: t.code,
+			value: n.code,
 			label: "手机设备码"
 		}),
-		/* @__PURE__ */ (0, M.jsx)($, { request: t }),
+		/* @__PURE__ */ (0, M.jsx)($, { request: n }),
 		/* @__PURE__ */ (0, M.jsxs)("button", {
 			className: "pair-text",
 			onClick: async () => {
 				try {
-					await navigator.clipboard.writeText(t.code), l("设备码已复制");
+					await navigator.clipboard.writeText(n.code), l("设备码已复制");
 				} catch {
 					d(!0);
 				}
@@ -2702,7 +2702,7 @@ function Ee({ incoming: e }) {
 		}),
 		u && /* @__PURE__ */ (0, M.jsx)("input", {
 			"aria-label": "复制设备码",
-			value: t.code,
+			value: n.code,
 			readOnly: !0,
 			onFocus: (e) => e.currentTarget.select()
 		}),
@@ -2728,7 +2728,7 @@ function Ee({ incoming: e }) {
 			onClick: async () => {
 				p.current = !1;
 				try {
-					t && await ve(t.id), X();
+					n && await ve(n.id), X();
 				} catch {
 					p.current = !0, s("取消失败，请等设备码到期后重试。");
 				}
@@ -2754,16 +2754,16 @@ function Ee({ incoming: e }) {
 	] });
 }
 function De({ fragment: e }) {
-	let [t, r] = S.useState(n() ? "checking" : "new");
+	let [n, r] = S.useState(t() ? "checking" : "new");
 	if (S.useEffect(() => {
-		let e = n();
+		let e = t();
 		e && Z(e).then(() => r("ready"), () => r("bad"));
 	}, []), window.top !== window.self || !window.isSecureContext) return /* @__PURE__ */ (0, M.jsx)("p", {
 		role: "alert",
 		children: "请在系统浏览器中单独打开安全的配对页。"
 	});
 	let i = !!e && e !== "start";
-	return t === "checking" ? /* @__PURE__ */ (0, M.jsx)("p", { children: "正在核对本机访问权限…" }) : t === "bad" ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	return n === "checking" ? /* @__PURE__ */ (0, M.jsx)("p", { children: "正在核对本机访问权限…" }) : n === "bad" ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "请先核实本机权限" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "当前无法打开已加密的报告，请检查网络或重新解锁。" }),
 		/* @__PURE__ */ (0, M.jsx)("a", {
@@ -2776,7 +2776,7 @@ function De({ fragment: e }) {
 			onClick: p,
 			children: "锁定本机，重新配对"
 		})
-	] }) : t === "ready" && i ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	] }) : n === "ready" && i ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)(l, { size: 32 }),
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "本机已解锁" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "无需重复扫码。" }),
@@ -2785,7 +2785,7 @@ function De({ fragment: e }) {
 			href: J,
 			children: "查看持仓"
 		})
-	] }) : t === "ready" ? /* @__PURE__ */ (0, M.jsx)(Te, {}) : /* @__PURE__ */ (0, M.jsx)(Ee, { incoming: i ? e : "" });
+	] }) : n === "ready" ? /* @__PURE__ */ (0, M.jsx)(Te, {}) : /* @__PURE__ */ (0, M.jsx)(Ee, { incoming: i ? e : "" });
 }
 function Oe(e, t) {
 	document.body.classList.add("pair-page"), (0, te.createRoot)(e).render(/* @__PURE__ */ (0, M.jsxs)("main", {

@@ -1,7 +1,7 @@
 import "./rolldown-runtime-CYdcPHCu.js";
-import { L as e, O as t, S as n, p as r, s as i, t as a } from "./jsx-runtime-BITlOHP3.js";
-import { t as o } from "./client-CZlgZGG-.js";
-e();
+import { O as e, R as t, S as n, p as r, s as i, t as a } from "./jsx-runtime-BInieH1z.js";
+import { t as o } from "./client-BLPMXeb6.js";
+t();
 var s = o(), c = a(), l = "desk.lock", u = "desk.remember", d = location.hash.slice(1), f = /^[A-Za-z0-9_-]{43}$/.test(d) ? d : "";
 f && history.replaceState(null, "", location.pathname + location.search);
 var p = 0;
@@ -28,9 +28,9 @@ function _() {
 _(), window.addEventListener("storage", (e) => {
 	e.key === l || e.key === null ? h() : e.key === "jybd-report-key-v1" && e.newValue && (sessionStorage.removeItem(r), document.getElementById("pair-app") ? location.replace(n + "h/") : location.reload());
 });
-var v = t();
-window.addEventListener("pageshow", (e) => {
-	e.persisted && (_(), v !== t() && location.reload());
+var v = e();
+window.addEventListener("pageshow", (t) => {
+	t.persisted && (_(), v !== e() && location.reload());
 });
 function y(e) {
 	sessionStorage.removeItem(r), localStorage.setItem(u, "1"), localStorage.setItem(r, e);
@@ -38,12 +38,12 @@ function y(e) {
 function b() {
 	return n + "h/?back=" + encodeURIComponent(location.pathname + location.search + location.hash);
 }
-function x(e, a, o) {
-	let d = (0, s.createRoot)(e);
-	async function m(e, s, c = !1) {
+function x(t, a, o) {
+	let d = (0, s.createRoot)(t);
+	async function m(t, s, c = !1) {
 		let f = p, m;
 		try {
-			let o = localStorage.getItem(l), d = e.trim();
+			let o = localStorage.getItem(l), d = t.trim();
 			if (/^https?:/.test(d) && (d = new URL(d).hash.slice(1)), !/^[A-Za-z0-9_-]{43}$/.test(d)) throw Error();
 			let h = a ? await fetch(n + "us/portfolio.enc", { cache: "no-store" }).then((e) => {
 				if (!e.ok) throw Error();
@@ -51,7 +51,7 @@ function x(e, a, o) {
 			}) : document.querySelector("#mobile-ciphertext")?.textContent;
 			if (m = await i(h?.trim() || "", d), f !== p || o !== localStorage.getItem(l)) return;
 			if (c) {
-				if (t() !== d) return;
+				if (e() !== d) return;
 			} else s ? y(d) : (sessionStorage.setItem(r, d), localStorage.removeItem(r), localStorage.removeItem(u));
 		} catch {
 			f === p && h("未能解锁，请检查密钥、网络和浏览器存储权限后重试。");
@@ -67,7 +67,7 @@ function x(e, a, o) {
 		}
 		d.unmount(), o(m);
 	}
-	function h(t = "") {
+	function h(e = "") {
 		d.render(/* @__PURE__ */ (0, c.jsxs)("section", {
 			className: "ds-panel access-box",
 			children: [
@@ -78,19 +78,19 @@ function x(e, a, o) {
 					type: "password",
 					autoComplete: "off",
 					placeholder: "粘贴解锁链接或访问密钥",
-					onKeyDown: (t) => {
-						t.key === "Enter" && e.querySelector("button")?.click();
+					onKeyDown: (e) => {
+						e.key === "Enter" && t.querySelector("button")?.click();
 					}
 				}),
 				/* @__PURE__ */ (0, c.jsxs)("label", { children: [/* @__PURE__ */ (0, c.jsx)("input", { type: "checkbox" }), " 在这台私人设备上记住密钥"] }),
 				/* @__PURE__ */ (0, c.jsx)("button", {
 					type: "button",
 					className: "ds-primary",
-					onClick: (t) => {
-						let n = e.querySelectorAll("input"), r = n[0].value;
-						n[0].value = "", t.currentTarget.disabled = !0, m(r, n[1].checked).finally(() => {
-							let t = e.querySelector("button");
-							t && (t.disabled = !1);
+					onClick: (e) => {
+						let n = t.querySelectorAll("input"), r = n[0].value;
+						n[0].value = "", e.currentTarget.disabled = !0, m(r, n[1].checked).finally(() => {
+							let e = t.querySelector("button");
+							e && (e.disabled = !1);
 						});
 					},
 					children: a ? "打开持仓报告" : "打开报告"
@@ -100,14 +100,14 @@ function x(e, a, o) {
 					href: n + "pair/",
 					children: "扫码配对"
 				}),
-				t && /* @__PURE__ */ (0, c.jsx)("p", {
+				e && /* @__PURE__ */ (0, c.jsx)("p", {
 					role: "alert",
-					children: t
+					children: e
 				})
 			]
 		}));
 	}
-	let g = f || t();
+	let g = f || e();
 	g ? m(g, !1, !f) : h();
 }
 export { b as i, g as n, y as r, x as t };

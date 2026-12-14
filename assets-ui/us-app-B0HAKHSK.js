@@ -1,7 +1,7 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
 import { a as t, c as n, i as r, n as i, o as a, r as o, s, t as c } from "./plot-theme-Bi56sXXT.js";
-import { t as l } from "./sectors-DgAvwYsN.js";
-import { L as u, O as d, h as f, t as p } from "./jsx-runtime-BITlOHP3.js";
+import { t as l } from "./sectors-BWmQcXLi.js";
+import { O as u, R as d, h as f, t as p } from "./jsx-runtime-BInieH1z.js";
 // src/trade-import.ts
 function m(e) {
 	let t = [], n = [], r = "", i = !1, a = !1;
@@ -175,7 +175,7 @@ function S(e, t) {
 	};
 }
 // src/TradeImport.tsx
-var C = /* @__PURE__ */ e(u()), w = p(), T = "jybd-imported-trades-v1", E = {
+var C = /* @__PURE__ */ e(d()), w = p(), T = "jybd-imported-trades-v1", E = {
 	symbol: "股票代码",
 	side: "买卖方向",
 	quantity: "成交数量",
@@ -191,12 +191,12 @@ function D({ brokerTrades: e, onChange: t }) {
 		price: -1,
 		time: -1,
 		id: -1
-	}), [c, l] = C.useState(""), [u, f] = C.useState(""), [p, h] = C.useState(!1), [_, S] = C.useState(null), [D, O] = C.useState("");
+	}), [c, l] = C.useState(""), [d, f] = C.useState(""), [p, h] = C.useState(!1), [_, S] = C.useState(null), [D, O] = C.useState("");
 	C.useEffect(() => {
 		let e = !1;
 		return (async () => {
 			try {
-				let n = localStorage.getItem(T), i = d();
+				let n = localStorage.getItem(T), i = u();
 				if (n && !i) throw Error("本机成交记录密钥不可用");
 				let a = n ? await x(n, i) : [];
 				e || (r(a), t(a), h(!0));
@@ -230,7 +230,7 @@ function D({ brokerTrades: e, onChange: t }) {
 		}
 	}, j = async () => {
 		if (_ && p) try {
-			let e = d();
+			let e = u();
 			if (!e) throw Error("请先解锁报告");
 			let i = y(n, _), o = await b(i.trades, e);
 			localStorage.setItem(T, o), r(i.trades), t(i.trades), S(null), a([]), f(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
@@ -308,10 +308,10 @@ function D({ brokerTrades: e, onChange: t }) {
 				role: "status",
 				children: D
 			}),
-			u && /* @__PURE__ */ (0, w.jsx)("p", {
+			d && /* @__PURE__ */ (0, w.jsx)("p", {
 				className: "import-error",
 				role: "alert",
-				children: u
+				children: d
 			}),
 			_ && /* @__PURE__ */ (0, w.jsxs)(w.Fragment, { children: [
 				/* @__PURE__ */ (0, w.jsx)("div", {

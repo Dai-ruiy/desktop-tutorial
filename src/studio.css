@@ -151,10 +151,31 @@ body :is(.ds-main,.ds-sub,.ds-bar>div,.us-main),body #holdings-map{width:100%;bo
 .only-main i:after{display:block;content:'';height:12px;width:12px;border-radius:50%;box-shadow:0 1px 3px #09271533;background:#fff;transition:transform .15s}
 .only-main[aria-pressed=true] i{background:#15806a}.only-main[aria-pressed=true] i:after{transform:translateX(12px)}
 .research-summary{margin:8px 0 13px;padding:12px 18px}
-.research-summary summary:before{content:"";width:4px;height:18px;border-radius:4px;background:var(--accent);margin-right:10px}
-.research-summary summary b{margin-right:auto}
-.research-summary summary span{margin-right:20px;color:var(--fade)}
-.research-summary summary:after{color:var(--green)}
+.research-summary summary{cursor:pointer;gap:12px;align-items:flex-start}
+.research-summary summary::-webkit-details-marker{display:none}
+.research-summary summary:after{color:var(--green);line-height:24px}
+.outlook-lead{min-width:0;flex:1}
+.outlook-lead>div,.outlook-cards header,.research-summary footer{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.outlook-lead b{display:flex;align-items:center;gap:9px;font-size:16px}
+.outlook-lead b:before{content:"";width:4px;height:18px;border-radius:4px;background:var(--accent)}
+.outlook-lead time,.research-summary footer{font-size:12.5px;color:var(--fade)}
+.research-summary .due{color:var(--gold);font-weight:600}
+.ds-panel .outlook-lead p{margin:5px 0 0;line-height:1.65}
+.outlook-impact{color:var(--tone);font-size:13px}
+.outlook-switch{display:flex;flex-wrap:wrap;gap:4px 6px;margin:13px 0 12px;border-top:1px solid var(--edge);padding-top:12px}
+.outlook-switch button{font:inherit;color:var(--tone);font-weight:540;background:none;border:0;padding:6px 12px;min-height:36px;cursor:pointer;border-radius:8px}
+.outlook-switch button:hover{background:var(--wash)}
+.outlook-switch button[aria-pressed=true]{background:var(--mint);color:var(--green);font-weight:650}
+.outlook-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.outlook-cards article{display:flex;flex-direction:column;background:var(--wash);padding:15px 16px;border-radius:11px}
+.outlook-cards header{justify-content:space-between;gap:4px 10px}
+.outlook-cards header b{font-size:15px}
+.outlook-cards p{color:var(--tone);margin:6px 0;font-size:13.5px;line-height:1.7}
+.outlook-cards footer{margin-top:auto;padding-top:6px}
+.outlook-cards footer:empty{display:none}
+.outlook-cards footer a{margin-left:auto}
+.research-summary footer a{display:inline-flex;align-items:center;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+.outlook-links{margin-top:10px}
 .ds-main .ds-section-summary,.compact-count,.applied{color:var(--fade)}
 .ds-main .rank-switch small{margin-left:auto}
 .ds-main .ds-ranking .ds-title{padding:14px 20px}
@@ -345,7 +366,15 @@ body .us-main .ds-sector h2{font-size:18px;color:var(--ink)}
  .ds-main .ds-rankrow.ds-headrow{font-size:11px}
  .ds-main .ds-ranking .ds-title{padding:8px 12px}
  .ds-main .ds-ranking .ds-title>div{gap:6px}
- .research-summary{margin:6px 0;padding:5px 11px}.research-summary summary span{display:none}
+ .research-summary{margin:6px 0;padding:5px 11px}
+ .research-summary summary{position:relative}
+ .research-summary summary:after{position:absolute;right:0;top:0}
+ .outlook-lead>div{gap:2px 10px}.outlook-lead b{width:100%}
+ .outlook-lead time,.outlook-lead small{font-size:11.5px}
+ .ds-panel .outlook-lead p{font-size:13px}
+ .outlook-switch{gap:2px;padding-top:7px;margin-bottom:6px}
+ .outlook-switch button{flex:1 0 auto;min-height:40px;font-size:clamp(12px,3.35vw,14px);padding:5px 1px}
+ .outlook-cards article{padding:12px}.outlook-cards footer a{min-height:34px}
  .research-summary summary b,.ranking-top b{font-size:13px}.ranking-top small{font-size:11px!important}
  .research-tools{margin:4px 0}.ds-main .research-tools:not(.show) label:nth-child(2){display:none}
  .ds-main .research-tools label:nth-child(4){display:block}

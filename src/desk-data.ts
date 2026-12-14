@@ -3,6 +3,7 @@ export {board,marketOf,matching}
 let calendar:Calendar={A:{},HK:{}}
 type Previous={close:number;tradeDate:string;low?:number;high?:number;entryLow?:number;entryHigh?:number}
 import React from 'react'
+import {readOutlook} from './outlook'
 
 export type Quote = {planExpiresAt?:string;symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
 export type Plan = {paused?:boolean;guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
@@ -190,8 +191,15 @@ export function usePref(k:string,first:string,force?:string|null){
  const change=(next:string)=>{sv(next);try{if(force==null)sessionStorage.setItem(key,next)}catch{}}
  return [v,change] as const
 }
-export function useOutlook(){
- const [out,set]=React.useState<{date:string;summary:string;impact:string;source:string}>()
- React.useEffect(()=>{source('outlook.json').then(r=>r.json()).then(set).catch(()=>{})},[])
+export function useOutlook(busy:boolean){
+ const [out,set]=React.useState<ReturnType<typeof readOutlook>>()
+ React.useEffect(()=>{
+  if(busy)return
+  let active=true
+  source('outlook.json').then(r=>r.json())
+   .then(data=>{if(active)set(readOutlook(data,day()))})
+   .catch(()=>{if(active)set(null)})
+  return ()=>{active=false}
+ },[busy])
  return out
 }

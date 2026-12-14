@@ -1,6 +1,6 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { L as t } from "./jsx-runtime-BITlOHP3.js";
-import { t as n } from "./createLucideIcon-igDCm0sN.js";
+import { R as t } from "./jsx-runtime-BInieH1z.js";
+import { t as n } from "./createLucideIcon-SZDkpmG6.js";
 // src/preferences.ts
 var r = /* @__PURE__ */ e(t()), i = /* @__PURE__ */ new Set(), a = "observation.ui.", o = (e) => {
 	try {

@@ -4,6 +4,8 @@ import shutil
 import sys
 import re
 import json
+from datetime import date
+from urllib.parse import urlsplit, parse_qsl
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
 index.html pair/index.html pair/licenses.txt industry-data.json mobile-holdings.html h/index.html
@@ -40,7 +42,38 @@ def ui_files():
     return ['assets-ui/'+name for name in sorted(seen-{'ui.js'})]
 FILES += ui_files()
 
+def check_outlook(data):
+    groups = {'authors','scenarios','changes','industries','checks'}
+    fields = {'source','date','validThrough'}
+    def clean(row, allowed):
+        if not isinstance(row, dict) or set(row)-allowed:
+            raise ValueError('Unexpected public outlook fields')
+        for key, value in row.items():
+            if not isinstance(value, str) or len(value)>420:
+                raise ValueError('Unexpected outlook content')
+            if key in ('date','rankingDate','validThrough'):
+                if date.fromisoformat(value).isoformat()!=value:
+                    raise ValueError('Invalid date')
+            elif key=='source':
+                u=urlsplit(value)
+                if (u.scheme!='https' or not u.hostname or u.username or u.password or
+                    re.search('(?i)notion[.]|localhost|127[.]0[.]0[.]1',u.hostname) or
+                    re.search('(?i)token|auth|secret|cookie|key|signature|session|ticket',u.fragment) or
+                    any(re.search('(?i)token|auth|secret|cookie|key|signature|session|ticket',k)
+                        for k,_ in parse_qsl(u.query,keep_blank_values=True))):
+                    raise ValueError('Private or unsafe outlook link')
+            elif re.search(r'(?i)/Users/|holdings_private|[.]codex/|11\*\*\*|\d+\*{2,}\d+|账户号|可用股数|持仓|我的账户|可卖数量|密钥|bearer |cookie=|https?://',value):
+                raise ValueError('Review private content in public outlook')
+    clean({k:v for k,v in data.items() if k not in groups},fields|{'rankingDate','summary','impact','sourceLabel'})
+    if not data.get('date') or not data.get('summary','').strip():raise ValueError('Incomplete outlook')
+    for group in groups.intersection(data):
+        if not isinstance(data[group],list) or len(data[group])>30:raise ValueError('Invalid group')
+        for row in data[group]:
+            clean(row,fields|{'title','detail','label'})
+            if not row.get('title') or not row.get('detail'):raise ValueError('Incomplete outlook item')
+
 def validate():
+    check_outlook(json.loads((ROOT/'monitor/outlook.json').read_text()))
     meta=json.loads((ROOT/'monitor/confirmed.json').read_text())
     prices=json.loads((ROOT/'monitor/closes.json').read_text())
     symbols=sorted(meta['symbols'])

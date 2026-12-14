@@ -5,6 +5,7 @@ import {StyleFlag,Legend,PriceScale,Sheet,Lead,Pool,Proximity} from './visual'
 import {token,current,validPrice,marketOf,board,status,remaining,planLabel} from './desk-data'
 import {unlockLink} from './access'
 import React from 'react'
+import {reviewStatus} from './outlook'
 import {RefreshCw,ChevronRight,ArrowUpRight,LockKeyhole,Table2,LayoutGrid,ArrowRight,FileText,Clock3} from 'lucide-react'
 import {Row,Firm,Study,root,args,modes,Mode,day,stalePlan,staleStudy,monitor,jump,gap,label,inside,enabled,waiting,inDate,planHint,usePref,useDesk,useOutlook,localDate} from './desk-data'
 const Research=React.lazy(()=>import('./research'))
@@ -134,7 +135,7 @@ function Snapshot({d}:{d:Desk}){
  ['主板观察区间内',measure(eligible,r=>inside(r)),held.length?'剔除已知持仓':'持仓重合待核','ready'],
  ['主板首笔区间内',first,'仍需核实条件','first'],
  ['仅研究到价',measure(ref,r=>inside(r)),'受限或仅参考','refIn']] as const
- const out=useOutlook()
+ const out=useOutlook(d.busy)
  const work=[...toplist(risks),...toplist(open.filter(r=>!risks.includes(r)&&(inside(r)||near(r))))]
  const heldRows=held.slice().sort((a,b)=>Number(inDate(b))-Number(inDate(a))||a.plan!.order-b.plan!.order)
  const verified=open.filter(r=>inside(r,true)).length
@@ -161,7 +162,9 @@ function Snapshot({d}:{d:Desk}){
  <div className="ds-split more-today"><section className="ds-panel"><div className="ds-title"><h2>持仓风险与计划</h2><a href={held.length||d.partial?monitor+'?scope=held':unlockLink()}>全部持仓 ↗</a></div>
  {held.length?heldRows.slice(0,5).map(r=><Mini key={r.symbol} r={r}/>):<p>{d.partial?'读取持仓失败，请检查更新后重试。':'解锁后显示持仓复核顺序。'}</p>}</section>
  <div><Headlines rows={d.rows}/>
- <section className="ds-panel"><div className="ds-title"><h2>市场判断</h2><a href={monitor+'?view=research'}>行业排名 ↗</a></div><p>{out?out.date+'　'+out.summary:'观点未载入，请核对来源。'}</p><a href={root+'#industry'}>行业强弱与轮动 →</a></section></div></div>
+ <section className="ds-panel"><div className="ds-title"><h2>市场判断</h2><a href={monitor+'?view=research'}>观点与行业排名 ↗</a></div>
+ {out?<><small>{out.date} 更新 · {reviewStatus(out.validThrough,day())}</small><p>{out.validThrough&&out.validThrough<day()?'上期判断已到期，可在研究页查看历史依据。':out.summary}</p></>:<p>{out===undefined?'正在读取观点…':'观点未载入，请检查更新。'}</p>}
+ <a href={root+'#industry'}>行业强弱与轮动 →</a></section></div></div>
  </>}</>
 }
 

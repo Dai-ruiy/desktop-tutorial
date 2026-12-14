@@ -1,9 +1,9 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { L as t, O as n, S as r, T as i, _ as a, f as o, k as s, n as c, r as l, s as u, t as d, u as f, x as p, y as m } from "./jsx-runtime-BITlOHP3.js";
-import { i as h, n as g, t as _ } from "./lock-keyhole-D1AaJ6bQ.js";
-import { t as v } from "./createLucideIcon-igDCm0sN.js";
-import { t as y } from "./smartphone-C8Nz05mD.js";
-import { i as b, n as x } from "./access-Ckk2VYlQ.js";
+import { O as t, R as n, S as r, T as i, _ as a, f as o, k as s, n as c, r as l, s as u, t as d, u as f, x as p, y as m } from "./jsx-runtime-BInieH1z.js";
+import { i as h, n as g, t as _ } from "./lock-keyhole--sWe4oib.js";
+import { t as v } from "./createLucideIcon-SZDkpmG6.js";
+import { t as y } from "./smartphone-BkOLQDLm.js";
+import { i as b, n as x } from "./access-ClxWX1Un.js";
 // node_modules/lucide-react/dist/esm/icons/book-open.mjs
 var S = {
 	name: "book-open",
@@ -272,7 +272,7 @@ var z = v(R), B = {
 	}]]
 };
 B.node;
-var V = v(B), H = /* @__PURE__ */ e(t()), U = d();
+var V = v(B), H = /* @__PURE__ */ e(n()), U = d();
 function W() {
 	let [e, t] = H.useState(!1);
 	return H.useEffect(() => {
@@ -299,21 +299,21 @@ function W() {
 	}), e && /* @__PURE__ */ (0, U.jsx)(G, { close: () => t(!1) })] });
 }
 function G({ close: e }) {
-	let t = H.useRef(null), i = H.useRef(null), [a, c] = H.useState(""), [l, d] = H.useState(!1), [f, m] = H.useState(), [h, g] = H.useState(!1), _ = s(!0);
+	let n = H.useRef(null), i = H.useRef(null), [a, c] = H.useState(""), [l, d] = H.useState(!1), [f, m] = H.useState(), [h, g] = H.useState(!1), _ = s(!0);
 	H.useEffect(() => {
-		t.current?.showModal(), i.current?.focus(), n() && !_.hub && _.refresh();
+		n.current?.showModal(), i.current?.focus(), t() && !_.hub && _.refresh();
 	}, []), H.useEffect(() => {
-		let e = n();
+		let e = t();
 		if (!l || !e || f) return;
-		let t = new AbortController();
+		let n = new AbortController();
 		return g(!1), fetch(r + "us/portfolio.enc", {
 			cache: "no-store",
-			signal: t.signal
+			signal: n.signal
 		}).then((e) => {
 			if (!e.ok) throw Error();
 			return e.text();
 		}).then((t) => u(t, e)).then((i) => {
-			if (t.signal.aborted || n() !== e) return;
+			if (n.signal.aborted || t() !== e) return;
 			let a = /* @__PURE__ */ new Map(), o = (e, t) => {
 				if (!e) return;
 				let n = e.replace(/\.US$/, "");
@@ -329,8 +329,8 @@ function G({ close: e }) {
 				href: r + "us/holdings/?stock=" + encodeURIComponent(e) + (i.fundSymbols?.includes(e) ? "#funds" : "#stock-detail")
 			})));
 		}).catch(() => {
-			t.signal.aborted || g(!0);
-		}), () => t.abort();
+			n.signal.aborted || g(!0);
+		}), () => n.abort();
 	}, [l, f]);
 	let v = /* @__PURE__ */ new Map();
 	if (l) for (let e of f || []) v.set(e.symbol, e);
@@ -350,12 +350,12 @@ function G({ close: e }) {
 	}
 	let y = a.trim().toUpperCase(), b = [...v.values()].filter((e) => (e.name + " " + e.symbol + " " + e.note).toUpperCase().includes(y));
 	return /* @__PURE__ */ (0, U.jsx)("dialog", {
-		ref: t,
+		ref: n,
 		className: "finder",
 		"aria-label": "查找股票",
 		onClose: e,
 		onClick: (e) => {
-			e.target === t.current && t.current.close();
+			e.target === n.current && n.current.close();
 		},
 		children: /* @__PURE__ */ (0, U.jsxs)("div", { children: [
 			/* @__PURE__ */ (0, U.jsxs)("div", {
@@ -371,7 +371,7 @@ function G({ close: e }) {
 						e.key === "Enter" && !e.nativeEvent.isComposing && b.length && location.assign(b[0].href);
 					}
 				}), /* @__PURE__ */ (0, U.jsx)("button", {
-					onClick: () => t.current?.close(),
+					onClick: () => n.current?.close(),
 					children: "取消"
 				})]
 			}),
@@ -383,7 +383,7 @@ function G({ close: e }) {
 						onClick: () => d(!1),
 						children: "A 股与港股"
 					}),
-					n() && /* @__PURE__ */ (0, U.jsx)("button", {
+					t() && /* @__PURE__ */ (0, U.jsx)("button", {
 						"aria-pressed": l,
 						onClick: () => d(!0),
 						children: "美股持仓"
@@ -405,7 +405,7 @@ function G({ close: e }) {
 					children: "研究 ↗"
 				})] }, e.symbol)), !b.length && /* @__PURE__ */ (0, U.jsx)("p", { children: l && h || !l && _.error ? "读取失败，请重新打开搜索。" : l && !f || !l && _.busy ? "正在读取…" : "没有匹配结果" })]
 			}),
-			!n() && /* @__PURE__ */ (0, U.jsx)("p", { children: "解锁后可搜索完整研究和持仓。" })
+			!t() && /* @__PURE__ */ (0, U.jsx)("p", { children: "解锁后可搜索完整研究和持仓。" })
 		] })
 	});
 }
@@ -463,9 +463,9 @@ var K = location.pathname, q = /\/(h|us\/holdings)\/|mobile-holdings\.html/.test
 	Y !== (location.hash === "#industry") && location.reload();
 });
 function ee() {
-	let [e, t] = H.useState(!!n()), [i, o] = h("night"), [s, l] = h("privacy"), u = H.useRef(null);
+	let [e, n] = H.useState(!!t()), [i, o] = h("night"), [s, l] = h("privacy"), u = H.useRef(null);
 	return H.useEffect(() => {
-		let e = setInterval(() => t(!!n()), 800), r = (e) => {
+		let e = setInterval(() => n(!!t()), 800), r = (e) => {
 			u.current?.open && !u.current.contains(e.target) && (u.current.open = !1);
 		}, i = (e) => {
 			e.key === "Escape" && u.current?.open && (u.current.open = !1, u.current.querySelector("summary")?.focus());

@@ -1,5 +1,5 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { L as t, _ as n, k as r, t as i } from "./jsx-runtime-BITlOHP3.js";
+import { R as t, _ as n, k as r, t as i } from "./jsx-runtime-BInieH1z.js";
 // src/sectors.tsx
 var a = /* @__PURE__ */ e(t()), o = i(), s = {
 	CXO: ["医疗服务", "化学制药"],

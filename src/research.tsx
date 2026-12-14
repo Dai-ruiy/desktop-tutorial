@@ -1,7 +1,8 @@
 import {Controls,useChanges} from './organize'
 import {Sheet,StyleFlag} from './visual'
 import React from 'react'
-import {token,type Firm,monitor,jump,sectorLink,usePref,useOutlook,args} from './desk-data'
+import {token,type Firm,monitor,day,sectorLink,usePref,useOutlook,args} from './desk-data'
+import {reviewStatus} from './outlook'
 import {alternatives} from './session'
 import {intervalChanged,Body,Connections,Alt,Evidence,Head,Select,Unlock,unique,opts,useReturnPosition,type Desk} from './monitor'
 
@@ -15,8 +16,52 @@ function Substitute({f,items,tracked}:{f:Firm;items:Firm[];tracked:Set<string>})
  <small>{tracked.has(next.symbol)?'已在日常跟踪，避免重复计入。':'按行业综合名次顺延，仅供研究，未新增提醒。'}</small>
  {candidates.length>1&&<details><summary>按综合排名查看其余候补</summary>{candidates.filter(x=>x!==next).map(x=><p key={x.symbol}><a href={monitor+'?view=research&q='+x.symbol}>第 {x.rank} 名　{x.name}（{x.symbol}）↗</a>　{tracked.has(x.symbol)?'已跟踪':'仅研究'}</p>)}</details>}</div>
 }
+function MarketOutlook({busy}:{busy:boolean}){
+ const out=useOutlook(busy)
+ const [selection,choose]=React.useState('')
+ const section=out?.sections.find(s=>s.key===selection)??out?.sections[0]
+ const today=day(),expired=!!out?.validThrough&&out.validThrough<today
+ return <details className="ds-panel research-summary">
+  <summary>
+   <div className="outlook-lead">
+    <div><b>市场判断</b>
+     {out&&<><time dateTime={out.date}>{out.date} 更新</time>
+      <small className={expired?'due':''}>{reviewStatus(out.validThrough,today)}</small></>}
+    </div>
+    {out?<p>{expired?'上期观点已到期，展开查看当时的判断和依据。':out.summary}</p>:
+      <p role="status">{out===undefined?'正在读取市场观点…':'市场观点未载入，请点「检查更新」重试。'}</p>}
+   </div>
+  </summary>
+  {out&&<>
+   {expired&&<p><b>上期判断　</b>{out.summary}</p>}
+   {out.impact&&<p className="outlook-impact">{out.impact}</p>}
+   {section&&<>
+    <div className="outlook-switch" role="group" aria-label="市场研究分类">
+     {out.sections.map(s=><button key={s.key} type="button" aria-pressed={section.key===s.key}
+      aria-controls="outlook-cards" onClick={()=>choose(s.key)}>{s.key==='changes'&&expired?'当期变化':s.title}</button>)}
+    </div>
+    <div id="outlook-cards" className="outlook-cards">
+     {section.items.map((item,i)=><article key={i}>
+      <header><b>{item.title}</b>{item.label&&<small>{item.label}</small>}</header>
+      <p>{item.detail}</p>
+      <footer>
+       {item.date&&<time dateTime={item.date}>{item.date}</time>}
+       {item.validThrough&&<span className={item.validThrough<today?'due':''}>{reviewStatus(item.validThrough,today)}</span>}
+       {item.source?<a target="_blank" rel="noreferrer" href={item.source} aria-label={item.title+' · 查看来源'}>来源 ↗</a>:
+        section.key==='authors'&&<span>未附原文链接</span>}
+      </footer>
+     </article>)}
+    </div>
+   </>}
+  </>}
+  <footer className="outlook-links">
+   {out?.source&&<a href={out.source} target="_blank" rel="noreferrer">{out.sourceLabel||'相关资料'} ↗</a>}
+   <a href="./review.html">历史四行业榜{out?.rankingDate&&' · '+out.rankingDate} ↗</a>
+  </footer>
+ </details>
+}
 export default function Research({d}:{d:Desk}){
- const out=useOutlook(),hub=d.hub,items=hub?.stocks||[],tracked=new Set(d.rows.map(x=>x.symbol))
+ const hub=d.hub,items=hub?.stocks||[],tracked=new Set(d.rows.map(x=>x.symbol))
  const baseline=useChanges(hub)
  useReturnPosition(!!hub)
  const deep=args.has('q')||args.has('sector')
@@ -34,9 +79,7 @@ export default function Research({d}:{d:Desk}){
  const coverage=items.filter(x=>x.star!=null).length
  const reset=()=>{for(const f of [set,sect,setP,setS,setPending])f('');k('rank');if(deep)location.replace(monitor+'?view=research')}
  return <><Head d={d} note="2027　/　市场与公司" title="2027 研究"/>
- <details className="ds-panel research-summary"><summary><b>春季行情与跟踪条件</b><span>{out?.date||'观点待核'}</span></summary>
- {out?<><p>{out.summary}</p><a href={out.source} target="_blank" rel="noreferrer">{out.date} · 弛策原文 ↗</a><p>{out.impact} 海外利率预期缓和、国内流动性改善时再评估提前启动的可能。具体公司仍查订单、交付和回款。</p></>:<p>市场观点未载入，请稍后重试。</p>}
- <a href="./review.html">历史归档 · 12 月 9 日四行业榜 ↗</a></details>
+ <MarketOutlook busy={d.busy}/>
  {!hub?!d.busy&&!d.error&&(token()?<p className="ds-alert">研究包加载失败或与跟踪版本不符。请检查更新。</p>:<Unlock/>):<>
  <div className="ds-title ranking-top"><b>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</b><small>{hub.stamp} 研究 · {items[0].date} 估值</small></div>
  <div className="industry-pick">
