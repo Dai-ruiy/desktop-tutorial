@@ -8,7 +8,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://dai-ruiy.github.io/desktop-tutorial/'
+BASE = 'https://konnor-ai.github.io/desktop-tutorial/'
 
 def get_bytes(url):
     proc=subprocess.run(['curl','-fsS','--proto','=https','--max-time','18',
