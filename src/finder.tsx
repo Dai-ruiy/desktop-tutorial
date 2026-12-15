@@ -28,7 +28,7 @@ export function Finder() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round">
           <circle cx="10" cy="10" r="7" />
           <path d="m16 16 5 5" />
-        </svg>
+        </svg><span>搜索股票</span><kbd>⌘ K</kbd>
       </button>
       {open && <Lookup close={() => set(false)} />}
     </>

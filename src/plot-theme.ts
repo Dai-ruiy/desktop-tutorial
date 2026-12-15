@@ -3,12 +3,13 @@ import { ColorType, type IChartApi } from 'lightweight-charts'
 // Updating colors on the chart keeps the current zoom, cursor and selected period.
 export function followTheme(chart: IChartApi) {
   const update = () => {
-    const dark = document.documentElement.classList.contains('night')
-    const line = dark ? '#2b3c40' : '#ecf2f1'
+    const style = getComputedStyle(document.body)
+    const color = (name:string) => style.getPropertyValue(name).trim()
+    const line = color('--line')
     chart.applyOptions({
       layout: {
-        background: { type: ColorType.Solid, color: dark ? '#162226' : '#ffffff' },
-        textColor: dark ? '#b8cbcd' : '#5d706c',
+        background: { type: ColorType.Solid, color: color('--bg') },
+        textColor: color('--dim'),
       },
       grid: { horzLines: { color: line }, vertLines: { color: line } },
     })

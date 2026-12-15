@@ -1,0 +1,448 @@
+/* Snapshot, research and review share the same row rhythm and column spacing. */
+body:is([data-page=today],[data-page=research],[data-page=review]) .ds-main {
+  --ov-x: 12px;
+  --ov-row: 60px;
+  --ov-y: 8px;
+  --ov-gap: 24px;
+}
+html.roomy body:is([data-page=today],[data-page=research],[data-page=review]) .ds-main {
+  --ov-y: 13px;
+  --ov-row: 70px;
+  --ov-gap: 30px;
+}
+body:is([data-page=research],[data-page=review]) .ds-main > .unlock {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 20px;
+}
+body:is([data-page=research],[data-page=review]) .unlock > svg { color: var(--dim) }
+body:is([data-page=research],[data-page=review]) .unlock > p { grid-column: 2; margin: 0; font-size: 13px; color: var(--dim) }
+body:is([data-page=research],[data-page=review]) .unlock > .ds-primary { grid-column: 3; grid-row: 1/3; padding: 8px 15px; font-size: 13px }
+
+/* Today */
+[data-page=today] .day-grid {
+  grid-template-columns: minmax(0,1.65fr) minmax(290px,1fr);
+  gap: var(--ov-gap);
+  margin: var(--ov-gap) 0;
+  align-items: start;
+}
+[data-page=today] .day-grid .ds-panel { margin: 0; padding: 0; border: 0; overflow: visible }
+[data-page=today] .day-grid .feature {
+  align-self: center;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+}
+[data-page=today] .feature .lead-caption { color: var(--dim); font-size: 13px }
+[data-page=today] .day-grid .feature h2 {
+  font-size: clamp(19px,2vw,26px);
+  font-weight: 620;
+  max-width: 100%;
+  margin: 7px 0 5px;
+}
+[data-page=today] .feature .lead-next { color: var(--fg); font-size: 14px; font-weight: 500 }
+[data-page=today] .day-grid .feature p { color: var(--dim); max-width: 100%; margin: 3px 0 0; font-size: 13px }
+[data-page=today] .day-grid .feature > :is(a,button) {
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 7px 16px;
+  margin: 14px 0 0;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 580;
+  min-height: 36px;
+}
+[data-page=today] .day-grid .feature > :is(a,button):hover { filter: brightness(.95) }
+[data-page=today] .day-grid .summary-pool {
+  background: var(--soft);
+  border: 0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  align-self: stretch;
+}
+[data-page=today] .summary-pool .ds-title { margin: 0 }
+[data-page=today] .pool-total { color: var(--dim) }
+[data-page=today] .summary-pool :is(.segments,.pool-keys) i { background: var(--level); border-radius: 3px }
+[data-page=today] .summary-pool .c0 { --level: var(--ink) }
+[data-page=today] .summary-pool .c1 { --level: var(--dim) }
+[data-page=today] .summary-pool .c2 { --level: color-mix(in srgb,var(--dim) 56%,var(--bg)) }
+[data-page=today] .summary-pool .c3 { --level: var(--edge) }
+[data-page=today] .segments { margin: 10px 0 12px; gap: 3px }
+[data-page=today] .segments i { height: 10px }
+[data-page=today] .pool-keys { gap: 6px 12px }
+[data-page=today] .pool-keys span { color: var(--fg); border: 0; padding: 0 }
+[data-page=today] .ds-main section.daily { border: 0; border-block: 1px solid var(--line); border-radius: 0; margin: 0; padding: 0 }
+[data-page=today] .daily-nav button {
+  color: var(--fg);
+  padding: 12px 16px;
+  border-color: var(--line);
+  background: transparent;
+  font-size: 14px;
+  gap: 1px 6px;
+  border-radius: 0;
+}
+[data-page=today] .daily-nav button:hover { background: var(--hover) }
+[data-page=today] .daily-nav button[aria-expanded=true] { background: var(--choice); box-shadow: inset 0 -2px var(--ink) }
+.daily-nav svg { grid-column: 2; grid-row: 1 / 3; color: var(--dim) }
+.daily-nav button[aria-expanded=true] svg, .agenda-block details[open] > summary svg, .research-summary[open] > summary > svg { transform: rotate(180deg) }
+[data-page=today] .agenda-block { padding: 12px var(--ov-x); border-color: var(--line) }
+[data-page=today] .agenda-block details { padding: 0; border-color: var(--line) }
+[data-page=today] .agenda-block details > summary { min-height: 46px; gap: 9px; color: var(--fg) }
+[data-page=today] .agenda-block details > summary:after { content: none }
+[data-page=today] .agenda-block summary :is(b,small) { border-radius: 6px; background: var(--active); font-size: 12px; font-weight: 500; white-space: nowrap; padding: 1px 6px }
+[data-page=today] .agenda-block summary svg { margin-left: auto; flex-shrink: 0 }
+[data-page=today] .agenda-block details a { color: var(--fg); border-color: var(--line); padding: var(--ov-y) 0 }
+[data-page=today] .agenda-block details a small { margin-top: 2px }
+[data-page=today] .agenda-block .choices { margin: 2px 0 8px }
+[data-page=today] .agenda-block .choices button { display: inline-flex; align-items: center; gap: 6px }
+[data-page=today] .op-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)) }
+[data-page=today] .operations .op-grid > div { padding: 10px 14px; border-radius: 10px; background: var(--soft) }
+[data-page=today] .op-grid b { margin: 3px 0 }
+[data-page=today] .day-grid :is(.proximity,.today-news) .ds-title,
+[data-page=today] .more-today .ds-title { padding: 0; min-height: 36px; margin: 0 0 7px }
+[data-page=today] .proximity h2 small { display: inline; font-size: 12px }
+[data-page=today] .proximity .range-row {
+  grid-template-columns: minmax(124px,1.35fr) .68fr minmax(70px,1fr) minmax(102px,1fr);
+  padding: var(--ov-y) var(--ov-x);
+  gap: 14px;
+  min-height: var(--ov-row);
+  border-color: var(--line);
+}
+[data-page=today] .range-row > svg { display: none }
+[data-page=today] .range-row b { font-size: 14px; font-weight: 580; color: var(--ink) }
+[data-page=today] .range-row > :nth-child(2) { text-align: right; font-weight: 450; white-space: nowrap }
+[data-page=today] .proximity .range-columns { min-height: 35px; background: transparent; color: var(--dim); font-size: 12px; padding-block: 6px }
+[data-page=today] .proximity .range-columns + .range-row { border-color: var(--edge) }
+[data-page=today] .proximity .scale-key { gap: 12px; padding: 10px var(--ov-x); flex-wrap: wrap; border-color: var(--line) }
+[data-page=today] .proximity p { padding: 0 }
+[data-page=today] .bulletins .ds-mini { grid-template-columns: 19px minmax(0,1fr) 15px; min-height: 0; padding: 12px 0; border-color: var(--line); gap: 9px }
+[data-page=today] .bulletins i { color: var(--dim); width: auto; height: auto; background: none; align-self: start; margin-top: 3px }
+[data-page=today] .ds-mini svg { color: var(--dim) }
+[data-page=today] .bulletins small { display: inline-block; margin-right: 9px }
+[data-page=today] .day-grid .bulletin-empty .unlock { display: grid; grid-template-columns: 20px 1fr; align-items: center; gap: 6px 10px; padding: 16px; background: var(--soft); margin-top: 12px; border-radius: 12px }
+[data-page=today] .bulletin-empty .unlock :is(p,a) { grid-column: 1 / -1; justify-self: start; margin: 1px 0; font-size: 13px }
+[data-page=today] .bulletin-empty .unlock p { color: var(--dim) }
+[data-page=today] .ds-metrics { border: 0; border-block: 1px solid var(--line); border-radius: 0; box-shadow: none; background: transparent; margin-block: var(--ov-gap) }
+[data-page=today] .ds-main .ds-metrics > a { color: var(--ink); border-color: var(--line); background: transparent; padding: 14px; border-radius: 0 }
+[data-page=today] .ds-metrics > a:last-child { border-right: none }
+[data-page=today] .ds-main .ds-metrics > a:hover { background: var(--hover) }
+[data-page=today] .ds-main .ds-metrics > a :is(span,small) { color: var(--dim) }
+[data-page=today] .ds-main .ds-metrics > a b { color: var(--ink); font-weight: 580; font-size: 23px }
+[data-page=today] .more-today { gap: var(--ov-gap) }
+[data-page=today] .more-today .ds-panel { margin: 0; padding: 0; border: 0 }
+[data-page=today] .more-today .ds-panel + .ds-panel { margin-top: var(--ov-gap) }
+[data-page=today] .more-today .ds-mini { min-height: var(--ov-row); padding: var(--ov-y) 0; border-color: var(--line) }
+[data-page=today] .latest .ds-mini { grid-template-columns: 1fr auto; min-height: 44px }
+
+/* Research */
+[data-page=research] .ds-main {
+  & .research-summary {
+    margin: var(--ov-gap) 0;
+    padding: 14px 17px;
+    border-radius: 13px;
+    background: var(--soft);
+    border: 0;
+  }
+  & .research-summary > summary { align-items: flex-start; color: var(--fg) }
+  & .research-summary > summary > svg { color: var(--dim); margin-top: 4px; flex: none }
+  & .research-summary summary:after, & .outlook-lead b:before { content: none }
+  & .outlook-lead b { font-size: 16px; color: var(--ink); width: auto }
+  & .outlook-lead p { line-height: 1.7; font-weight: 400; margin-top: 4px }
+  & .outlook-lead .due { color: var(--gold) !important }
+  & .outlook-cards { gap: 12px }
+  & .outlook-cards article { background: var(--bg); padding: 14px; border-radius: 10px }
+  & .outlook-cards p { color: var(--fg) }
+  & .outlook-switch, & .rank-switch {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    border: 0;
+    box-shadow: inset 0 -1px var(--line);
+    padding: 0;
+    margin: 12px 0;
+  }
+  & :is(.rank-switch,.outlook-switch) button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--dim);
+    min-height: 42px;
+    font-weight: 480;
+    font-size: 14px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  & :is(.rank-switch,.outlook-switch) button:hover { color: var(--ink) }
+  & :is(.rank-switch,.outlook-switch) button[aria-pressed=true] {
+    background: transparent;
+    color: var(--ink) !important;
+    box-shadow: inset 0 -2px var(--ink);
+    font-weight: 600;
+  }
+  & .rank-switch button span { padding-inline: 6px; font-size: 12px; line-height: 20px; font-weight: 500; border-radius: 6px; background: var(--tab); color: var(--tab-text) }
+  & .rank-switch .rank-reset { margin-left: auto; font-size: 13px }
+  & .ranking-top { justify-content: flex-start; align-items: baseline; padding: 0; margin-bottom: 12px; gap: 4px 10px }
+  & .ranking-top small:last-child { margin-left: auto }
+  & .industry-pick { margin: 0 0 10px; gap: 12px }
+  & .industry-pick label { font-size: 0 }
+  & .industry-pick .ds-tabs { gap: 3px; margin: 0 }
+  & .industry-pick .ds-tabs button { background: transparent; border: 0; color: var(--dim); padding: 4px 10px; min-height: 34px }
+  & .industry-pick .ds-tabs button:hover { background: var(--hover); color: var(--ink) }
+  & .industry-pick .ds-tabs button[aria-pressed=true] { background: var(--choice); color: var(--ink); font-weight: 600 }
+  & .only-main i { background: var(--minor) }
+  & .only-main[aria-pressed=true] i { background: var(--accent) }
+  & .only-main[aria-pressed=true] i:after { background: var(--on-accent) }
+  & .research-tools { gap: 10px; margin: 0; align-items: center }
+  & .research-tools label:not(.pending) { font-size: 0 }
+  & .research-tools label.pending { grid-column: auto; min-height: 36px; cursor: pointer; color: var(--fg) }
+  & .research-tools input[type=checkbox] { accent-color: var(--ink) }
+  & :is(.industry-pick,.research-tools) :is(select,input:not([type=checkbox]),.rank-more) {
+    display: block;
+    border-radius: 10px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--edge);
+    font-size: 13.5px;
+    margin: 0;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 10px;
+  }
+  & .industry-pick select { max-width: min(184px,50vw) }
+  & .research-tools .rank-search { position: relative }
+  & .research-tools .rank-search svg { position: absolute; left: 11px; top: calc(50% - 8px); pointer-events: none; color: var(--dim) }
+  & .research-tools .rank-search input[type=search] { padding-left: 34px }
+  & .research-tools button.rank-more { display: none }
+  & .rank-applied { overflow-wrap: anywhere }
+  & .ds-section-summary { font-size: 12px; color: var(--dim); line-height: 1.6 }
+  & section.ds-ranking { overflow: visible; margin: var(--ov-gap) 0 0; padding: 0; border: 0; border-radius: 0 }
+  & .ds-ranking .ds-title { padding: 0; margin: 0 0 8px }
+  & .ds-ranking .ds-title h2 { font-size: 16px }
+  & .ds-ranking .ds-rankrow {
+    padding: var(--ov-y) var(--ov-x);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    min-height: var(--ov-row);
+    gap: 8px;
+    color: var(--fg);
+    font-size: 14px;
+    line-height: 1.45;
+    border-radius: 0;
+  }
+  & .ds-ranking .ds-rankrow > span { min-width: 0 }
+  & .ds-ranking .ds-rankrow > span:first-child > b { font-size: 14px; font-weight: 600 }
+  & .ds-ranking .ds-rankrow > span:nth-child(2) > b { font-size: 15px; font-weight: 600; color: var(--ink) }
+  & .ds-ranking .ds-rankrow > span .number-one { min-width: 0; display: inline; background: none }
+  & .ds-ranking .ds-rankrow > span:nth-child(n+6) { text-align: right; padding: 0 }
+  & .ds-ranking .ds-rankrow small { font-size: 12px; line-height: 1.45; margin-top: 3px }
+  & .ds-ranking .ds-rankrow .ticker { gap: 0 6px }
+  & .ds-ranking .scale-values span:first-child:before { background: var(--range) }
+  & .ds-ranking .scale-values span:nth-child(2):not(:last-child):before { background: var(--inner) }
+  & .ds-ranking .ds-rankrow .style-flag { font-size: 12px; padding: 0; background: none; color: var(--dim) !important; white-space: normal }
+  & .ds-ranking .ds-rankrow .change-badge { background: var(--active); color: var(--fg) !important; padding: 1px 5px; font-size: 11px }
+  & .ds-ranking .ds-rankrow.ds-headrow { min-height: 36px; font-size: 12.5px; color: var(--dim); background: none; border-color: var(--edge); padding-block: 6px }
+  & .ds-ranking summary.ds-rankrow:after { content: none }
+  & .ds-ranking summary.ds-rankrow:hover { background: var(--hover) }
+  & .ds-ranking details[open] > summary.ds-rankrow { background: var(--choice); box-shadow: inset 3px 0 var(--accent) }
+  & .ds-ranking .fallback { background: var(--soft); color: var(--fg) }
+}
+
+/* Review */
+[data-page=review] .ds-main {
+  & .review-access, & .review-content { margin-top: var(--ov-gap) }
+  & .review-content > .ds-panel { padding: 0; margin: var(--ov-gap) 0; border: 0; border-radius: 0; background: transparent }
+  & .review-content > .ds-panel + .ds-panel { border-top: 1px solid var(--line); padding-top: 16px }
+  & .review-totals { display: flex; align-items: baseline; gap: 4px 24px; color: var(--dim); font-size: 13px; margin: 8px 0 6px; flex-wrap: wrap }
+  & .review-totals b { color: var(--ink); font-size: 22px; font-weight: 590; margin-right: 4px }
+  & .review-focus { color: var(--fg); background: var(--soft) }
+  & .review-content details { padding: 0; border-color: var(--line) }
+  & .review-content details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    font-weight: 560;
+    min-height: 44px;
+    color: var(--fg);
+  }
+  & .review-content details > summary:after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--dim);
+    border-bottom: 1.5px solid var(--dim);
+    transform: rotate(45deg);
+    margin: 0 6px 3px;
+    flex: none;
+  }
+  & .review-content details[open] > summary:after { transform: rotate(225deg) }
+  & .event-desk { border-color: var(--line); padding-top: 15px; margin-top: 16px; gap: var(--ov-gap) }
+  & .event-index { gap: 0 }
+  & .event-index button {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 12px var(--ov-x);
+    min-height: var(--ov-row);
+  }
+  & .event-index button b { font-weight: 570; color: var(--ink) }
+  & .event-index button:hover { background: var(--hover) }
+  & .event-index button[aria-pressed=true] { background: var(--choice); box-shadow: inset 3px 0 var(--accent) }
+  & .event-group, & #system, & #deals { scroll-margin-top: 70px }
+  & .event-group .event-list { background: transparent; color: var(--fg); border-color: var(--line); margin-bottom: 14px }
+  & .event-group .event-list > a { display: inline-block; margin-top: 6px }
+  & .event-desk .event-group { border: 0 }
+  & .event-desk .event-group summary { align-items: flex-start; font-weight: 420 }
+  & .event-desk .event-group summary:after { margin-top: 8px }
+  & .event-desk .event-list { margin: 0 }
+  & .milestone { border-color: var(--edge); padding-bottom: 14px }
+  & .milestone:before { background: var(--dim); border-color: var(--bg); width: 7px; height: 7px; left: -6px; top: 6px }
+  & .milestone:last-of-type { border-color: transparent }
+  & .milestone p { color: var(--fg) }
+  & .review-content .review-coverage { display: grid; gap: 3px; background: var(--soft); color: var(--dim); font-size: 13px; padding: 14px 16px; border: 0 }
+  & .review-coverage b { color: var(--ink); font-weight: 550; font-size: 14px }
+  & .review-assets .ds-title { flex-wrap: wrap; align-items: baseline }
+  & .review-assets .ds-title b { font-size: 19px; font-weight: 590 }
+  & .review-assets .ds-facts span { background: var(--soft); color: var(--fg); font-size: 12px; padding: 3px 8px }
+  & .review-assets table { font-size: 14px; color: var(--fg) }
+  & .review-assets .ds-over :is(th,td) { border-color: var(--line); padding: var(--ov-y) var(--ov-x); background: transparent; position: static }
+  & .review-assets .ds-over th { color: var(--dim); border-color: var(--edge) }
+  & .review-assets td:first-child { white-space: normal }
+  & .review-assets td b { font-weight: 570; color: var(--ink) }
+  & .review-assets td:last-child { font-weight: 570 }
+  & .review-assets tbody tr:hover { background: var(--hover) }
+  & .review-assets .compact-share { display: none }
+  & .review-content select { color: var(--fg); background: var(--bg); border-color: var(--edge); margin-top: 12px }
+  & .review-content .ds-split { gap: 14px }
+  & .trade-move:not(.up,.down) { color: var(--dim) }
+  & #deals p + p { border-top: 1px solid var(--line); padding-block: var(--ov-y); margin: 0 }
+}
+
+/* On tablets the observation pool stays beside the lead. Stock rows need
+   enough room for the full code and a readable price marker. */
+@media (min-width:801px) and (max-width:1030px) {
+  [data-page=today] .day-grid { gap: 16px; grid-template-columns: minmax(0,1fr) minmax(264px,.7fr) }
+  [data-page=today] .day-grid .summary-pool { padding: 14px }
+  [data-page=today] .proximity .range-row { gap: 10px; padding-inline: 4px; grid-template-columns: minmax(104px,1.35fr) .75fr 1fr minmax(88px,1fr) }
+  [data-page=today] .proximity h2 small { display: block; margin-left: 0; margin-top: 4px }
+  [data-page=today] .ds-main .ds-metrics > a { padding-inline: 10px }
+}
+@media (max-width:800px) {
+  body:is([data-page=today],[data-page=research],[data-page=review]) .ds-main {
+    --ov-gap: 18px;
+    --ov-x: 3px;
+    --ov-row: 65px;
+  }
+  body:is([data-page=research],[data-page=review]) .ds-main > .unlock { grid-template-columns: auto 1fr; gap: 8px; padding: 16px }
+  body:is([data-page=research],[data-page=review]) .unlock > p { grid-column: 1/-1 }
+  body:is([data-page=research],[data-page=review]) .unlock > .ds-primary { grid-row: auto; grid-column: 1/-1; justify-self: start; margin-top: 5px }
+  [data-page=today] .day-grid { grid-template-columns: minmax(0,1fr); gap: 16px }
+  [data-page=today] .day-grid .feature { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px }
+  [data-page=today] .day-grid .feature h2 { grid-column: 1/-1; margin: 6px 0; font-size: clamp(18px,5vw,22px) }
+  [data-page=today] .feature .lead-caption { grid-column: 1/-1 }
+  [data-page=today] .feature .lead-next { grid-column: 1; grid-row: 3; font-size: 13px }
+  [data-page=today] .day-grid .feature p { grid-column: 1; grid-row: 4; font-size: 12px }
+  [data-page=today] .day-grid .feature > :is(a,button) { grid-column: 2; grid-row: 3/5; margin-top: 0; gap: 5px; min-height: 39px; padding-inline: 12px }
+  [data-page=today] .day-grid .summary-pool { padding: 13px 14px; gap: 0 6px }
+  [data-page=today] .summary-pool .ds-title { gap: 5px }
+  [data-page=today] .summary-pool .ds-title small { font-size: 11px }
+  [data-page=today] .pool-total { margin: 0; flex-wrap: wrap; justify-content: flex-end; gap: 2px 4px }
+  [data-page=today] .pool-keys { gap: 4px }
+  [data-page=today] .pool-keys b { margin-left: 1px }
+  [data-page=today] .daily-nav button { padding: 11px 8px; gap: 1px 2px; font-size: 13px }
+  [data-page=today] .daily-nav small { grid-column: 1/3; font-size: 11.5px }
+  [data-page=today] .daily-nav svg { grid-row: 1; width: 14px }
+  [data-page=today] .agenda-block summary { font-size: 13px }
+  [data-page=today] .calendar summary time { white-space: nowrap }
+  [data-page=today] .calendar details a { grid-template-columns: 1fr 16px; gap: 2px 10px }
+  [data-page=today] .calendar details a small { grid-column: 1 }
+  [data-page=today] .calendar details a svg { grid-column: 2; grid-row: 1/3 }
+  [data-page=today] .proximity h2 small { display: block; margin: 3px 0 0 }
+  [data-page=today] .proximity .range-row {
+    grid-template-columns: minmax(90px,1.35fr) .8fr minmax(46px,.9fr) minmax(72px,1.08fr);
+    gap: 8px;
+  }
+  [data-page=today] .proximity .range-row small { overflow-wrap: normal; font-size: 11.5px }
+  [data-page=today] .proximity .range-row > b:last-of-type { font-size: 13px }
+  [data-page=today] .proximity .range-columns { font-size: 11.5px; white-space: nowrap }
+  [data-page=today] .proximity .scale-key { font-size: 11.5px }
+  [data-page=today] .ds-main .ds-metrics > a { padding: 10px 7px }
+  [data-page=today] .ds-main .ds-metrics > a:nth-child(3) { border-right: none }
+  [data-page=today] .ds-main .ds-metrics > a:nth-child(n+4) { border-bottom: none }
+  [data-page=today] .ds-main .ds-metrics > a b { font-size: 20px }
+  [data-page=today] .ds-main .ds-metrics > a :is(span,small) { font-size: 11.5px }
+  [data-page=research] .ds-main {
+    & .research-summary { padding: 12px 13px }
+    & .outlook-lead > div { gap: 3px 9px }
+    & .outlook-lead b { width: 100%; font-size: 15px }
+    & .outlook-lead :is(time,small) { font-size: 11.5px }
+    & .outlook-switch, & .rank-switch { gap: 16px; margin-block: 8px }
+    & :is(.outlook-switch,.rank-switch) button { font-size: 13px; min-height: 42px }
+    & .ranking-top { flex-wrap: wrap; gap: 2px 10px; margin-bottom: 10px }
+    & .ranking-top small:last-child { margin-left: 0; width: 100% }
+    & .ranking-top small { font-size: 12px !important }
+    & .industry-pick { margin-bottom: 8px }
+    & .industry-pick select { max-width: 56vw; min-width: min(145px,54vw) }
+    & :is(.industry-pick,.research-tools) :is(select,input:not([type=checkbox]),.rank-more) {
+      font-size: 14px;
+      height: 40px;
+      min-height: 40px;
+      padding-inline: 8px;
+    }
+    & .research-tools .rank-search input[type=search] { font-size: 16px; padding-left: 31px }
+    & .rank-search input::placeholder { font-size: 13px }
+    & .research-tools { grid-template-columns: minmax(96px,.75fr) minmax(0,1.25fr) auto; gap: 8px }
+    & .research-tools.show { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    & .research-tools button.rank-more { display: inline-flex; align-items: center; gap: 5px; justify-content: center; font-size: 13px }
+    & .research-tools button.rank-more[aria-expanded=true] { background: var(--active) }
+    & .research-tools:not(.show) label.pending { display: none }
+    & .research-tools.show label.pending { font-size: 12px }
+    & .ds-ranking .ds-title { gap: 4px 8px; flex-wrap: nowrap }
+    & .ds-ranking .ds-title > div { gap: 2px 8px }
+    & .ds-ranking .ds-title a { white-space: nowrap; font-size: 12px }
+    & .ds-ranking .ds-rankrow { gap: 5px; font-size: 13.5px }
+    & .ds-ranking.rank .ds-rankrow { grid-template-columns: minmax(0,1.55fr) .8fr .56fr .56fr minmax(60px,.9fr) }
+    & .ds-ranking.value .ds-rankrow { grid-template-columns: 1.45fr .8fr 1.22fr 1fr }
+    & .ds-ranking .ds-rankrow.ds-headrow, & .ds-ranking .ds-rankrow small { font-size: 11.5px }
+    & .ds-ranking .ds-rankrow .ticker { display: flex; flex-wrap: wrap }
+    & .ds-ranking .ds-rankrow .change-badge { margin: 2px 3px 0 0 }
+    & .ds-ranking details[open] > summary.ds-rankrow { box-shadow: inset 2px 0 var(--accent); padding-left: 6px }
+  }
+  [data-page=review] .ds-main {
+    & .review-totals { display: grid; grid-template-columns: 1fr 1fr 1.22fr; gap: 8px; font-size: 12px; margin: 12px 0 }
+    & .review-totals b { display: block; line-height: 1.3 }
+    & .review-content .event-desk { grid-template-columns: minmax(0,1fr); gap: 14px }
+    & .event-index button { padding-inline: 9px }
+    & .review-content .ds-split { gap: 5px }
+    & .review-assets td { font-size: 13px }
+    & .review-assets .ds-over :is(th,td):nth-child(3) { display: none }
+    & .review-assets .ds-over :is(th,td):first-child { max-width: none; white-space: normal; width: 44% }
+    & .review-assets .compact-share { display: block; font-size: 12px }
+    & .review-assets .ds-title b { font-size: 17px }
+    & .review-content .review-coverage { padding: 12px; font-size: 12px }
+    & .review-content .review-coverage b { font-size: 13px }
+  }
+}
+@media (max-width:380px) {
+  [data-page=today] .pool-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px }
+  [data-page=today] .pool-keys span b { margin-left: auto }
+  [data-page=today] .pool-keys i { display: inline-block }
+  [data-page=today] .proximity .range-row { gap: 6px; grid-template-columns: 1.45fr .95fr 1.18fr }
+  [data-page=today] .proximity .range-row > :nth-child(3), [data-page=today] .proximity .scale-key { display: none }
+  [data-page=research] .ds-main .research-tools:not(.show) button.rank-more { font-size: 0; gap: 0; width: 39px }
+  [data-page=research] .ds-main .ds-ranking .ds-rankrow { gap: 3px }
+  [data-page=research] .ds-main .ds-ranking .ds-rankrow small { font-size: 11px }
+  [data-page=research] .ds-main .rank-switch { gap: 11px }
+}

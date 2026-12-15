@@ -1,5 +1,7 @@
 import {unlockLink} from './access'
 import React from 'react'
+import {ArrowUpRight,LockKeyhole,RefreshCw} from 'lucide-react'
+import {DisplaySettings} from './nav'
 import {Hub,Row,root,monitor,jump,localDate,token,decrypt,args} from './desk-data'
 type Asset={symbol:string,name:string,group:string,value:number,pnl:number|null,source:string}
 const sum=(a:Asset[])=>a.reduce((n,r)=>n+r.value,0)
@@ -7,12 +9,16 @@ const fmt=(n:number)=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
 function Assets({rows,title,unit}:{rows:Asset[],title:string,unit:string}){
  const list=rows.filter(r=>Number.isFinite(r.value)&&r.value!==0)
  const full=sum(list),groups=[...new Set(list.map(r=>r.group))]
- return <section className="ds-panel">
+ return <section className="ds-panel review-assets">
  <div className="ds-title"><h2>{title}</h2><b>{list.length?fmt(full)+' '+unit:'待核'}</b></div>
  <p className="ds-note">仅列可估算的证券。占比以本表为基数，浮盈亏按已知成本和快照价估算，不含已实现收益、汇兑和分红。</p>
  <div className="ds-facts">{groups.map(g=><span key={g}>{g} {full>0?(sum(list.filter(r=>r.group===g))/full*100).toFixed(1)+'%':'待核'}</span>)}</div>
- <div className="ds-over"><table><thead><tr><th>按持仓浮盈亏排序</th><th>市值</th><th>占比</th><th>浮盈亏</th></tr></thead><tbody>
- {list.sort((a,b)=>(b.pnl??-Infinity)-(a.pnl??-Infinity)).map((x,i)=><tr key={i}><td>{x.name} <small>{x.symbol} · {x.source}{list.filter(r=>r.symbol===x.symbol).length>1?' · 多账户重复':''}</small></td><td>{fmt(x.value)}</td><td>{full>0?(100*x.value/full).toFixed(1)+'%':'—'}</td><td>{x.pnl==null?'待核':fmt(x.pnl)}</td></tr>)}
+ <div className="ds-over"><table aria-label={title}><thead><tr><th scope="col">按持仓浮盈亏排序</th><th scope="col">市值<small className="compact-share">占比</small></th><th scope="col">占比</th><th scope="col">浮盈亏</th></tr></thead><tbody>
+ {list.sort((a,b)=>(b.pnl??-Infinity)-(a.pnl??-Infinity)).map((x,i)=>{
+  const share=full>0?(100*x.value/full).toFixed(1)+'%':'—'
+  return <tr key={i}><td><b>{x.name}</b><small>{x.symbol} · {x.source}{list.filter(r=>r.symbol===x.symbol).length>1?' · 多账户重复':''}</small></td>
+   <td>{fmt(x.value)}<small className="compact-share">{share}</small></td><td>{share}</td><td>{x.pnl==null?'待核':fmt(x.pnl)}</td></tr>
+ })}
  </tbody></table></div></section>
 }
 function Compare({hub,rows}:{hub:Hub,rows:Row[]}){
@@ -38,8 +44,12 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  load('us/portfolio.enc').then(s=>decrypt(s,t)).then(x=>{if(active)U(x)}).catch(()=>{if(active)U(null)})
  return ()=>{active=false}
  },[version])
- if(!hub&&token())return <section className="ds-panel"><h1>投资复盘</h1><p>{message}</p><button className="retry" onClick={()=>location.reload()}>重新检查</button></section>
- if(!hub)return <section className="ds-panel"><h1>投资复盘</h1><p>{message}</p><a href={unlockLink()}>解锁持仓 ↗</a></section>
+ const heading=<div className="ds-head"><div><h1>投资复盘</h1></div><div className="desk-tools"><DisplaySettings/></div></div>
+ if(!hub)return <>{heading}<section className="ds-panel unlock review-access">
+  {token()?<><RefreshCw size={18} aria-hidden="true"/><strong>核对复盘资料</strong></>:<><LockKeyhole size={20} aria-hidden="true"/><strong>在这台设备上解锁</strong></>}
+  <p role="status">{message}</p>
+  {token()?<button className="retry ds-primary" onClick={()=>location.reload()}><RefreshCw size={15}/>重新检查</button>:<a className="ds-primary" href={unlockLink()}>解锁持仓 <ArrowUpRight size={15}/></a>}
+ </section></>
  const status=hub.status
  const pos:any[]=a?[...a.stocks,...a.etfs]:[]
  const holdings=rows.filter(r=>r.plan)
@@ -86,16 +96,20 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const unlinked=events.filter(e=>!('event_id'in e)||!ids.has(e.symbol+'|'+e.event_id))
  const local=holdings.filter(r=>!r.symbol.endsWith('.HK')).length
  const eventRow=(e:typeof events[number],i:number)=><div key={i}><small>{localDate(e.time)} · {e.kind}</small><p>{e.note}</p>{'url' in e&&<a href={String(e.url)} rel="noreferrer" target="_blank">原公告 ↗</a>}</div>
- return <><h1>投资复盘</h1><div className="is-personal review-content">
+ return <>{heading}<div className="is-personal review-content">
  <section className="ds-panel"><div className="ds-title"><h2>最近变化与待核事项</h2><a href={monitor}>查看跟踪 ↗</a></div>
  {target&&<div className="review-focus"><b>{focused?focused.name+' · '+focused.symbol:'该证券不在跟踪池'}</b>　<a href={monitor+'?view=review'}>全部复盘</a>
  <p>仅显示该股事件、提醒与成交。下方资产概览仍为全账户范围。</p>
  {!logs.length&&<p>该股票没有已关联的编号事件。{changes.length?'请查看下方提醒与复核记录。':'未查到已核实的提醒。'}</p>}
  <a href="#deals">查看该股成交 ↓</a></div>}
- <p>{logs.length} 条有编号事件 · {companies.size} 只证券有记录 · {confirmed.length} 条提醒有送达凭证</p>
+ <div className="review-totals">
+  <span><b>{logs.length}</b> 条有编号事件</span>
+  <span><b>{companies.size}</b> 只证券有记录</span>
+  <span><b>{confirmed.length}</b> 条提醒有送达凭证</span>
+ </div>
  <small>{event&&logs[0]?.id===event?'已打开所选事件，其余按最近记录排序。':'按最近记录时间排列。'}只按同一证券和事件编号关联，缺少凭证时不推断已成交。</small>
- <div className="event-desk">
- <div className="event-index" aria-label="近期事件">{logs.slice(0,4).map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>{
+ {!!logs.length&&<div className="event-desk">
+ <div className="event-index" role="group" aria-label="近期事件">{logs.slice(0,4).map(e=><button type="button" key={e.id} aria-pressed={selected===e.id} onClick={()=>{
  setActive(e.id)
  const url=new URL(location.href);url.searchParams.set('event',e.id);history.replaceState(history.state,'',url)
  requestAnimationFrame(()=>{
@@ -118,7 +132,7 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  {deals.length?deals.map((t,j)=><p key={j}>{t.date} · {t.side==='BUY'?'买入':'卖出'} {t.quantity} × {t.price}{compareTrade(t)}</p>):<small>关联成交未确认</small>}</div>
  <small>{e.id} · 第 {e.revision} 版</small><a href={jump(e.symbol)}>当前跟踪 ↗</a></div></details>
  })}
- </div>
+ </div>}
 
  </section>
  <section className="ds-panel"><details><summary>全部事件与公告 · 选股票查看</summary>
@@ -130,7 +144,11 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  <a href={jump(s)}>当前跟踪 ↗</a></details>)}
  </details><details><summary>已送达提醒与区间复核 · {changes.length} 条</summary>{!changes.length&&<p>暂无已核实记录。</p>}{changes.map((e,i)=><div key={i}><b>{e.name}（{e.symbol}）</b>{eventRow(e,i)}</div>)}</details></section>
 
- <div className="ds-flash">分市场查看，不合计为总资产。A 股持仓确认 {a?.holdingsConfirmedAt||'待核'} · 行情 {a?.snapshotDate||'待核'}。美股收盘 {u?.asOf||'待核'}，盈透美元现金（{localDate(u?.cashAsOf?.IBKR||'')} 读取）{cash!=null?fmt(Number(cash)):'待核'}。其他账户、现金和基金份额未完整确认。</div>
+ <div className="ds-flash review-coverage">
+  <b>分市场查看，不合计为总资产。其他账户、现金和基金份额未完整确认。</b>
+  <span>A 股持仓确认 {a?.holdingsConfirmedAt||'待核'} · 行情 {a?.snapshotDate||'待核'}</span>
+  <span>美股收盘 {u?.asOf||'待核'}，盈透美元现金（{localDate(u?.cashAsOf?.IBKR||'')} 读取）{cash!=null?fmt(Number(cash)):'待核'}。</span>
+ </div>
  <Assets rows={cn} title="A 股与场内 ETF" unit="元"/>
  <Assets rows={us} title="美股 · 盈透与长桥已覆盖部分" unit="美元"/>
  <section className="ds-panel"><h2>港股与场外基金</h2>

@@ -8205,18 +8205,18 @@ function ia(e, t, n) {
 // src/plot-theme.ts
 function aa(e) {
 	let t = () => {
-		let t = document.documentElement.classList.contains("night"), n = t ? "#2b3c40" : "#ecf2f1";
+		let t = getComputedStyle(document.body), n = (e) => t.getPropertyValue(e).trim(), r = n("--line");
 		e.applyOptions({
 			layout: {
 				background: {
 					type: un.Solid,
-					color: t ? "#162226" : "#ffffff"
+					color: n("--bg")
 				},
-				textColor: t ? "#b8cbcd" : "#5d706c"
+				textColor: n("--dim")
 			},
 			grid: {
-				horzLines: { color: n },
-				vertLines: { color: n }
+				horzLines: { color: r },
+				vertLines: { color: r }
 			}
 		});
 	};

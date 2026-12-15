@@ -53,9 +53,9 @@ addEventListener('pageshow', (e) => {
 })
 // Only encrypted security identifiers are persisted. These lists never change the alert roster.
 export async function save(next: Choices) {
-  const rev = ++revision,
-    t = token()
+  const t = token()
   if (!t || !loaded) return
+  const rev = ++revision
   publish(next)
   try {
     const blob = await encryptLocal(t, next)
@@ -71,6 +71,9 @@ export async function save(next: Choices) {
       publish({ ...next })
     }
   }
+}
+export function listsReady() {
+  return loaded
 }
 export function useLists() {
   return React.useSyncExternalStore(subscribe, () => prefs)

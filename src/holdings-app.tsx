@@ -33,6 +33,16 @@ export function holdingsApp(){
         const payload = JSON.parse(data.textContent || '')
         const stock = payload.stocks[Number(active.dataset.stockIndex)]
         const bars = payload.history[stock.symbol]
+        // The snapshot rebuilds and reorders these rows on every sort. Match the
+        // displayed code rather than the row index, retaining the original handler.
+        report?.querySelectorAll<HTMLButtonElement>('#map-stocks .map-table button:not([aria-pressed])').forEach(button => {
+          const label = button.textContent?.match(/^(.+)（(\d{6})）$/)
+          if (!label) return
+          const code = document.createElement('small')
+          code.textContent = label[2]
+          button.setAttribute('aria-pressed', String(stock.symbol.slice(0, 6) === label[2]))
+          button.replaceChildren(label[1], code)
+        })
         if (stock && Array.isArray(bars) && bars.length) {
           const originals = Array.from(detail.children) as HTMLElement[]
           const mount = document.createElement('div')

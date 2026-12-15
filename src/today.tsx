@@ -1,4 +1,5 @@
 import React from 'react'
+import { ArrowUpRight, ChevronDown, ChevronRight, RefreshCw } from 'lucide-react'
 import {
   useDesk,
   day,
@@ -111,9 +112,9 @@ function Queue({ d, privateView }: { d: Desk; privateView: boolean }) {
           !!list.length && (
             <details key={i} open={i === 0 || (i === 1 && groups[0].length === 0)}>
               <summary>
-                <i className={'priority-' + i} />
                 {kinds[i]}
                 <b>{list.length}</b>
+                <ChevronDown size={16} aria-hidden="true" />
               </summary>
               {i === 1 && (
                 <p>按计划日期复核减仓、回补和做 T。可卖数量和同账户减仓记录需单独确认，盘中信号看提醒。</p>
@@ -128,7 +129,7 @@ function Queue({ d, privateView }: { d: Desk; privateView: boolean }) {
                     <b>{x.title}</b>
                     <small>{x.reason}</small>
                   </span>
-                  <span>›</span>
+                  <ChevronRight size={15} aria-hidden="true" />
                 </a>
               ))}
             </details>
@@ -177,7 +178,7 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
     .sort((a, b) => a.date.localeCompare(b.date))
   return (
     <div className="agenda-block calendar">
-      <div className="choices">
+      <div className="choices" role="group" aria-label="日历类型">
         {['全部', '持仓计划', '区间复核', '财报', '会议']
           .filter((k) => k !== '持仓计划' || (token() && !privateView))
           .map((k) => (
@@ -206,9 +207,10 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
         return (
           <details key={date + scope} open={i === 0 && items.length <= 4}>
             <summary>
-              <b>{date}</b>
-              {[...new Set(items.map((r) => r.category))].join(' · ')}
+              <time dateTime={date}>{date}</time>
+              <span>{[...new Set(items.map((r) => r.category))].join(' · ')}</span>
               <small>{items.length} 项</small>
+              <ChevronDown size={16} aria-hidden="true" />
             </summary>
             {items.map((x) => (
               <a
@@ -220,7 +222,7 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
               >
                 <span>{x.label}</span>
                 <small>{x.note}</small>
-                <span>↗</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ))}
           </details>
@@ -325,7 +327,7 @@ function Operations({ d, privateView }: { d: Desk; privateView: boolean }) {
             setReload(reload + 1)
           }}
         >
-          重新核对
+          <RefreshCw size={14} aria-hidden="true" /> 重新核对
         </button>
         {hub && <a href={monitor + '?view=review#system'}>查看核对明细 ↗</a>}
       </div>
@@ -375,12 +377,12 @@ export function Daily({ d }: { d: Desk }) {
   ]
   return (
     <section className="daily ds-panel">
-      <div className="daily-nav">
+      <div className="daily-nav" role="group" aria-label="今日安排">
         {keys.map(([label, short], i) => (
           <button key={i} aria-expanded={i === tab} onClick={() => set(i === tab ? -1 : i)}>
             <b>{label}</b>
             <small>{short}</small>
-            <span aria-hidden="true">⌄</span>
+            <ChevronDown size={16} aria-hidden="true" />
           </button>
         ))}
       </div>

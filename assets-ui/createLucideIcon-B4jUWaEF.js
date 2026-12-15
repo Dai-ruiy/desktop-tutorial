@@ -469,13 +469,13 @@ async function D() {
 }
 function O(e, t) {
 	let n = e.study;
-	if (!n || !Z(e) || S(e)) return Infinity;
+	if (!n || !J(e) || S(e)) return Infinity;
 	let [r, i] = t ? [n.entryLow, n.entryHigh] : [n.low, n.high];
 	return r == null || i == null ? Infinity : Math.max(0, e.close / i - 1, 1 - e.close / r);
 }
 function k(e) {
 	let t = e.study;
-	return e.note ? e.note : e.plan ? C(e) ? "持仓待复核" : x() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : X(e) ? !t || S(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : O(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : O(e, !1) === 0 ? "观察区间内" : O(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
+	return e.note ? e.note : e.plan ? C(e) ? "持仓待复核" : x() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : q(e) ? !t || S(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : O(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : O(e, !1) === 0 ? "观察区间内" : O(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
 }
 var A = new URL(/\/us\/holdings\//.test(location.pathname) ? "../../" : /\/(h|us|monitor|pair)\//.test(location.pathname) ? "../" : "./", location.href).href, j = new URLSearchParams(location.search), M = A + "monitor/", N = (e) => M + "?q=" + encodeURIComponent(e);
 function P() {
@@ -562,45 +562,45 @@ function ee(e) {
 		B.delete(e), B.size || G();
 	};
 }
-var K = () => () => {}, q = () => z;
-function J(e = !1, t = !0) {
+var te = () => () => {}, ne = () => z;
+function re(e = !1, t = !0) {
 	return e && (U = !0), {
-		...d.useSyncExternalStore(t ? ee : K, q),
+		...d.useSyncExternalStore(t ? ee : te, ne),
 		refresh: W
 	};
 }
-var Y = (e) => s(e, y);
-function X(e) {
-	return (!e.note || e.note === "休市") && e.tradeDate === Y(a(e.symbol)).expected;
+var K = (e) => s(e, y);
+function q(e) {
+	return (!e.note || e.note === "休市") && e.tradeDate === K(a(e.symbol)).expected;
 }
-var Z = (e) => X(e) && !e.note;
-function te(e) {
+var J = (e) => q(e) && !e.note;
+function ie(e) {
 	if (S(e) || !e.study) return "区间待复核";
-	if (!Z(e)) return e.note || "收盘待核";
+	if (!J(e)) return e.note || "收盘待核";
 	let t = e.study;
 	return !t.entryLow || !t.entryHigh ? "仅压力测试" : t.eligible ? e.close < t.entryLow ? "低于下沿 · 核风险" : e.close <= t.entryHigh ? "首笔区间内 · 待核" : "还需回落 " + c(e.close, t.entryHigh) : "仅研究";
 }
-function ne(e) {
+function ae(e) {
 	if (!e.plan || C(e)) return "原计划到期或暂停";
 	if (e.note) return e.note;
 	if (x() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
-	let t = Y(a(e.symbol));
-	return t.live ? X(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
+	let t = K(a(e.symbol));
+	return t.live ? q(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
 }
-var re = (e, t = !1) => O(e, t) === 0, Q = (e) => !!e.study?.eligible && Z(e) && !S(e), ie = (e) => Q(e) && !e.plan, $ = (e) => !!e.plan && x() === e.plan.validOn && !C(e) && Z(e) && Y(a(e.symbol)).live;
-function ae(e = "") {
+var oe = (e, t = !1) => O(e, t) === 0, Y = (e) => !!e.study?.eligible && J(e) && !S(e), se = (e) => Y(e) && !e.plan, X = (e) => !!e.plan && x() === e.plan.validOn && !C(e) && J(e) && K(a(e.symbol)).live;
+function ce(e = "") {
 	let t = e.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);
 	return t ? [+t[1], +t[2]] : null;
 }
-var oe = (e) => C(e) ? "已到期或暂停" : $(e) ? "盘中看提醒" : X(e) ? "计划日 " + e.plan.validOn.slice(5) : "收盘待核", se = (e) => M + "?view=research&q=" + encodeURIComponent(e), ce = (e, t = "") => M + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : "");
-function le() {
+var le = (e) => C(e) ? "已到期或暂停" : X(e) ? "盘中看提醒" : q(e) ? "计划日 " + e.plan.validOn.slice(5) : "收盘待核", ue = (e) => M + "?view=research&q=" + encodeURIComponent(e), de = (e, t = "") => M + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : "");
+function fe() {
 	try {
 		return !!localStorage.getItem("desk.remember");
 	} catch {
 		return !1;
 	}
 }
-var ue = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
+var pe = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
 	timeZone: "Asia/Shanghai",
 	month: "2-digit",
 	day: "2-digit",
@@ -608,7 +608,7 @@ var ue = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new 
 	minute: "2-digit",
 	hour12: !1
 }).format(new Date(e)) : "尚无记录";
-function de(e, t, n) {
+function me(e, t, n) {
 	let r = "desk.v3." + e, [i, a] = d.useState(() => {
 		try {
 			return n ?? sessionStorage.getItem(r) ?? t;
@@ -623,7 +623,7 @@ function de(e, t, n) {
 		} catch {}
 	}];
 }
-function fe(e) {
+function he(e) {
 	let [t, n] = d.useState();
 	return d.useEffect(() => {
 		if (e) return;
@@ -638,7 +638,7 @@ function fe(e) {
 	}, [e]), t;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var pe = /* @__PURE__ */ t(((e) => {
+var ge = /* @__PURE__ */ t(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -653,7 +653,121 @@ var pe = /* @__PURE__ */ t(((e) => {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), me = /* @__PURE__ */ t(((e, t) => {
-	t.exports = pe();
-}));
-export { fe as A, ce as C, Y as D, S as E, u as F, o as I, a as L, Z as M, ie as N, P as O, v as P, r as R, A as S, C as T, M as _, X as a, te as b, Q as c, re as d, N as f, b as g, ue as h, ae as i, de as j, J as k, O as l, k as m, le as n, x as o, T as p, j as r, F as s, me as t, $ as u, oe as v, w, se as x, ne as y };
+})), _e = /* @__PURE__ */ t(((e, t) => {
+	t.exports = ge();
+})), ve = (e) => e?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+// node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+function ye(e, t, n = []) {
+	if (t == null) throw Error("[lucide]: iconNode is required when icon name is used");
+	return {
+		name: ve(e),
+		size: 24,
+		node: t,
+		...n.length > 0 ? { aliases: n } : {}
+	};
+}
+// node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+var be = (e) => {
+	let t = "", n = !1;
+	for (let r of e) r === "-" || r === "_" || r <= " " ? n = t.length > 0 : (t.length === 0 ? t += r.toLowerCase() : t += n ? r.toUpperCase() : r, n = !1);
+	return t;
+}, xe = (e) => {
+	let t = be(e);
+	return t.charAt(0).toUpperCase() + t.slice(1);
+}, Z = (...e) => e.filter((e, t, n) => !!e && e.trim() !== "" && n.indexOf(e) === t).join(" ").trim(), Q = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": 2,
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round"
+};
+// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+function $(e) {
+	return e != null;
+}
+function Se(e, t = {}) {
+	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? Q.width, a = e.size ?? e.height ?? Q.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? Z(...c) : Z("lucide", ...s, ...c), u = t.absoluteStrokeWidth ? Number(t.strokeWidth ?? Q["stroke-width"]) * Number(e.size ?? e.width ?? Q.width) / Number(t.size ?? t.width ?? Q.width) : t.strokeWidth ?? Q["stroke-width"];
+	return [
+		"svg",
+		{
+			...Object.entries(Q).reduce((e, [t, n]) => (e[r(t)] = n, e), {}),
+			..."color" in t && t.color && { [r("stroke")]: t.color },
+			..."size" in t && $(t.size) && {
+				[r("width")]: t.size,
+				[r("height")]: t.size
+			},
+			..."width" in t && $(t.width) && { [r("width")]: t.width },
+			..."height" in t && $(t.height) && { [r("height")]: t.height },
+			[r("stroke-width")]: u,
+			...l && { [r("class")]: l },
+			[r("viewBox")]: `0 0 ${i} ${a}`,
+			...t.hasA11yProp === !1 ? { [r("aria-hidden")]: "true" } : {},
+			..."attributes" in t && t.attributes
+		},
+		e.node.map((e) => {
+			let [n, i, a] = e, o = t.nonScalingStroke ? {
+				[r("vector-effect")]: "non-scaling-stroke",
+				...i
+			} : i;
+			return a ? [
+				n,
+				o,
+				a
+			] : [n, o];
+		})
+	];
+}
+// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+function Ce(e, t = {}) {
+	return Se(e, {
+		...t,
+		attributeNames: {
+			...t.attributeNames,
+			class: "className",
+			"stroke-width": "strokeWidth",
+			"stroke-linecap": "strokeLinecap",
+			"stroke-linejoin": "strokeLinejoin",
+			"vector-effect": "vectorEffect"
+		}
+	});
+}
+// node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+var we = (e) => {
+	for (let t in e) if (t.startsWith("aria-") || t === "role" || t === "title") return !0;
+	return !1;
+}, Te = (0, d.createContext)({}), Ee = () => (0, d.useContext)(Te), De = (0, d.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
+	node: l,
+	aliases: [],
+	size: 24
+}, ...f }, p) => {
+	let { size: m = 24, strokeWidth: h = 2, absoluteStrokeWidth: g = !1, nonScalingStroke: _ = !1, color: v = "currentColor", className: y = "" } = Ee() ?? {}, b = !!c || we(f), [x, S, C = []] = Ce(u, {
+		color: e ?? v,
+		width: n ?? t ?? m,
+		height: r ?? t ?? m,
+		strokeWidth: i ?? h,
+		absoluteStrokeWidth: a ?? g,
+		nonScalingStroke: o ?? _,
+		className: Z(y, s),
+		hasA11yProp: b,
+		attributes: f
+	});
+	return (0, d.createElement)(x, {
+		ref: p,
+		...S
+	}, [...C.map(([e, t]) => (0, d.createElement)(e, t)), ...Array.isArray(c) ? c : [c]]);
+});
+// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+function Oe(e, t = [], n = []) {
+	let r = typeof e == "string" ? ye(e, t, n) : e, i = (0, d.forwardRef)(({ className: e, ...t }, n) => (0, d.createElement)(De, {
+		ref: n,
+		icon: r,
+		className: e,
+		...t
+	}));
+	return r.name && (i.displayName = xe(r.name)), i;
+}
+export { re as A, r as B, A as C, S as D, C as E, v as F, u as I, o as L, me as M, J as N, K as O, se as P, a as R, ue as S, w as T, b as _, ce as a, ae as b, F as c, X as d, oe as f, pe as g, k as h, j as i, he as j, P as k, Y as l, T as m, _e as n, q as o, N as p, fe as r, x as s, Oe as t, O as u, M as v, de as w, ie as x, le as y, c as z };

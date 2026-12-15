@@ -17,8 +17,8 @@ us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 """.split()
 # Each chunk must have an approved role, a Vite content hash and a reference
 # reachable from the entry point. Never deploy an entire work directory.
-CHUNKS = set("""access check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view jsx-runtime
-plot-theme clock-3 smartphone lock-keyhole monitor nav research review sectors select us-app""".split())
+CHUNKS = set("""chevron-up chevron-down check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view refresh-cw
+plot-theme clock-3 smartphone monitor nav research review sectors select us-app""".split())
 def ui_files():
     found = set()
     todo = ['ui.js']

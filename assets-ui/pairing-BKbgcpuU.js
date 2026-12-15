@@ -1,12 +1,10 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { O as t, R as n, S as r, s as i, t as a, w as o } from "./jsx-runtime-BInieH1z.js";
-import { t as s } from "./client-BLPMXeb6.js";
-import { t as c } from "./createLucideIcon-SZDkpmG6.js";
-import { t as l } from "./check-eqhEJ8lv.js";
-import { t as u } from "./clock-3-DqBAUreV.js";
-import { t as d } from "./shield-check-lo1Jg9K1.js";
-import { t as f } from "./smartphone-BkOLQDLm.js";
-import { n as p, r as m } from "./access-ClxWX1Un.js";
+import { B as t, C as n, T as r, c as i, k as a, n as o, t as s } from "./createLucideIcon-B4jUWaEF.js";
+import { t as c } from "./client-CmCJBMeZ.js";
+import { t as l } from "./check-BBd69RAA.js";
+import { t as u } from "./clock-3-BXUOPMXV.js";
+import { t as d } from "./shield-check-DIKxkidl.js";
+import { i as f, r as p, t as m } from "./smartphone-DJrH30cG.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var h = {
 	name: "arrow-left",
@@ -20,7 +18,7 @@ var h = {
 	}]]
 };
 h.node;
-var g = c(h), _ = {
+var g = s(h), _ = {
 	name: "camera",
 	size: 24,
 	node: [["path", {
@@ -34,7 +32,7 @@ var g = c(h), _ = {
 	}]]
 };
 _.node;
-var v = c(_), y = {
+var v = s(_), y = {
 	name: "copy",
 	size: 24,
 	node: [["rect", {
@@ -51,7 +49,7 @@ var v = c(_), y = {
 	}]]
 };
 y.node;
-var b = c(y), x = {
+var b = s(y), x = {
 	name: "image-plus",
 	size: 24,
 	node: [
@@ -80,7 +78,7 @@ var b = c(y), x = {
 	]
 };
 x.node;
-var ee = c(x), S = /* @__PURE__ */ e(n()), te = s(), C = function(e, t) {
+var ee = s(x), S = /* @__PURE__ */ e(t()), te = c(), C = function(e, t) {
 	let n = e, r = T[t], i = null, a = 0, o = null, s = [], c = {}, l = function(e, t) {
 		a = n * 4 + 17, i = function(e) {
 			let t = Array(e);
@@ -2151,7 +2149,7 @@ var w = {
 };
 C.stringToBytes;
 // src/pair-camera.tsx
-var M = a();
+var M = o();
 function N({ value: e, label: t }) {
 	let { d: n, size: r } = S.useMemo(() => {
 		let t = C(0, "M");
@@ -2439,10 +2437,10 @@ function be(e) {
 	B(e.expires);
 }
 // src/pairing.tsx
-var xe = r + "pair/", J = r + "h/", Se = xe + "#start", Y = xe + "#", X = () => location.replace(J), Ce = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
+var xe = n + "pair/", J = n + "h/", Se = xe + "#start", Y = xe + "#", X = () => location.replace(J), Ce = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
 async function Z(e) {
 	if (!/^[A-Za-z0-9_-]{43}$/.test(e)) throw Error("key");
-	let t = await (await o("strategies.enc")).text(), n = await i(t, e);
+	let t = await (await r("strategies.enc")).text(), n = await i(t, e);
 	if (!n?.guard || !n.version || !Array.isArray(n.positions)) throw Error("key");
 }
 function we(e) {
@@ -2480,12 +2478,12 @@ function $({ request: e }) {
 	});
 }
 function Te() {
-	let [e, n] = S.useState(), [r, i] = S.useState(""), [a, o] = S.useState(""), [s, c] = S.useState(!1), l = we(e?.expires), u = S.useRef(null), f = () => {
-		n(void 0), i(""), o("");
+	let [e, t] = S.useState(), [n, r] = S.useState(""), [i, o] = S.useState(""), [s, c] = S.useState(!1), l = we(e?.expires), u = S.useRef(null), f = () => {
+		t(void 0), r(""), o("");
 	}, p = async (e) => {
 		c(!0), o("");
 		try {
-			n(await U(e.trim()));
+			t(await U(e.trim()));
 		} catch (e) {
 			o(e instanceof Error && e.message === "expired" ? Ce : "没有识别到手机设备码。请扫描手机上的方形码，或粘贴完整设备码。");
 		} finally {
@@ -2496,11 +2494,11 @@ function Te() {
 		if (e && !s) {
 			c(!0), o("");
 			try {
-				let n = t();
-				await Z(n);
-				let r = await pe(e, n);
-				if (t() !== n) throw Error();
-				i(Y + r);
+				let t = a();
+				await Z(t);
+				let n = await pe(e, t);
+				if (a() !== t) throw Error();
+				r(Y + n);
 			} catch {
 				o("授权未完成。请检查设备码是否过期、电脑是否仍能打开持仓。");
 			} finally {
@@ -2509,7 +2507,7 @@ function Te() {
 		}
 	}
 	return S.useEffect(() => {
-		e && Date.now() >= e.expires && i("");
+		e && Date.now() >= e.expires && r("");
 	}, [e, l]), e && Date.now() >= e.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "配对已到期" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "请在手机上生成新设备码，用电脑重新扫描。" }),
@@ -2518,7 +2516,7 @@ function Te() {
 			onClick: f,
 			children: "重新配对"
 		})
-	] }) : e ? r ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	] }) : e ? n ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsxs)("div", {
 			className: "pair-between",
 			children: [/* @__PURE__ */ (0, M.jsx)("span", {
@@ -2529,7 +2527,7 @@ function Te() {
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "用手机扫这个授权码" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "在刚才的手机页面点「扫描电脑授权码」，用后置摄像头对准下方二维码。" }),
 		/* @__PURE__ */ (0, M.jsx)(N, {
-			value: r,
+			value: n,
 			label: "一次性授权码"
 		}),
 		/* @__PURE__ */ (0, M.jsx)($, { request: e }),
@@ -2571,9 +2569,9 @@ function Te() {
 			onClick: f,
 			children: "不一致，取消"
 		}),
-		a && /* @__PURE__ */ (0, M.jsx)("p", {
+		i && /* @__PURE__ */ (0, M.jsx)("p", {
 			role: "alert",
-			children: a
+			children: i
 		})
 	] }) : /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("div", {
@@ -2619,53 +2617,53 @@ function Te() {
 				})
 			]
 		}),
-		a && /* @__PURE__ */ (0, M.jsx)("p", {
+		i && /* @__PURE__ */ (0, M.jsx)("p", {
 			role: "alert",
-			children: a
+			children: i
 		})
 	] });
 }
 function Ee({ incoming: e }) {
-	let [n, r] = S.useState(), [i, a] = S.useState(!0), [o, s] = S.useState(""), [c, l] = S.useState(""), [u, d] = S.useState(!1), f = we(n?.expires), p = S.useRef(!0), h = S.useRef(!1);
+	let [t, n] = S.useState(), [r, i] = S.useState(!0), [o, s] = S.useState(""), [c, l] = S.useState(""), [u, d] = S.useState(!1), p = we(t?.expires), m = S.useRef(!0), h = S.useRef(!1);
 	async function g(e = !1) {
-		a(!0), s(""), l(""), d(!1);
+		i(!0), s(""), l(""), d(!1);
 		try {
 			let t = !e && await _e() || await ge();
-			p.current && r(t);
+			m.current && n(t);
 		} catch {
 			s("无法保存临时配对信息。请用系统浏览器的普通窗口打开，并允许网站存储。");
 		} finally {
-			p.current && a(!1);
+			m.current && i(!1);
 		}
 	}
-	async function _(e, r = !1) {
+	async function _(e, n = !1) {
 		if (h.current) return;
-		h.current = !0, a(!0), s("");
-		let i = "授权码无效或与本机不匹配。请使用刚才生成设备码的浏览器。";
+		h.current = !0, i(!0), s("");
+		let r = "授权码无效或与本机不匹配。请使用刚才生成设备码的浏览器。";
 		try {
 			if (!e.startsWith(Y + "jyok1.")) throw Error();
-			let a = await _e();
-			if (!a) throw i = "此授权码已使用、已过期，或当前浏览器没有申请。请回到原浏览器扫码。", Error();
-			if (!r && a.id !== n?.id) throw Error();
-			let o = await me(a, e.slice(Y.length));
-			if (i = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !p.current || t() || (i = "此配对已失效，请重新申请。", await ye(a.id), !p.current || t())) throw Error();
-			be(a), i = "浏览器未能保存密钥。请允许网站存储后重新配对。", m(o), X();
+			let i = await _e();
+			if (!i) throw r = "此授权码已使用、已过期，或当前浏览器没有申请。请回到原浏览器扫码。", Error();
+			if (!n && i.id !== t?.id) throw Error();
+			let o = await me(i, e.slice(Y.length));
+			if (r = "暂时无法核对报告。请检查网络，回到配对页重试。", await Z(o), !m.current || a() || (r = "此配对已失效，请重新申请。", await ye(i.id), !m.current || a())) throw Error();
+			be(i), r = "浏览器未能保存密钥。请允许网站存储后重新配对。", f(o), X();
 		} catch (e) {
-			p.current && (s(e instanceof Error && e.message === "expired" ? Ce : i), a(!1));
+			m.current && (s(e instanceof Error && e.message === "expired" ? Ce : r), i(!1));
 		} finally {
 			h.current = !1;
 		}
 	}
 	return S.useEffect(() => (e ? _(Y + e, !0) : g(), () => {
-		p.current = !1;
+		m.current = !1;
 	}), []), S.useEffect(() => {
-		!n || Date.now() < n.expires || ve(n.id).catch(() => {});
-	}, [n, f]), n ? Date.now() >= n.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+		!t || Date.now() < t.expires || ve(t.id).catch(() => {});
+	}, [t, p]), t ? Date.now() >= t.expires ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "设备码已到期" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "旧授权码无法继续使用。重新生成后请用电脑扫描新码。" }),
 		/* @__PURE__ */ (0, M.jsx)("button", {
 			className: "pair-action",
-			disabled: i,
+			disabled: r,
 			onClick: () => void g(!0),
 			children: "生成新设备码"
 		}),
@@ -2680,20 +2678,20 @@ function Ee({ incoming: e }) {
 			children: [/* @__PURE__ */ (0, M.jsx)("span", {
 				className: "pair-kicker",
 				children: "新设备"
-			}), /* @__PURE__ */ (0, M.jsx)(Q, { left: f })]
+			}), /* @__PURE__ */ (0, M.jsx)(Q, { left: p })]
 		}),
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "让电脑扫这个设备码" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "在已解锁的电脑上点「授权手机」，用电脑摄像头扫下方设备码。" }),
 		/* @__PURE__ */ (0, M.jsx)(N, {
-			value: n.code,
+			value: t.code,
 			label: "手机设备码"
 		}),
-		/* @__PURE__ */ (0, M.jsx)($, { request: n }),
+		/* @__PURE__ */ (0, M.jsx)($, { request: t }),
 		/* @__PURE__ */ (0, M.jsxs)("button", {
 			className: "pair-text",
 			onClick: async () => {
 				try {
-					await navigator.clipboard.writeText(n.code), l("设备码已复制");
+					await navigator.clipboard.writeText(t.code), l("设备码已复制");
 				} catch {
 					d(!0);
 				}
@@ -2702,7 +2700,7 @@ function Ee({ incoming: e }) {
 		}),
 		u && /* @__PURE__ */ (0, M.jsx)("input", {
 			"aria-label": "复制设备码",
-			value: n.code,
+			value: t.code,
 			readOnly: !0,
 			onFocus: (e) => e.currentTarget.select()
 		}),
@@ -2714,7 +2712,7 @@ function Ee({ incoming: e }) {
 				/* @__PURE__ */ (0, M.jsx)(F, {
 					front: !1,
 					accept: _,
-					off: i
+					off: r
 				})
 			]
 		}),
@@ -2724,24 +2722,24 @@ function Ee({ incoming: e }) {
 		}),
 		/* @__PURE__ */ (0, M.jsx)("button", {
 			className: "pair-text",
-			disabled: i,
+			disabled: r,
 			onClick: async () => {
-				p.current = !1;
+				m.current = !1;
 				try {
-					n && await ve(n.id), X();
+					t && await ve(t.id), X();
 				} catch {
-					p.current = !0, s("取消失败，请等设备码到期后重试。");
+					m.current = !0, s("取消失败，请等设备码到期后重试。");
 				}
 			},
 			children: "取消配对"
 		})
 	] }) : /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
-		/* @__PURE__ */ (0, M.jsx)("h1", { children: i ? e ? "正在核对授权码…" : "正在生成设备码…" : "暂未配对" }),
+		/* @__PURE__ */ (0, M.jsx)("h1", { children: r ? e ? "正在核对授权码…" : "正在生成设备码…" : "暂未配对" }),
 		o && /* @__PURE__ */ (0, M.jsx)("p", {
 			role: "alert",
 			children: o
 		}),
-		!i && /* @__PURE__ */ (0, M.jsx)("button", {
+		!r && /* @__PURE__ */ (0, M.jsx)("button", {
 			className: "pair-action",
 			onClick: () => void g(!0),
 			children: "生成新设备码"
@@ -2754,16 +2752,16 @@ function Ee({ incoming: e }) {
 	] });
 }
 function De({ fragment: e }) {
-	let [n, r] = S.useState(t() ? "checking" : "new");
+	let [t, n] = S.useState(a() ? "checking" : "new");
 	if (S.useEffect(() => {
-		let e = t();
-		e && Z(e).then(() => r("ready"), () => r("bad"));
+		let e = a();
+		e && Z(e).then(() => n("ready"), () => n("bad"));
 	}, []), window.top !== window.self || !window.isSecureContext) return /* @__PURE__ */ (0, M.jsx)("p", {
 		role: "alert",
 		children: "请在系统浏览器中单独打开安全的配对页。"
 	});
-	let i = !!e && e !== "start";
-	return n === "checking" ? /* @__PURE__ */ (0, M.jsx)("p", { children: "正在核对本机访问权限…" }) : n === "bad" ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	let r = !!e && e !== "start";
+	return t === "checking" ? /* @__PURE__ */ (0, M.jsx)("p", { children: "正在核对本机访问权限…" }) : t === "bad" ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "请先核实本机权限" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "当前无法打开已加密的报告，请检查网络或重新解锁。" }),
 		/* @__PURE__ */ (0, M.jsx)("a", {
@@ -2776,7 +2774,7 @@ function De({ fragment: e }) {
 			onClick: p,
 			children: "锁定本机，重新配对"
 		})
-	] }) : n === "ready" && i ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
+	] }) : t === "ready" && r ? /* @__PURE__ */ (0, M.jsxs)(M.Fragment, { children: [
 		/* @__PURE__ */ (0, M.jsx)(l, { size: 32 }),
 		/* @__PURE__ */ (0, M.jsx)("h1", { children: "本机已解锁" }),
 		/* @__PURE__ */ (0, M.jsx)("p", { children: "无需重复扫码。" }),
@@ -2785,7 +2783,7 @@ function De({ fragment: e }) {
 			href: J,
 			children: "查看持仓"
 		})
-	] }) : n === "ready" ? /* @__PURE__ */ (0, M.jsx)(Te, {}) : /* @__PURE__ */ (0, M.jsx)(Ee, { incoming: i ? e : "" });
+	] }) : t === "ready" ? /* @__PURE__ */ (0, M.jsx)(Te, {}) : /* @__PURE__ */ (0, M.jsx)(Ee, { incoming: r ? e : "" });
 }
 function Oe(e, t) {
 	document.body.classList.add("pair-page"), (0, te.createRoot)(e).render(/* @__PURE__ */ (0, M.jsxs)("main", {
@@ -2796,7 +2794,7 @@ function Oe(e, t) {
 				children: [/* @__PURE__ */ (0, M.jsxs)("a", {
 					href: J,
 					children: [/* @__PURE__ */ (0, M.jsx)(g, { size: 16 }), " 我的持仓"]
-				}), /* @__PURE__ */ (0, M.jsxs)("span", { children: [/* @__PURE__ */ (0, M.jsx)(f, { size: 17 }), " 投资观察"] })]
+				}), /* @__PURE__ */ (0, M.jsxs)("span", { children: [/* @__PURE__ */ (0, M.jsx)(m, { size: 17 }), " 投资观察"] })]
 			}),
 			/* @__PURE__ */ (0, M.jsx)("section", {
 				className: "pair-sheet",

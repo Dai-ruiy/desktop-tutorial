@@ -1,6 +1,7 @@
 import {Controls,useChanges} from './organize'
 import {Sheet,StyleFlag} from './visual'
 import React from 'react'
+import {ChevronDown,ListFilter,Search} from 'lucide-react'
 import {token,type Firm,monitor,day,sectorLink,usePref,useOutlook,args} from './desk-data'
 import {reviewStatus} from './outlook'
 import {alternatives} from './session'
@@ -31,6 +32,7 @@ function MarketOutlook({busy}:{busy:boolean}){
     {out?<p>{expired?'上期观点已到期，展开查看当时的判断和依据。':out.summary}</p>:
       <p role="status">{out===undefined?'正在读取市场观点…':'市场观点未载入，请点「检查更新」重试。'}</p>}
    </div>
+   <ChevronDown size={17} aria-hidden="true"/>
   </summary>
   {out&&<>
    {expired&&<p><b>上期判断　</b>{out.summary}</p>}
@@ -81,10 +83,10 @@ export default function Research({d}:{d:Desk}){
  return <><Head d={d} note="2027　/　市场与公司" title="2027 研究"/>
  <MarketOutlook busy={d.busy}/>
  {!hub?!d.busy&&!d.error&&(token()?<p className="ds-alert">研究包加载失败或与跟踪版本不符。请检查更新。</p>:<Unlock/>):<>
- <div className="ds-title ranking-top"><b>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</b><small>{hub.stamp} 研究 · {items[0].date} 估值</small></div>
+ <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{hub.stamp} 研究 · {items[0]?.date||'待核'} 估值</small></div>
  <div className="industry-pick">
  <Select name="行业" v={sector} change={sect} options={opts('全部行业',items.map(x=>x.industry))}/>
- <div className="ds-tabs" aria-label="按行业筛选">{unique(items.map(x=>x.industry)).map(x=>
+ <div className="ds-tabs" role="group" aria-label="按行业筛选">{unique(items.map(x=>x.industry)).map(x=>
  <button key={x} type="button" aria-pressed={sector===x} onClick={()=>sect(sector===x?'':x)}>{x}</button>)}</div>
  <button type="button" className="only-main" aria-pressed={perm==='主板'} onClick={()=>setP(perm==='主板'?'':'主板')}><i aria-hidden="true"/>仅主板</button>
  </div>
@@ -92,13 +94,14 @@ export default function Research({d}:{d:Desk}){
  <label>排序<select value={sort} onChange={e=>k(e.target.value)}><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'弛策评分':'弛策暂无原分'}</option></select></label>
  <Select name="市场" v={perm} change={setP} options={opts('全部市场',items.map(x=>x.permission))}/>
  <Select name="投资风格" v={style} change={v=>{setS(v);if(v)setPending('')}} options={opts('全部风格',styles)}/>
- <label>搜索<input placeholder="名称、代码或业务" value={q} onChange={e=>set(e.target.value)}/></label>
- <button className="rank-more" aria-expanded={more} onClick={()=>expand(!more)}>{more?'收起':'更多筛选'} {more?'⌃':'⌄'}</button>
+ <label className="rank-search">搜索<Search size={16} aria-hidden="true"/><input type="search" placeholder="名称、代码或业务" value={q} onChange={e=>set(e.target.value)}/></label>
+ <button className="rank-more" aria-label={more?'收起筛选':'更多筛选'} aria-expanded={more} onClick={()=>expand(!more)}><ListFilter size={17} aria-hidden="true"/>{more?'收起':'筛选'}</button>
  <label className="pending"><input type="checkbox" checked={!!pending} onChange={e=>{setPending(e.target.checked?'1':'');setS('')}}/>仅看业绩待验证</label>
  </div>
- <div className="rank-switch"><button aria-pressed={value==='rank'} onClick={()=>setValue('rank')}>四榜</button><button aria-pressed={value==='value'} onClick={()=>setValue('value')}>估值与风格</button>
- <button onClick={reset}>{deep?'返回研究榜':'重置'}</button><small>{choices.length} 家</small></div>
- {(style||perm||pending||q)&&<small>{[q,style,perm==='主板'?'仅主板 · 保留原名次':perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
+ <div className="rank-switch" role="group" aria-label="排名视图">
+ {(['rank','value'] as const).map(view=><button key={view} aria-pressed={value===view} onClick={()=>setValue(view)}>{view==='rank'?'四榜':'估值与风格'}{value===view&&<span>{choices.length} 家</span>}</button>)}
+ <button className="rank-reset" onClick={reset}>{deep?'返回研究榜':'重置'}</button></div>
+ {(style||perm||pending||q)&&<small className="rank-applied">{[q,style,perm==='主板'?'仅主板 · 保留原名次':perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
  <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零{baseline&&' · 变化对比本机 '+baseline.date+' 版本'}</div>
  {!choices.length&&<p>未找到匹配公司，请重置筛选。</p>}
  {unique(choices.map(f=>f.industry)).map(name=>{

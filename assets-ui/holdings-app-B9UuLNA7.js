@@ -1,13 +1,12 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { R as t, i as n, k as r, t as i, u as a } from "./jsx-runtime-BInieH1z.js";
-import { t as o } from "./access-ClxWX1Un.js";
-import { t as s } from "./client-BLPMXeb6.js";
-import { A as c, B as l, C as u, D as d, E as f, F as p, G as m, H as h, I as g, K as _, L as v, M as y, N as b, O as x, P as S, R as C, S as w, T, U as E, V as D, W as O, _ as k, a as A, b as j, c as M, d as N, f as P, g as F, h as I, i as L, j as R, k as z, l as B, n as V, o as H, p as U, q as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-CmTnEoaT.js";
-import { a as ae, c as oe, i as se, n as ce, o as Y, s as le, t as ue } from "./plot-theme-Bi56sXXT.js";
-import { t as de } from "./createLucideIcon-SZDkpmG6.js";
-import { r as fe } from "./lock-keyhole--sWe4oib.js";
-import { t as pe } from "./shield-check-lo1Jg9K1.js";
-import { t as me } from "./nav-DKqzZygC.js";
+import { A as t, B as n, a as r, d as i, n as a, t as o } from "./createLucideIcon-B4jUWaEF.js";
+import { n as s } from "./smartphone-DJrH30cG.js";
+import { t as c } from "./client-CmCJBMeZ.js";
+import { A as l, B as u, C as d, D as f, E as p, F as m, G as h, H as g, I as _, K as v, L as y, M as b, N as x, O as S, P as C, R as w, S as T, T as E, U as D, V as O, W as k, _ as A, a as j, b as M, c as N, d as P, f as F, g as I, h as L, i as R, j as z, k as B, l as V, n as H, o as U, p as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-BbvHdB7g.js";
+import { a as ae, c as oe, i as se, n as ce, o as Y, s as le, t as ue } from "./plot-theme-mRBv3Wig.js";
+import { n as de, t as fe } from "./chevron-down-oeIK-TOu.js";
+import { t as pe } from "./shield-check-DIKxkidl.js";
+import { n as me } from "./nav-AjbyGZYW.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-down-right.mjs
 var he = {
 	name: "arrow-down-right",
@@ -21,7 +20,7 @@ var he = {
 	}]]
 };
 he.node;
-var ge = de(he), _e = {
+var ge = o(he), _e = {
 	name: "circle-question-mark",
 	size: 24,
 	node: [
@@ -43,7 +42,7 @@ var ge = de(he), _e = {
 	aliases: ["help-circle", "circle-help"]
 };
 _e.node;
-var ve = de(_e), ye = {
+var ve = o(_e), ye = {
 	name: "external-link",
 	size: 24,
 	node: [
@@ -62,27 +61,27 @@ var ve = de(_e), ye = {
 	]
 };
 ye.node;
-var be = de(ye), X = /* @__PURE__ */ e(t(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
+var be = o(ye), X = /* @__PURE__ */ e(n(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
 function Se() {
 	let e = X.useContext(xe);
-	if (e === void 0) throw Error(D(64));
+	if (e === void 0) throw Error(O(64));
 	return e;
 }
 // node_modules/@base-ui/react/tabs/root/TabsRootDataAttributes.mjs
-var Ce = "data-activation-direction", we = { tabActivationDirection: (e) => ({ [Ce]: e }) }, Z = i(), Te = /*#__PURE__*/ X.forwardRef(function(e, t) {
-	let { className: n, defaultValue: r = 0, onValueChange: i, orientation: a = "horizontal", render: o, value: s, style: l, ...u } = e, d = e.defaultValue !== void 0, f = X.useRef([]), [p, m] = X.useState(() => /* @__PURE__ */ new Map()), [g, _] = O({
+var Ce = "data-activation-direction", we = { tabActivationDirection: (e) => ({ [Ce]: e }) }, Z = a(), Te = /*#__PURE__*/ X.forwardRef(function(e, t) {
+	let { className: n, defaultValue: r = 0, onValueChange: i, orientation: a = "horizontal", render: o, value: s, style: c, ...u } = e, d = e.defaultValue !== void 0, f = X.useRef([]), [p, m] = X.useState(() => /* @__PURE__ */ new Map()), [h, _] = k({
 		controlled: s,
 		default: r,
 		name: "Tabs",
 		state: "value"
-	}), v = s !== void 0, [b, x] = X.useState(() => /* @__PURE__ */ new Map()), C = X.useRef(void 0), w = X.useCallback((e) => Ee(b, e), [b]), [T, D] = X.useState(() => ({
-		previousValue: g,
+	}), v = s !== void 0, [y, x] = X.useState(() => /* @__PURE__ */ new Map()), S = X.useRef(void 0), w = X.useCallback((e) => Ee(y, e), [y]), [T, E] = X.useState(() => ({
+		previousValue: h,
 		tabActivationDirection: "none"
-	})), { previousValue: k, tabActivationDirection: A } = T, j = A, M = !1;
-	k !== g && (j = De(k, g, a, b), M = k != null && g != null && w(g) == null);
-	let N = M ? k : g, P = k !== N || A !== j;
-	E(() => {
-		P && D({
+	})), { previousValue: O, tabActivationDirection: A } = T, j = A, M = !1;
+	O !== h && (j = De(O, h, a, y), M = O != null && h != null && w(h) == null);
+	let N = M ? O : h, P = O !== N || A !== j;
+	D(() => {
+		P && E({
 			previousValue: N,
 			tabActivationDirection: j
 		});
@@ -91,11 +90,11 @@ var Ce = "data-activation-direction", we = { tabActivationDirection: (e) => ({ [
 		P,
 		j
 	]);
-	let F = h((e, t) => {
-		t.activationDirection = De(g, e, a, b), i?.(e, t), t.isCanceled || _(() => e);
-	}), I = h((e, t) => {
-		i?.(e, S(t, void 0, void 0, { activationDirection: "none" }));
-	}), L = h((e, t) => (m((n) => {
+	let F = g((e, t) => {
+		t.activationDirection = De(h, e, a, y), i?.(e, t), t.isCanceled || _(() => e);
+	}), I = g((e, t) => {
+		i?.(e, C(t, void 0, void 0, { activationDirection: "none" }));
+	}), L = g((e, t) => (m((n) => {
 		let r = new Map(n);
 		return r.set(e, t), r;
 	}), () => {
@@ -104,66 +103,66 @@ var Ce = "data-activation-direction", we = { tabActivationDirection: (e) => ({ [
 			let r = new Map(n);
 			return r.delete(e), r;
 		});
-	})), z = X.useCallback((e) => p.get(e), [p]), B = X.useCallback((e) => {
-		for (let t of b.values()) if (e === t.value) return t.id;
-	}, [b]), V = X.useMemo(() => ({
+	})), R = X.useCallback((e) => p.get(e), [p]), B = X.useCallback((e) => {
+		for (let t of y.values()) if (e === t.value) return t.id;
+	}, [y]), V = X.useMemo(() => ({
 		getTabElementBySelectedValue: w,
 		getTabIdByPanelValue: B,
-		getTabPanelIdByValue: z,
+		getTabPanelIdByValue: R,
 		onValueChange: F,
 		orientation: a,
 		registerMountedTabPanel: L,
 		setTabMap: x,
 		tabActivationDirection: j,
-		value: g
+		value: h
 	}), [
 		w,
 		B,
-		z,
+		R,
 		F,
 		a,
 		L,
 		x,
 		j,
-		g
+		h
 	]), H = X.useMemo(() => {
-		for (let e of b.values()) if (e.value === g) return e;
-	}, [b, g]), U = X.useMemo(() => {
-		for (let e of b.values()) if (!e.disabled) return e.value;
-	}, [b]), W = X.useRef(!d), G = X.useRef(r), K = X.useRef(d), q = X.useRef(!1);
-	E(() => {
+		for (let e of y.values()) if (e.value === h) return e;
+	}, [y, h]), U = X.useMemo(() => {
+		for (let e of y.values()) if (!e.disabled) return e.value;
+	}, [y]), W = X.useRef(!d), G = X.useRef(r), K = X.useRef(d), q = X.useRef(!1);
+	D(() => {
 		if (v) return;
 		function e(e, t) {
-			_(() => e), D({
+			_(() => e), E({
 				previousValue: e,
 				tabActivationDirection: "none"
 			}), I(e, t), W.current = !1;
 		}
-		if (b.size === 0) {
-			q.current && g !== null && !C.current?.isConnected && e(null, y);
+		if (y.size === 0) {
+			q.current && h !== null && !S.current?.isConnected && e(null, b);
 			return;
 		}
-		q.current = !0, C.current = b.keys().next().value;
-		let t = H?.disabled, n = H == null && g !== null;
-		if (!t && g === G.current && (K.current = !1), K.current && t && g === G.current) return;
+		q.current = !0, S.current = y.keys().next().value;
+		let t = H?.disabled, n = H == null && h !== null;
+		if (!t && h === G.current && (K.current = !1), K.current && t && h === G.current) return;
 		let r = W.current;
 		if (t || n) {
 			let n = U ?? null;
-			if (g === n) {
+			if (h === n) {
 				W.current = !1;
 				return;
 			}
-			let i = y;
-			r ? i = R : t && (i = c), e(n, i);
-		} else r && H != null && (I(g, R), W.current = !1);
+			let i = b;
+			r ? i = z : t && (i = l), e(n, i);
+		} else r && H != null && (I(h, z), W.current = !1);
 	}, [
 		U,
 		v,
 		I,
 		H,
 		_,
-		b,
-		g
+		y,
+		h
 	]);
 	let ee = ne("div", e, {
 		state: {
@@ -205,7 +204,7 @@ function De(e, t, n, r) {
 var Oe = "data-composite-item-active";
 // node_modules/@base-ui/react/internals/composite/item/useCompositeItem.mjs
 function ke(e = {}) {
-	let { highlightItemOnHover: t, highlightedIndex: n, onHighlightedIndexChange: r } = w(), { ref: i, index: a } = M(e), o = n === a, s = X.useRef(null), c = _(i, s);
+	let { highlightItemOnHover: t, highlightedIndex: n, onHighlightedIndexChange: r } = T(), { ref: i, index: a } = N(e), o = n === a, s = X.useRef(null), c = v(i, s);
 	return {
 		compositeProps: {
 			tabIndex: o ? 0 : -1,
@@ -227,12 +226,12 @@ function ke(e = {}) {
 var Ae = /*#__PURE__*/ X.createContext(void 0);
 function je() {
 	let e = X.useContext(Ae);
-	if (e === void 0) throw Error(D(65));
+	if (e === void 0) throw Error(O(65));
 	return e;
 }
 // node_modules/@base-ui/react/tabs/tab/TabsTab.mjs
 var Me = /*#__PURE__*/ X.forwardRef(function(e, t) {
-	let { className: n, disabled: r = !1, render: i, value: a, id: o, nativeButton: s = !0, style: c, ...l } = e, { value: d, getTabPanelIdByValue: f, onValueChange: m, orientation: _, tabActivationDirection: v } = Se(), { activateOnFocus: y, registerTabResizeObserverElement: x, tabsListElement: T } = je(), { highlightedIndex: D, onHighlightedIndexChange: O } = w(), k = u(o), { compositeProps: A, compositeRef: M, index: N } = ke({ metadata: X.useMemo(() => ({
+	let { className: n, disabled: r = !1, render: i, value: a, id: o, nativeButton: s = !0, style: c, ...l } = e, { value: u, getTabPanelIdByValue: f, onValueChange: p, orientation: h, tabActivationDirection: v } = Se(), { activateOnFocus: y, registerTabResizeObserverElement: b, tabsListElement: S } = je(), { highlightedIndex: E, onHighlightedIndexChange: O } = T(), k = d(o), { compositeProps: A, compositeRef: j, index: N } = ke({ metadata: X.useMemo(() => ({
 		disabled: r,
 		id: k,
 		value: a
@@ -240,36 +239,36 @@ var Me = /*#__PURE__*/ X.forwardRef(function(e, t) {
 		r,
 		k,
 		a
-	]) }), P = a === d, F = X.useRef(!1), I = X.useRef(null), L = h((e) => {
-		I.current?.(), I.current = e ? x(e) : null;
+	]) }), P = a === u, F = X.useRef(!1), I = X.useRef(null), L = g((e) => {
+		I.current?.(), I.current = e ? b(e) : null;
 	});
-	E(() => {
+	D(() => {
 		if (F.current) {
 			F.current = !1;
 			return;
 		}
-		if (!(P && N > -1 && D !== N)) return;
-		let e = T;
+		if (!(P && N > -1 && E !== N)) return;
+		let e = S;
 		if (e != null) {
-			let t = p(C(e));
-			if (t && g(e, t)) return;
+			let t = m(w(e));
+			if (t && _(e, t)) return;
 		}
 		r || O(N);
 	}, [
 		P,
 		N,
-		D,
+		E,
 		O,
 		r,
-		T
+		S
 	]);
-	let { getButtonProps: R, buttonRef: z } = j({
+	let { getButtonProps: R, buttonRef: z } = M({
 		disabled: r,
 		native: s,
 		focusableWhenDisabled: !0
 	}), B = f(a), V = X.useRef(!1), H = X.useRef(!1);
 	function U(e) {
-		m(a, S(b, e.nativeEvent, void 0, { activationDirection: "none" }));
+		p(a, C(x, e.nativeEvent, void 0, { activationDirection: "none" }));
 	}
 	function W(e) {
 		P || r || U(e);
@@ -280,7 +279,7 @@ var Me = /*#__PURE__*/ X.forwardRef(function(e, t) {
 	function K(e) {
 		if (P || r) return;
 		V.current = !0, H.current = e.button === 0;
-		let t = C(e.currentTarget);
+		let t = w(e.currentTarget);
 		function n() {
 			V.current = !1, H.current = !1, t.removeEventListener("pointerup", n), t.removeEventListener("pointercancel", n);
 		}
@@ -290,13 +289,13 @@ var Me = /*#__PURE__*/ X.forwardRef(function(e, t) {
 		state: {
 			disabled: r,
 			active: P,
-			orientation: _,
+			orientation: h,
 			tabActivationDirection: v
 		},
 		ref: [
 			t,
 			z,
-			M,
+			j,
 			L
 		],
 		props: [
@@ -322,87 +321,87 @@ var Me = /*#__PURE__*/ X.forwardRef(function(e, t) {
 });
 // node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 function Ne(e) {
-	let { loopFocus: t = !0, orientation: n = "both", grid: r, onLoop: i, direction: a, highlightedIndex: o, onHighlightedIndexChange: s, rootRef: c, enableHomeAndEndKeys: l = !1, stopEventPropagation: u, disabledIndices: p, modifierKeys: g = J } = e, [y, b] = X.useState(0), S = r != null, C = X.useRef(null), w = _(C, c), D = X.useRef([]), O = X.useRef(!1), A = X.useRef(null), j = o ?? y, M = h((e, t = !1) => {
-		if (A.current = D.current[e] ?? null, (s ?? b)(e), t) {
-			let t = D.current[e];
-			k(C.current, t, a, n);
+	let { loopFocus: t = !0, orientation: n = "both", grid: r, onLoop: i, direction: a, highlightedIndex: o, onHighlightedIndexChange: s, rootRef: c, enableHomeAndEndKeys: l = !1, stopEventPropagation: u, disabledIndices: d, modifierKeys: m = J } = e, [_, b] = X.useState(0), x = r != null, C = X.useRef(null), w = v(C, c), T = X.useRef([]), O = X.useRef(!1), k = X.useRef(null), j = o ?? _, M = g((e, t = !1) => {
+		if (k.current = T.current[e] ?? null, (s ?? b)(e), t) {
+			let t = T.current[e];
+			A(C.current, t, a, n);
 		}
-	}), I = h((e) => {
+	}), N = g((e) => {
 		if (e.size === 0) return;
 		if (O.current) {
-			let e = D.current, t = e.indexOf(A.current);
+			let e = T.current, t = e.indexOf(k.current);
 			if (t === -1) {
 				let t = e[j];
-				!t || z(e, j, p) ? M(Pe(e, p)) : A.current = t;
+				!t || B(e, j, d) ? M(Pe(e, d)) : k.current = t;
 			} else t !== j && M(t);
 			return;
 		}
 		O.current = !0;
 		let t = Array.from(e.keys()), r = t.find((e) => e?.hasAttribute("data-composite-item-active")) ?? null, i = r ? e.get(r)?.index ?? -1 : -1;
 		if (i !== -1) M(i);
-		else if (z(t, j, p)) {
-			let e = T(t, { disabledIndices: p });
-			x(t, e) || M(e);
+		else if (B(t, j, d)) {
+			let e = E(t, { disabledIndices: d });
+			S(t, e) || M(e);
 		}
-		k(C.current, r, a, n);
+		A(C.current, r, a, n);
 	});
-	E(() => {
-		if (p == null || o != null || !O.current) return;
-		let e = D.current;
-		if (z(e, j, p)) {
-			let t = T(e, { disabledIndices: p });
-			x(e, t) || M(t);
+	D(() => {
+		if (d == null || o != null || !O.current) return;
+		let e = T.current;
+		if (B(e, j, d)) {
+			let t = E(e, { disabledIndices: d });
+			S(e, t) || M(t);
 		}
 	}, [
-		p,
+		d,
 		o,
 		j,
-		D,
+		T,
 		M
 	]);
-	let L = h((e, t, n) => i ? i(e, t, n, D) : n), R = h((e) => {
+	let L = g((e, t, n) => i ? i(e, t, n, T) : n), R = g((e) => {
 		let o = e.key === "Home" || e.key === "End";
-		if (!U.has(e.key) || !l && o || Fe(e, g) || !C.current) return;
-		let s = a === "rtl", c = s ? ee : N, h = s ? N : ee, _ = n === "vertical" ? B : c, y = n === "vertical" ? P : h, b = v(e.nativeEvent);
-		if (b != null && F(b) && !m(b)) {
+		if (!W.has(e.key) || !l && o || Fe(e, m) || !C.current) return;
+		let s = a === "rtl", c = s ? ee : P, g = s ? P : ee, _ = n === "vertical" ? V : c, v = n === "vertical" ? F : g, b = y(e.nativeEvent);
+		if (b != null && I(b) && !h(b)) {
 			let t = b.selectionStart, n = b.selectionEnd, r = b.value;
-			if (t == null || e.shiftKey || t !== n || e.key !== y && t < r.length || e.key !== _ && t > 0) return;
+			if (t == null || e.shiftKey || t !== n || e.key !== v && t < r.length || e.key !== _ && t > 0) return;
 		}
-		let w = j, E = d(D, p), O = f(D, p);
+		let w = j, D = f(T, d), O = p(T, d);
 		r != null && (w = r({
-			disabledIndices: p,
-			elementsRef: D,
+			disabledIndices: d,
+			elementsRef: T,
 			event: e,
 			highlightedIndex: j,
 			loopFocus: t,
 			maxIndex: O,
-			minIndex: E,
+			minIndex: D,
 			onLoop: L,
 			orientation: n,
 			rtl: s
 		}));
-		let k = n !== "vertical" && e.key === c || n !== "horizontal" && e.key === "ArrowDown", A = n !== "vertical" && e.key === h || n !== "horizontal" && e.key === "ArrowUp";
-		l && (e.key === "Home" ? w = E : e.key === "End" && (w = O)), w === j && (k || A) && (t && w === O && k ? (w = E, i && (w = i(e, j, w, D))) : t && w === E && A ? (w = O, i && (w = i(e, j, w, D))) : w = T(D.current, {
+		let k = n !== "vertical" && e.key === c || n !== "horizontal" && e.key === "ArrowDown", A = n !== "vertical" && e.key === g || n !== "horizontal" && e.key === "ArrowUp";
+		l && (e.key === "Home" ? w = D : e.key === "End" && (w = O)), w === j && (k || A) && (t && w === O && k ? (w = D, i && (w = i(e, j, w, T))) : t && w === D && A ? (w = O, i && (w = i(e, j, w, T))) : w = E(T.current, {
 			startingIndex: w,
 			decrement: A,
-			disabledIndices: p
-		})), w !== j && !x(D.current, w) && (u && e.stopPropagation(), (S || o || k || A) && e.preventDefault(), M(w, !0), queueMicrotask(() => {
-			D.current[w]?.focus();
+			disabledIndices: d
+		})), w !== j && !S(T.current, w) && (u && e.stopPropagation(), (x || o || k || A) && e.preventDefault(), M(w, !0), queueMicrotask(() => {
+			T.current[w]?.focus();
 		}));
 	});
 	return {
 		props: {
 			ref: w,
 			onFocus(e) {
-				let t = C.current, n = v(e.nativeEvent);
-				t && n != null && F(n) && n.setSelectionRange(0, n.value.length);
+				let t = C.current, n = y(e.nativeEvent);
+				t && n != null && I(n) && n.setSelectionRange(0, n.value.length);
 			},
 			onKeyDown: R
 		},
 		highlightedIndex: j,
 		onHighlightedIndexChange: M,
-		elementsRef: D,
-		onMapChange: I,
+		elementsRef: T,
+		onMapChange: N,
 		relayKeyboardEvent: R
 	};
 }
@@ -410,7 +409,7 @@ function Pe(e, t) {
 	let n = -1;
 	for (let r = 0; r < e.length; r += 1) {
 		let i = e[r];
-		if (i && !z(e, r, t)) {
+		if (i && !B(e, r, t)) {
 			if (i.hasAttribute("data-composite-item-active")) return r;
 			n === -1 && (n = r);
 		}
@@ -418,18 +417,18 @@ function Pe(e, t) {
 	return Math.max(n, 0);
 }
 function Fe(e, t) {
-	for (let n of I) if (!t.includes(n) && e.getModifierState(n)) return !0;
+	for (let n of L) if (!t.includes(n) && e.getModifierState(n)) return !0;
 	return !1;
 }
 // node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 function Ie(e) {
-	let { render: t, className: n, style: r, refs: i = J, props: a = J, state: o = l, stateAttributesMapping: s, highlightedIndex: c, onHighlightedIndexChange: u, orientation: d, grid: f, loopFocus: p, onLoop: m, enableHomeAndEndKeys: h, onMapChange: g, stopEventPropagation: _ = !0, rootRef: v, disabledIndices: y, modifierKeys: b, highlightItemOnHover: x = !1, tag: S = "div", ...C } = e, { props: w, highlightedIndex: T, onHighlightedIndexChange: E, elementsRef: D, onMapChange: O, relayKeyboardEvent: k } = Ne({
+	let { render: t, className: n, style: r, refs: i = J, props: a = J, state: o = u, stateAttributesMapping: s, highlightedIndex: c, onHighlightedIndexChange: l, orientation: d, grid: f, loopFocus: p, onLoop: m, enableHomeAndEndKeys: h, onMapChange: g, stopEventPropagation: _ = !0, rootRef: v, disabledIndices: y, modifierKeys: b, highlightItemOnHover: x = !1, tag: S = "div", ...C } = e, { props: w, highlightedIndex: T, onHighlightedIndexChange: E, elementsRef: D, onMapChange: O, relayKeyboardEvent: k } = Ne({
 		grid: f,
 		loopFocus: p,
 		onLoop: m,
 		orientation: d,
 		highlightedIndex: c,
-		onHighlightedIndexChange: u,
+		onHighlightedIndexChange: l,
 		rootRef: v,
 		stopEventPropagation: _,
 		enableHomeAndEndKeys: h,
@@ -469,11 +468,11 @@ function Ie(e) {
 }
 // node_modules/@base-ui/react/tabs/list/TabsList.mjs
 var Le = /*#__PURE__*/ X.forwardRef(function(e, t) {
-	let { activateOnFocus: n = !1, className: r, loopFocus: i = !0, render: a, style: o, ...s } = e, { orientation: c, setTabMap: l, tabActivationDirection: u } = Se(), [d, f] = X.useState(0), [p, m] = X.useState(null), g = X.useRef(/* @__PURE__ */ new Set()), _ = X.useRef(/* @__PURE__ */ new Set()), v = X.useRef(null);
-	E(() => {
+	let { activateOnFocus: n = !1, className: r, loopFocus: i = !0, render: a, style: o, ...s } = e, { orientation: c, setTabMap: l, tabActivationDirection: u } = Se(), [d, f] = X.useState(0), [p, m] = X.useState(null), h = X.useRef(/* @__PURE__ */ new Set()), _ = X.useRef(/* @__PURE__ */ new Set()), v = X.useRef(null);
+	D(() => {
 		if (typeof ResizeObserver > "u") return;
 		let e = new ResizeObserver(() => {
-			g.current.forEach((e) => {
+			h.current.forEach((e) => {
 				e();
 			});
 		});
@@ -483,9 +482,9 @@ var Le = /*#__PURE__*/ X.forwardRef(function(e, t) {
 			e.disconnect(), v.current = null;
 		};
 	}, [p]);
-	let y = h((e) => (g.current.add(e), () => {
-		g.current.delete(e);
-	})), b = h((e) => (_.current.add(e), v.current?.observe(e), () => {
+	let y = g((e) => (h.current.add(e), () => {
+		h.current.delete(e);
+	})), b = g((e) => (_.current.add(e), v.current?.observe(e), () => {
 		_.current.delete(e), v.current?.unobserve(e);
 	})), x = {
 		orientation: c,
@@ -523,7 +522,7 @@ var Le = /*#__PURE__*/ X.forwardRef(function(e, t) {
 			disabledIndices: J
 		})
 	});
-}), Re = s(), ze = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Be = K, Ve = (e, t) => (n) => {
+}), Re = c(), ze = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Be = K, Ve = (e, t) => (n) => {
 	if (t?.variants == null) return Be(e, n?.class, n?.className);
 	let { variants: r, defaultVariants: i } = t, a = Object.keys(r).map((e) => {
 		let t = n?.[e], a = i?.[e];
@@ -557,7 +556,7 @@ function He({ className: e, orientation: t = "horizontal", ...n }) {
 	return /* @__PURE__ */ (0, Z.jsx)(Te, {
 		"data-slot": "tabs",
 		"data-orientation": t,
-		className: H("group/tabs flex gap-2 data-horizontal:flex-col", e),
+		className: U("group/tabs flex gap-2 data-horizontal:flex-col", e),
 		...n
 	});
 }
@@ -572,24 +571,24 @@ function We({ className: e, variant: t = "default", ...n }) {
 	return /* @__PURE__ */ (0, Z.jsx)(Le, {
 		"data-slot": "tabs-list",
 		"data-variant": t,
-		className: H(Ue({ variant: t }), e),
+		className: U(Ue({ variant: t }), e),
 		...n
 	});
 }
 function Ge({ className: e, ...t }) {
 	return /* @__PURE__ */ (0, Z.jsx)(Me, {
 		"data-slot": "tabs-trigger",
-		className: H("relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent", "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground", "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100", e),
+		className: U("relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent", "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground", "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100", e),
 		...t
 	});
 }
 // src/stock-detail.tsx
 var Q = (e) => e.toFixed(2), $ = (e) => (e >= 0 ? "+" : "") + e.toFixed(2) + "%";
-function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
-	let c = X.useRef(null), l = X.useRef(null), u = r().rows.find((t) => t.symbol === e.symbol && t.plan && a(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
+function Ke({ stock: e, bars: n, days: a, trades: o, snapshotDate: s }) {
+	let c = X.useRef(null), l = X.useRef(null), u = t().rows.find((t) => t.symbol === e.symbol && t.plan && i(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
 	X.useEffect(() => {
 		if (!c.current) return;
-		let r = c.current, a = ae(r, {
+		let t = c.current, i = ae(t, {
 			height: 300,
 			autoSize: !0,
 			layout: {
@@ -630,9 +629,9 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 				horzTouchDrag: !0,
 				vertTouchDrag: !1
 			}
-		}), d = ue(a);
-		l.current = a;
-		let p = a.addSeries(oe, {
+		}), d = ue(i);
+		l.current = i;
+		let p = i.addSeries(oe, {
 			upColor: "#d55b54",
 			downColor: "#15936e",
 			borderUpColor: "#d55b54",
@@ -641,7 +640,7 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 			wickDownColor: "#15936e",
 			priceLineVisible: !0,
 			lastValueVisible: !0
-		}), h = t.slice(-i);
+		}), h = n.slice(-a);
 		p.setData(h.map(([e, t, n, r, i]) => ({
 			time: e,
 			open: t,
@@ -665,7 +664,7 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 				text: t[0].side === "BUY" ? "买" : "卖"
 			};
 		});
-		if (le(p, v), a.subscribeCrosshairMove((e) => {
+		if (le(p, v), i.subscribeCrosshairMove((e) => {
 			let t = String(e.hoveredInfo?.objectId ?? e.hoveredObjectId ?? ""), n = _.get(t);
 			m(n ? n.map((e) => `${e.time} ${e.side === "BUY" ? "买入" : "卖出"} ${e.quantity}股 @ ${Q(e.price)}元`).join("；") : "");
 		}), e.cost && e.cost > 0 && p.createPriceLine({
@@ -675,7 +674,7 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 			lineStyle: Y.Dashed,
 			axisLabelVisible: !0,
 			title: "成本"
-		}), u?.plan && u.tradeDate === s) for (let [e, t, r] of [[
+		}), u?.plan && u.tradeDate === s) for (let [e, t, n] of [[
 			"减仓复核",
 			u.plan.reduce,
 			"#ba7143"
@@ -683,9 +682,9 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 			"回补复核",
 			u.plan.cover,
 			"#347d68"
-		]]) for (let i of n(t) || []) p.createPriceLine({
+		]]) for (let i of r(t) || []) p.createPriceLine({
 			price: i,
-			color: r,
+			color: n,
 			lineWidth: 1,
 			lineStyle: Y.Dotted,
 			title: e,
@@ -705,9 +704,9 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 			lineStyle: Y.Dashed,
 			axisLabelVisible: !0,
 			title: "5日高"
-		})), a.timeScale().fitContent();
+		})), i.timeScale().fitContent();
 		let y = new Map(h.map((e) => [e[0], e]));
-		a.subscribeCrosshairMove((e) => {
+		i.subscribeCrosshairMove((e) => {
 			let t = typeof e.time == "string" ? e.time : "";
 			f(y.get(t) ?? null);
 		});
@@ -715,19 +714,19 @@ function Ke({ stock: e, bars: t, days: i, trades: o, snapshotDate: s }) {
 			let t = Math.round(e[0].contentRect.width);
 			t === b || t <= 0 || (b = t, cancelAnimationFrame(x), x = requestAnimationFrame(() => {}));
 		});
-		return S.observe(r), () => {
-			S.disconnect(), cancelAnimationFrame(x), l.current = null, d(), a.remove();
+		return S.observe(t), () => {
+			S.disconnect(), cancelAnimationFrame(x), l.current = null, d(), i.remove();
 		};
 	}, [
 		e,
-		t,
-		i,
+		n,
+		a,
 		o,
 		s,
 		u?.plan?.reduce,
 		u?.plan?.cover
 	]);
-	let h = d ?? t.at(-1);
+	let h = d ?? n.at(-1);
 	return /* @__PURE__ */ (0, Z.jsxs)(Z.Fragment, { children: [
 		/* @__PURE__ */ (0, Z.jsxs)("div", {
 			className: "sd-ohlc",
@@ -910,7 +909,7 @@ function qe({ stock: e, snapshotDate: t, researchDate: n }) {
 			}),
 			/* @__PURE__ */ (0, Z.jsxs)("details", {
 				className: "sd-disclosure",
-				children: [/* @__PURE__ */ (0, Z.jsxs)("summary", { children: [/* @__PURE__ */ (0, Z.jsxs)("span", { children: [/* @__PURE__ */ (0, Z.jsx)(ve, { size: 16 }), " 查看估值依据与限制"] }), /* @__PURE__ */ (0, Z.jsx)(W, { size: 16 })] }), /* @__PURE__ */ (0, Z.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, Z.jsxs)("summary", { children: [/* @__PURE__ */ (0, Z.jsxs)("span", { children: [/* @__PURE__ */ (0, Z.jsx)(ve, { size: 16 }), " 查看估值依据与限制"] }), /* @__PURE__ */ (0, Z.jsx)(fe, { size: 16 })] }), /* @__PURE__ */ (0, Z.jsxs)("div", {
 					className: "sd-disclosure-body",
 					children: [
 						/* @__PURE__ */ (0, Z.jsx)("p", { children: e.assumptions }),
@@ -1083,7 +1082,7 @@ function Ye({ stock: e, bars: t, payload: n, onReady: r }) {
 							/* @__PURE__ */ (0, Z.jsxs)("b", {
 								className: o >= 0 ? "up" : "down",
 								children: [
-									o >= 0 ? /* @__PURE__ */ (0, Z.jsx)(fe, { size: 15 }) : /* @__PURE__ */ (0, Z.jsx)(ge, { size: 15 }),
+									o >= 0 ? /* @__PURE__ */ (0, Z.jsx)(de, { size: 15 }) : /* @__PURE__ */ (0, Z.jsx)(ge, { size: 15 }),
 									" ",
 									$(o)
 								]
@@ -1272,7 +1271,7 @@ function Ye({ stock: e, bars: t, payload: n, onReady: r }) {
 }
 // src/holdings-app.tsx
 function Xe() {
-	o(document.querySelector("#map-import"), !1, (e) => window.renderHoldings(e));
+	s(document.querySelector("#map-import"), !1, (e) => window.renderHoldings(e));
 	let e = document.querySelector("#map-report"), t, n, r = !1, i = () => {
 		if (e?.querySelector("#map-stock-detail") && !e.querySelector(".ds-held-root")) {
 			let t = document.createElement("div");
@@ -1291,15 +1290,20 @@ function Xe() {
 		n && !n.isConnected && (t?.unmount(), t = void 0, n = void 0);
 		let i = e?.querySelector("#map-stock-detail"), a = e?.querySelector("[data-stock-index][aria-pressed=\"true\"]"), o = document.querySelector("#holdings-map-data");
 		if (i && a && o && !i.querySelector(".stock-workspace-mount")) try {
-			let e = JSON.parse(o.textContent || ""), r = e.stocks[Number(a.dataset.stockIndex)], s = e.history[r.symbol];
-			if (r && Array.isArray(s) && s.length) {
-				let a = Array.from(i.children), o = document.createElement("div");
-				o.className = "stock-workspace-mount", i.append(o), n = o, t = (0, Re.createRoot)(o), t.render(/* @__PURE__ */ (0, Z.jsx)(Ye, {
-					stock: r,
-					bars: s,
-					payload: e,
+			let r = JSON.parse(o.textContent || ""), s = r.stocks[Number(a.dataset.stockIndex)], c = r.history[s.symbol];
+			if (e?.querySelectorAll("#map-stocks .map-table button:not([aria-pressed])").forEach((e) => {
+				let t = e.textContent?.match(/^(.+)（(\d{6})）$/);
+				if (!t) return;
+				let n = document.createElement("small");
+				n.textContent = t[2], e.setAttribute("aria-pressed", String(s.symbol.slice(0, 6) === t[2])), e.replaceChildren(t[1], n);
+			}), s && Array.isArray(c) && c.length) {
+				let e = Array.from(i.children), a = document.createElement("div");
+				a.className = "stock-workspace-mount", i.append(a), n = a, t = (0, Re.createRoot)(a), t.render(/* @__PURE__ */ (0, Z.jsx)(Ye, {
+					stock: s,
+					bars: c,
+					payload: r,
 					onReady: () => {
-						o.isConnected && a.forEach((e) => {
+						a.isConnected && e.forEach((e) => {
 							e.hidden = !0;
 						});
 					}
@@ -1319,11 +1323,11 @@ function Xe() {
 				onValueChange: (e) => {
 					e && e !== s.value && (s.value = e, s.dispatchEvent(new Event("change", { bubbles: !0 })));
 				},
-				children: [/* @__PURE__ */ (0, Z.jsx)(L, {
+				children: [/* @__PURE__ */ (0, Z.jsx)(R, {
 					"aria-label": "股票排序方式",
 					className: "workspace-select-trigger",
-					children: /* @__PURE__ */ (0, Z.jsx)(A, {})
-				}), /* @__PURE__ */ (0, Z.jsx)(V, {
+					children: /* @__PURE__ */ (0, Z.jsx)(j, {})
+				}), /* @__PURE__ */ (0, Z.jsx)(H, {
 					className: "workspace-select-menu",
 					children: e.map((e) => /* @__PURE__ */ (0, Z.jsx)(G, {
 						value: e.value,

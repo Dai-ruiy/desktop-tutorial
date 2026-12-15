@@ -1,4 +1,4 @@
-import { t as e } from "./createLucideIcon-SZDkpmG6.js";
+import { t as e } from "./createLucideIcon-B4jUWaEF.js";
 // node_modules/lucide-react/dist/esm/icons/clock-3.mjs
 var t = {
 	name: "clock-3",

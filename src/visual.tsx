@@ -2,100 +2,6 @@ import React from 'react'
 import { Activity, ArrowRight, ChevronRight, X } from 'lucide-react'
 import { type Row, monitor, jump, remaining, validPrice, staleStudy } from './desk-data'
 
-function ridge(layer: number, t: number) {
-  return [
-    'M185 ' +
-      (166 + t * 100) +
-      ' Q305 ' +
-      (126 + t * 80) +
-      ' 395 ' +
-      (137 + t * 69) +
-      ' C510 ' +
-      (147 + t * 30) +
-      ' 560 ' +
-      (47 + t * 150) +
-      ' 636 ' +
-      (86 + t * 145) +
-      ' C714 ' +
-      (127 + t * 70) +
-      ' 760 ' +
-      (32 + t * 123) +
-      ' 840 ' +
-      (54 + t * 90),
-    'M100 ' +
-      (202 + t * 85) +
-      ' C306 ' +
-      (215 + t * 72) +
-      ' 365 ' +
-      (57 + t * 177) +
-      ' 495 ' +
-      (118 + t * 131) +
-      ' S680 ' +
-      (107 + t * 89) +
-      ' 815 ' +
-      (67 + t * 96),
-    'M165 ' +
-      (209 + t * 63) +
-      ' C298 ' +
-      (208 + t * 33) +
-      ' 322 ' +
-      (143 + t * 42) +
-      ' 422 ' +
-      (175 + t * 98) +
-      ' C534 ' +
-      (209 + t * 96) +
-      ' 566 ' +
-      (100 + t * 115) +
-      ' 680 ' +
-      (122 + t * 148) +
-      ' Q760 ' +
-      (134 + t * 106) +
-      ' 848 ' +
-      (60 + t * 139),
-  ][layer].replace(/\d+\.\d+/g, (v) => (+v).toFixed(1))
-}
-const Landscape = React.memo(function Landscape() {
-  return (
-    <svg className="land" viewBox="0 0 780 229" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="ridge-ink">
-          <stop offset=".23" stopColor="#53cdae" stopOpacity="0" />
-          <stop offset=".62" stopColor="#6ae7be" stopOpacity=".65" />
-          <stop offset="1" stopColor="#caffa1" stopOpacity=".92" />
-        </linearGradient>
-        <radialGradient id="mist">
-          <stop stopColor="#b5f6af" stopOpacity=".33" />
-          <stop offset="1" stopColor="#30deaa" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="haze">
-          <stop stopColor="#073830" />
-          <stop offset=".27" stopColor="#073830" />
-          <stop offset=".58" stopColor="#073830" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <ellipse fill="url(#mist)" cx="669" cy="100" rx="175" ry="146" />
-      <circle cx="649" cy="79" r="36" fill="#cff4ba" opacity=".92" />
-      <circle cx="649" cy="79" r="52" fill="none" stroke="#cbf7cf" opacity=".17" />
-      <circle cx="649" cy="79" r="73" fill="none" stroke="#cbf7cf" opacity=".12" />
-      {[30, 39, 45].map((n, l) => (
-        <g key={l}>
-          <path d={ridge(l, 0) + 'V340H60Z'} fill={['#19634f', '#115740', '#0a443a'][l]} />
-          {Array.from({ length: n }, (_, j) => (
-            <path
-              key={j}
-              d={ridge(l, j / (n - 1))}
-              fill="none"
-              stroke="url(#ridge-ink)"
-              strokeWidth={j ? 0.85 : 1.2}
-              opacity={[0.58, 0.72, 0.86][l] * (1 - (j / (n - 1)) * 0.65)}
-            />
-          ))}
-        </g>
-      ))}
-      <rect width="780" height="229" fill="url(#haze)" />
-    </svg>
-  )
-})
 export function Lead({
   title,
   note,
@@ -113,7 +19,6 @@ export function Lead({
 }) {
   return (
     <div className="feature">
-      <Landscape />
       <span className="lead-caption">
         <Activity size={17} />
         收盘摘要
@@ -294,28 +199,44 @@ export function Sheet({ name, symbol, children, summary, single, inline, stock }
       {single || inline ? (
         <section className="one-stock">{children}</section>
       ) : (
-        <dialog
-          ref={dialog}
-          className="stock-sheet"
-          aria-label={name + '详情'}
-          onClose={close}
-          onClick={(e) => {
-            if (e.target === dialog.current) dialog.current.close()
-          }}
-        >
-          <div>
-            <div className="sheet-top">
-              <h2>
-                {name} <small>{symbol}</small>
-              </h2>
-              <button aria-label="关闭详情" onClick={() => dialog.current?.close()}>
-                <X size={19} />
-              </button>
-            </div>
-            {children}
-          </div>
-        </dialog>
+        <SheetDialog dialog={dialog} name={name} symbol={symbol} close={close}>
+          {children}
+        </SheetDialog>
       )}
     </details>
+  )
+}
+
+// A list with previous/next controls keeps one native modal open as the selection changes.
+export function SheetDialog({ dialog, name, symbol, close, children, header }: {
+  dialog: React.RefObject<HTMLDialogElement | null>
+  name: string
+  symbol: string
+  close: () => void
+  children: React.ReactNode
+  header?: React.ReactNode
+}) {
+  return (
+    <dialog
+      ref={dialog}
+      className="stock-sheet"
+      aria-label={name + '详情'}
+      onClose={close}
+      onClick={(e) => {
+        if (e.target === dialog.current) dialog.current.close()
+      }}
+    >
+      <div>
+        {header ?? (
+          <div className="sheet-top">
+            <h2>{name} <small>{symbol}</small></h2>
+            <button aria-label="关闭详情" onClick={() => dialog.current?.close()}>
+              <X size={19} />
+            </button>
+          </div>
+        )}
+        {children}
+      </div>
+    </dialog>
   )
 }

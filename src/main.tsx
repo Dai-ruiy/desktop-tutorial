@@ -7,6 +7,10 @@ import './styles.css'
 import './desk.css'
 import './studio.css'
 import './next.css'
+import './shell.css'
+import './overview.css'
+import './markets.css'
+import './watch.css'
 
 function retry(target:HTMLElement){
  const button=document.createElement('button')

@@ -1,6 +1,7 @@
 // Display preferences only. Lock and report credentials live in access.tsx.
 import { useSyncExternalStore } from 'react'
-type Choice = 'night' | 'privacy'
+const choices = ['night', 'privacy', 'slim', 'plain', 'mono', 'roomy'] as const
+type Choice = (typeof choices)[number]
 const listeners = new Set<() => void>()
 const prefix = 'observation.ui.'
 const read = (key: Choice) => {
@@ -18,9 +19,9 @@ function apply(key: Choice, on: boolean) {
       ?.contentDocument?.documentElement.classList.toggle('night', on)
   listeners.forEach((f) => f())
 }
-for (const key of ['night', 'privacy'] as const) apply(key, read(key))
+for (const key of choices) apply(key, read(key))
 addEventListener('storage', (e) => {
-  for (const k of ['night', 'privacy'] as const) if (!e.key || e.key === prefix + k) apply(k, read(k))
+  for (const k of choices) if (!e.key || e.key === prefix + k) apply(k, read(k))
 })
 const subscribe = (f: () => void) => {
   listeners.add(f)
