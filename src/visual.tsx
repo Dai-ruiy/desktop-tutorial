@@ -1,6 +1,6 @@
 import React from 'react'
 import { Activity, ArrowRight, ChevronRight, X } from 'lucide-react'
-import { type Row, monitor, jump, remaining, validPrice, staleStudy } from './desk-data'
+import { type Row, monitor, jump, remaining, snapshotPrice, staleStudy } from './desk-data'
 
 export function Lead({
   title,
@@ -67,7 +67,7 @@ export function StyleFlag({value}:{value:string}){
 }
 export function PriceScale({ r,expanded=false }: { r: Row,expanded?:boolean }) {
   const s = r.study
-  if (!s || !validPrice(r) || staleStudy(r)) return null
+  if (!s || !snapshotPrice(r) || staleStudy(r)) return null
   const start = s.entryLow,
     end = s.entryHigh
   const lo = Math.min(s.low, start ?? s.low, r.close),

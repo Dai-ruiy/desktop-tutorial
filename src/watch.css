@@ -8,6 +8,8 @@
   display:inline-block; width:3px; height:3px; border-radius:50%; background:var(--minor); opacity:.6;
 }
 .ds-main .ds-meta .ds-refresh { width:23px; margin-inline:-3px; }
+.ds-main .ds-meta .meta-state { display:inline-flex; align-items:center; gap:6px; }
+.ds-main .ds-meta .meta-stamp { display:inline; }
 .ds-main .ds-meta a { color:inherit; min-height:22px; }
 .ds-main .ds-meta :is(button,a):hover, .ds-main .meta-more button:hover { color:var(--ink); background:var(--hover); }
 .ds-main .ds-meta .meta-dates[aria-expanded=true] svg:last-child { transform:rotate(180deg); }
@@ -20,12 +22,14 @@
 @media (max-width:760px){
   .ds-main .ds-meta { gap:3px 7px; }
   .ds-main .ds-meta .meta-dates { gap:4px; }
+  .ds-main .ds-meta .meta-kind { display:none; }
+  .ds-main .ds-meta .meta-state { gap:4px; }
 }
-@media (max-width:390px){
+@media (max-width:420px){
+  body .ds-main .ds-meta .meta-dates svg:first-child { display:none; }
   .ds-main .ds-meta { font-size:11.5px; gap:3px 5px; }
 }
 @media (max-width:359px){
-  .ds-main .ds-meta .meta-dates svg:first-child { display:none; }
   .ds-main .ds-meta { font-size:11px; gap:2px 4px; }
 }
 

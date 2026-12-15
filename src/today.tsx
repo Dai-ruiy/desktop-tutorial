@@ -8,7 +8,7 @@ import {
   jump,
   monitor,
   remaining,
-  validPrice,
+  snapshotPrice,
   staleStudy,
   stalePlan,
   planReady,
@@ -39,7 +39,7 @@ function tasks(d: Desk, privateView: boolean) {
         add(
           0,
           '先核对原仓',
-          r.note || (!current(r) ? '收盘未更新，先核对行情。' : '原计划已到期或暂停，等新版计划。'),
+          r.note || (stalePlan(r) ? '原计划已到期或暂停，等新版计划。' : '收盘未更新，先核对行情。'),
         )
         continue
       }
@@ -55,7 +55,7 @@ function tasks(d: Desk, privateView: boolean) {
       add(3, '持仓信息待核', '先重试持仓读取，再判断是否属于首笔候选。')
       continue
     }
-    if (staleStudy(r) || !validPrice(r)) {
+    if (staleStudy(r) || !snapshotPrice(r)) {
       add(3, '暂不判断价格', staleStudy(r) ? '区间到期或暂停，先核对经营变化。' : '等待有效收盘数据。')
       continue
     }
@@ -254,7 +254,7 @@ function Operations({ d, privateView }: { d: Desk; privateView: boolean }) {
     days = [...new Set(d.rows.map((r) => marketOf(r.symbol) + ' ' + r.tradeDate))].map((x) =>
       x.replace(/^A /, 'A 股 ').replace(/^HK /, '港股 '),
     )
-  const old = d.rows.filter((x) => !validPrice(x))
+  const old = d.rows.filter((x) => !snapshotPrice(x))
   const dates = days.join(' · ')
   const coverage = stat?.coverage
   const mismatch = coverage != null && coverage !== d.rows.length
@@ -357,7 +357,7 @@ export function Daily({ d }: { d: Desk }) {
     .sort()[0]
   const pending = d.rows.filter(
     (r) =>
-      !(privateView && r.plan) && (!validPrice(r) || (r.study && staleStudy(r)) || (r.plan && stalePlan(r))),
+      !(privateView && r.plan) && (!snapshotPrice(r) || (r.study && staleStudy(r)) || (r.plan && stalePlan(r))),
   ).length
   const keys = [
     [

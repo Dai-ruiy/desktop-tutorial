@@ -1,7 +1,7 @@
-import { $ as e, J as t, Y as n, Z as r, _ as i, j as a, n as o } from "./preferences-CW3wt9_Q.js";
-import { a as s, n as c, r as l } from "./FreshnessPanel-B2gufbWT.js";
+import { $ as e, J as t, M as n, Y as r, Z as i, _ as a, n as o } from "./preferences-BvHMIwR_.js";
+import { a as s, n as c, r as l } from "./FreshnessPanel-eUeZhDYG.js";
 // src/sectors.tsx
-var u = /* @__PURE__ */ e(r()), d = o(), f = {
+var u = /* @__PURE__ */ e(i()), d = o(), f = {
 	CXO: ["医疗服务", "化学制药"],
 	创新药: ["化学制药"],
 	电网设备: ["电网设备"],
@@ -43,15 +43,15 @@ var _ = [
 	"var(--cyan)",
 	"var(--fade)"
 ];
-function v({ series: e, benchmark: t, period: r, onJump: i }) {
-	let a = p[r], o = e.daily, s = o.at(-1), c = a < 0 ? o.filter((e) => e[0].slice(0, 4) < s[0].slice(0, 4)).length - 1 : o.length - 1 - a, l = c >= 0 ? o.slice(c) : [], u = new Map(t.daily), f = l.length > 1 && l.every(([e]) => u.has(e)) && l[0][0] === t.daily.at(a < 0 ? -l.length : -1 - a)?.[0], _ = g(o, a), v = _ - g(t.daily, a), y = f ? [l.map((e) => e[1]), l.map((e) => u.get(e[0]))].map((e) => e.map((t) => (t / e[0] - 1) * 100)) : [], b = Math.min(...y.flat(), 0), x = Math.max(...y.flat(), 0), S = (e) => 158 - 136 * (e - b) / (x - b || 1);
+function v({ series: e, benchmark: t, period: n, onJump: i }) {
+	let a = p[n], o = e.daily, s = o.at(-1), c = a < 0 ? o.filter((e) => e[0].slice(0, 4) < s[0].slice(0, 4)).length - 1 : o.length - 1 - a, l = c >= 0 ? o.slice(c) : [], u = new Map(t.daily), f = l.length > 1 && l.every(([e]) => u.has(e)) && l[0][0] === t.daily.at(a < 0 ? -l.length : -1 - a)?.[0], _ = g(o, a), v = _ - g(t.daily, a), y = f ? [l.map((e) => e[1]), l.map((e) => u.get(e[0]))].map((e) => e.map((t) => (t / e[0] - 1) * 100)) : [], b = Math.min(...y.flat(), 0), x = Math.max(...y.flat(), 0), S = (e) => 158 - 136 * (e - b) / (x - b || 1);
 	return /* @__PURE__ */ (0, d.jsxs)("section", {
 		className: "sector-peek",
 		"aria-live": "polite",
 		children: [
 			/* @__PURE__ */ (0, d.jsxs)("div", {
 				className: "ds-title",
-				children: [/* @__PURE__ */ (0, d.jsx)("h3", { children: e.name }), /* @__PURE__ */ (0, d.jsxs)("small", { children: [m[r], "涨跌幅"] })]
+				children: [/* @__PURE__ */ (0, d.jsx)("h3", { children: e.name }), /* @__PURE__ */ (0, d.jsxs)("small", { children: [m[n], "涨跌幅"] })]
 			}),
 			/* @__PURE__ */ (0, d.jsx)("strong", {
 				className: _ > 0 ? "up" : _ < 0 ? "down" : "",
@@ -115,7 +115,7 @@ function v({ series: e, benchmark: t, period: r, onJump: i }) {
 			/* @__PURE__ */ (0, d.jsxs)("button", {
 				className: "go-chart",
 				onClick: i,
-				children: ["展开完整走势 ", /* @__PURE__ */ (0, d.jsx)(n, {
+				children: ["展开完整走势 ", /* @__PURE__ */ (0, d.jsx)(r, {
 					size: 16,
 					"aria-hidden": "true"
 				})]
@@ -123,8 +123,8 @@ function v({ series: e, benchmark: t, period: r, onJump: i }) {
 		]
 	});
 }
-function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
-	let { hub: y, rows: b } = a(!n, !n), [x, S] = u.useState(2), [C, w] = u.useState(60), T = e.find((e) => e.name === "沪深300" || e.code === "SPY"), E = e.filter((e) => e !== T && e.code !== "QQQ"), [D, O] = u.useState(() => E.slice(0, 2).map((e) => e.name)), k = E.map((e) => {
+function y({ data: e, us: r = !1, onJump: i, snapshot: o }) {
+	let { hub: y, rows: b } = n(!r, !r), [x, S] = u.useState(2), [C, w] = u.useState(60), T = e.find((e) => e.name === "沪深300" || e.code === "SPY"), E = e.filter((e) => e !== T && e.code !== "QQQ"), [D, O] = u.useState(() => E.slice(0, 2).map((e) => e.name)), k = E.map((e) => {
 		let t = e.daily, n = t.at(-1)[1], r = (e) => t.slice(-e).reduce((e, t) => e + t[1], 0) / e, i = p.map((e) => g(t, e)), a = Object.keys(f).filter((t) => f[t].includes(e.name)), o = n > r(20) && r(20) > r(60) ? "上行" : n < r(20) && r(20) < r(60) ? "下行" : i[1] > 0 && i[2] < 0 ? "反弹待核" : "震荡";
 		return {
 			...e,
@@ -154,9 +154,9 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 				})]
 			}),
 			/* @__PURE__ */ (0, d.jsx)(c, {
-				us: n,
+				us: r,
 				dates: T.daily.map((e) => e[0]),
-				behind: !n && b.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > T.daily.at(-1)[0])
+				behind: !r && b.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > T.daily.at(-1)[0])
 			}),
 			/* @__PURE__ */ (0, d.jsx)("div", {
 				className: "ds-tabs",
@@ -175,10 +175,10 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 				children: [/* @__PURE__ */ (0, d.jsxs)("span", { children: [
 					E.length,
 					" 个",
-					n ? "行业及细分方向" : "行业指数",
+					r ? "行业及细分方向" : "行业指数",
 					" · 相对",
 					T.name,
-					n ? "（SPY）" : ""
+					r ? "（SPY）" : ""
 				] }), /* @__PURE__ */ (0, d.jsx)("span", { children: "红涨绿跌 · 点选行业看走势" })]
 			}),
 			/* @__PURE__ */ (0, d.jsxs)("div", {
@@ -199,11 +199,11 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 								children: "超额百分点"
 							}),
 							/* @__PURE__ */ (0, d.jsx)("th", { children: "均线趋势" }),
-							!n && /* @__PURE__ */ (0, d.jsx)("th", { children: "相关主题" })
+							!r && /* @__PURE__ */ (0, d.jsx)("th", { children: "相关主题" })
 						] }) }), /* @__PURE__ */ (0, d.jsx)("tbody", { children: k.map((e, t) => /* @__PURE__ */ (0, d.jsxs)("tr", {
 							"aria-selected": e.name === M?.name,
 							onClick: (t) => {
-								t.target.closest("a") || (j(e.name), matchMedia("(max-width: 800px)").matches && r?.(e.name));
+								t.target.closest("a") || (j(e.name), matchMedia("(max-width: 800px)").matches && i?.(e.name));
 							},
 							children: [
 								/* @__PURE__ */ (0, d.jsx)("td", { children: /* @__PURE__ */ (0, d.jsxs)("button", {
@@ -227,10 +227,10 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 									children: Number.isFinite(e.rel) ? (e.rel >= .05 ? "+" : "") + e.rel.toFixed(1) : "—"
 								}),
 								/* @__PURE__ */ (0, d.jsx)("td", { children: e.trend }),
-								!n && /* @__PURE__ */ (0, d.jsx)("td", {
+								!r && /* @__PURE__ */ (0, d.jsx)("td", {
 									className: "topic-links",
 									children: e.links.map((e) => /* @__PURE__ */ (0, d.jsxs)("a", {
-										href: i + "?sector=" + encodeURIComponent(e),
+										href: a + "?sector=" + encodeURIComponent(e),
 										children: [e, " ↗"]
 									}, e))
 								})
@@ -241,7 +241,7 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 					series: M,
 					benchmark: T,
 					period: x,
-					onJump: () => r?.(M.name)
+					onJump: () => i?.(M.name)
 				})]
 			}),
 			/* @__PURE__ */ (0, d.jsxs)("details", {
@@ -313,11 +313,11 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 					})
 				]
 			}),
-			!n && /* @__PURE__ */ (0, d.jsxs)(d.Fragment, { children: [
+			!r && /* @__PURE__ */ (0, d.jsxs)(d.Fragment, { children: [
 				/* @__PURE__ */ (0, d.jsxs)("div", {
 					className: "ds-title",
 					children: [/* @__PURE__ */ (0, d.jsx)("h2", { children: "2027 研究主题" }), /* @__PURE__ */ (0, d.jsx)("a", {
-						href: i + "?view=research",
+						href: a + "?view=research",
 						children: "完整排名 ↗"
 					})]
 				}),
@@ -330,7 +330,7 @@ function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
 					children: Object.keys(f).map((e) => {
 						let t = y?.stocks.filter((t) => t.industry === e && t.pct).map((e) => e.pct[0]).sort((e, t) => e - t) || [], n = t.length ? (t[Math.floor(t.length / 2)] + t[Math.floor((t.length - 1) / 2)]) / 2 : null, r = b.filter((t) => t.industry === e);
 						return /* @__PURE__ */ (0, d.jsxs)("a", {
-							href: i + "?sector=" + encodeURIComponent(e),
+							href: a + "?sector=" + encodeURIComponent(e),
 							children: [
 								/* @__PURE__ */ (0, d.jsxs)("b", { children: [e, " ↗"] }),
 								/* @__PURE__ */ (0, d.jsxs)("small", { children: [

@@ -1,7 +1,7 @@
 import React from 'react'
 import type { Desk } from './monitor'
 import { useLists, save, toggle } from './organize'
-import { type Firm, type Row, remaining, staleStudy, validPrice, researchLink, jump } from './desk-data'
+import { type Firm, type Row, remaining, staleStudy, snapshotPrice, researchLink, jump } from './desk-data'
 import { StyleFlag } from './visual'
 import { useChoice } from './preferences'
 
@@ -34,7 +34,7 @@ function table(items: Item[], masked: boolean) {
     [
       '收盘快照',
       (f, r) =>
-        r && validPrice(r) ? (
+        r && snapshotPrice(r) ? (
           <>
             {r.close} {r.currency}
             <small>{r.tradeDate}</small>
@@ -49,7 +49,7 @@ function table(items: Item[], masked: boolean) {
       '观察 / 首笔',
       (f, r) => {
         if (!r?.study) return r ? '无研究区间' : '研究候选 · 未设区间'
-        if (staleStudy(r) || !validPrice(r)) return '区间待核'
+        if (staleStudy(r) || !snapshotPrice(r)) return '区间待核'
         const s = r.study
         if (!s.eligible)
           return (

@@ -1,13 +1,13 @@
 import React from 'react'
 import { ChevronDown, CalendarClock } from 'lucide-react'
-import { day, decrypt, getHub, marketOf, root, token, type useDesk, type useOutlook } from './desk-data'
+import { day, decrypt, getHub, marketOf, root, trackingStatus, snapshotPrice, token, type useDesk, type useOutlook } from './desk-data'
 import { confirmationDay, dateRange, industryDates, industryGap, lastClose, quoteStatus, type Sessions, type Status } from './freshness'
 import { useChoice } from './preferences'
 import { reviewStatus } from './outlook'
 import './freshness.css'
 
 type Desk = ReturnType<typeof useDesk>
-type Info = Status & { name: string }
+type Info = Status & { name: string; pending?: boolean }
 const loading = { value: '核对中', note: '' }
 const failure = { value: '待核', note: '读取失败', alert: true }
 
@@ -143,7 +143,11 @@ export function FreshnessPanel({ d, outlook }: { d: Desk; outlook?: ReturnType<t
   const tracking = (name: string, exchange: 'A' | 'HK'): Info => {
     const rows = d.rows.filter(r => (unlocked || r.study) && marketOf(r.symbol) === exchange)
     if (sessions === undefined || (!rows.length && d.busy)) return { name, ...loading }
-    return { name, ...quoteStatus(rows.map(r => r.tradeDate), lastClose(sessions, exchange),
+    const state = trackingStatus(exchange)
+    const expected = lastClose(sessions, exchange)
+    if (state.pending && expected === state.expected && rows.length && rows.every(snapshotPrice))
+      return { name, value: state.displayDay, pending: true, note: '按上一交易日筛选，等待今日收盘更新' }
+    return { name, ...quoteStatus(rows.map(r => r.tradeDate), expected,
       rows.some(r => !!r.note && r.note !== '休市')) }
   }
   const rows = [tracking('A 股跟踪', 'A'), tracking('港股跟踪', 'HK'),
@@ -155,7 +159,9 @@ export function FreshnessPanel({ d, outlook }: { d: Desk; outlook?: ReturnType<t
         alert: !!outlook.validThrough && outlook.validThrough < day() } : outlook === null ? failure : loading) },
     { name: '研究排名', ...(outlook === undefined ? loading : dateInfo(outlook?.rankingDate || '', '榜单日期')) },
   ]
+  const pending = rows.filter(x => x.pending)
   const message = warnings.length ? warnings.map(x => x.name).join('、') + '待核'
+    : pending.length ? pending.map(x => x.name).join('、') + '等待收盘更新'
     : rows.some(x => x.value === loading.value) ? '正在核对收盘日期' : '跟踪与行业均为最近收盘日'
   return <details className="fresh-panel" onToggle={e => expand(e.currentTarget.open)}>
     <summary>

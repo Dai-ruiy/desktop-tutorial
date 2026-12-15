@@ -10,21 +10,34 @@ export function board(symbol:string){
  if(/^68/.test(symbol))return '科创板'
  return /^(60|00)/.test(symbol)?'主板':'其他'
 }
-export function phase(m:Market,sessions:Calendar,now=new Date()){
- const d=localDay(now),time=((now.getUTCHours()+8)%24)*60+now.getUTCMinutes()
- const close=sessions[m]?.[d]
- if(close==null)return {label:'日历待核',live:false,expected:''}
- const label=!close?'休市':time<570?'盘前':time>=close?'已收盘':time>=(m==='A'?690:720)&&time<780?'午休':'盘中'
- let expected=d
- if(!close||time<close){
-  expected=''
-  for(let i=1;i<=15;i++){
-   const prior=localDay(new Date(now.getTime()-86400000*i))
-   if(sessions[m][prior]==null)break
-   if(sessions[m][prior]>0){expected=prior;break}
-  }
+const minutesInChina=(now:Date)=>((now.getUTCHours()+8)%24)*60+now.getUTCMinutes()
+const knownClose=(n:number)=>Number.isInteger(n)&&n>=0&&n<1440
+function previousSession(m:Market,sessions:Calendar,now:Date){
+ for(let i=1;i<=15;i++){
+  const prior=localDay(new Date(now.getTime()-86400000*i))
+  const end=sessions[m]?.[prior]
+  if(!knownClose(end))break
+  if(end>0)return prior
  }
+ return ''
+}
+export function phase(m:Market,sessions:Calendar,now=new Date()){
+ const d=localDay(now),time=minutesInChina(now)
+ const close=sessions[m]?.[d]
+ if(!knownClose(close))return {label:'日历待核',live:false,expected:''}
+ const label=!close?'休市':time<570?'盘前':time>=close?'已收盘':time>=(m==='A'?690:720)&&time<780?'午休':'盘中'
+ const expected=close&&time>=close?d:previousSession(m,sessions,now)
  return {label,live:label==='盘中',expected}
+}
+
+// A market can finish trading before its daily batch is published. The previous
+// session is for browsing only. Never change the strict close used by plans.
+export function trackingPhase(m:Market,sessions:Calendar,latest:string,now=new Date()){
+ const state=phase(m,sessions,now)
+ const pending=state.label==='已收盘' && !!latest && latest<state.expected &&
+   latest===previousSession(m,sessions,now)
+ return {...state,displayDay:pending?latest:state.expected,pending,
+   due:pending && minutesInChina(now)>=16*60+30}
 }
 export function pullback(close:number,bound:number){
  const pct=(close-bound)*100/close

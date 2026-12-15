@@ -1,6 +1,6 @@
-import { _ as e, a as t, c as n, d as r, f as i, g as a, h as o, i as s, l as c, m as l, n as u, p as d, r as f, s as p, t as m, u as h } from "./monitor-KhUKKUd4.js";
-import { $ as g, D as _, E as v, G as y, J as b, M as x, N as S, T as C, U as w, V as T, W as E, Z as D, _ as O, n as k, o as A, r as j } from "./preferences-CW3wt9_Q.js";
-import { a as M, o as N, s as P } from "./nav-V18UrVA3.js";
+import { _ as e, a as t, c as n, d as r, f as i, g as a, h as o, i as s, l as c, m as l, n as u, p as d, r as f, s as p, t as m, u as h } from "./monitor-ApTIQk7y.js";
+import { $ as g, E as _, G as v, J as y, N as b, O as x, P as S, T as C, U as w, V as T, W as E, Z as D, _ as O, n as k, o as A, r as j } from "./preferences-BvHMIwR_.js";
+import { a as M, o as N, s as P } from "./nav-Bkdp4TFX.js";
 // src/history-report.tsx
 var F = /* @__PURE__ */ g(D()), I = k();
 async function L(e) {
@@ -89,7 +89,7 @@ function z({ f: e, items: t, tracked: n }) {
 	});
 }
 function B({ busy: e }) {
-	let t = x(e), [n, r] = F.useState(""), i = t?.sections.find((e) => e.key === n) ?? t?.sections[0], a = A(), o = !!t?.validThrough && t.validThrough < a;
+	let t = b(e), [n, r] = F.useState(""), i = t?.sections.find((e) => e.key === n) ?? t?.sections[0], a = A(), o = !!t?.validThrough && t.validThrough < a;
 	return /* @__PURE__ */ (0, I.jsxs)("details", {
 		className: "ds-panel research-summary",
 		children: [
@@ -105,7 +105,7 @@ function B({ busy: e }) {
 					role: "status",
 					children: t === void 0 ? "正在读取市场观点…" : "市场观点未载入，请点「检查更新」重试。"
 				})]
-			}), /* @__PURE__ */ (0, I.jsx)(b, {
+			}), /* @__PURE__ */ (0, I.jsx)(y, {
 				size: 17,
 				"aria-hidden": "true"
 			})] }),
@@ -359,7 +359,7 @@ function U({ busy: e }) {
 	F.useEffect(() => {
 		if (e) return;
 		let t = !0;
-		return _("public-research.json").then((e) => e.json()).then((e) => {
+		return x("public-research.json").then((e) => e.json()).then((e) => {
 			t && n(P(e, A()));
 		}).catch(() => {
 			t && n(null);
@@ -369,7 +369,7 @@ function U({ busy: e }) {
 	}, [e]), r(!!t);
 	let a = (t?.stocks ?? []).map((e) => ({
 		...e,
-		permission: y(e.symbol)
+		permission: v(e.symbol)
 	})), { choices: o, sort: s, value: c, filters: l } = H(a, !0);
 	if (!t) return /* @__PURE__ */ (0, I.jsx)("p", {
 		role: "status",
@@ -483,7 +483,7 @@ function U({ busy: e }) {
 function W({ d: e, hub: t }) {
 	let a = t.stocks, c = new Set(e.rows.map((e) => e.symbol)), p = o(t);
 	r(!0);
-	let { choices: m, sort: g, perm: _, value: y, filters: b } = H(a, !1), x = (e) => g === "star" ? e.star ?? 999 : g === "ind" ? e.ind : g === "pen" ? e.pen : e.rank, S = a.filter((e) => e.star != null).length;
+	let { choices: m, sort: g, perm: v, value: y, filters: b } = H(a, !1), x = (e) => g === "star" ? e.star ?? 999 : g === "ind" ? e.ind : g === "pen" ? e.pen : e.rank, S = a.filter((e) => e.star != null).length;
 	return /* @__PURE__ */ (0, I.jsxs)(I.Fragment, { children: [
 		/* @__PURE__ */ (0, I.jsxs)("div", {
 			className: "ds-title ranking-top",
@@ -523,7 +523,7 @@ function W({ d: e, hub: t }) {
 					/* @__PURE__ */ (0, I.jsxs)("div", {
 						className: "ds-title",
 						children: [/* @__PURE__ */ (0, I.jsxs)("div", { children: [/* @__PURE__ */ (0, I.jsx)("h2", { children: t }), /* @__PURE__ */ (0, I.jsxs)("small", { children: [o ? "弛策原分 " + o + " / " + r.length : "无原分 · 采用两榜", !o && g === "star" ? " · 按综合排序" : ""] })] }), /* @__PURE__ */ (0, I.jsx)("a", {
-							href: v(t, _ === "主板" || _ === "港股" ? _ : /创业/.test(_) ? "创业板" : /科创/.test(_) ? "科创板" : /港股/.test(_) ? "港股" : ""),
+							href: _(t, v === "主板" || v === "港股" ? v : /创业/.test(v) ? "创业板" : /科创/.test(v) ? "科创板" : /港股/.test(v) ? "港股" : ""),
 							children: "日常跟踪 ↗"
 						})]
 					}),

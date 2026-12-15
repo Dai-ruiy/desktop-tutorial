@@ -1,6 +1,7 @@
-import {Calendar,Market,board,phase,localDay,marketOf,pullback,matching} from './session'
+import {Calendar,Market,board,phase,trackingPhase,localDay,marketOf,pullback,matching} from './session'
 export {board,marketOf,matching}
 let calendar:Calendar={A:{},HK:{}}
+let latest:Record<Market,string>={A:'',HK:''}
 type Previous={close:number;tradeDate:string;low?:number;high?:number;entryLow?:number;entryHigh?:number}
 import React from 'react'
 import {readOutlook} from './outlook'
@@ -32,7 +33,7 @@ export async function openPlans(token:string,version:string,rows:Row[]){
  const map=new Map(rows.map(r=>[r.symbol,r]))
  for(const p of data.positions){
   const r=map.get(p.symbol)
-  if(!p.planExpiresAt||!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!(p.close>0)||!p.tradeDate)throw Error()
+  if(!p.planExpiresAt||!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!Number.isFinite(p.close)||!(p.close>0)||!p.tradeDate)throw Error()
   if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
   p.plan.guard=data.guard
   map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt}:{...p,previous:data.previous?.[p.symbol]})
@@ -48,15 +49,14 @@ export async function studies(){
  if(data.schema!==6||!data.version||!data.stocks.length||!data.sessions.A||!data.sessions.HK||!matching(data.symbols,data.stocks.map(s=>s.symbol))||!matching(data.symbols,closes.map(c=>c.symbol)))throw Error()
  const rows:Row[]=data.stocks.map(s=>{
   const c=closes.find(c=>c.symbol===s.symbol)
-  if(!s.studyExpiresAt||!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
+  if(!s.studyExpiresAt||!c||c.version!==data.version||c.low!==s.low||c.high!==s.high||s.entryLow!==c.entryLow||s.entryHigh!==c.entryHigh||!Number.isFinite(c.close)||!(c.close>0)||!c.tradeDate||!s.watch||!s.entry)throw Error()
   return {...s,...c,previous:data.previous?.[s.symbol],study:{...s,...c}}
  })
- calendar=data.sessions
- return {rows,version:data.version}
+ return {rows,version:data.version,sessions:data.sessions}
 }
 export function gap(r:Row,first:boolean){
  const s=r.study
- if(!s||!validPrice(r)||staleStudy(r))return Infinity
+ if(!s||!snapshotPrice(r)||staleStudy(r))return Infinity
  const [l,h]=first?[s.entryLow,s.entryHigh]:[s.low,s.high]
  if(l==null||h==null)return Infinity
  return Math.max(0,r.close/h-1,1-r.close/l)
@@ -65,7 +65,7 @@ export function label(r:Row){
  const s=r.study
  if(r.note)return r.note
  if(r.plan)return stalePlan(r)?'持仓待复核':day()<r.plan.validOn?'下个有效日复核':r.plan.priority
- if(!current(r))return "收盘待核"
+ if(!snapshotPrice(r))return "收盘待核"
  if(!s||staleStudy(r))return '区间待复核'
  if(!s.eligible)return s.entryLow===null?'仅压力测试':'仅研究'
  if(r.close<s.low)return '跌破观察下沿'
@@ -112,7 +112,7 @@ const start=()=> {
  notify({...snapshot,busy:true})
  inflight=(async()=>{
  try{
-  const {rows,version}=await studies()
+  const {rows,version,sessions}=await studies()
   const t=token()
   let recent:Brief[]|undefined
   let message='公开研究',shown=rows,hub:Hub|undefined,partial=false
@@ -123,7 +123,15 @@ const start=()=> {
     shown=v.value.rows;recent=v.value.recent;message='持仓已解锁'+(needHub&&!hub?' · 研究版本待核':'')
    }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'授权失效，请锁定后重新解锁';partial=true}
   }
-  if(token()===t)notify({rows:shown,version,recent,hub,message,busy:false,partial,checked:Date.now()})
+  if(token()===t){
+   calendar=sessions
+   latest={A:'',HK:''}
+   for(const r of shown){
+    const m=marketOf(r.symbol)
+    if(r.tradeDate>latest[m])latest[m]=r.tradeDate
+   }
+   notify({rows:shown,version,recent,hub,message,busy:false,partial,checked:Date.now()})
+  }
  }catch{notify({rows:[],version:'',message:'行情加载失败或版本不一致。请重试。',busy:false,error:true})}
  })().finally(()=>{inflight=undefined})
  return inflight
@@ -154,10 +162,12 @@ export const status=(m:Market)=>phase(m,calendar)
 export function current(r:Row){
  return (!r.note||r.note==='休市')&&r.tradeDate===status(marketOf(r.symbol)).expected
 }
-export const validPrice=(r:Row)=>current(r)&&!r.note
+export const trackingStatus=(m:Market)=>trackingPhase(m,calendar,latest[m])
+export const snapshotPrice=(r:Row)=>!r.note&&r.close>0&&Number.isFinite(r.close)&&
+ !!r.tradeDate&&r.tradeDate===trackingStatus(marketOf(r.symbol)).displayDay
 export function remaining(r:Row){
  if(staleStudy(r)||!r.study)return '区间待复核'
- if(!validPrice(r))return r.note||'收盘待核'
+ if(!snapshotPrice(r))return r.note||'收盘待核'
  const s=r.study
  if(!s.entryLow||!s.entryHigh)return '仅压力测试'
  if(!s.eligible)return '仅研究'
@@ -168,20 +178,20 @@ export function remaining(r:Row){
 export function planLabel(r:Row){
  if(!r.plan||stalePlan(r))return '原计划到期或暂停'
  if(r.note)return r.note
- if(!validPrice(r))return '收盘待核'
+ if(!current(r)||r.note)return snapshotPrice(r)?'等待收盘更新':'收盘待核'
  if(day()<r.plan.validOn)return r.plan.validOn.slice(5)+' 待复核'
  const x=status(marketOf(r.symbol))
  return !x.live?x.label+' · 待核':!current(r)?'收盘待核':'盘中待核'
 }
 
 export const inside=(r:Row,first=false)=>gap(r,first)===0
-export const enabled=(r:Row)=>!!r.study?.eligible&&validPrice(r)&&!staleStudy(r)
+export const enabled=(r:Row)=>!!r.study?.eligible&&snapshotPrice(r)&&!staleStudy(r)
 export const waiting=(r:Row)=>enabled(r)&&!r.plan
-export const planReady=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&validPrice(r)
+export const planReady=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&current(r)&&!r.note
 export const inDate=(r:Row)=>planReady(r)&&status(marketOf(r.symbol)).live
 export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);return m?[+m[1],+m[2]]:null}
 // A verified close is historical during the next session. Never compute a live trade distance from it.
-export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?'收盘待核':'计划日 '+r.plan!.validOn.slice(5)
+export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?(snapshotPrice(r)?'等待收盘更新':'收盘待核'):'计划日 '+r.plan!.validOn.slice(5)
 export const researchLink=(symbol:string)=>monitor+'?view=research&q='+encodeURIComponent(symbol)
 export const sectorLink=(sector:string,permission='')=>monitor+'?sector='+encodeURIComponent(sector)+(permission?'&perm='+encodeURIComponent(permission):'')
 export const localDate=(date:string)=>!date?'尚无记录':date.length===10?date:isNaN(Date.parse(date))?'待核':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(date))

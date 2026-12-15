@@ -5,7 +5,7 @@ import {closeChange,comparable} from './close-change'
 import {Daily} from './today'
 import {Comparer} from './compare'
 import {StyleFlag,Legend,PriceScale,SheetDialog,Lead,Pool,Proximity} from './visual'
-import {token,current,planReady,validPrice,marketOf,board,status,remaining,planLabel} from './desk-data'
+import {token,current,planReady,snapshotPrice,marketOf,board,trackingStatus,remaining,planLabel} from './desk-data'
 import React from 'react'
 import {reviewStatus} from './outlook'
 import {pullback} from './session'
@@ -17,43 +17,55 @@ export type Desk=ReturnType<typeof useDesk>
 export const unique=(a:string[])=>[...new Set(a.filter(Boolean))]
 const who=(r:Row)=>r.plan?planLabel(r):label(r)
 function state(r:Row){
- if(!validPrice(r)||r.plan&&stalePlan(r)||!r.plan&&r.study&&staleStudy(r))return 'quiet'
+ if(!snapshotPrice(r)||r.plan&&stalePlan(r)||!r.plan&&r.study&&staleStudy(r))return 'quiet'
  return r.plan?(inDate(r)?'amber':'quiet'):!r.study?.eligible?'quiet':r.close<(r.study.entryLow||r.study.low)?'red':inside(r,true)?'blue':inside(r)?'jade':near(r)?'amber':'soft'
 }
 function summary(rows:Row[]){
  const watched=rows.filter(r=>r.study)
  const suspended=watched.filter(staleStudy)
- const missing=rows.filter(r=>!current(r))
+ const missing=rows.filter(r=>!snapshotPrice(r)&&!current(r))
  const shut=watched.filter(r=>r.note==='休市')
  return {suspended,missing,shut,expired:watched.length>0&&suspended.length===watched.length}
 }
 function measure(rows:Row[],test:(r:Row)=>boolean){
  const list=rows.filter(r=>r.study)
- const good=list.filter(r=>validPrice(r)&&!staleStudy(r))
+ const good=list.filter(r=>snapshotPrice(r)&&!staleStudy(r))
  const n=good.filter(test).length
  return !list.length?'—':!good.length?(list.every(staleStudy)?'待复核':list.every(r=>r.note==='休市')?'休市':'待核'):good.length<list.length?(n?n+' · 部分':'待核'):n
 }
 export function Head({title,note,d}:{title:string;note:string;d:Desk}){
  const {suspended,missing,expired,shut}=summary(d.rows)
  const [expanded,setExpanded]=React.useState(false)
- const dates=unique(d.rows.map(r=>r.tradeDate)).sort()
- const date=dates.length===1?dates[0].replace(/^\d+-(\d+)-(\d+)$/,(_,m,n)=>Number(m)+' 月 '+Number(n)+' 日'):dates.length?'多个交易日':''
+ const markets=(['A','HK'] as const).flatMap(m=>{
+  const rows=d.rows.filter(r=>marketOf(r.symbol)===m)
+  const dates=unique(rows.map(x=>x.tradeDate)).sort()
+  const state=trackingStatus(m)
+  return rows.length?[{...state,name:m==='A'?'A 股':'港股',dates,
+    waiting:state.pending&&rows.some(snapshotPrice)}]:[]
+ })
+ const date=markets.map(m=>m.name+' '+(m.dates.length===1?m.dates[0].slice(5).replace('-','/'):'多个日期')).join(' · ')
+ const pending=markets.filter(m=>m.waiting)
+ const trading=markets.filter(m=>m.live).map(m=>m.name).join('、')
+ const closed=pending.map(m=>m.name).join('、')
+ const prior=unique(pending.map(m=>m.displayDay))
+ const snapshotDay=prior.length===1?prior[0].slice(5).replace('-','/'):'各自上一交易日'
  const locked=!token()
  return <><div className="ds-head"><div><h1 title={note}>{title}</h1></div>
  <div className="desk-tools"><DisplaySettings/>
  {!locked&&title!=='今日关注'&&d.hub&&<Comparer d={d}/>}
  </div></div>
  <div className="ds-meta">
- <button className="meta-dates" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)} title="查看交易日与市场状态"><Clock3 size={14}/>{date} 收盘快照<ChevronDown size={12}/></button>
- <i/><span>非实时</span><i/>
- <span role="status">{d.busy?'正在核对':d.message}</span>
- <button className="ds-refresh" onClick={d.refresh} disabled={d.busy} aria-label="检查更新" title="检查更新"><RefreshCw size={14}/></button>
+ <button className="meta-dates" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)} title="查看交易日与市场状态"><Clock3 size={14}/><span className="meta-stamp">{date} 收盘<span className="meta-kind">快照</span></span><ChevronDown size={12}/></button>
+ <span className="meta-state">非实时<i/><span role="status">{d.busy?'正在核对':d.message}</span>
+ <button className="ds-refresh" onClick={d.refresh} disabled={d.busy} aria-label="检查更新" title="检查更新"><RefreshCw size={14}/></button></span>
  </div>
- {expanded&&<div className="meta-more">{(['A','HK'] as const).map(m=>{
- const rs=d.rows.filter(x=>marketOf(x.symbol)===m)
- return rs.length?<span key={m}>{m==='A'?'A 股':'港股'} {unique(rs.map(x=>x.tradeDate)).sort().join(' / ')} · {status(m).label}</span>:null})}
+ {expanded&&<div className="meta-more">{markets.map(m=>
+  <span key={m.name}>{m.name} {m.dates.join(' / ')} · {m.label}{m.waiting&&' · 等待更新'}</span>)}
  <span>{d.message}</span><button onClick={d.refresh} disabled={d.busy}>{d.busy?'核对中':'检查更新'}</button></div>}
- {(['A','HK'] as const).some(m=>status(m).live&&d.rows.some(r=>marketOf(r.symbol)===m))&&<div className="session-note">交易进行中，页面显示上次收盘数据。{!locked&&'盘中触发请看提醒。'}</div>}
+ {pending.length>0?<div className="session-note" role="status">
+  <strong>{closed}已收盘</strong>{trading&&'，'+trading+'交易中'}。{pending.some(m=>m.due)?'今日收盘数据尚未发布':'预计 16:30 开始更新'}，
+  {pending.length<markets.length&&!trading?closed:'当前'}仍按 {snapshotDay} 收盘价筛选。
+ </div>:trading&&<div className="session-note">{trading}交易中，页面显示上次收盘数据。{!locked&&'盘中触发请看提醒。'}</div>}
  {d.error?<div className="ds-alert" role="alert">未取得完整数据，无法判断到价情况。<button onClick={d.refresh}>重试</button></div>:null}
  {(suspended.length>0||missing.length>0||shut.length>0||d.partial)&&<div className="ds-alert" role="status">
  {expired?'全部研究区间已到期或暂停，等待复核。':suspended.length>0?suspended.length+' 只研究区间已停用。':''}
@@ -63,7 +75,7 @@ export function Head({title,note,d}:{title:string;note:string;d:Desk}){
 
 function Gauge({row:r}:{row:Row}){
  const s=r.study
- if(!s||staleStudy(r)||!validPrice(r))return null
+ if(!s||staleStudy(r)||!snapshotPrice(r))return null
  return <div className="detail-scale"><PriceScale r={r} expanded/><Legend/></div>
 }
 export function Evidence({f}:{f:Firm}){
@@ -85,7 +97,7 @@ function HeldPlan({r}:{r:Row}){
  const p=r.plan
  if(!p)return null
  const historical=!planReady(r)
- const title=stalePlan(r)?'原计划已到期或暂停 · 仅回看':!validPrice(r)?'收盘待核 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn
+ const title=stalePlan(r)?'原计划已到期或暂停 · 仅回看':!snapshotPrice(r)?'收盘待核 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn
  const details=<>
  {inDate(r)&&<p className="ds-alert">这里只有上次收盘价。盘中是否触发，请以核实过的提醒为准。</p>}<p>{p.priority} · 计划日 {p.validOn}</p><p><b>减仓</b>{p.reduce}</p><p>{p.trigger}</p><p><b>回补</b>{p.cover}</p>
  <p><b>做 T</b>{p.t}</p><p><b>取消</b>{p.cancel}</p><details><summary>加仓限制与经营条件</summary><p>{p.limit}</p><p>{p.business}</p><p>{p.guard}</p></details>
@@ -94,10 +106,10 @@ function HeldPlan({r}:{r:Row}){
  {r.symbol.endsWith('.HK')?null:<a href={root+'h/?stock='+r.symbol}>持仓详情与 K 线 ↗</a>}</section>
 }
 export function Body({r,f,extra}:{r:Row;f?:Firm;extra?:React.ReactNode}){
- const s=r.study,p=r.plan,liveStudy=!!s&&!staleStudy(r)&&validPrice(r)
+ const s=r.study,p=r.plan,liveStudy=!!s&&!staleStudy(r)&&snapshotPrice(r)
  return <div className="ds-body"><div className="stock-quote"><b>{r.currency==='港元'?'HK$':'¥'}{r.close}</b><span className={'ds-tag '+state(r)}>{who(r)}</span></div>
  <div className="ds-facts"><b>{r.industry}</b><span>{r.tradeDate} 收盘 · {r.currency}</span>{s&&<span>{s.permission} · <StyleFlag value={s.style}/> · 行业内第 {s.rank} 名</span>}</div>
- <p className="ds-note close-change">{closeChange(r,validPrice(r),!!liveStudy)}</p>
+ <p className="ds-note close-change">{closeChange(r,snapshotPrice(r),!!liveStudy)}</p>
  <Controls code={r.symbol} tracked held={!!p} canCompare={!!f}/>
  {r.note&&<p>保留原收盘 · {r.note}</p>}
  {p&&<HeldPlan r={r}/>}
@@ -123,13 +135,13 @@ export function Connections({r,d}:{r:Row,d:Desk}){
 function Mini({r}:{r:Row}){
  return <a className="ds-mini" href={jump(r.symbol)}><div><b>{r.name}</b><small>{r.symbol} · {r.industry}</small></div><div><b>{r.plan?who(r):remaining(r)}</b><small>收盘 {r.close} {r.currency}{!r.plan&&r.study?.entryHigh?' · 上沿 '+r.study.entryHigh:''}</small></div><ChevronRight size={16}/></a>
 }
-const priority=(r:Row)=>r.plan?(!planReady(r)?85:r.plan.order):!r.study?.eligible?100:!validPrice(r)||staleStudy(r)?80:r.close<(r.study.entryLow||r.study.low)?10:inside(r,true)?11:inside(r)?12:gap(r,false)<=.0300001?13:14
+const priority=(r:Row)=>r.plan?(!planReady(r)?85:r.plan.order):!r.study?.eligible?100:!snapshotPrice(r)||staleStudy(r)?80:r.close<(r.study.entryLow||r.study.low)?10:inside(r,true)?11:inside(r)?12:gap(r,false)<=.0300001?13:14
 export function intervalChanged(r:Row){
  const a=r.previous,s=r.study
- return !!(a?.low&&a.high&&s&&validPrice(r)&&!staleStudy(r)&&comparable(r,true)&&(a.low!==s.low||a.high!==s.high||a.entryLow!==s.entryLow||a.entryHigh!==s.entryHigh))
+ return !!(a?.low&&a.high&&s&&snapshotPrice(r)&&!staleStudy(r)&&comparable(r,true)&&(a.low!==s.low||a.high!==s.high||a.entryLow!==s.entryLow||a.entryHigh!==s.entryHigh))
 }
 function Headlines({rows}:{rows:Row[]}){
- const list=rows.filter(r=>r.study&&(comparable(r)||intervalChanged(r))&&validPrice(r)&&!staleStudy(r))
+ const list=rows.filter(r=>r.study&&(comparable(r)||intervalChanged(r))&&snapshotPrice(r)&&!staleStudy(r))
  const changes=list.flatMap(r=>{
   const a=r.previous!,s=r.study!
   if(!a.low||!a.high)return []
@@ -239,7 +251,7 @@ function compareRows(mode:string,pins:string[]){
 // Scale the verified range and close together. Reference-only rows have no actionable entry marker.
 function WatchRange({r}:{r:Row}){
  const s=r.study
- if(!s||r.plan||!validPrice(r)||staleStudy(r))return null
+ if(!s||r.plan||!snapshotPrice(r)||staleStudy(r))return null
  const entry=s.eligible&&s.entryLow!=null&&s.entryHigh!=null
  const min=Math.min(s.low,r.close,entry?s.entryLow!:s.low),max=Math.max(s.high,r.close,entry?s.entryHigh!:s.high)
  if(!(max>min))return null
@@ -254,9 +266,9 @@ function WatchRange({r}:{r:Row}){
 function WatchDetail({r,d}:{r:Row,d:Desk}){
  const s=r.study,f=d.hub?.stocks.find(v=>v.symbol===r.symbol),lists=useLists()
  const starred=lists.star.includes(r.symbol)
- const live=s&&validPrice(r)&&!staleStudy(r)
+ const live=s&&snapshotPrice(r)&&!staleStudy(r)
  const distance=watchGap(r)
- const change=closeChange(r,validPrice(r),!!live)
+ const change=closeChange(r,snapshotPrice(r),!!live)
  const [review,...rest]=s?.review.split('，')||[]
  return <div className="watch-detail">
  <div className="watch-name"><h2>{r.name}</h2>
@@ -265,6 +277,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  <div className="watch-price"><div><span><i className="watch-mark close"/>{r.tradeDate.slice(5).replace('-','/')} 收盘价</span>
  <strong>{price(r.close)}<small>{unit(r)}</small></strong></div><em className={state(r)}>{who(r)}</em></div>
  {r.note&&<p>保留原收盘 · {r.note}</p>}
+ {snapshotPrice(r)&&!current(r)&&<p className="ds-note">今日收盘待更新，以下为上一交易日的结果。</p>}
  <p className="ds-note close-change">{change}</p>
  <HeldPlan r={r}/>
  {s&&(!live?<details className="retired">
@@ -296,7 +309,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
 }
 
 function WatchRow({r,grid,star,pinned}:{r:Row,grid:boolean,star:boolean,pinned:boolean}){
- const s=r.study,p=r.plan,live=s&&!staleStudy(r)&&validPrice(r)
+ const s=r.study,p=r.plan,live=s&&!staleStudy(r)&&snapshotPrice(r)
  const text=remaining(r),gapText=watchGap(r)?.pct||(inside(r,true)&&s?.eligible?'区间内 · 待核':text)
  const industry=<span className="wr-sector">{r.industry}<small>{s?.style||board(r.symbol)}</small></span>
  const interval=p?<span className="private-note">{planHint(r)}</span>:!live?'待核实':s.eligible?s.entry:s.permission
@@ -406,7 +419,7 @@ function Track({d}:{d:Desk}){
  const ranges=locked?publicScopes:scopes,tabs=locked?publicTabs:watchTabs,sorts=locked?publicSorts:watchSorts
  const list=locked?'':args.get('list')||''
  const [personal,focusList]=React.useState(Object.hasOwn(groups,list)?list:'')
- const canHide=(r:Row)=>!r.plan&&!!r.study&&!staleStudy(r)&&validPrice(r)&&r.close>=(r.study.entryLow||r.study.low)
+ const canHide=(r:Row)=>!r.plan&&!!r.study&&!staleStudy(r)&&snapshotPrice(r)&&r.close>=(r.study.entryLow||r.study.low)
  const direct=['q','sector','scope','sort','perm','list','style','verify'].some(k=>args.has(k))
  const pref=(k:string)=>direct?args.get(k)||'':null
  const [sortKey,choose]=usePref('sort','auto',direct?args.get('sort')||'priority':null)
@@ -497,7 +510,7 @@ function Track({d}:{d:Desk}){
  <span><i className="watch-mark"/>观察区间<i className="watch-mark inner"/>首笔区间<i className="watch-mark close"/>收盘价</span></div>}
  <details className="watch-rules"><summary>查看跟踪规则与研究排名</summary>
  <p>主板观察 {measure(eligible,r=>inside(r))}　首笔 {measure(eligible,r=>inside(r,true))}　仅研究到价 {measure(rows.filter(r=>!r.study?.eligible),r=>inside(r))}{!locked&&<>　持仓 {held?rows.filter(r=>r.plan).length:'—'}</>}</p>
- <p>{!locked&&'主板到价排除已解锁的持仓。'}收盘未更新、休市和停用的区间不参与到价统计。回落幅度以收盘价为基数，高于上沿的幅度以上沿为基数。到价后仍要核对经营、止跌、公告和预算。{!locked&&'回补须有同账户减仓记录。'}</p><a href={monitor+'?view=research'}>{locked?'查看行业研究':'四榜对照'} ↗</a></details>
+ <p>{!locked&&'主板到价排除已解锁的持仓。'}等待更新时按各市场上一交易日收盘价筛选。行情异常、休市和停用的区间不参与统计。回落幅度以收盘价为基数，高于上沿的幅度以上沿为基数。到价后仍要核对经营、止跌、公告和预算。{!locked&&'回补须有同账户减仓记录。'}</p><a href={monitor+'?view=research'}>{locked?'查看行业研究':'四榜对照'} ↗</a></details>
  </>}</div>
 }
 
