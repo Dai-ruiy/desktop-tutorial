@@ -1,9 +1,11 @@
 import {DisplaySettings} from './nav'
 import {Controls,useLists,toggle,listsReady} from './organize'
+import {FreshnessPanel} from './FreshnessPanel'
+import {closeChange,comparable} from './close-change'
 import {Daily} from './today'
 import {Comparer} from './compare'
 import {StyleFlag,Legend,PriceScale,SheetDialog,Lead,Pool,Proximity} from './visual'
-import {token,current,validPrice,marketOf,board,status,remaining,planLabel} from './desk-data'
+import {token,current,planReady,validPrice,marketOf,board,status,remaining,planLabel} from './desk-data'
 import {unlockLink} from './access'
 import React from 'react'
 import {reviewStatus} from './outlook'
@@ -84,15 +86,20 @@ export function Alt({name}:{name?:string}){
 function HeldPlan({r}:{r:Row}){
  const p=r.plan
  if(!p)return null
- return <section className="watch-held is-personal"><b>{stalePlan(r)?'原计划已到期或暂停 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn}</b>
+ const historical=!planReady(r)
+ const title=stalePlan(r)?'原计划已到期或暂停 · 仅回看':!validPrice(r)?'收盘待核 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn
+ const details=<>
  {inDate(r)&&<p className="ds-alert">这里只有上次收盘价。盘中是否触发，请以核实过的提醒为准。</p>}<p>{p.priority} · 计划日 {p.validOn}</p><p><b>减仓</b>{p.reduce}</p><p>{p.trigger}</p><p><b>回补</b>{p.cover}</p>
  <p><b>做 T</b>{p.t}</p><p><b>取消</b>{p.cancel}</p><details><summary>加仓限制与经营条件</summary><p>{p.limit}</p><p>{p.business}</p><p>{p.guard}</p></details>
+ </>
+ return <section className="watch-held is-personal">{historical?<details className="retired"><summary>{title}</summary>{details}</details>:<><b>{title}</b>{details}</>}
  {r.symbol.endsWith('.HK')?null:<a href={root+'h/?stock='+r.symbol}>持仓详情与 K 线 ↗</a>}</section>
 }
 export function Body({r,f,extra}:{r:Row;f?:Firm;extra?:React.ReactNode}){
  const s=r.study,p=r.plan,liveStudy=!!s&&!staleStudy(r)&&validPrice(r)
  return <div className="ds-body"><div className="stock-quote"><b>{r.currency==='港元'?'HK$':'¥'}{r.close}</b><span className={'ds-tag '+state(r)}>{who(r)}</span></div>
  <div className="ds-facts"><b>{r.industry}</b><span>{r.tradeDate} 收盘 · {r.currency}</span>{s&&<span>{s.permission} · <StyleFlag value={s.style}/> · 行业内第 {s.rank} 名</span>}</div>
+ <p className="ds-note close-change">{closeChange(r,validPrice(r),!!liveStudy)}</p>
  <Controls code={r.symbol} tracked held={!!p} canCompare={!!f}/>
  {r.note&&<p>保留原收盘 · {r.note}</p>}
  {p&&<HeldPlan r={r}/>}
@@ -117,13 +124,13 @@ export function Connections({r,d}:{r:Row,d:Desk}){
 function Mini({r}:{r:Row}){
  return <a className="ds-mini" href={jump(r.symbol)}><div><b>{r.name}</b><small>{r.symbol} · {r.industry}</small></div><div><b>{r.plan?who(r):remaining(r)}</b><small>收盘 {r.close} {r.currency}{!r.plan&&r.study?.entryHigh?' · 上沿 '+r.study.entryHigh:''}</small></div><ChevronRight size={16}/></a>
 }
-const priority=(r:Row)=>r.plan?(stalePlan(r)||r.note?85:r.plan.order):!r.study?.eligible?100:!validPrice(r)||staleStudy(r)?80:r.close<(r.study.entryLow||r.study.low)?10:inside(r,true)?11:inside(r)?12:gap(r,false)<=.0300001?13:14
+const priority=(r:Row)=>r.plan?(!planReady(r)?85:r.plan.order):!r.study?.eligible?100:!validPrice(r)||staleStudy(r)?80:r.close<(r.study.entryLow||r.study.low)?10:inside(r,true)?11:inside(r)?12:gap(r,false)<=.0300001?13:14
 export function intervalChanged(r:Row){
  const a=r.previous,s=r.study
- return !!(a?.low&&a.high&&s&&validPrice(r)&&!staleStudy(r)&&a.tradeDate<=r.tradeDate&&(a.low!==s.low||a.high!==s.high||a.entryLow!==s.entryLow||a.entryHigh!==s.entryHigh))
+ return !!(a?.low&&a.high&&s&&validPrice(r)&&!staleStudy(r)&&comparable(r,true)&&(a.low!==s.low||a.high!==s.high||a.entryLow!==s.entryLow||a.entryHigh!==s.entryHigh))
 }
 function Headlines({rows}:{rows:Row[]}){
- const list=rows.filter(r=>r.study&&r.previous&&validPrice(r)&&!staleStudy(r))
+ const list=rows.filter(r=>r.study&&(comparable(r)||intervalChanged(r))&&validPrice(r)&&!staleStudy(r))
  const changes=list.flatMap(r=>{
   const a=r.previous!,s=r.study!
   if(!a.low||!a.high)return []
@@ -167,6 +174,7 @@ function Snapshot({d}:{d:Desk}){
  const news=d.recent||[]
  const emphasis=incomplete?'先核对数据，再看区间':risks.length?'低于下沿需先排查风险':verified?'先核订单兑现和止跌条件':justWatching||nearby?'仅观察 '+justWatching+' 只　接近观察 '+nearby+' 只':'暂无接近观察位的主板候选'
  return <><Head d={d} title="今日关注" note="投资观察　/　收盘速览"/>
+ <FreshnessPanel d={d} outlook={out}/>
  {!!d.rows.length&&<>
  <div className="day-grid">
  <Lead title={title} emphasis={emphasis} note={note+'收盘到价仍需核实。'} link={link} retry={d.refresh} action={d.partial?'重新读取':!held.length?'解锁持仓':incomplete||risks.length?'复核跟踪':first?'查看首笔条件':'查看持仓'}/>
@@ -242,6 +250,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  const starred=lists.star.includes(r.symbol)
  const live=s&&validPrice(r)&&!staleStudy(r)
  const distance=watchGap(r)
+ const change=closeChange(r,validPrice(r),!!live)
  const [review,...rest]=s?.review.split('，')||[]
  return <div className="watch-detail">
  <div className="watch-name"><h2>{r.name}</h2>
@@ -251,6 +260,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  <div className="watch-price"><div><span><i className="watch-mark close"/>{r.tradeDate.slice(5).replace('-','/')} 收盘价</span>
  <strong>{price(r.close)}<small>{unit(r)}</small></strong></div><em className={state(r)}>{who(r)}</em></div>
  {r.note&&<p>保留原收盘 · {r.note}</p>}
+ <p className="ds-note close-change">{change}</p>
  <HeldPlan r={r}/>
  {s&&(!live?<details className="retired">
  <summary>{staleStudy(r)?'区间到期或暂停 · 查看历史观察区间':'收盘待核 · 查看历史区间'}<ChevronRight size={16}/></summary>
@@ -294,7 +304,7 @@ function WatchRow({r,grid,star,pinned}:{r:Row,grid:boolean,star:boolean,pinned:b
  <span className="wr-band">{interval}</span>
  <span className={'wr-gap'+(p||!live||!s.eligible?' muted':'')}>{p?planLabel(r):gapText}<small>{interval}</small></span>
  <span className="wr-plot">{p?<span className="private-note">减仓 / 回补</span>:live?<WatchRange r={r}/>:who(r)}</span>
- {grid&&<span className="wr-card-note">{p?<span className="private-note">{p.priority} · {planHint(r)}</span>:live?<>{s.style} · {s.eligible?'观察 '+s.watch+' · 首笔 '+s.entry+' · '+text:s.permission+' · '+text}</>:who(r)}</span>}
+ {grid&&<span className="wr-card-note">{p?<span className="private-note">{planReady(r)?p.priority+' · ':''}{planHint(r)}</span>:live?<>{s.style} · {s.eligible?'观察 '+s.watch+' · 首笔 '+s.entry+' · '+text:s.permission+' · '+text}</>:who(r)}</span>}
  </>
 }
 

@@ -1,12 +1,12 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { A as t, B as n, a as r, d as i, n as a, t as o } from "./createLucideIcon-B4jUWaEF.js";
-import { n as s } from "./smartphone-DJrH30cG.js";
-import { t as c } from "./client-CmCJBMeZ.js";
-import { A as l, B as u, C as d, D as f, E as p, F as m, G as h, H as g, I as _, K as v, L as y, M as b, N as x, O as S, P as C, R as w, S as T, T as E, U as D, V as O, W as k, _ as A, a as j, b as M, c as N, d as P, f as F, g as I, h as L, i as R, j as z, k as B, l as V, n as H, o as U, p as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-BbvHdB7g.js";
+import { H as t, M as n, a as r, f as i, n as a, t as o } from "./createLucideIcon-D8vWyTnM.js";
+import { n as s } from "./smartphone-BmBZoO2s.js";
+import { t as c } from "./client-CJwXDfWt.js";
+import { A as l, B as u, C as d, D as f, E as p, F as m, G as h, H as g, I as _, K as v, L as y, M as b, N as x, O as S, P as C, R as w, S as T, T as E, U as D, V as O, W as k, _ as A, a as j, b as M, c as N, d as P, f as F, g as I, h as L, i as R, j as z, k as B, l as V, n as H, o as U, p as W, r as G, s as K, t as q, u as ee, v as te, w as ne, x as re, y as ie, z as J } from "./select-DUzgsOtU.js";
 import { a as ae, c as oe, i as se, n as ce, o as Y, s as le, t as ue } from "./plot-theme-mRBv3Wig.js";
-import { n as de, t as fe } from "./chevron-down-oeIK-TOu.js";
-import { t as pe } from "./shield-check-DIKxkidl.js";
-import { n as me } from "./nav-AjbyGZYW.js";
+import { n as de, t as fe } from "./chevron-down-CtryQC5w.js";
+import { t as pe } from "./shield-check-DSxEpIAP.js";
+import { n as me } from "./nav-QfN7Uhpr.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-down-right.mjs
 var he = {
 	name: "arrow-down-right",
@@ -61,7 +61,7 @@ var ve = o(_e), ye = {
 	]
 };
 ye.node;
-var be = o(ye), X = /* @__PURE__ */ e(n(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
+var be = o(ye), X = /* @__PURE__ */ e(t(), 1), xe = /*#__PURE__*/ X.createContext(void 0);
 function Se() {
 	let e = X.useContext(xe);
 	if (e === void 0) throw Error(O(64));
@@ -584,11 +584,11 @@ function Ge({ className: e, ...t }) {
 }
 // src/stock-detail.tsx
 var Q = (e) => e.toFixed(2), $ = (e) => (e >= 0 ? "+" : "") + e.toFixed(2) + "%";
-function Ke({ stock: e, bars: n, days: a, trades: o, snapshotDate: s }) {
-	let c = X.useRef(null), l = X.useRef(null), u = t().rows.find((t) => t.symbol === e.symbol && t.plan && i(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
+function Ke({ stock: e, bars: t, days: a, trades: o, snapshotDate: s }) {
+	let c = X.useRef(null), l = X.useRef(null), u = n().rows.find((t) => t.symbol === e.symbol && t.plan && i(t)), [d, f] = X.useState(null), [p, m] = X.useState("");
 	X.useEffect(() => {
 		if (!c.current) return;
-		let t = c.current, i = ae(t, {
+		let n = c.current, i = ae(n, {
 			height: 300,
 			autoSize: !0,
 			layout: {
@@ -640,7 +640,7 @@ function Ke({ stock: e, bars: n, days: a, trades: o, snapshotDate: s }) {
 			wickDownColor: "#15936e",
 			priceLineVisible: !0,
 			lastValueVisible: !0
-		}), h = n.slice(-a);
+		}), h = t.slice(-a);
 		p.setData(h.map(([e, t, n, r, i]) => ({
 			time: e,
 			open: t,
@@ -714,19 +714,19 @@ function Ke({ stock: e, bars: n, days: a, trades: o, snapshotDate: s }) {
 			let t = Math.round(e[0].contentRect.width);
 			t === b || t <= 0 || (b = t, cancelAnimationFrame(x), x = requestAnimationFrame(() => {}));
 		});
-		return S.observe(t), () => {
+		return S.observe(n), () => {
 			S.disconnect(), cancelAnimationFrame(x), l.current = null, d(), i.remove();
 		};
 	}, [
 		e,
-		n,
+		t,
 		a,
 		o,
 		s,
 		u?.plan?.reduce,
 		u?.plan?.cover
 	]);
-	let h = d ?? n.at(-1);
+	let h = d ?? t.at(-1);
 	return /* @__PURE__ */ (0, Z.jsxs)(Z.Fragment, { children: [
 		/* @__PURE__ */ (0, Z.jsxs)("div", {
 			className: "sd-ohlc",

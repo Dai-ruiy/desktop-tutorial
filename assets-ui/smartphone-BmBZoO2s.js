@@ -1,12 +1,12 @@
 import "./rolldown-runtime-CYdcPHCu.js";
-import { B as e, C as t, c as n, k as r, m as i, n as a, t as o } from "./createLucideIcon-B4jUWaEF.js";
-import { t as s } from "./client-CmCJBMeZ.js";
+import { H as e, T as t, c as n, h as r, j as i, n as a, t as o } from "./createLucideIcon-D8vWyTnM.js";
+import { t as s } from "./client-CJwXDfWt.js";
 e();
 var c = s(), l = a(), u = "desk.lock", d = "desk.remember", f = location.hash.slice(1), p = /^[A-Za-z0-9_-]{43}$/.test(f) ? f : "";
 p && history.replaceState(null, "", location.pathname + location.search);
 var m = 0;
 function h() {
-	m++, sessionStorage.removeItem(i);
+	m++, sessionStorage.removeItem(r);
 	for (let e of Object.keys(sessionStorage)) e.startsWith("desk.") && sessionStorage.removeItem(e);
 }
 function g() {
@@ -16,24 +16,24 @@ function g() {
 	location.replace(e.href);
 }
 function _() {
-	localStorage.removeItem(i), localStorage.removeItem(d), localStorage.setItem(u, crypto.randomUUID()), g();
+	localStorage.removeItem(r), localStorage.removeItem(d), localStorage.setItem(u, crypto.randomUUID()), g();
 }
 function v() {
 	try {
 		sessionStorage.getItem("desk.epoch") !== (localStorage.getItem(u) || "") && (h(), sessionStorage.setItem("desk.epoch", localStorage.getItem(u) || ""));
-		let e = localStorage.getItem(i);
-		e && !localStorage.getItem(d) && (sessionStorage.setItem(i, e), localStorage.removeItem(i));
+		let e = localStorage.getItem(r);
+		e && !localStorage.getItem(d) && (sessionStorage.setItem(r, e), localStorage.removeItem(r));
 	} catch {}
 }
 v(), window.addEventListener("storage", (e) => {
-	e.key === u || e.key === null ? g() : e.key === "jybd-report-key-v1" && e.newValue && (sessionStorage.removeItem(i), document.getElementById("pair-app") ? location.replace(t + "h/") : location.reload());
+	e.key === u || e.key === null ? g() : e.key === "jybd-report-key-v1" && e.newValue && (sessionStorage.removeItem(r), document.getElementById("pair-app") ? location.replace(t + "h/") : location.reload());
 });
-var y = r();
+var y = i();
 window.addEventListener("pageshow", (e) => {
-	e.persisted && (v(), y !== r() && location.reload());
+	e.persisted && (v(), y !== i() && location.reload());
 });
 function b(e) {
-	sessionStorage.removeItem(i), localStorage.setItem(d, "1"), localStorage.setItem(i, e);
+	sessionStorage.removeItem(r), localStorage.setItem(d, "1"), localStorage.setItem(r, e);
 }
 function x() {
 	return t + "h/?back=" + encodeURIComponent(location.pathname + location.search + location.hash);
@@ -51,8 +51,8 @@ function S(e, a, o) {
 			}) : document.querySelector("#mobile-ciphertext")?.textContent;
 			if (p = await n(h?.trim() || "", s), f !== m || o !== localStorage.getItem(u)) return;
 			if (l) {
-				if (r() !== s) return;
-			} else c ? b(s) : (sessionStorage.setItem(i, s), localStorage.removeItem(i), localStorage.removeItem(d));
+				if (i() !== s) return;
+			} else c ? b(s) : (sessionStorage.setItem(r, s), localStorage.removeItem(r), localStorage.removeItem(d));
 		} catch {
 			f === m && h("未能解锁，请检查密钥、网络和浏览器存储权限后重试。");
 			return;
@@ -107,7 +107,7 @@ function S(e, a, o) {
 			]
 		}));
 	}
-	let g = p || r();
+	let g = p || i();
 	g ? f(g, !1, !p) : h();
 }
 // node_modules/lucide-react/dist/esm/icons/smartphone.mjs

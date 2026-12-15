@@ -167,6 +167,7 @@ export function remaining(r:Row){
 export function planLabel(r:Row){
  if(!r.plan||stalePlan(r))return '原计划到期或暂停'
  if(r.note)return r.note
+ if(!validPrice(r))return '收盘待核'
  if(day()<r.plan.validOn)return r.plan.validOn.slice(5)+' 待复核'
  const x=status(marketOf(r.symbol))
  return !x.live?x.label+' · 待核':!current(r)?'收盘待核':'盘中待核'
@@ -175,7 +176,8 @@ export function planLabel(r:Row){
 export const inside=(r:Row,first=false)=>gap(r,first)===0
 export const enabled=(r:Row)=>!!r.study?.eligible&&validPrice(r)&&!staleStudy(r)
 export const waiting=(r:Row)=>enabled(r)&&!r.plan
-export const inDate=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&validPrice(r)&&status(marketOf(r.symbol)).live
+export const planReady=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&&validPrice(r)
+export const inDate=(r:Row)=>planReady(r)&&status(marketOf(r.symbol)).live
 export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);return m?[+m[1],+m[2]]:null}
 // A verified close is historical during the next session. Never compute a live trade distance from it.
 export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?'收盘待核':'计划日 '+r.plan!.validOn.slice(5)

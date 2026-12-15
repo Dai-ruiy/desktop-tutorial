@@ -3,7 +3,7 @@ import {useChoice} from './preferences'
 import React from 'react'
 import {createPortal} from 'react-dom'
 import {House,ChartNoAxesCombined,Wallet,BookOpen,ScanLine,History,LockKeyhole,Moon,Sun,Eye,EyeOff,Smartphone,PanelLeft,Settings2,X,Star,Ellipsis,ChevronDown,ArrowUpRight} from 'lucide-react'
-import {root,token,monitor,args,useDesk,inDate,stalePlan,jump,planLabel,accessState} from './desk-data'
+import {root,token,monitor,args,useDesk,inDate,planReady,stalePlan,jump,planLabel,accessState} from './desk-data'
 import {forget,unlockLink} from './access'
 const href=location.pathname
 const holdings=/\/(h|us\/holdings)\/|mobile-holdings\.html/.test(href)
@@ -177,6 +177,7 @@ export function HeldSummary(){
  const [mode,choose]=React.useState<''|'reduce'|'cover'|'t'>('')
  const focus=rows.find(r=>r.symbol===symbol)||rows.find(r=>r.symbol===new URLSearchParams(location.search).get('stock'))||rows[0]
  const plan=focus?.plan
+ const ready=!!plan && !mismatch && planReady(focus)
  const switchAction=(v:typeof mode)=>{
   choose(v)
   if(innerWidth<=800)requestAnimationFrame(()=>document.querySelector(v?'.hold-action':'.held-picks')?.scrollIntoView({block:'start'}))
@@ -186,20 +187,20 @@ export function HeldSummary(){
  <div className="ds-title"><h2>持仓复核</h2><a href={monitor+'?scope=held'}>全部计划 ↗</a></div>
  <p className={mismatch||status?.state!=='success'?'ds-alert':'ds-note'}>行情 {t.snapshotDate}　持仓确认 {t.holdingsConfirmedAt}　研究 {t.researchDate}。{mismatch?'跟踪页与持仓页日期或价格不同，先核对再操作。':status?.reason}{!rows.length&&!d.busy?'跟踪计划未加载。':''}</p>
  {t.holdingsConfirmedAt!==t.snapshotDate&&<aside className="freshness"><b>持仓与行情日期不同</b> 仓位按 {t.holdingsConfirmedAt||'未确认'} 的记录。请先核对此后成交和可用数量。{t.researchDate!==t.snapshotDate?'研究日期也早于行情，排名仅供参考。':''}</aside>}
- {plan&&<><div className="ds-tabs"><button aria-pressed={!mode} onClick={()=>switchAction('')}>全部持仓</button>{(Object.keys(modes) as (keyof typeof modes)[]).map(k=><button key={k} aria-pressed={mode===k} onClick={()=>switchAction(k)}>{modes[k]}</button>)}</div>
+ {plan&&<><div className="ds-tabs"><button aria-pressed={!mode} onClick={()=>switchAction('')}>全部持仓</button>{(Object.keys(modes) as (keyof typeof modes)[]).map(k=><button key={k} disabled={!ready} aria-pressed={mode===k} onClick={()=>switchAction(k)}>{modes[k]}</button>)}</div>
  <div className="hold-layout"><section className="ds-panel"><h3>复核顺序</h3>
  <div className="ds-themes held-picks">{rows.map(r=><a key={r.symbol} href={jump(r.symbol)} aria-current={focus===r?'true':undefined} onClick={e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
- e.preventDefault();select(r.symbol)
+ e.preventDefault();choose('');select(r.symbol)
  if(innerWidth<=800)requestAnimationFrame(()=>document.querySelector('.hold-action')?.scrollIntoView({block:'start'}))
  }}><div><b>{r.name}</b><small>{r.symbol} · {r.industry}</small></div><span className={'ds-tag '+(inDate(r)?'amber':'quiet')}>{planLabel(r)}</span></a>)}</div></section>
  <section className="ds-panel hold-action" aria-live="polite"><div className="ds-title"><h2>{focus.name}</h2><small>{focus.symbol}</small></div>
  <div className="ds-facts"><span>{focus.tradeDate} 收盘 {focus.close} {focus.currency}</span><span>{planLabel(focus)} · {plan.validOn}</span></div>
+ {!ready?<p className="ds-alert">{mismatch?'持仓与跟踪行情不一致':stalePlan(focus)?'计划已到期或暂停':planLabel(focus)}，暂停操作判断。可在完整计划中查看原记录。</p>:
  <div className="is-personal"><h3>{plan.priority}</h3><p>{plan.trigger}</p>
  {inDate(focus)&&<p className="ds-alert">盘中请看已核实的提醒，收盘快照不能确认是否触发。</p>}
- {stalePlan(focus)&&<p className="ds-alert">计划已过期或暂停，仅供回看。</p>}
  {(Object.keys(modes) as (keyof typeof modes)[]).filter(k=>!mode||k===mode).map(k=><div key={k} className="hold-line"><b>{modes[k]}</b><span>{plan[k]}</span></div>)}
- <div className="hold-line"><b>取消</b><span>{plan.cancel}</span></div></div>
+ <div className="hold-line"><b>取消</b><span>{plan.cancel}</span></div></div>}
  <div className="ds-title"><a href={jump(focus.symbol)}>核对完整计划 ↗</a><a href={monitor+'?view=review&stock='+focus.symbol}>该股复盘 ↗</a><a href={root+'h/?stock='+focus.symbol}>{t.stocks.some((s:{symbol:string})=>s.symbol===focus.symbol)?'个股与 K 线':'基金详情'} ↗</a></div>
  <button className="back-to-hold" onClick={()=>document.querySelector('.ds-held .ds-tabs')?.scrollIntoView({block:'start'})}>↑ 返回持仓和操作选择</button>
  </section></div></>}

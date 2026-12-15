@@ -11,6 +11,7 @@ import {
   validPrice,
   staleStudy,
   stalePlan,
+  planReady,
   inside,
   gap,
   localDate,
@@ -42,7 +43,8 @@ function tasks(d: Desk, privateView: boolean) {
         )
         continue
       }
-      add(1, p.validOn.slice(5) + ' · ' + p.priority, p.trigger)
+      if (planReady(r)) add(1, p.validOn.slice(5) + ' · ' + p.priority, p.trigger)
+      else add(3, '计划日期待核', '仅在 ' + p.validOn + ' 按当日数据复核。')
       continue
     }
     if (!s) {
@@ -160,7 +162,7 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
       dates.push({
         date: p.validOn,
         label: r.name + ' · ' + r.symbol,
-        note: p.priority + '。先核实仓位、成交和计划状态。',
+        note: (planReady(r) ? p.priority + '。' : '') + '先核实仓位、成交和计划状态。',
         href: jump(r.symbol),
         category: '持仓计划',
       })

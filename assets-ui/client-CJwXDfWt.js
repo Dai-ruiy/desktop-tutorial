@@ -1,5 +1,5 @@
 import { t as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { B as t } from "./createLucideIcon-B4jUWaEF.js";
+import { H as t } from "./createLucideIcon-D8vWyTnM.js";
 // node_modules/scheduler/cjs/scheduler.production.js
 var n = /* @__PURE__ */ e(((e) => {
 	function t(e, t) {

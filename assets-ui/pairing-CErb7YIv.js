@@ -1,10 +1,10 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { B as t, C as n, T as r, c as i, k as a, n as o, t as s } from "./createLucideIcon-B4jUWaEF.js";
-import { t as c } from "./client-CmCJBMeZ.js";
-import { t as l } from "./check-BBd69RAA.js";
-import { t as u } from "./clock-3-BXUOPMXV.js";
-import { t as d } from "./shield-check-DIKxkidl.js";
-import { i as f, r as p, t as m } from "./smartphone-DJrH30cG.js";
+import { D as t, H as n, T as r, c as i, j as a, n as o, t as s } from "./createLucideIcon-D8vWyTnM.js";
+import { t as c } from "./client-CJwXDfWt.js";
+import { t as l } from "./check-BvtU9HSB.js";
+import { t as u } from "./clock-3-B_tF9VdR.js";
+import { t as d } from "./shield-check-DSxEpIAP.js";
+import { i as f, r as p, t as m } from "./smartphone-BmBZoO2s.js";
 // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var h = {
 	name: "arrow-left",
@@ -78,7 +78,7 @@ var b = s(y), x = {
 	]
 };
 x.node;
-var ee = s(x), S = /* @__PURE__ */ e(t()), te = c(), C = function(e, t) {
+var ee = s(x), S = /* @__PURE__ */ e(n()), te = c(), C = function(e, t) {
 	let n = e, r = T[t], i = null, a = 0, o = null, s = [], c = {}, l = function(e, t) {
 		a = n * 4 + 17, i = function(e) {
 			let t = Array(e);
@@ -2437,11 +2437,11 @@ function be(e) {
 	B(e.expires);
 }
 // src/pairing.tsx
-var xe = n + "pair/", J = n + "h/", Se = xe + "#start", Y = xe + "#", X = () => location.replace(J), Ce = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
+var xe = r + "pair/", J = r + "h/", Se = xe + "#start", Y = xe + "#", X = () => location.replace(J), Ce = "配对已过期或设备时间不一致。请核对两端时间，再用手机生成新码。";
 async function Z(e) {
 	if (!/^[A-Za-z0-9_-]{43}$/.test(e)) throw Error("key");
-	let t = await (await r("strategies.enc")).text(), n = await i(t, e);
-	if (!n?.guard || !n.version || !Array.isArray(n.positions)) throw Error("key");
+	let n = await (await t("strategies.enc")).text(), r = await i(n, e);
+	if (!r?.guard || !r.version || !Array.isArray(r.positions)) throw Error("key");
 }
 function we(e) {
 	let [t, n] = S.useState(Date.now);

@@ -1,4 +1,6 @@
 import React from 'react'
+import {IndustryNotice} from './FreshnessPanel'
+import {dateRange} from './freshness'
 import {monitor,useDesk} from './desk-data'
 import {Clock3, ChevronDown, ArrowUpRight} from 'lucide-react'
 export type Serie={name:string;daily:[string,number][];code?:string}
@@ -61,7 +63,7 @@ export function Sectors({data,us=false,onJump,snapshot}:{data:Serie[],us?:boolea
   <h1>行业强弱与轮动</h1>
   <div className="market-snapshot"><Clock3 size={14} aria-hidden="true"/>{snapshot}</div>
  </header>
- {!us&&rows.some(r=>/\.(SH|SZ)$/.test(r.symbol)&&r.tradeDate>baseline.daily.at(-1)![0])&&<p className="ds-alert">行业数据落后于 A 股跟踪页。仅展示上次核准的收盘结果，请勿当作最新行情。</p>}
+ <IndustryNotice us={us} dates={baseline.daily.map(p=>p[0])} behind={!us&&rows.some(r=>/\.(SH|SZ)$/.test(r.symbol)&&r.tradeDate>baseline.daily.at(-1)![0])}/>
  <div className="ds-tabs" role="group" aria-label="行业排名周期">{periods.map((s,i)=><button key={s} onClick={()=>{N(i);select('')}} aria-pressed={i===n}>{s}</button>)}</div>
  <div className="market-guide">
   <span>{items.length} 个{us?'行业及细分方向':'行业指数'} · 相对{baseline.name}{us?'（SPY）':''}</span>
@@ -86,7 +88,7 @@ export function Sectors({data,us=false,onJump,snapshot}:{data:Serie[],us?:boolea
  {traces.map((t,i)=><polyline key={t.name} points={t.points.map((v,j)=>(42+j*685/(t.points.length-1))+','+y(v)).join(' ')} fill="none" stroke={palette[i]} strokeWidth="2" strokeDasharray={i===traces.length-1?'5 3':undefined}/>)}
  </svg><div className="ds-facts">{traces.map((t,i)=><b key={t.name} style={{color:palette[i]}}>{t.name} {format(t.points.at(-1)!-100)}</b>)}</div></details>
  {!us&&<><div className="ds-title"><h2>2027 研究主题</h2><a href={monitor+'?view=research'}>完整排名 ↗</a></div>
- <p className="ds-note">下方显示研究样本中个股正 PE 历史分位的中位数，最多 750 个交易日，至少 120 个有效样本。仅用于观察样本估值，不代表整个行业。{hub?'估值日 '+hub.stocks[0].date:'解锁查看样本估值。'}</p>
+ <p className="ds-note">下方显示研究样本中个股正 PE 历史分位的中位数，最多 750 个交易日，至少 120 个有效样本。仅用于观察样本估值，不代表整个行业。{hub?'估值日 '+(dateRange(hub.stocks.filter(r=>r.pct).map(r=>r.date))||'待核'):'解锁查看样本估值。'}</p>
  <div className="ds-themes">{Object.keys(themes).map(t=>{
  const rates=hub?.stocks.filter(r=>r.industry===t&&r.pct).map(x=>x.pct![0]).sort((a,b)=>a-b)||[]
  const median=rates.length?(rates[Math.floor(rates.length/2)]+rates[Math.floor((rates.length-1)/2)])/2:null

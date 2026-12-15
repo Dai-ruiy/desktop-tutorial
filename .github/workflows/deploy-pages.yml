@@ -30,6 +30,8 @@ jobs:
         run: npm test
       - name: Verify UI and snapshot consistency
         run: python3 -B scripts/verify-ui.py
+      - name: Test release checks and partial retry
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py'
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stage approved public files
@@ -49,3 +51,6 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: Verify published files at their public URLs
+        timeout-minutes: 6
+        run: python3 -B scripts/check-live.py

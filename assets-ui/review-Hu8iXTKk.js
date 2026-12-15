@@ -1,11 +1,11 @@
 import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { a as t } from "./smartphone-DJrH30cG.js";
-import { B as n, C as r, c as i, g as a, i as o, k as s, n as c, p as l, v as u } from "./createLucideIcon-B4jUWaEF.js";
-import { n as d } from "./chevron-down-oeIK-TOu.js";
-import { s as f, t as p } from "./nav-AjbyGZYW.js";
-import { t as m } from "./refresh-cw-BNw-1l5U.js";
+import { a as t } from "./smartphone-BmBZoO2s.js";
+import { H as n, T as r, _ as i, c as a, i as o, j as s, m as c, n as l, y as u } from "./createLucideIcon-D8vWyTnM.js";
+import { n as d } from "./chevron-down-CtryQC5w.js";
+import { s as f, t as p } from "./nav-QfN7Uhpr.js";
+import { t as m } from "./refresh-cw-DOtpbLhd.js";
 // src/review.tsx
-var h = /* @__PURE__ */ e(n()), g = c(), _ = (e) => e.reduce((e, t) => e + t.value, 0), v = (e) => e.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+var h = /* @__PURE__ */ e(n()), g = l(), _ = (e) => e.reduce((e, t) => e + t.value, 0), v = (e) => e.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 function y({ rows: e, title: t, unit: n }) {
 	let r = e.filter((e) => Number.isFinite(e.value) && e.value !== 0), i = _(r), a = [...new Set(r.map((e) => e.group))];
 	return /* @__PURE__ */ (0, g.jsxs)("section", {
@@ -107,7 +107,7 @@ function b({ hub: e, rows: t }) {
 				/* @__PURE__ */ (0, g.jsx)("p", { children: e.plan?.business }),
 				/* @__PURE__ */ (0, g.jsx)("p", { children: e.plan?.cancel }),
 				/* @__PURE__ */ (0, g.jsx)("a", {
-					href: l(n),
+					href: c(n),
 					children: "复核持仓计划 ↗"
 				})
 			] }, n))] }), /* @__PURE__ */ (0, g.jsxs)("div", { children: [/* @__PURE__ */ (0, g.jsxs)("select", {
@@ -147,31 +147,31 @@ function b({ hub: e, rows: t }) {
 		})]
 	});
 }
-function x({ rows: e, hub: n, version: c, message: _ }) {
+function x({ rows: e, hub: n, version: l, message: _ }) {
 	h.useEffect(() => {
 		n && location.hash === "#system" && document.getElementById("system")?.scrollIntoView();
 	}, [n]);
 	let [x, S] = h.useState(""), [C, w] = h.useState(), [T, E] = h.useState();
 	h.useEffect(() => {
 		let e = s();
-		if (!e || !c) return;
+		if (!e || !l) return;
 		let t = !0, n = async (e) => {
 			let t = await fetch(r + e, { cache: "no-store" });
 			if (!t.ok) throw Error();
 			return t.text();
 		};
-		return n("h/").then((t) => i(t.match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1] || "", e)).then((e) => {
+		return n("h/").then((t) => a(t.match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1] || "", e)).then((e) => {
 			t && w(e);
 		}).catch(() => {
 			t && w(null);
-		}), n("us/portfolio.enc").then((t) => i(t, e)).then((e) => {
+		}), n("us/portfolio.enc").then((t) => a(t, e)).then((e) => {
 			t && E(e);
 		}).catch(() => {
 			t && E(null);
 		}), () => {
 			t = !1;
 		};
-	}, [c]);
+	}, [l]);
 	let D = /* @__PURE__ */ (0, g.jsxs)("div", {
 		className: "ds-head",
 		children: [/* @__PURE__ */ (0, g.jsx)("div", { children: /* @__PURE__ */ (0, g.jsx)("h1", { children: "投资复盘" }) }), /* @__PURE__ */ (0, g.jsx)("div", {
@@ -271,7 +271,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 	}
 	let K = R.filter((e) => e.kind === "已核实送达"), q = new Set([...B, ...U].map((e) => e.symbol)), J = new Set(U.map((e) => e.symbol + "|" + e.id)), Y = B.filter((e) => !("event_id" in e) || !J.has(e.symbol + "|" + e.event_id)), X = A.filter((e) => !e.symbol.endsWith(".HK")).length, Z = (e, t) => /* @__PURE__ */ (0, g.jsxs)("div", { children: [
 		/* @__PURE__ */ (0, g.jsxs)("small", { children: [
-			a(e.time),
+			i(e.time),
 			" · ",
 			e.kind
 		] }),
@@ -401,7 +401,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 											" 版"
 										] }),
 										/* @__PURE__ */ (0, g.jsx)("a", {
-											href: l(t.symbol),
+											href: c(t.symbol),
 											children: "当前跟踪 ↗"
 										})
 									]
@@ -450,7 +450,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 							children: [/* @__PURE__ */ (0, g.jsx)("b", { children: "独立记录 · 未关联事件" }), Y.filter((e) => e.symbol === t).map(Z)]
 						}),
 						/* @__PURE__ */ (0, g.jsx)("a", {
-							href: l(t),
+							href: c(t),
 							children: "当前跟踪 ↗"
 						})
 					]
@@ -483,7 +483,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 						"美股收盘 ",
 						T?.asOf || "待核",
 						"，盈透美元现金（",
-						a(T?.cashAsOf?.IBKR || ""),
+						i(T?.cashAsOf?.IBKR || ""),
 						" 读取）",
 						P == null ? "待核" : v(Number(P)),
 						"。"
@@ -506,7 +506,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 					/* @__PURE__ */ (0, g.jsx)("h2", { children: "港股与场外基金" }),
 					A.filter((e) => e.symbol.endsWith(".HK")).map((e) => /* @__PURE__ */ (0, g.jsxs)("p", { children: [
 						/* @__PURE__ */ (0, g.jsxs)("a", {
-							href: l(e.symbol),
+							href: c(e.symbol),
 							children: [
 								e.name,
 								"（",
@@ -558,7 +558,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 								"A 股已确认至 ",
 								C?.tradeAsOf || "待核",
 								"，美股成交读取于北京时间 ",
-								a(T?.chartTradeCheckedAt || ""),
+								i(T?.chartTradeCheckedAt || ""),
 								"。记录按交易所当地日期排列，部分账户未覆盖。后续涨跌仅比较原始成交价和后续收盘，未复权、未扣费用，不代表账户盈亏。"
 							]
 						}),
@@ -594,7 +594,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 					/* @__PURE__ */ (0, g.jsx)("summary", { children: "数据检查、账户覆盖与备份状态" }),
 					/* @__PURE__ */ (0, g.jsxs)("div", {
 						className: "ds-title",
-						children: [/* @__PURE__ */ (0, g.jsx)("h2", { children: "数据与任务状态" }), /* @__PURE__ */ (0, g.jsx)("small", { children: c })]
+						children: [/* @__PURE__ */ (0, g.jsx)("h2", { children: "数据与任务状态" }), /* @__PURE__ */ (0, g.jsx)("small", { children: l })]
 					}),
 					/* @__PURE__ */ (0, g.jsxs)("div", {
 						className: "ds-split",
@@ -609,7 +609,7 @@ function x({ rows: e, hub: n, version: c, message: _ }) {
 							/* @__PURE__ */ (0, g.jsxs)("p", { children: ["持仓与跟踪价　", !C || !X ? "暂不可比" : j.length || k.length !== X ? "版本或日期不同，待核" : "A 股 " + X + " 只一致"] }),
 							/* @__PURE__ */ (0, g.jsxs)("p", { children: [
 								"最近盘中核验　",
-								a(n.lastQuote),
+								i(n.lastQuote),
 								" · 公告有记录 ",
 								n.checked,
 								" 只"

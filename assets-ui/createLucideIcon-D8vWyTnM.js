@@ -583,24 +583,25 @@ function ie(e) {
 function ae(e) {
 	if (!e.plan || C(e)) return "原计划到期或暂停";
 	if (e.note) return e.note;
+	if (!J(e)) return "收盘待核";
 	if (x() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
 	let t = K(a(e.symbol));
 	return t.live ? q(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
 }
-var oe = (e, t = !1) => O(e, t) === 0, Y = (e) => !!e.study?.eligible && J(e) && !S(e), se = (e) => Y(e) && !e.plan, X = (e) => !!e.plan && x() === e.plan.validOn && !C(e) && J(e) && K(a(e.symbol)).live;
-function ce(e = "") {
+var oe = (e, t = !1) => O(e, t) === 0, Y = (e) => !!e.study?.eligible && J(e) && !S(e), se = (e) => Y(e) && !e.plan, X = (e) => !!e.plan && x() === e.plan.validOn && !C(e) && J(e), ce = (e) => X(e) && K(a(e.symbol)).live;
+function le(e = "") {
 	let t = e.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);
 	return t ? [+t[1], +t[2]] : null;
 }
-var le = (e) => C(e) ? "已到期或暂停" : X(e) ? "盘中看提醒" : q(e) ? "计划日 " + e.plan.validOn.slice(5) : "收盘待核", ue = (e) => M + "?view=research&q=" + encodeURIComponent(e), de = (e, t = "") => M + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : "");
-function fe() {
+var ue = (e) => C(e) ? "已到期或暂停" : ce(e) ? "盘中看提醒" : q(e) ? "计划日 " + e.plan.validOn.slice(5) : "收盘待核", de = (e) => M + "?view=research&q=" + encodeURIComponent(e), fe = (e, t = "") => M + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : "");
+function pe() {
 	try {
 		return !!localStorage.getItem("desk.remember");
 	} catch {
 		return !1;
 	}
 }
-var pe = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
+var me = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
 	timeZone: "Asia/Shanghai",
 	month: "2-digit",
 	day: "2-digit",
@@ -608,7 +609,7 @@ var pe = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new 
 	minute: "2-digit",
 	hour12: !1
 }).format(new Date(e)) : "尚无记录";
-function me(e, t, n) {
+function he(e, t, n) {
 	let r = "desk.v3." + e, [i, a] = d.useState(() => {
 		try {
 			return n ?? sessionStorage.getItem(r) ?? t;
@@ -623,7 +624,7 @@ function me(e, t, n) {
 		} catch {}
 	}];
 }
-function he(e) {
+function ge(e) {
 	let [t, n] = d.useState();
 	return d.useEffect(() => {
 		if (e) return;
@@ -638,7 +639,7 @@ function he(e) {
 	}, [e]), t;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var ge = /* @__PURE__ */ t(((e) => {
+var _e = /* @__PURE__ */ t(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -653,26 +654,26 @@ var ge = /* @__PURE__ */ t(((e) => {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), _e = /* @__PURE__ */ t(((e, t) => {
-	t.exports = ge();
-})), ve = (e) => e?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+})), ve = /* @__PURE__ */ t(((e, t) => {
+	t.exports = _e();
+})), ye = (e) => e?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 // node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
-function ye(e, t, n = []) {
+function be(e, t, n = []) {
 	if (t == null) throw Error("[lucide]: iconNode is required when icon name is used");
 	return {
-		name: ve(e),
+		name: ye(e),
 		size: 24,
 		node: t,
 		...n.length > 0 ? { aliases: n } : {}
 	};
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
-var be = (e) => {
+var xe = (e) => {
 	let t = "", n = !1;
 	for (let r of e) r === "-" || r === "_" || r <= " " ? n = t.length > 0 : (t.length === 0 ? t += r.toLowerCase() : t += n ? r.toUpperCase() : r, n = !1);
 	return t;
-}, xe = (e) => {
-	let t = be(e);
+}, Se = (e) => {
+	let t = xe(e);
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }, Z = (...e) => e.filter((e, t, n) => !!e && e.trim() !== "" && n.indexOf(e) === t).join(" ").trim(), Q = {
 	xmlns: "http://www.w3.org/2000/svg",
@@ -689,7 +690,7 @@ var be = (e) => {
 function $(e) {
 	return e != null;
 }
-function Se(e, t = {}) {
+function Ce(e, t = {}) {
 	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? Q.width, a = e.size ?? e.height ?? Q.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? Z(...c) : Z("lucide", ...s, ...c), u = t.absoluteStrokeWidth ? Number(t.strokeWidth ?? Q["stroke-width"]) * Number(e.size ?? e.width ?? Q.width) / Number(t.size ?? t.width ?? Q.width) : t.strokeWidth ?? Q["stroke-width"];
 	return [
 		"svg",
@@ -722,8 +723,8 @@ function Se(e, t = {}) {
 	];
 }
 // node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
-function Ce(e, t = {}) {
-	return Se(e, {
+function we(e, t = {}) {
+	return Ce(e, {
 		...t,
 		attributeNames: {
 			...t.attributeNames,
@@ -736,15 +737,15 @@ function Ce(e, t = {}) {
 	});
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
-var we = (e) => {
+var Te = (e) => {
 	for (let t in e) if (t.startsWith("aria-") || t === "role" || t === "title") return !0;
 	return !1;
-}, Te = (0, d.createContext)({}), Ee = () => (0, d.useContext)(Te), De = (0, d.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
+}, Ee = (0, d.createContext)({}), De = () => (0, d.useContext)(Ee), Oe = (0, d.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
 	node: l,
 	aliases: [],
 	size: 24
 }, ...f }, p) => {
-	let { size: m = 24, strokeWidth: h = 2, absoluteStrokeWidth: g = !1, nonScalingStroke: _ = !1, color: v = "currentColor", className: y = "" } = Ee() ?? {}, b = !!c || we(f), [x, S, C = []] = Ce(u, {
+	let { size: m = 24, strokeWidth: h = 2, absoluteStrokeWidth: g = !1, nonScalingStroke: _ = !1, color: v = "currentColor", className: y = "" } = De() ?? {}, b = !!c || Te(f), [x, S, C = []] = we(u, {
 		color: e ?? v,
 		width: n ?? t ?? m,
 		height: r ?? t ?? m,
@@ -761,13 +762,13 @@ var we = (e) => {
 	}, [...C.map(([e, t]) => (0, d.createElement)(e, t)), ...Array.isArray(c) ? c : [c]]);
 });
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
-function Oe(e, t = [], n = []) {
-	let r = typeof e == "string" ? ye(e, t, n) : e, i = (0, d.forwardRef)(({ className: e, ...t }, n) => (0, d.createElement)(De, {
+function ke(e, t = [], n = []) {
+	let r = typeof e == "string" ? be(e, t, n) : e, i = (0, d.forwardRef)(({ className: e, ...t }, n) => (0, d.createElement)(Oe, {
 		ref: n,
 		icon: r,
 		className: e,
 		...t
 	}));
-	return r.name && (i.displayName = xe(r.name)), i;
+	return r.name && (i.displayName = Se(r.name)), i;
 }
-export { re as A, r as B, A as C, S as D, C as E, v as F, u as I, o as L, me as M, J as N, K as O, se as P, a as R, ue as S, w as T, b as _, ce as a, ae as b, F as c, X as d, oe as f, pe as g, k as h, j as i, he as j, P as k, Y as l, T as m, _e as n, q as o, N as p, fe as r, x as s, Oe as t, O as u, M as v, de as w, ie as x, le as y, c as z };
+export { K as A, a as B, ie as C, w as D, fe as E, J as F, r as H, se as I, v as L, re as M, ge as N, C as O, he as P, u as R, X as S, A as T, c as V, me as _, le as a, ue as b, F as c, R as d, ce as f, k as g, T as h, j as i, P as j, S as k, Y as l, N as m, ve as n, q as o, oe as p, pe as r, x as s, ke as t, O as u, b as v, de as w, ae as x, M as y, o as z };

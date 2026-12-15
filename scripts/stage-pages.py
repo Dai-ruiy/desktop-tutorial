@@ -1,5 +1,6 @@
 """Build GitHub Pages from explicitly reviewed public files only."""
 from pathlib import Path
+import math
 import shutil
 import sys
 import re
@@ -8,7 +9,7 @@ from datetime import date
 from urllib.parse import urlsplit, parse_qsl
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-index.html pair/index.html pair/licenses.txt industry-data.json mobile-holdings.html h/index.html
+market-sessions.json index.html pair/index.html pair/licenses.txt industry-data.json mobile-holdings.html h/index.html
 assets-ui/ui.css assets-ui/ui.js
 monitor/index.html monitor/review.html monitor/research-summary.js
 monitor/hub.enc monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
@@ -17,7 +18,7 @@ us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 """.split()
 # Each chunk must have an approved role, a Vite content hash and a reference
 # reachable from the entry point. Never deploy an entire work directory.
-CHUNKS = set("""chevron-up chevron-down check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view refresh-cw
+CHUNKS = set("""FreshnessPanel chevron-up chevron-down check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view refresh-cw
 plot-theme clock-3 smartphone monitor nav research review sectors select us-app""".split())
 def ui_files():
     found = set()
@@ -72,10 +73,49 @@ def check_outlook(data):
             clean(row,fields|{'title','detail','label'})
             if not row.get('title') or not row.get('detail'):raise ValueError('Incomplete outlook item')
 
+def calendars():
+    data=json.loads((ROOT/'market-sessions.json').read_text())
+    allowed={'A':{0,900},'HK':{0,720,960},'US':{0,780,960}}
+    if set(data)!=set(allowed):
+        raise ValueError('Missing calendar')
+    for market, days in data.items():
+        keys=sorted(days)
+        if len(keys)<365 or (date.fromisoformat(keys[-1])-date.fromisoformat(keys[0])).days+1!=len(keys):
+            raise ValueError('Calendar coverage gap')
+        for day, close in days.items():
+            d=date.fromisoformat(day)
+            if day!=d.isoformat() or type(close)!=int or close not in allowed[market] or (close and d.weekday()>=5):
+                raise ValueError('Invalid session')
+    return data
+
+def check_series(lines, expected, calendar, minimum):
+    dates=[d for d,_ in lines[0]]
+    if len(dates)<minimum or dates!=sorted(set(dates)) or dates[-1]!=expected:
+        raise ValueError('Invalid historical dates')
+    for line in lines:
+        if [d for d,_ in line]!=dates or not all(type(p) in (int,float) and math.isfinite(p) and p>0 for _,p in line):
+            raise ValueError('Mixed dates or invalid close')
+    seen=set(dates)
+    for day, minutes in calendar.items():
+        if dates[0]<=day<=expected and bool(minutes)!=(day in seen):
+            raise ValueError('Inconsistent trading day '+day)
+    if any(date.fromisoformat(d).isoformat()!=d for d in dates):
+        raise ValueError('Malformed date')
+
 def validate():
+    sessions=calendars()
+    us=json.loads((ROOT/'us/industry-data.json').read_text())
+    symbols='SPY QQQ XLK XLC XLY XLP XLF XLV XLI XLE XLB XLU XLRE SMH IGV'.split()
+    if set(us)!={'series','date','source'} or set(us['series'])!=set(symbols) or not us['source']:
+        raise ValueError('Invalid US industry data')
+    check_series([us['series'][k] for k in symbols],us['date'],sessions['US'],250)
     check_outlook(json.loads((ROOT/'monitor/outlook.json').read_text()))
     meta=json.loads((ROOT/'monitor/confirmed.json').read_text())
     prices=json.loads((ROOT/'monitor/closes.json').read_text())
+    for m in ['A','HK']:
+        for dt,minutes in meta['sessions'][m].items():
+            if dt in sessions[m] and sessions[m][dt]!=minutes:
+                raise ValueError('Conflicting calendars')
     symbols=sorted(meta['symbols'])
     if not symbols or not meta['version'] or symbols!=sorted(set(symbols)):
         raise ValueError('Empty or duplicate approved list')
@@ -91,9 +131,8 @@ def validate():
     snap=json.loads((ROOT/'industry-data.json').read_text())
     if len(snap['series'])!=21 or len({r['code'] for r in snap['series']})!=21:
         raise ValueError('Incomplete sector list')
+    check_series([r['daily'] for r in snap['series']],snap['asOf'],sessions['A'],200)
     dates=[d for d,_ in snap['series'][0]['daily']]
-    if dates!=sorted(set(dates)) or len(dates)<200 or dates[-1]!=snap['asOf']:
-        raise ValueError('Invalid historical dates')
     for r in snap['series']:
         if [d for d,_ in r['daily']]!=dates or r['end']!=dates[-1] or r['current']!=r['daily'][-1][1]:
             raise ValueError('Mixed sector snapshots')

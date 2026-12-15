@@ -2,6 +2,7 @@ import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {root} from './desk-data'
 import {Sectors} from './sectors'
+import {industryDates} from './freshness'
 import {mountIndustryCharts,type Payload} from './industry-charts'
 import template from './industry-template.html?raw'
 
@@ -9,9 +10,10 @@ export async function mount(host:HTMLElement){
  const response=await fetch(root+'industry-data.json',{cache:'no-store',signal:AbortSignal.timeout(15000)})
  if(!response.ok)throw Error()
  const data:Payload=await response.json()
- if(!/^\d{4}-\d{2}-\d{2}$/.test(data.asOf)||data.series.length!==21||
-    new Set(data.series.map(x=>x.name)).size!==data.series.length||
-    data.series.some(x=>x.end!==data.asOf||x.daily.at(-1)?.[0]!==data.asOf||x.current!==x.daily.at(-1)?.[1]))throw Error()
+ if(!industryDates(data,'A')){
+  createRoot(host).render(<main className="ds-main"><p className="ds-alert" role="alert">A 股行业数据不完整或日期不一致，已暂停展示排名和图表。</p><button className="retry" onClick={()=>location.reload()}>重新读取</button></main>)
+  return
+ }
  const box=document.createElement('div'),frame=document.createElement('iframe')
  frame.id='chart-frame'
  frame.title='A 股 20 行业一年走势'
