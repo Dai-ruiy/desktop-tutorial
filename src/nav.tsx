@@ -2,9 +2,10 @@ import {Finder} from './finder'
 import {useChoice} from './preferences'
 import React from 'react'
 import {createPortal} from 'react-dom'
-import {House,ChartNoAxesCombined,Wallet,BookOpen,ScanLine,History,LockKeyhole,Moon,Sun,Eye,EyeOff,Smartphone,PanelLeft,Settings2,X,Star,Ellipsis,ChevronDown,ArrowUpRight} from 'lucide-react'
-import {root,token,monitor,args,useDesk,inDate,planReady,stalePlan,jump,planLabel,accessState} from './desk-data'
-import {forget,unlockLink} from './access'
+import {House,ChartNoAxesCombined,Wallet,BookOpen,ScanLine,History,LockKeyhole,Moon,Sun,LockKeyholeOpen,EyeOff,Eye,PanelLeft,Settings2,X,Star,Ellipsis,ChevronDown,ArrowUpRight} from 'lucide-react'
+import {root,token,monitor,args,useDesk,inDate,planReady,stalePlan,jump,planLabel} from './desk-data'
+import {PasswordForm} from './access'
+import {forget,isHidden,remembered,setHidden} from './private-space'
 const href=location.pathname
 const holdings=/\/(h|us\/holdings)\/|mobile-holdings\.html/.test(href)
 const us=href.includes('/us/')
@@ -32,6 +33,7 @@ function Popup({label,close,children}:{label:string;close:()=>void;children:Reac
  React.useEffect(()=>{
   const dlg=ref.current!
   dlg.showModal()
+  dlg.querySelector<HTMLInputElement>('#space-password')?.focus()
   return ()=>dlg.close()
  },[])
  return createPortal(<dialog className="os-dialog" aria-label={label} ref={ref} onCancel={close}
@@ -107,18 +109,23 @@ function MarketTabs(){
 }
 
 export function Navigation(){
- const [saved,update]=React.useState(!!token())
- const [night,theme]=useChoice('night'),[privateView,hide]=useChoice('privacy')
+ const saved=!!token(),hidden=isHidden()
+ const [night,theme]=useChoice('night')
  const [slim,fold]=useChoice('slim')
- const [open,setOpen]=React.useState<''|'more'|'device'|'menu'>('')
+ const [open,setOpen]=React.useState<''|'more'|'space'|'menu'>('')
  const close=()=>setOpen('')
  React.useEffect(()=>{
-  const timer=setInterval(()=>update(!!token()),800)
-  return()=>clearInterval(timer)
+   const show=()=>setOpen('space')
+   window.addEventListener('unlock-request',show)
+   return()=>window.removeEventListener('unlock-request',show)
  },[])
- const favorites=<a className="os-item" href={saved?monitor+'?list=star':root+'h/?back='+encodeURIComponent(monitor+'?list=star')} title="我的收藏"><Star/><span>我的收藏</span></a>
- const device=<button type="button" className="os-item" title="设备管理" onClick={()=>setOpen('device')}><Smartphone/><span>设备管理</span></button>
- const phoneMore=code==='sector'||code==='review'
+ const favorites=saved&&<a className="os-item" href={monitor+'?list=star'} title="我的收藏"><Star/><span>我的收藏</span></a>
+ const label=saved?'已解锁':hidden?'公开视图':'解锁私人空间'
+ const Icon=saved?LockKeyholeOpen:hidden?EyeOff:LockKeyhole
+ const account=<button type="button" onClick={()=>setOpen('space')} aria-label={label} className="os-lock" title={label} aria-haspopup="dialog">
+   <Icon/><span>{label}</span></button>
+ const phoneMore=saved&&(code==='sector'||code==='review')
+ const links:Page[]=saved?['today','watch','hold','research']:['today','watch','sector','research']
  return <>
   <div className="os-rail">
    <div className="os-head"><a className="os-brand" href={root} aria-label="投资观察">
@@ -131,39 +138,40 @@ export function Navigation(){
    <nav className="os-links" aria-label="网站导航">
     {favorites}
     <div className="os-section">日常</div>
-    <PageLink id="today"/><PageLink id="watch"/><MarketMenu id="hold"/>
-    <div className="os-section">研究与复盘</div>
-    <MarketMenu id="sector"/><PageLink id="research"/><PageLink id="review"/>
+    <PageLink id="today"/><PageLink id="watch"/>{saved&&<MarketMenu id="hold"/>}
+    <div className="os-section">{saved?'研究与复盘':'研究'}</div>
+    <MarketMenu id="sector"/><PageLink id="research"/>{saved&&<PageLink id="review"/>}
    </nav>
    <div className="os-foot">
-    {device}
     <DisplaySettings rail/>
    </div>
    <div className="os-actions">
     <button type="button" className="os-icon" aria-pressed={night} aria-label="深色模式" title={night?'切换浅色':'切换深色'} onClick={theme}>{night?<Sun/>:<Moon/>}</button>
-    {saved&&<button type="button" className="os-icon" aria-pressed={privateView} aria-label="隐藏私人数据" title={privateView?'显示私人数据':'隐藏金额、数量和盈亏'} onClick={hide}>{privateView?<EyeOff/>:<Eye/>}</button>}
-    {saved?<button onClick={forget} aria-label="锁定" className="os-lock" title="清除本机保存的解锁凭据"><LockKeyhole/><span>锁定</span></button>:<a className="os-lock" title="解锁" aria-label="解锁" href={holdings?location.pathname:unlockLink()}><LockKeyhole/><span>解锁</span></a>}
+    {account}
    </div>
   </div>
   <nav className="os-mobile" aria-label="手机导航">
-   {(['today','watch','hold','research'] as const).map(id=><PageLink id={id} key={id} short/>)}
+   {links.map(id=><PageLink id={id} key={id} short/>)}
    <button aria-label="更多栏目" aria-expanded={open==='more'} aria-current={phoneMore?'page':undefined} className="os-item" onClick={()=>setOpen('more')}><Ellipsis/><span>{phoneMore?sections[code as 'sector'|'review'][1]:'更多'}</span></button>
   </nav>
   {(open==='menu'||open==='more')&&<Popup label={open==='more'?'更多栏目':'投资观察'} close={close}>
     <nav className="os-more">
-     {open==='menu'&&<><PageLink id="today"/><PageLink id="watch"/><PageLink id="hold"/><PageLink id="research"/></>}
-     <PageLink id="sector"/><PageLink id="review"/>{favorites}
+     {open==='menu'&&links.map(id=><PageLink key={id} id={id}/>)}
+     {saved&&<><PageLink id="sector"/><PageLink id="review"/>{favorites}</>}
      <a className="os-item" href={root+'us/'}>美股行业 <ArrowUpRight/></a>
-     <a className="os-item" href={root+'us/holdings/'}>美股持仓 <ArrowUpRight/></a>
-     {device}<DisplaySettings rail onDone={close}/>
+     {saved&&<a className="os-item" href={root+'us/holdings/'}>美股持仓 <ArrowUpRight/></a>}
+     <DisplaySettings rail onDone={close}/>
     </nav>
   </Popup>}
-  {open==='device'&&<Popup label="设备管理" close={close}>
-    <p>{saved?accessState()?'这台设备已记住密钥。':'仅当前标签页已解锁。':'当前设备未解锁。'}</p>
-    <p>仅向自己的设备授权。锁定只影响当前浏览器。</p>
-    <a className="os-apply" href={root+'pair/'}><Smartphone/>{saved?'授权手机':'扫码配对'}</a>
+  {open==='space'&&<Popup label={saved||hidden?'私人空间':'解锁私人空间'} close={close}>
+    {saved||hidden?<div className="space-controls">
+      <p>{remembered()?'已记住此浏览器。':'仅当前标签页已授权。'}临时隐藏后可直接恢复。借给别人使用前，请先锁定。</p>
+      <button className="os-item" onClick={()=>setHidden(root,!hidden)}>
+        {hidden?<Eye/>:<EyeOff/>}<span>{hidden?'恢复私人内容':'临时隐藏私人内容'}</span>
+      </button>
+      <button className="os-item" onClick={()=>forget(root)}><LockKeyhole/><span>锁定并忘记此设备</span></button>
+    </div>:<PasswordForm/>}
   </Popup>}
-  {privateView&&saved&&<div className="privacy-msg" role="status"><EyeOff size={15}/>已隐藏金额和计划，股票名称仍可见 <button onClick={hide}>恢复显示</button></div>}
   {(code==='sector'||holdings)&&<MarketTabs/>}
  </>
 }

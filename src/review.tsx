@@ -1,6 +1,5 @@
-import {unlockLink} from './access'
 import React from 'react'
-import {ArrowUpRight,LockKeyhole,RefreshCw} from 'lucide-react'
+import {ArrowUpRight,RefreshCw} from 'lucide-react'
 import {DisplaySettings} from './nav'
 import {Hub,Row,root,monitor,jump,localDate,token,decrypt,args} from './desk-data'
 type Asset={symbol:string,name:string,group:string,value:number,pnl:number|null,source:string}
@@ -45,10 +44,11 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  return ()=>{active=false}
  },[version])
  const heading=<div className="ds-head"><div><h1>投资复盘</h1></div><div className="desk-tools"><DisplaySettings/></div></div>
+ if(!token())return null
  if(!hub)return <>{heading}<section className="ds-panel unlock review-access">
-  {token()?<><RefreshCw size={18} aria-hidden="true"/><strong>核对复盘资料</strong></>:<><LockKeyhole size={20} aria-hidden="true"/><strong>在这台设备上解锁</strong></>}
+  <RefreshCw size={18} aria-hidden="true"/><strong>核对复盘资料</strong>
   <p role="status">{message}</p>
-  {token()?<button className="retry ds-primary" onClick={()=>location.reload()}><RefreshCw size={15}/>重新检查</button>:<a className="ds-primary" href={unlockLink()}>解锁持仓 <ArrowUpRight size={15}/></a>}
+  <button className="retry ds-primary" onClick={()=>location.reload()}>重新检查</button>
  </section></>
  const status=hub.status
  const pos:any[]=a?[...a.stocks,...a.etfs]:[]

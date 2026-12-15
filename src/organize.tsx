@@ -3,6 +3,7 @@ import { decrypt, token } from './desk-data'
 export type Group = 'star' | 'pin' | 'hide' | 'compare'
 type Choices = Record<Group, string[]>
 const empty = (): Choices => ({ star: [], pin: [], hide: [], compare: [] })
+const publicLists = empty()
 const prefKey = 'observation.private.list.v1'
 let prefs = empty(),
   loaded = false,
@@ -45,6 +46,9 @@ async function restore() {
   }
 }
 if (token()) void restore()
+window.addEventListener('private-space-ready', () => {
+  if (token()) void restore()
+})
 addEventListener('storage', (e) => {
   if (e.key === prefKey && token()) void restore()
 })
@@ -73,10 +77,10 @@ export async function save(next: Choices) {
   }
 }
 export function listsReady() {
-  return loaded
+  return !!token() && loaded
 }
 export function useLists() {
-  return React.useSyncExternalStore(subscribe, () => prefs)
+  return React.useSyncExternalStore(subscribe, () => token() ? prefs : publicLists)
 }
 export function toggle(code: string, group: Group) {
   const next = { ...prefs },
@@ -187,5 +191,5 @@ export function useChanges(hub?: Hub) {
       active = false
     }
   }, [hub])
-  return base
+  return token() ? base : undefined
 }

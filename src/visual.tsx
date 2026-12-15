@@ -32,14 +32,14 @@ export function Lead({
     </div>
   )
 }
-export function Pool({ counts, total, known }: { counts: number[]; total: number; known: boolean }) {
+export function Pool({ counts, total, coverage }: { counts: number[]; total: number; coverage: string }) {
   const used = counts.reduce((a, b) => a + b, 0)
   const groups = ['首笔区间', '仅观察', '接近观察', '其他']
   return (
     <section className="ds-panel summary-pool">
       <div className="ds-title">
         <h2>主板观察池</h2>
-        <small>{known ? '不含已持有' : '持仓重合待核'}</small>
+        {coverage && <small>{coverage}</small>}
       </div>
       <div className="pool-total">
         <b>{used || '—'}</b> 只可核实 {used < total && <small> · {total - used} 只待核</small>}
@@ -106,12 +106,12 @@ export function Legend() {
 export function Proximity({
   rows,
   incomplete,
-  known,
+  coverage,
   risk,
 }: {
   rows: Row[]
   incomplete: boolean
-  known: boolean
+  coverage: string
   risk: boolean
 }) {
   return (
@@ -119,7 +119,7 @@ export function Proximity({
       <div className="ds-title">
         <h2>
           {risk ? '优先核对下沿风险' : '距首笔最近'}{' '}
-          <small>{known ? '主板 · 不含已持有' : '主板 · 持仓重合待核'}</small>
+          <small>主板{coverage && ' · ' + coverage}</small>
         </h2>
         <a href={monitor+'?scope=all'}>
           全部跟踪 <ArrowRight size={15} />

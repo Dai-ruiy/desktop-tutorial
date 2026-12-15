@@ -1,10 +1,7 @@
-import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { H as t, M as n, n as r, y as i } from "./createLucideIcon-D8vWyTnM.js";
-import { n as a, r as o } from "./FreshnessPanel-DXg9MRaf.js";
-import { t as s } from "./clock-3-B_tF9VdR.js";
-import { n as c, t as l } from "./chevron-down-CtryQC5w.js";
+import { $ as e, J as t, Y as n, Z as r, _ as i, j as a, n as o } from "./preferences-CW3wt9_Q.js";
+import { a as s, n as c, r as l } from "./FreshnessPanel-B2gufbWT.js";
 // src/sectors.tsx
-var u = /* @__PURE__ */ e(t()), d = r(), f = {
+var u = /* @__PURE__ */ e(r()), d = o(), f = {
 	CXO: ["医疗服务", "化学制药"],
 	创新药: ["化学制药"],
 	电网设备: ["电网设备"],
@@ -46,15 +43,15 @@ var _ = [
 	"var(--cyan)",
 	"var(--fade)"
 ];
-function v({ series: e, benchmark: t, period: n, onJump: r }) {
-	let i = p[n], a = e.daily, o = a.at(-1), s = i < 0 ? a.filter((e) => e[0].slice(0, 4) < o[0].slice(0, 4)).length - 1 : a.length - 1 - i, l = s >= 0 ? a.slice(s) : [], u = new Map(t.daily), f = l.length > 1 && l.every(([e]) => u.has(e)) && l[0][0] === t.daily.at(i < 0 ? -l.length : -1 - i)?.[0], _ = g(a, i), v = _ - g(t.daily, i), y = f ? [l.map((e) => e[1]), l.map((e) => u.get(e[0]))].map((e) => e.map((t) => (t / e[0] - 1) * 100)) : [], b = Math.min(...y.flat(), 0), x = Math.max(...y.flat(), 0), S = (e) => 158 - 136 * (e - b) / (x - b || 1);
+function v({ series: e, benchmark: t, period: r, onJump: i }) {
+	let a = p[r], o = e.daily, s = o.at(-1), c = a < 0 ? o.filter((e) => e[0].slice(0, 4) < s[0].slice(0, 4)).length - 1 : o.length - 1 - a, l = c >= 0 ? o.slice(c) : [], u = new Map(t.daily), f = l.length > 1 && l.every(([e]) => u.has(e)) && l[0][0] === t.daily.at(a < 0 ? -l.length : -1 - a)?.[0], _ = g(o, a), v = _ - g(t.daily, a), y = f ? [l.map((e) => e[1]), l.map((e) => u.get(e[0]))].map((e) => e.map((t) => (t / e[0] - 1) * 100)) : [], b = Math.min(...y.flat(), 0), x = Math.max(...y.flat(), 0), S = (e) => 158 - 136 * (e - b) / (x - b || 1);
 	return /* @__PURE__ */ (0, d.jsxs)("section", {
 		className: "sector-peek",
 		"aria-live": "polite",
 		children: [
 			/* @__PURE__ */ (0, d.jsxs)("div", {
 				className: "ds-title",
-				children: [/* @__PURE__ */ (0, d.jsx)("h3", { children: e.name }), /* @__PURE__ */ (0, d.jsxs)("small", { children: [m[n], "涨跌幅"] })]
+				children: [/* @__PURE__ */ (0, d.jsx)("h3", { children: e.name }), /* @__PURE__ */ (0, d.jsxs)("small", { children: [m[r], "涨跌幅"] })]
 			}),
 			/* @__PURE__ */ (0, d.jsx)("strong", {
 				className: _ > 0 ? "up" : _ < 0 ? "down" : "",
@@ -107,7 +104,7 @@ function v({ series: e, benchmark: t, period: n, onJump: r }) {
 							x: "298",
 							y: "185",
 							textAnchor: "end",
-							children: o[0]
+							children: s[0]
 						})]
 					})
 				]
@@ -117,8 +114,8 @@ function v({ series: e, benchmark: t, period: n, onJump: r }) {
 			})] }) : /* @__PURE__ */ (0, d.jsx)("p", { children: "缺少同口径的日期，暂不绘制对比。" }),
 			/* @__PURE__ */ (0, d.jsxs)("button", {
 				className: "go-chart",
-				onClick: r,
-				children: ["展开完整走势 ", /* @__PURE__ */ (0, d.jsx)(c, {
+				onClick: i,
+				children: ["展开完整走势 ", /* @__PURE__ */ (0, d.jsx)(n, {
 					size: 16,
 					"aria-hidden": "true"
 				})]
@@ -126,8 +123,8 @@ function v({ series: e, benchmark: t, period: n, onJump: r }) {
 		]
 	});
 }
-function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
-	let { hub: y, rows: b } = n(!t, !t), [x, S] = u.useState(2), [C, w] = u.useState(60), T = e.find((e) => e.name === "沪深300" || e.code === "SPY"), E = e.filter((e) => e !== T && e.code !== "QQQ"), [D, O] = u.useState(() => E.slice(0, 2).map((e) => e.name)), k = E.map((e) => {
+function y({ data: e, us: n = !1, onJump: r, snapshot: o }) {
+	let { hub: y, rows: b } = a(!n, !n), [x, S] = u.useState(2), [C, w] = u.useState(60), T = e.find((e) => e.name === "沪深300" || e.code === "SPY"), E = e.filter((e) => e !== T && e.code !== "QQQ"), [D, O] = u.useState(() => E.slice(0, 2).map((e) => e.name)), k = E.map((e) => {
 		let t = e.daily, n = t.at(-1)[1], r = (e) => t.slice(-e).reduce((e, t) => e + t[1], 0) / e, i = p.map((e) => g(t, e)), a = Object.keys(f).filter((t) => f[t].includes(e.name)), o = n > r(20) && r(20) > r(60) ? "上行" : n < r(20) && r(20) < r(60) ? "下行" : i[1] > 0 && i[2] < 0 ? "反弹待核" : "震荡";
 		return {
 			...e,
@@ -153,13 +150,13 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 					children: [/* @__PURE__ */ (0, d.jsx)(s, {
 						size: 14,
 						"aria-hidden": "true"
-					}), c]
+					}), o]
 				})]
 			}),
-			/* @__PURE__ */ (0, d.jsx)(a, {
-				us: t,
+			/* @__PURE__ */ (0, d.jsx)(c, {
+				us: n,
 				dates: T.daily.map((e) => e[0]),
-				behind: !t && b.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > T.daily.at(-1)[0])
+				behind: !n && b.some((e) => /\.(SH|SZ)$/.test(e.symbol) && e.tradeDate > T.daily.at(-1)[0])
 			}),
 			/* @__PURE__ */ (0, d.jsx)("div", {
 				className: "ds-tabs",
@@ -178,10 +175,10 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 				children: [/* @__PURE__ */ (0, d.jsxs)("span", { children: [
 					E.length,
 					" 个",
-					t ? "行业及细分方向" : "行业指数",
+					n ? "行业及细分方向" : "行业指数",
 					" · 相对",
 					T.name,
-					t ? "（SPY）" : ""
+					n ? "（SPY）" : ""
 				] }), /* @__PURE__ */ (0, d.jsx)("span", { children: "红涨绿跌 · 点选行业看走势" })]
 			}),
 			/* @__PURE__ */ (0, d.jsxs)("div", {
@@ -202,8 +199,8 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 								children: "超额百分点"
 							}),
 							/* @__PURE__ */ (0, d.jsx)("th", { children: "均线趋势" }),
-							!t && /* @__PURE__ */ (0, d.jsx)("th", { children: "相关主题" })
-						] }) }), /* @__PURE__ */ (0, d.jsx)("tbody", { children: k.map((e, n) => /* @__PURE__ */ (0, d.jsxs)("tr", {
+							!n && /* @__PURE__ */ (0, d.jsx)("th", { children: "相关主题" })
+						] }) }), /* @__PURE__ */ (0, d.jsx)("tbody", { children: k.map((e, t) => /* @__PURE__ */ (0, d.jsxs)("tr", {
 							"aria-selected": e.name === M?.name,
 							onClick: (t) => {
 								t.target.closest("a") || (j(e.name), matchMedia("(max-width: 800px)").matches && r?.(e.name));
@@ -214,7 +211,7 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 									"aria-pressed": e.name === M.name,
 									children: [/* @__PURE__ */ (0, d.jsx)("span", {
 										className: "market-rank",
-										children: n + 1
+										children: t + 1
 									}), /* @__PURE__ */ (0, d.jsxs)("span", { children: [e.name, /* @__PURE__ */ (0, d.jsx)("small", {
 										className: "market-trend",
 										children: e.trend
@@ -230,7 +227,7 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 									children: Number.isFinite(e.rel) ? (e.rel >= .05 ? "+" : "") + e.rel.toFixed(1) : "—"
 								}),
 								/* @__PURE__ */ (0, d.jsx)("td", { children: e.trend }),
-								!t && /* @__PURE__ */ (0, d.jsx)("td", {
+								!n && /* @__PURE__ */ (0, d.jsx)("td", {
 									className: "topic-links",
 									children: e.links.map((e) => /* @__PURE__ */ (0, d.jsxs)("a", {
 										href: i + "?sector=" + encodeURIComponent(e),
@@ -250,7 +247,7 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 			/* @__PURE__ */ (0, d.jsxs)("details", {
 				className: "ds-expand",
 				children: [
-					/* @__PURE__ */ (0, d.jsxs)("summary", { children: ["自选对比 · 最多五个行业和基准 ", /* @__PURE__ */ (0, d.jsx)(l, {
+					/* @__PURE__ */ (0, d.jsxs)("summary", { children: ["自选对比 · 最多五个行业和基准 ", /* @__PURE__ */ (0, d.jsx)(t, {
 						size: 16,
 						"aria-hidden": "true"
 					})] }),
@@ -316,7 +313,7 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 					})
 				]
 			}),
-			!t && /* @__PURE__ */ (0, d.jsxs)(d.Fragment, { children: [
+			!n && /* @__PURE__ */ (0, d.jsxs)(d.Fragment, { children: [
 				/* @__PURE__ */ (0, d.jsxs)("div", {
 					className: "ds-title",
 					children: [/* @__PURE__ */ (0, d.jsx)("h2", { children: "2027 研究主题" }), /* @__PURE__ */ (0, d.jsx)("a", {
@@ -326,7 +323,7 @@ function y({ data: e, us: t = !1, onJump: r, snapshot: c }) {
 				}),
 				/* @__PURE__ */ (0, d.jsxs)("p", {
 					className: "ds-note",
-					children: ["下方显示研究样本中个股正 PE 历史分位的中位数，最多 750 个交易日，至少 120 个有效样本。仅用于观察样本估值，不代表整个行业。", y ? "估值日 " + (o(y.stocks.filter((e) => e.pct).map((e) => e.date)) || "待核") : "解锁查看样本估值。"]
+					children: ["下方显示研究样本中个股正 PE 历史分位的中位数，最多 750 个交易日，至少 120 个有效样本。仅用于观察样本估值，不代表整个行业。", y ? "估值日 " + (l(y.stocks.filter((e) => e.pct).map((e) => e.date)) || "待核") : "解锁查看样本估值。"]
 				}),
 				/* @__PURE__ */ (0, d.jsx)("div", {
 					className: "ds-themes",

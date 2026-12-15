@@ -164,11 +164,11 @@ export function FreshnessPanel({ d, outlook }: { d: Desk; outlook?: ReturnType<t
       <ChevronDown size={15} aria-hidden="true"/>
     </summary>
     {expanded && <div className="fresh-contents">
-      <p>按各市场最近一次收盘核对。美股按美东交易日，持仓确认和研究日期单独列出。</p>
+      <p>按各市场最近一次收盘核对。美股按美东交易日。</p>
       <div className="fresh-grid">
         <DateRows items={[...rows, ...publicDates]}/>
-        {unlocked ? <PrivateDates d={d} sessions={sessions}/> :
-          <p>{masked ? '隐私模式已隐藏持仓和样本估值。' : !token() ? '解锁后可查看持仓行情、确认日期和样本估值。' :
+        {!token() ? null : unlocked ? <PrivateDates d={d} sessions={sessions}/> :
+          <p>{masked ? '隐私模式已隐藏持仓和样本估值。' :
             d.busy ? '正在核对持仓资料。' : '持仓与估值版本待核，请重新检查更新。'}</p>}
       </div>
     </div>}

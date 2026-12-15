@@ -35,3 +35,28 @@ class VerifyRelease(unittest.TestCase):
                        [['2026-12-14',2],['2026-12-15',float('nan')]]]:
             with self.assertRaises(ValueError):
                 stage['check_series']([series,series],'2026-12-15',days,2)
+
+class PrivateBoundary(unittest.TestCase):
+    def test_only_wrapped_key_is_allowed(self):
+        original=json.loads((ROOT/'private-access.json').read_text())
+        for change in [{'password':'test'},{'iterations':1},{'wrapped':'invalid'}]:
+            with self.assertRaises(ValueError):
+                stage['validate_access']({**original,**change})
+    def test_retired_entrypoints_do_not_handle_passwords(self):
+        for file in ('pair/index.html','monitor/review.html'):
+            text=(ROOT/file).read_text()
+            self.assertNotRegex(text,r'<script|<form|<table')
+    def test_private_content_is_rejected_on_watchlist(self):
+        for change in [{'trade':42},{'note':'持仓'},{'note':{'plan':1}}]:
+            meta=json.loads((ROOT/'monitor/confirmed.json').read_text())
+            prices=json.loads((ROOT/'monitor/closes.json').read_text())
+            prices[0].update(change)
+            with self.assertRaises(ValueError):
+                stage['public_rows'](meta,prices)
+    def test_author_material_cannot_be_added_to_public_outlook(self):
+        outlook=json.loads((ROOT/'monitor/outlook.json').read_text())
+        for change in [{'authors':[]},{'source':'https://articles.zsxq.com/'},
+                       {'summary':'作者原分'},{'impact':'私人记录'},
+                       {'changes':[{'title':'样例','detail':'减仓操作'}]}]:
+            with self.assertRaises(ValueError):
+                stage['check_outlook']({**outlook,**change})

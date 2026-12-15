@@ -1,5 +1,6 @@
 import React from 'react'
-import { root, monitor, useDesk, token, jump, researchLink, decrypt } from './desk-data'
+import { root, useDesk, token, jump, researchLink, decrypt, source, day, board } from './desk-data'
+import { readPublicResearch, type PublicResearch } from './public-research'
 type Hit = { name: string; symbol: string; note: string; href: string; research?: boolean }
 export function Finder() {
   const [open, set] = React.useState(false)
@@ -41,12 +42,27 @@ function Lookup({ close }: { close: () => void }) {
   const [us, select] = React.useState(false)
   const [foreign, fill] = React.useState<Hit[]>()
   const [error, fail] = React.useState(false)
-  const d = useDesk(true)
+  const unlocked = !!token()
+  const d = useDesk(unlocked)
+  const [research, setResearch] = React.useState<PublicResearch | null>()
   React.useEffect(() => {
     dialog.current?.showModal()
     input.current?.focus()
     if (token() && !d.hub) void d.refresh()
   }, [])
+  React.useEffect(() => {
+    if (unlocked) return
+    let active = true
+    source('public-research.json')
+      .then((r) => r.json())
+      .then((raw) => {
+        if (active) setResearch(readPublicResearch(raw, day()))
+      })
+      .catch(() => {
+        if (active) setResearch(null)
+      })
+    return () => { active = false }
+  }, [unlocked])
   React.useEffect(() => {
     const t = token()
     if (!us || !t || foreign) return
@@ -89,24 +105,34 @@ function Lookup({ close }: { close: () => void }) {
     return () => ctl.abort()
   }, [us, foreign])
   const hits = new Map<string, Hit>()
-  if (us) {
+  if (unlocked && us) {
     for (const x of foreign || []) hits.set(x.symbol, x)
   } else {
-    for (const x of d.hub?.stocks || [])
-      hits.set(x.symbol, { ...x, note: x.industry + ' · ' + x.permission, href: researchLink(x.symbol) })
-    for (const r of d.rows)
+    const companies = unlocked ? d.hub?.stocks : research?.stocks
+    for (const x of companies || [])
+      hits.set(x.symbol, {
+        name: x.name,
+        symbol: x.symbol,
+        note: x.industry + ' · ' + ('permission' in x ? x.permission : board(x.symbol)),
+        href: researchLink(x.symbol),
+      })
+    for (const r of d.rows) {
+      if (!unlocked && !r.study) continue
       hits.set(r.symbol, {
         symbol: r.symbol,
         name: r.name,
         href: jump(r.symbol),
-        note: r.industry + (r.plan ? ' · 持仓' : ' · 跟踪'),
+        note: r.industry + (unlocked && r.plan ? ' · 持仓' : ' · 跟踪'),
         research: hits.has(r.symbol),
       })
+    }
   }
   const term = q.trim().toUpperCase()
   const result = [...hits.values()].filter((x) =>
     (x.name + ' ' + x.symbol + ' ' + x.note).toUpperCase().includes(term),
   )
+  const loading = us ? !foreign && !error : d.busy || (!unlocked && research === undefined)
+  const failed = us ? error : d.error && (unlocked || research === null)
   return (
     <dialog
       ref={dialog}
@@ -137,7 +163,7 @@ function Lookup({ close }: { close: () => void }) {
           <button aria-pressed={!us} onClick={() => select(false)}>
             A 股与港股
           </button>
-          {token() && (
+          {unlocked && (
             <button aria-pressed={us} onClick={() => select(true)}>
               美股持仓
             </button>
@@ -158,15 +184,16 @@ function Lookup({ close }: { close: () => void }) {
           ))}
           {!result.length && (
             <p>
-              {(us && error) || (!us && d.error)
+              {failed
                 ? '读取失败，请重新打开搜索。'
-                : (us && !foreign) || (!us && d.busy)
+                : loading
                   ? '正在读取…'
                   : '没有匹配结果'}
             </p>
           )}
         </div>
-        {!token() && <p>解锁后可搜索完整研究和持仓。</p>}
+        {!unlocked && !d.error && research === null && <p role="status">研究榜暂未载入，搜索仅覆盖机会跟踪。</p>}
+        {!unlocked && d.error && research && <p role="status">跟踪数据暂未载入，搜索仅覆盖研究榜。</p>}
       </div>
     </dialog>
   )

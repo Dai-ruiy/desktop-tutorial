@@ -2,30 +2,7 @@
   "date": "2026-12-14",
   "validThrough": "2026-12-18",
   "rankingDate": "2026-12-09",
-  "source": "https://articles.zsxq.com/id_v0wdz2fkhwks.html",
   "summary": "上涨的股票多了，成交还没跟上。三个条件只过了一个，暂按行业轮动看。到 12 月 18 日逐日复核，若两个指数连续两天同站上 20 日线、成交同步放大且上涨面保持，再重新判断。",
-  "impact": "先查订单、回款和现金流。压力测试新排名供对照，原 42 项跟踪及区间保持不变。行情截至日期见下方跟踪表。",
-  "authors": [
-    {
-      "title": "弛策",
-      "detail": "对一月前段的海外融资风险更谨慎，仍关注成长方向，并把海外算力列为短线修复机会。",
-      "label": "12 月 13 日周论",
-      "source": "https://articles.zsxq.com/id_v0wdz2fkhwks.html",
-      "date": "2026-12-13",
-      "validThrough": "2026-12-18"
-    },
-    {
-      "title": "利文斯顿",
-      "detail": "把盈利和估值分开看。需要区分算力放慢、美国衰退和需求维持三种情况。原文日期待核。",
-      "label": "《耐心》 · 12 月 14 日收录"
-    },
-    {
-      "title": "企鹅日记",
-      "label": "社区原帖 · 发布时间待核",
-      "detail": "不要把跌破前低当成便宜。高利率下先检查估值、现金流和负债，避免单看市场热度做决定。",
-      "source": "https://www.youtube.com/post/UgkxUDHHoVXVrJw13X1Nl-sfFBA4iZPyhE-i"
-    }
-  ],
   "scenarios": [
     {
       "title": "算力放慢，美国经济仍稳",
@@ -99,12 +76,6 @@
   ],
   "changes": [
     {
-      "title": "从等待春季启动，到为一月回撤做准备",
-      "detail": "12 月 6 日偏向晚启动，10 日认为紧缩担忧可能见顶，13 日又提高对海外信用冲击的警惕。",
-      "label": "作者变化",
-      "source": "https://articles.zsxq.com/id_v0wdz2fkhwks.html"
-    },
-    {
       "title": "维持局部修复判断",
       "detail": "近五天至少三天过半个股上涨，但两个指数还没同步站上均线，成交也不够。",
       "label": "独立判断",
@@ -119,14 +90,6 @@
     }
   ],
   "checks": [
-    {
-      "title": "十二月指数区间",
-      "detail": "发布前一交易日和发布后首个交易日，上证收盘均高于 3,600 点。月底按发表后每个交易日复核。",
-      "label": "已偏离",
-      "source": "https://articles.zsxq.com/id_v0wdz2fkhwks.html",
-      "date": "2026-12-14",
-      "validThrough": "2026-12-31"
-    },
     {
       "title": "反弹能否扩大",
       "detail": "沪深 300 收 3,998.25，低于 20 日均线 4,001.54。中证 1000 高于均线。两者近五日均成交额仅为此前二十日的 89.6% 和 95.5%。",
@@ -149,5 +112,5 @@
       "validThrough": "2027-03-31"
     }
   ],
-  "sourceLabel": "弛策周论（背景）"
+  "impact": "先查订单、回款和现金流。行情截至日期见跟踪表。"
 }

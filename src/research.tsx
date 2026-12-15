@@ -2,10 +2,13 @@ import {Controls,useChanges} from './organize'
 import {Sheet,StyleFlag} from './visual'
 import React from 'react'
 import {ChevronDown,ListFilter,Search} from 'lucide-react'
-import {token,type Firm,monitor,day,sectorLink,usePref,useOutlook,args} from './desk-data'
+import {token,type Firm,type Hub,monitor,day,sectorLink,usePref,useOutlook,args,source} from './desk-data'
 import {reviewStatus} from './outlook'
-import {alternatives} from './session'
-import {intervalChanged,Body,Connections,Alt,Evidence,Head,Select,Unlock,unique,opts,useReturnPosition,type Desk} from './monitor'
+import {alternatives,board} from './session'
+import {intervalChanged,Body,Connections,Alt,Evidence,Head,Select,unique,opts,useReturnPosition,type Desk} from './monitor'
+import {comparePublicFirms,filterResearch,readPublicResearch,type PublicResearch} from './public-research'
+import {HistoricalResearch} from './history-report'
+import './public-research.css'
 
 function Substitute({f,items,tracked}:{f:Firm;items:Firm[];tracked:Set<string>}){
  if(f.permission==='主板')return null
@@ -56,16 +59,24 @@ function MarketOutlook({busy}:{busy:boolean}){
     </div>
    </>}
   </>}
-  <footer className="outlook-links">
-   {out?.source&&<a href={out.source} target="_blank" rel="noreferrer">{out.sourceLabel||'相关资料'} ↗</a>}
-   <a href="./review.html">历史四行业榜{out?.rankingDate&&' · '+out.rankingDate} ↗</a>
-  </footer>
+  {out?.source&&<footer className="outlook-links">
+   <a href={out.source} target="_blank" rel="noreferrer">{out.sourceLabel||'相关资料'} ↗</a>
+  </footer>}
  </details>
 }
 export default function Research({d}:{d:Desk}){
- const hub=d.hub,items=hub?.stocks||[],tracked=new Set(d.rows.map(x=>x.symbol))
- const baseline=useChanges(hub)
- useReturnPosition(!!hub)
+ const hub=token()?d.hub:undefined
+ return <><Head d={d} note="2027　/　市场与公司" title="2027 研究"/>
+  <MarketOutlook busy={d.busy}/>
+  {hub?<><HistoricalResearch/><PrivateRankings d={d} hub={hub}/></>:<>
+   {!d.busy&&token()&&<p className="ds-alert">完整研究版本待核，当前显示独立排名。请检查更新。</p>}
+   <PublicRankings busy={d.busy}/>
+  </>}
+ </>
+}
+
+type FilterFirm=Pick<Firm,'industry'|'permission'|'symbol'|'name'|'role'|'style'>&{star?:number|null}
+function useRankFilters<T extends FilterFirm>(items:T[],guest:boolean){
  const deep=args.has('q')||args.has('sector')
  const option=(s:string,defaultValue='')=>deep?args.get(s)||defaultValue:null
  const [q,set]=usePref('rq','',option('q')),[sector,sect]=usePref('sector','',option('sector'))
@@ -74,16 +85,11 @@ export default function Research({d}:{d:Desk}){
  const [more,expand]=React.useState(false)
  const [pending,setPending]=usePref('rpending','',option('verify'))
  const styles=items.filter(x=>x.style!=='兑现待验证').map(x=>x.style)
- const choices=items.filter(x=>(!sector||x.industry===sector)&&(!perm||x.permission===perm)&&(!style||x.style===style)&&(!pending||x.style==='兑现待验证')&&(x.symbol+x.name+x.role).toLowerCase().includes(q.trim().toLowerCase()))
- const anyStar=choices.some(x=>x.star!=null)
- const sort=kind==='star'&&!anyStar?'rank':kind
- const score=(f:Firm)=>sort==='star'?f.star??999:sort==='ind'?f.ind:sort==='pen'?f.pen:f.rank
- const coverage=items.filter(x=>x.star!=null).length
+ const choices=filterResearch(items,{sector,perm,style,pending,q})
+ const anyStar=!guest&&choices.some(x=>x.star!=null)
+ const sort=guest?(['pe','pb'].includes(kind)?kind:'rank'):kind==='star'&&!anyStar?'rank':kind
  const reset=()=>{for(const f of [set,sect,setP,setS,setPending])f('');k('rank');if(deep)location.replace(monitor+'?view=research')}
- return <><Head d={d} note="2027　/　市场与公司" title="2027 研究"/>
- <MarketOutlook busy={d.busy}/>
- {!hub?!d.busy&&!d.error&&(token()?<p className="ds-alert">研究包加载失败或与跟踪版本不符。请检查更新。</p>:<Unlock/>):<>
- <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{hub.stamp} 研究 · {items[0]?.date||'待核'} 估值</small></div>
+ const filters=<>
  <div className="industry-pick">
  <Select name="行业" v={sector} change={sect} options={opts('全部行业',items.map(x=>x.industry))}/>
  <div className="ds-tabs" role="group" aria-label="按行业筛选">{unique(items.map(x=>x.industry)).map(x=>
@@ -91,7 +97,10 @@ export default function Research({d}:{d:Desk}){
  <button type="button" className="only-main" aria-pressed={perm==='主板'} onClick={()=>setP(perm==='主板'?'':'主板')}><i aria-hidden="true"/>仅主板</button>
  </div>
  <div className={'ds-controls research-tools '+(more?'show':'')}>
- <label>排序<select value={sort} onChange={e=>k(e.target.value)}><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'弛策评分':'弛策暂无原分'}</option></select></label>
+ <label>排序<select value={sort} onChange={e=>{k(e.target.value);if(guest)setValue(e.target.value==='rank'?'rank':'value')}}>
+ {guest?<><option value="rank">独立排名</option><option value="pe">PE 从低到高</option><option value="pb">PB 从低到高</option></>:
+ <><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'弛策评分':'弛策暂无原分'}</option></>}
+ </select></label>
  <Select name="市场" v={perm} change={setP} options={opts('全部市场',items.map(x=>x.permission))}/>
  <Select name="投资风格" v={style} change={v=>{setS(v);if(v)setPending('')}} options={opts('全部风格',styles)}/>
  <label className="rank-search">搜索<Search size={16} aria-hidden="true"/><input type="search" placeholder="名称、代码或业务" value={q} onChange={e=>set(e.target.value)}/></label>
@@ -99,11 +108,68 @@ export default function Research({d}:{d:Desk}){
  <label className="pending"><input type="checkbox" checked={!!pending} onChange={e=>{setPending(e.target.checked?'1':'');setS('')}}/>仅看业绩待验证</label>
  </div>
  <div className="rank-switch" role="group" aria-label="排名视图">
- {(['rank','value'] as const).map(view=><button key={view} aria-pressed={value===view} onClick={()=>setValue(view)}>{view==='rank'?'四榜':'估值与风格'}{value===view&&<span>{choices.length} 家</span>}</button>)}
+ {(['rank','value'] as const).map(view=><button key={view} aria-pressed={value===view} onClick={()=>setValue(view)}>{view==='rank'?(guest?'独立研究':'四榜'):'估值与风格'}{value===view&&<span>{choices.length} 家</span>}</button>)}
  <button className="rank-reset" onClick={reset}>{deep?'返回研究榜':'重置'}</button></div>
  {(style||perm||pending||q)&&<small className="rank-applied">{[q,style,perm==='主板'?'仅主板 · 保留原名次':perm,pending?'业绩待验证':''].filter(Boolean).join(' · ')}</small>}
- <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零{baseline&&' · 变化对比本机 '+baseline.date+' 版本'}</div>
  {!choices.length&&<p>未找到匹配公司，请重置筛选。</p>}
+ </>
+ return {choices,sort,perm,value,filters}
+}
+
+function PublicRankings({busy}:{busy:boolean}){
+ const [data,setData]=React.useState<PublicResearch|null>()
+ React.useEffect(()=>{
+  if(busy)return
+  let active=true
+  source('public-research.json').then(r=>r.json())
+   .then(raw=>{if(active)setData(readPublicResearch(raw,day()))})
+   .catch(()=>{if(active)setData(null)})
+  return ()=>{active=false}
+ },[busy])
+ useReturnPosition(!!data)
+ const items=(data?.stocks??[]).map(f=>({...f,permission:board(f.symbol)}))
+ const {choices,sort,value,filters}=useRankFilters(items,true)
+ if(!data)return <p role="status">{data===undefined||busy?'正在读取独立研究…':'独立排名未载入或版本待核，请点「检查更新」重试。'}</p>
+ const valuations=value==='value'
+ return <>
+  <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{data.stamp} 独立研究 · {data.date} 估值</small></div>
+  {filters}
+  <div className="ds-section-summary">行业内排名依据业务兑现 30%、增长可见度 25%、利润与收现质量 25%、估值余地 20%。{sort==='pe'&&'亏损公司排在正市盈率公司之后。'}</div>
+  {unique(choices.map(f=>f.industry)).map(name=>{
+   const firms=choices.filter(f=>f.industry===name).sort((a,b)=>comparePublicFirms(a,b,sort))
+   return <section className="ds-panel ds-ranking public-ranks" key={name}>
+    <div className="ds-title"><div><h2>{name}</h2><small>{firms.length} 家</small></div></div>
+    <div className="ds-rankrow ds-headrow"><span>股票 / 市场</span><span>名次</span><span>{valuations?'滚动 PE / PB':'独立判断'}</span><span>{valuations?'投资风格':'业务环节'}</span></div>
+    {firms.map(f=><Sheet key={f.symbol} stock={f.symbol} name={f.name} symbol={f.symbol} single={choices.length===1} summary={
+     <summary className="ds-rankrow">
+      <span><b>{f.name}</b><small className="ticker"><span>{f.symbol}</span><span>{f.permission}</span></small></span>
+      <span><b>{f.ind}</b></span>
+      <span>{valuations?<>PE {f.pe} · PB {f.pb}<small className="mobile-style">{f.style}</small></>:f.thesis}</span>
+      <span>{valuations?<StyleFlag value={f.style}/>:f.role}</span>
+     </summary>}>
+     <div className="ds-body">
+      <b>{f.industry} · 独立排名第 {f.ind} 名</b>
+      <p>{f.role} · {f.style}</p><p>{f.thesis}</p>
+      <p>{data.date} 估值 · 滚动 PE {f.pe} · PB {f.pb}</p>
+      <a href={f.url} target="_blank" rel="noreferrer">查看业务依据 ↗</a>
+     </div>
+    </Sheet>)}
+   </section>
+  })}
+ </>
+}
+
+function PrivateRankings({d,hub}:{d:Desk;hub:Hub}){
+ const items=hub.stocks,tracked=new Set(d.rows.map(x=>x.symbol))
+ const baseline=useChanges(hub)
+ useReturnPosition(true)
+ const {choices,sort,perm,value,filters}=useRankFilters(items,false)
+ const score=(f:Firm)=>sort==='star'?f.star??999:sort==='ind'?f.ind:sort==='pen'?f.pen:f.rank
+ const coverage=items.filter(x=>x.star!=null).length
+ return <>
+ <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{hub.stamp} 研究 · {items[0]?.date||'待核'} 估值</small></div>
+ {filters}
+ <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零{baseline&&' · 变化对比本机 '+baseline.date+' 版本'}</div>
  {unique(choices.map(f=>f.industry)).map(name=>{
  const group=items.filter(f=>f.industry===name)
  const n=group.filter(x=>x.star!=null).length
@@ -119,5 +185,5 @@ export default function Research({d}:{d:Desk}){
  return <Sheet key={f.symbol} stock={f.symbol} name={f.name} symbol={f.symbol} single={choices.length===1} summary={
  <summary className="ds-rankrow"><span><b>{f.name}</b>{!!movement&&<em className="change-badge">{movement>0?'升':'降'}{Math.abs(movement)}名</em>}{changed&&<em className="change-badge">公告更新</em>}{r&&intervalChanged(r)&&<em className="change-badge">区间有调整</em>}<small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small></span><span><b className={f.rank===1?'number-one':undefined}>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small><StyleFlag value={f.style}/></small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value"><StyleFlag value={f.style}/></span></summary>}>
  {r?<><Body r={r} f={f} extra={extra}/><Connections r={r} d={d}/></>:<div className="ds-body"><Controls code={f.symbol} tracked={false} held={false} canCompare/>{extra}<Evidence f={f}/></div>}</Sheet>})}</section>})}
- </>}</>
+ </>
 }

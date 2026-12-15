@@ -1,6 +1,6 @@
 // Attach the UI to regenerated reports. Leave ciphertext and inline scripts untouched.
 import { readFileSync, writeFileSync } from 'node:fs'
-const version = 'observe1215data1'
+const version = 'space1215v1'
 for (const [file, prefix] of [['index.html', './assets-ui/'], ['h/index.html', '../assets-ui/'], ['mobile-holdings.html', './assets-ui/']]) {
   const text = readFileSync(file, 'utf8')
   const split = text.indexOf('</head>')
@@ -13,6 +13,6 @@ for (const [file, prefix] of [['index.html', './assets-ui/'], ['h/index.html', '
     const asset = /(<(?:script|link)\b[^>]*\s(?:src|href)=["'](?:\.\.?\/)?assets-ui\/ui\.(?:css|js))(?:\?v=[\w-]+)?(?=["'])/gi
     head = head.replace(asset, `$1?v=${version}`)
   }
-  const updated = head + text.slice(split)
+  const updated = head + text.slice(split).replace(/<nav class="site-tabs"[^>]*>[\s\S]*?<\/nav>/, '<nav class="site-tabs" hidden></nav>')
   if (updated !== text) writeFileSync(file, updated)
 }

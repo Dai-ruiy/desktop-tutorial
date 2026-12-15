@@ -24,7 +24,8 @@ export async function source(path:string){
  if(!response.ok)throw Error()
  return response
 }
-export const keyName='jybd-report-key-v1'
+import {token} from './private-space'
+export {token} from './private-space'
 export async function openPlans(token:string,version:string,rows:Row[]){
  const data=await sealed<{recent?:Brief[],symbols:string[],overlap:string[],universe:number,previous?:Record<string,Previous>,version:string;guard:string;positions:(Quote&{plan:Plan})[]}>('strategies.enc',token)
  if(!data.guard||data.version!==version||!matching(data.symbols,data.positions.map(p=>p.symbol))||!matching(data.overlap,rows.filter(r=>data.symbols.includes(r.symbol)).map(r=>r.symbol)))throw Error()
@@ -78,7 +79,7 @@ export const root = new URL(/\/us\/holdings\//.test(location.pathname)?'../../':
 export const args=new URLSearchParams(location.search)
 export const monitor=root+'monitor/'
 export const jump=(code:string)=>monitor+'?q='+encodeURIComponent(code)
-export function token(){try{return sessionStorage.getItem(keyName)||localStorage.getItem(keyName)||''}catch{return ''}}
+
 export type Firm={symbol:string;name:string;industry:string;rank:number;ind:number;pen:number;star:number|null;raw:number|null;verified:string;sourceCount:string;score:number;price:string;date:string;currency:string;style:string;permission:string;role:string;pe:string;pb:string;forward:string;priced:string;pct:[number,number]|null;next:string;evidence:string;value:string;url:string;alt:string;news:string;newsURL:string;thesis:string;period:string;cash:string;unit:string;income:string;revenue:string}
 export type Hub={agenda?:import('./agenda').Appointment[];events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
 export async function decrypt(text:string,t:string){
@@ -114,13 +115,13 @@ const start=()=> {
   const {rows,version}=await studies()
   const t=token()
   let recent:Brief[]|undefined
-  let message='公开研究 · 解锁后查看持仓',shown=rows,hub:Hub|undefined,partial=false
+  let message='公开研究',shown=rows,hub:Hub|undefined,partial=false
   if(t){
    const [v,b]=await Promise.allSettled([openPlans(t,version,rows),needHub?getHub(t):Promise.resolve(undefined)])
    if(b.status==='fulfilled'&&b.value?.version===version&&rows.every(r=>b.value!.stocks.some(x=>x.symbol===r.symbol&&x.rank===r.study!.rank&&x.industry===r.industry)))hub=b.value
    if(v.status==='fulfilled'){
     shown=v.value.rows;recent=v.value.recent;message='持仓已解锁'+(needHub&&!hub?' · 研究版本待核':'')
-   }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'访问密钥无效，请锁定后重新解锁';partial=true}
+   }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'授权失效，请锁定后重新解锁';partial=true}
   }
   if(token()===t)notify({rows:shown,version,recent,hub,message,busy:false,partial,checked:Date.now()})
  }catch{notify({rows:[],version:'',message:'行情加载失败或版本不一致。请重试。',busy:false,error:true})}
@@ -183,12 +184,10 @@ export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d
 export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?'收盘待核':'计划日 '+r.plan!.validOn.slice(5)
 export const researchLink=(symbol:string)=>monitor+'?view=research&q='+encodeURIComponent(symbol)
 export const sectorLink=(sector:string,permission='')=>monitor+'?sector='+encodeURIComponent(sector)+(permission?'&perm='+encodeURIComponent(permission):'')
-export function accessState(){
- try{return !!localStorage.getItem('desk.remember')}catch{return false}
-}
 export const localDate=(date:string)=>!date?'尚无记录':date.length===10?date:isNaN(Date.parse(date))?'待核':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(date))
+export const prefKey=(k:string)=>(token()?'desk.v3.':'public.v1.')+k
 export function usePref(k:string,first:string,force?:string|null){
- const key='desk.v3.'+k
+ const key=prefKey(k)
  const [v,sv]=React.useState(()=>{try{return force??sessionStorage.getItem(key)??first}catch{return first}})
  const change=(next:string)=>{sv(next);try{if(force==null)sessionStorage.setItem(key,next)}catch{}}
  return [v,change] as const
@@ -199,7 +198,15 @@ export function useOutlook(busy:boolean){
   if(busy)return
   let active=true
   source('outlook.json').then(r=>r.json())
-   .then(data=>{if(active)set(readOutlook(data,day()))})
+   .then(async data=>{
+     const t=token()
+     if(t){
+       const privateNote=await sealed<{date:string;authors:unknown[];impact:string;source:string;sourceLabel:string}>('context.enc',t).catch(()=>null)
+       if(t!==token())return
+       if(privateNote&&privateNote.date===data.date)data={...data,...privateNote}
+     }
+     if(active)set(readOutlook(data,day()))
+   })
    .catch(()=>{if(active)set(null)})
   return ()=>{active=false}
  },[busy])

@@ -1,6 +1,8 @@
 """Build GitHub Pages from explicitly reviewed public files only."""
 from pathlib import Path
 import math
+import base64
+import hashlib
 import shutil
 import sys
 import re
@@ -9,17 +11,17 @@ from datetime import date
 from urllib.parse import urlsplit, parse_qsl
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-market-sessions.json index.html pair/index.html pair/licenses.txt industry-data.json mobile-holdings.html h/index.html
+market-sessions.json index.html pair/index.html private-access.json industry-data.json mobile-holdings.html h/index.html
 assets-ui/ui.css assets-ui/ui.js
 monitor/index.html monitor/review.html monitor/research-summary.js
-monitor/hub.enc monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
+monitor/public-research.json monitor/context.enc monitor/history.enc monitor/hub.enc monitor/strategies.enc monitor/closes.json monitor/confirmed.json monitor/outlook.json
 us/index.html us/holdings/index.html us/industry-data.json us/portfolio.enc
 925ad6f2bd04abfbba21b0bc5489d9cb.txt
 """.split()
 # Each chunk must have an approved role, a Vite content hash and a reference
 # reachable from the entry point. Never deploy an entire work directory.
-CHUNKS = set("""FreshnessPanel chevron-up chevron-down check jsQR pairing rolldown-runtime shield-check client createLucideIcon holdings-app industry-view refresh-cw
-plot-theme clock-3 smartphone monitor nav research review sectors select us-app""".split())
+CHUNKS = set("""FreshnessPanel chevron-up client holdings-app industry-view monitor nav
+plot-theme preferences refresh-cw research review sectors select us-app""".split())
 def ui_files():
     found = set()
     todo = ['ui.js']
@@ -43,8 +45,10 @@ def ui_files():
     return ['assets-ui/'+name for name in sorted(seen-{'ui.js'})]
 FILES += ui_files()
 
+PRIVATE_TEXT = re.compile(r'持仓|私人|账户|可卖数量|可用股数|盈亏|减仓|做[ ]?T|回补|原分|星球|仓位|原仓|敞口|盘中提醒|/Users/|holdings_private|密钥|私密|我的收藏|备份记录')
+
 def check_outlook(data):
-    groups = {'authors','scenarios','changes','industries','checks'}
+    groups = {'scenarios','changes','industries','checks'}
     fields = {'source','date','validThrough'}
     def clean(row, allowed):
         if not isinstance(row, dict) or set(row)-allowed:
@@ -57,13 +61,13 @@ def check_outlook(data):
                     raise ValueError('Invalid date')
             elif key=='source':
                 u=urlsplit(value)
-                if (u.scheme!='https' or not u.hostname or u.username or u.password or
+                if (u.scheme!='https' or not u.hostname or u.hostname.endswith('zsxq.com') or u.username or u.password or
                     re.search('(?i)notion[.]|localhost|127[.]0[.]0[.]1',u.hostname) or
                     re.search('(?i)token|auth|secret|cookie|key|signature|session|ticket',u.fragment) or
                     any(re.search('(?i)token|auth|secret|cookie|key|signature|session|ticket',k)
                         for k,_ in parse_qsl(u.query,keep_blank_values=True))):
                     raise ValueError('Private or unsafe outlook link')
-            elif re.search(r'(?i)/Users/|holdings_private|[.]codex/|11\*\*\*|\d+\*{2,}\d+|账户号|可用股数|持仓|我的账户|可卖数量|密钥|bearer |cookie=|https?://',value):
+            elif PRIVATE_TEXT.search(value) or re.search(r'(?i)/Users/|holdings_private|[.]codex/|11\*\*\*|\d+\*{2,}\d+|账户号|可用股数|持仓|我的账户|可卖数量|密钥|bearer |cookie=|https?://',value):
                 raise ValueError('Review private content in public outlook')
     clean({k:v for k,v in data.items() if k not in groups},fields|{'rankingDate','summary','impact','sourceLabel'})
     if not data.get('date') or not data.get('summary','').strip():raise ValueError('Incomplete outlook')
@@ -102,7 +106,38 @@ def check_series(lines, expected, calendar, minimum):
     if any(date.fromisoformat(d).isoformat()!=d for d in dates):
         raise ValueError('Malformed date')
 
+def validate_access(envelope):
+    if set(envelope) != {'v','iterations','salt','iv','wrapped'} or envelope['v'] != 1 or envelope['iterations'] != 1200000:
+        raise ValueError('Unexpected password envelope format')
+    for key,size in [('salt',24),('iv',12),('wrapped',48)]:
+        if len(base64.b64decode(envelope[key],validate=True))!=size:
+            raise ValueError('Malformed password envelope')
+
+def public_rows(meta,prices):
+    if set(meta)-set('schema baselineAsOf stocks sessions symbols previous version'.split()) or set(meta.get('previous',{}))-set(meta['symbols']):
+        raise ValueError('Unexpected public metadata')
+    groups=[(meta['stocks'],'symbol name industry currency style permission alternative rank watch entry low high entryLow entryHigh condition atr check businessDate businessEvidence validThrough review eligible studyExpiresAt paused'),
+            (prices,'symbol close tradeDate note low high entryLow entryHigh distanceText entryDistanceText version'),
+            (meta.get('previous',{}).values(),'tradeDate close low high entryLow entryHigh')]
+    for rows,columns in groups:
+        for row in rows:
+            if set(row)-set(columns.split()) or any(isinstance(v,(list,dict)) for v in row.values()):
+                raise ValueError('Unexpected public stock columns')
+            if re.search(r'持仓|私人|账户|可卖数量|已买入|盈亏|减仓|做[ ]?T|回补|原分|星球|/Users/|holdings_private',json.dumps(row,ensure_ascii=False)):
+                raise ValueError('Private content in public watchlist')
+
 def validate():
+    validate_access(json.loads((ROOT/'private-access.json').read_text()))
+    if hashlib.sha256((ROOT/'monitor/public-research.json').read_bytes()).hexdigest() != 'b5ad4e76b89307101ef50470815e88f0be7a27ae5dd2ea9582129718caba3e48':
+        raise ValueError('Review independent research fields and content before updating its digest')
+    for f in ('monitor/history.enc','monitor/context.enc','monitor/hub.enc','monitor/strategies.enc','us/portfolio.enc'):
+        if len(base64.b64decode((ROOT/f).read_text().strip(),validate=True))<32:
+            raise ValueError('Invalid encrypted file')
+    for f in ('pair/index.html','monitor/review.html'):
+        page=(ROOT/f).read_text()
+        if len(page)>350 or '<script' in page or '<table' in page or 'http-equiv="refresh"' not in page:
+            raise ValueError('Retired pages must only redirect')
+
     sessions=calendars()
     us=json.loads((ROOT/'us/industry-data.json').read_text())
     symbols='SPY QQQ XLK XLC XLY XLP XLF XLV XLI XLE XLB XLU XLRE SMH IGV'.split()
@@ -112,6 +147,7 @@ def validate():
     check_outlook(json.loads((ROOT/'monitor/outlook.json').read_text()))
     meta=json.loads((ROOT/'monitor/confirmed.json').read_text())
     prices=json.loads((ROOT/'monitor/closes.json').read_text())
+    public_rows(meta,prices)
     for m in ['A','HK']:
         for dt,minutes in meta['sessions'][m].items():
             if dt in sessions[m] and sessions[m][dt]!=minutes:

@@ -6,12 +6,11 @@ import {Daily} from './today'
 import {Comparer} from './compare'
 import {StyleFlag,Legend,PriceScale,SheetDialog,Lead,Pool,Proximity} from './visual'
 import {token,current,planReady,validPrice,marketOf,board,status,remaining,planLabel} from './desk-data'
-import {unlockLink} from './access'
 import React from 'react'
 import {reviewStatus} from './outlook'
 import {pullback} from './session'
-import {RefreshCw,ChevronRight,ArrowUpRight,LockKeyhole,Table2,LayoutGrid,ArrowRight,FileText,Clock3,ChevronDown,ChevronUp,Search,ListFilter,Star,Columns2,ArrowUpDown,X,ScanSearch} from 'lucide-react'
-import {Row,Firm,root,args,modes,day,stalePlan,staleStudy,monitor,jump,gap,label,inside,enabled,waiting,inDate,planHint,usePref,useDesk,useOutlook} from './desk-data'
+import {RefreshCw,ChevronRight,ArrowUpRight,Table2,LayoutGrid,ArrowRight,FileText,Clock3,ChevronDown,ChevronUp,Search,ListFilter,Star,ArrowUpDown,X,ScanSearch} from 'lucide-react'
+import {Row,Firm,root,args,modes,day,stalePlan,staleStudy,monitor,jump,gap,label,inside,enabled,waiting,inDate,planHint,prefKey,usePref,useDesk,useOutlook} from './desk-data'
 const Research=React.lazy(()=>import('./research'))
 const Review=React.lazy(()=>import('./review').then(m=>({default:m.Review})))
 export type Desk=ReturnType<typeof useDesk>
@@ -34,7 +33,6 @@ function measure(rows:Row[],test:(r:Row)=>boolean){
  const n=good.filter(test).length
  return !list.length?'—':!good.length?(list.every(staleStudy)?'待复核':list.every(r=>r.note==='休市')?'休市':'待核'):good.length<list.length?(n?n+' · 部分':'待核'):n
 }
-export function Unlock(){return <div className="ds-panel unlock"><LockKeyhole size={20}/><strong>在这台设备上解锁</strong><p>完整研究、持仓和复盘记录只在本机解密，解锁后自动返回。</p><a className="ds-primary" href={unlockLink()}>解锁并返回 <ArrowUpRight size={15}/></a></div>}
 export function Head({title,note,d}:{title:string;note:string;d:Desk}){
  const {suspended,missing,expired,shut}=summary(d.rows)
  const [expanded,setExpanded]=React.useState(false)
@@ -43,19 +41,19 @@ export function Head({title,note,d}:{title:string;note:string;d:Desk}){
  const locked=!token()
  return <><div className="ds-head"><div><h1 title={note}>{title}</h1></div>
  <div className="desk-tools"><DisplaySettings/>
- {title!=='今日关注'&&(d.hub?<Comparer d={d}/>:locked?<a className="compare-trigger" href={unlockLink()} title="解锁后对比股票" aria-label="解锁后对比股票"><Columns2 size={16}/>对比</a>:null)}
+ {!locked&&title!=='今日关注'&&d.hub&&<Comparer d={d}/>}
  </div></div>
  <div className="ds-meta">
  <button className="meta-dates" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)} title="查看交易日与市场状态"><Clock3 size={14}/>{date} 收盘快照<ChevronDown size={12}/></button>
  <i/><span>非实时</span><i/>
- {locked&&!d.error&&!d.busy?<a href={unlockLink()} title="解锁持仓">公开研究 · 解锁持仓</a>:<span role="status">{d.busy?'正在核对':d.message}</span>}
+ <span role="status">{d.busy?'正在核对':d.message}</span>
  <button className="ds-refresh" onClick={d.refresh} disabled={d.busy} aria-label="检查更新" title="检查更新"><RefreshCw size={14}/></button>
  </div>
  {expanded&&<div className="meta-more">{(['A','HK'] as const).map(m=>{
  const rs=d.rows.filter(x=>marketOf(x.symbol)===m)
  return rs.length?<span key={m}>{m==='A'?'A 股':'港股'} {unique(rs.map(x=>x.tradeDate)).sort().join(' / ')} · {status(m).label}</span>:null})}
  <span>{d.message}</span><button onClick={d.refresh} disabled={d.busy}>{d.busy?'核对中':'检查更新'}</button></div>}
- {(['A','HK'] as const).some(m=>status(m).live&&d.rows.some(r=>marketOf(r.symbol)===m))&&<div className="session-note">盘中 · 网站按上次收盘复盘，盘中触发请看提醒。</div>}
+ {(['A','HK'] as const).some(m=>status(m).live&&d.rows.some(r=>marketOf(r.symbol)===m))&&<div className="session-note">交易进行中，页面显示上次收盘数据。{!locked&&'盘中触发请看提醒。'}</div>}
  {d.error?<div className="ds-alert" role="alert">未取得完整数据，无法判断到价情况。<button onClick={d.refresh}>重试</button></div>:null}
  {(suspended.length>0||missing.length>0||shut.length>0||d.partial)&&<div className="ds-alert" role="status">
  {expired?'全部研究区间已到期或暂停，等待复核。':suspended.length>0?suspended.length+' 只研究区间已停用。':''}
@@ -114,11 +112,12 @@ export function Body({r,f,extra}:{r:Row;f?:Firm;extra?:React.ReactNode}){
  </div>
 }
 export function Connections({r,d}:{r:Row,d:Desk}){
- const events=d.hub?.events.filter(e=>e.symbol===r.symbol).slice(0,4)||[]
+ const unlocked=!!token()
+ const events=unlocked&&d.hub?.events.filter(e=>e.symbol===r.symbol).slice(0,4)||[]
  return <div className="stock-links">
  {events.length>0&&<><b className="is-personal">相关记录</b>{events.map(e=><a className="is-personal" key={e.id} href={monitor+'?view=review&event='+encodeURIComponent(e.id)}>{e.time} · {e.title} ↗</a>)}</>}
- {r.study&&<a href={monitor+'?view=research&q='+encodeURIComponent(r.symbol)}>查行业排名、订单与估值 ↗</a>}
- {r.plan&&<a href={monitor+'?view=review&stock='+r.symbol}>核对提醒与成交记录 ↗</a>}
+ {r.study&&<a href={monitor+'?view=research&q='+encodeURIComponent(r.symbol)}>{unlocked?'查行业排名、订单与估值':'查看行业研究'} ↗</a>}
+ {unlocked&&r.plan&&<a href={monitor+'?view=review&stock='+r.symbol}>核对提醒与成交记录 ↗</a>}
  </div>
 }
 function Mini({r}:{r:Row}){
@@ -140,7 +139,7 @@ function Headlines({rows}:{rows:Row[]}){
    inside(r)&&(a.close<a.low||a.close>a.high)?'已回到观察区间':!inside(r)&&a.close>=a.low&&a.close<=a.high?'离开观察区间':''
   return kind?[{r,kind}]:[]
  })
- return <section className="ds-panel latest"><div className="ds-title"><h2>与上次收盘相比</h2><a href={monitor+'?view=review'}>公告与复盘 ↗</a></div>
+ return <section className="ds-panel latest"><div className="ds-title"><h2>与上次收盘相比</h2>{!!token()&&<a href={monitor+'?view=review'}>公告与复盘 ↗</a>}</div>
  {!list.length?<p className="ds-note">暂无可比的上次收盘。下一次有效更新后显示变化。</p>:<>
  <small>可比较 {list.length} 只 · {changes.length} 只变化</small>
  {changes.map(({r,kind})=><a className="ds-mini" key={r.symbol} href={jump(r.symbol)}><b>{r.name} · {r.symbol}</b><span>{kind} ↗</span></a>)}</>}
@@ -148,6 +147,7 @@ function Headlines({rows}:{rows:Row[]}){
 }
 const near=(r:Row)=>!!(r.study&&waiting(r)&&r.close>r.study.high&&gap(r,false)<=.0300001)
 function Snapshot({d}:{d:Desk}){
+ const unlocked=!!token()
  const held=d.rows.filter(r=>r.plan),open=d.rows.filter(waiting)
  const eligible=d.rows.filter(r=>r.study?.eligible&&!r.plan)
  const ref=d.rows.filter(r=>r.study&&!r.study.eligible)
@@ -156,10 +156,12 @@ function Snapshot({d}:{d:Desk}){
  const active=held.filter(inDate)
  const {suspended,missing,expired,shut}=summary(d.rows)
  const incomplete=!!(suspended.length||missing.length||shut.length||d.partial)
+ const coverage=unlocked?(held.length?'不含已持有':'持仓重合待核'):''
  const stats=[
- ['持仓计划',held.length||'—',held.length?active.length+' 条处于交易时段':d.partial?'读取待核':'解锁查看','held'],
+ unlocked?['持仓计划',held.length||'—',held.length?active.length+' 条处于交易时段':d.partial?'读取待核':'暂无计划','held']:
+ ['全部跟踪',d.rows.length,'A 股与港股','all'],
  ['接近观察',measure(eligible,near),'上沿外 3% 以内','near'],
- ['主板观察区间内',measure(eligible,r=>inside(r)),held.length?'剔除已知持仓':'持仓重合待核','ready'],
+ ['主板观察区间内',measure(eligible,r=>inside(r)),coverage||'按收盘价统计','ready'],
  ['主板首笔区间内',first,'仍需核实条件','first'],
  ['仅研究到价',measure(ref,r=>inside(r)),'受限或仅参考','refIn']] as const
  const out=useOutlook(d.busy)
@@ -169,34 +171,35 @@ function Snapshot({d}:{d:Desk}){
  const justWatching=open.filter(r=>inside(r)&&!inside(r,true)).length
  const nearby=open.filter(r=>near(r)&&!inside(r,true)).length
  const title=expired?'区间到期，先复核':incomplete?'部分数据待核':risks.length?risks.length+' 只跌破下沿，先核风险':first===0?'主板暂无股票进入首笔区间':first==='—'?'暂无主板样本':first+' 只进入首笔区间，条件待核'
- const link=d.partial?undefined:!held.length?unlockLink():incomplete||risks.length?monitor:first?monitor+'?scope=first':root+'h/'
- const note=d.partial?'持仓未核实，暂时无法排除已持有的股票。':held.length?(active.length?'盘中条件和送达状态请查看实际提醒。':'当前为收盘复核。'):'解锁后可核对持仓。'
- const news=d.recent||[]
+ const [link,action]=d.partial?[undefined,'重新读取']:incomplete||risks.length?[unlocked?monitor:monitor+'?scope=all','复核跟踪']:
+  verified?[monitor+'?scope=first','查看首笔条件']:unlocked&&held.length?[root+'h/','查看持仓']:[monitor+'?scope=all','查看全部跟踪']
+ const note=d.partial?'持仓未核实，暂时无法排除已持有的股票。':unlocked&&held.length?(active.length?'盘中条件和送达状态请查看实际提醒。':'当前为收盘复核。'):''
+ const news=unlocked&&d.recent||[]
  const emphasis=incomplete?'先核对数据，再看区间':risks.length?'低于下沿需先排查风险':verified?'先核订单兑现和止跌条件':justWatching||nearby?'仅观察 '+justWatching+' 只　接近观察 '+nearby+' 只':'暂无接近观察位的主板候选'
  return <><Head d={d} title="今日关注" note="投资观察　/　收盘速览"/>
  <FreshnessPanel d={d} outlook={out}/>
  {!!d.rows.length&&<>
  <div className="day-grid">
- <Lead title={title} emphasis={emphasis} note={note+'收盘到价仍需核实。'} link={link} retry={d.refresh} action={d.partial?'重新读取':!held.length?'解锁持仓':incomplete||risks.length?'复核跟踪':first?'查看首笔条件':'查看持仓'}/>
- <Pool counts={[verified,justWatching,nearby,open.length-verified-justWatching-nearby]} total={eligible.length} known={!!held.length}/>
+ <Lead title={title} emphasis={emphasis} note={note+'收盘到价仍需核实。'} link={link} retry={d.refresh} action={action}/>
+ <Pool counts={[verified,justWatching,nearby,open.length-verified-justWatching-nearby]} total={eligible.length} coverage={coverage}/>
  </div>
  <Daily d={d}/>
  <div className="day-grid">
- <Proximity risk={risks.length>0} rows={work.slice(0,5)} incomplete={incomplete} known={!!held.length}/>
- {news.length?<section className="ds-panel today-news"><div className="ds-title"><h2>最近变化</h2><a href={monitor+'?view=review'}>查看复盘 <ArrowRight size={15}/></a></div>
- <div className="bulletins">{news.slice(0,4).map(e=><a className="ds-mini" key={e.id} href={monitor+'?view=review&event='+encodeURIComponent(e.id)}><i><FileText size={17}/></i><div><b>{e.title}</b><small>{d.rows.find(r=>r.symbol===e.symbol)?.name} · {e.symbol}</small><small>{e.time}</small></div><ChevronRight size={15}/></a>)}</div></section>:<section className="ds-panel bulletin-empty"><h2>公告与持仓变化</h2>{held.length?<p>暂无可核对的近期事件。</p>:d.partial?<p>读取失败，请重新检查。</p>:<Unlock/>}</section>}
+ <Proximity risk={risks.length>0} rows={work.slice(0,5)} incomplete={incomplete} coverage={coverage}/>
+ {!unlocked?<Headlines rows={d.rows}/>:news.length?<section className="ds-panel today-news"><div className="ds-title"><h2>最近变化</h2><a href={monitor+'?view=review'}>查看复盘 <ArrowRight size={15}/></a></div>
+ <div className="bulletins">{news.slice(0,4).map(e=><a className="ds-mini" key={e.id} href={monitor+'?view=review&event='+encodeURIComponent(e.id)}><i><FileText size={17}/></i><div><b>{e.title}</b><small>{d.rows.find(r=>r.symbol===e.symbol)?.name} · {e.symbol}</small><small>{e.time}</small></div><ChevronRight size={15}/></a>)}</div></section>:<section className="ds-panel bulletin-empty"><h2>公告与持仓变化</h2><p>{d.partial?'读取失败，请重新检查。':'暂无可核对的近期事件。'}</p></section>}
  </div>
- <section className="ds-metrics">{stats.map(([t,n,info,v],i)=><a key={v} href={!i&&!held.length&&!d.partial?unlockLink():monitor+'?scope='+v}><span>{t}<ArrowUpRight size={14}/></span><b>{n}</b><small>{info}</small></a>)}</section>
- <div className="ds-split more-today"><section className="ds-panel"><div className="ds-title"><h2>持仓风险与计划</h2><a href={held.length||d.partial?monitor+'?scope=held':unlockLink()}>全部持仓 ↗</a></div>
- {held.length?heldRows.slice(0,5).map(r=><Mini key={r.symbol} r={r}/>):<p>{d.partial?'读取持仓失败，请检查更新后重试。':'解锁后显示持仓复核顺序。'}</p>}</section>
- <div><Headlines rows={d.rows}/>
+ <section className="ds-metrics">{stats.map(([t,n,info,v])=><a key={v} href={monitor+'?scope='+v}><span>{t}<ArrowUpRight size={14}/></span><b>{n}</b><small>{info}</small></a>)}</section>
+ <div className={unlocked?'ds-split more-today':'more-today'}>{unlocked&&<section className="ds-panel"><div className="ds-title"><h2>持仓风险与计划</h2><a href={monitor+'?scope=held'}>全部持仓 ↗</a></div>
+ {held.length?heldRows.slice(0,5).map(r=><Mini key={r.symbol} r={r}/>):<p>{d.partial?'读取持仓失败，请检查更新后重试。':'暂无持仓计划。'}</p>}</section>}
+ <div>{unlocked&&<Headlines rows={d.rows}/>}
  <section className="ds-panel"><div className="ds-title"><h2>市场判断</h2><a href={monitor+'?view=research'}>观点与行业排名 ↗</a></div>
  {out?<><small>{out.date} 更新 · {reviewStatus(out.validThrough,day())}</small><p>{out.validThrough&&out.validThrough<day()?'上期判断已到期，可在研究页查看历史依据。':out.summary}</p></>:<p>{out===undefined?'正在读取观点…':'观点未载入，请检查更新。'}</p>}
  <a href={root+'#industry'}>行业强弱与轮动 →</a></section></div></div>
  </>}</>
 }
 
-function savedBoard(){try{return sessionStorage.getItem('desk.v3.rp')==='主板'?'主板':''}catch{return ''}}
+function savedBoard(){try{return sessionStorage.getItem(prefKey('rp'))==='主板'?'主板':''}catch{return ''}}
 export function Select({name,v,change,options}:{name:string;v:string;change:(v:string)=>void;options:Record<string,string>}){
  return <label>{name}<select value={v} onChange={e=>change(e.target.value)}>{Object.entries(options).map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label>
 }
@@ -209,6 +212,9 @@ const filters:Record<string,(r:Row)=>boolean>={
 const scopes:Record<string,string>={'':'全部',held:'持仓复核',open:'主板首笔候选',eligible:'主板有首笔区间',research:'行业研究',inside:'收盘在观察区间',near:'接近观察上沿',ready:'主板观察',first:'主板首笔到价',refIn:'仅研究到价',only:'仅研究或压力测试'}
 const watchTabs:Record<string,string>={'':'全部',ready:'主板观察',first:'首笔到价',near:'接近观察',only:'仅研究',held:'持仓'}
 const watchSorts:Record<string,string>={...modes,entry:'距首笔最近',far:'距首笔最远',high:'收盘价从高到低',low:'收盘价从低到高'}
+const omitOptions=(options:Record<string,string>,...keys:string[])=>Object.fromEntries(Object.entries(options).filter(([k])=>!keys.includes(k)))
+// The combined rank belongs to the private view. Public research has its own ranking.
+const publicScopes=omitOptions(scopes,'held'),publicTabs=omitOptions(watchTabs,'held'),publicSorts=omitOptions(watchSorts,'risk','rank')
 const groups={star:'我的收藏',pin:'置顶',hide:'已隐藏'} as const
 type ListName=keyof typeof groups
 const unit=(r:Row)=>r.currency==='人民币'?'元':r.currency
@@ -254,8 +260,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  const [review,...rest]=s?.review.split('，')||[]
  return <div className="watch-detail">
  <div className="watch-name"><h2>{r.name}</h2>
- {token()?<button aria-label={starred?'取消收藏':'收藏股票'} aria-pressed={starred} disabled={!listsReady()} onClick={()=>toggle(r.symbol,'star')}><Star size={17} fill={starred?'currentColor':'none'}/></button>:
- <a href={unlockLink()} title="解锁后收藏" aria-label="解锁后收藏"><Star size={17}/></a>}</div>
+ {!!token()&&<button aria-label={starred?'取消收藏':'收藏股票'} aria-pressed={starred} disabled={!listsReady()} onClick={()=>toggle(r.symbol,'star')}><Star size={17} fill={starred?'currentColor':'none'}/></button>}</div>
  <div className="watch-code">{r.symbol} <i/> {s?.permission||board(r.symbol)} <i/> {r.industry}</div>
  <div className="watch-price"><div><span><i className="watch-mark close"/>{r.tradeDate.slice(5).replace('-','/')} 收盘价</span>
  <strong>{price(r.close)}<small>{unit(r)}</small></strong></div><em className={state(r)}>{who(r)}</em></div>
@@ -276,7 +281,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  <div className="watch-review"><b><Clock3 size={15}/>{review||'有效至 '+s.validThrough}</b>{!!rest.length&&<p>{rest.join('，')}</p>}</div>
  <hr/><details><summary>区间依据与有效期<ChevronRight size={16}/></summary>
  <p>有效至 {s.validThrough} · 经营核对 {s.businessDate}</p>
- <p>{s.style} · 行业内第 {s.rank} 名</p>
+ <p>{s.style}{!!token()&&' · 行业内第 '+s.rank+' 名'}</p>
  <p>观察区间 {s.watch}　{s.distanceText}</p>
  <p>{r.plan?'原首笔模型 · 已持有':s.eligible?'首笔区间':'首笔模型 · 仅研究'} {s.entry}　{s.entryHigh!==null?s.entryDistanceText:''}</p>
  <p>还需回落按收盘价计算，高于上沿的幅度按上沿计算。</p>
@@ -286,8 +291,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  {f&&<details><summary>订单、业绩与估值<ChevronRight size={16}/></summary><Evidence f={f}/></details>}
  <Connections r={r} d={d}/>
  <Controls code={r.symbol} tracked held={!!r.plan} canCompare={!!f}/>
- {!token()&&<a className="watch-unlock" href={unlockLink()}><LockKeyhole size={14}/>解锁后加入对比</a>}
- {live&&!r.plan&&<small>{s.eligible?'进入观察区间后，仍需核实业绩、走势和预算。':'仅作研究，不计入首笔到价提醒。'}</small>}
+ {live&&!r.plan&&<small>{s.eligible?'进入观察区间后，仍需核实业绩、走势和预算。':'仅作研究，不计入首笔到价统计。'}</small>}
  </div>
 }
 
@@ -398,7 +402,9 @@ function WatchResults({rows,d,grid,mode,choose,scope}:{rows:Row[],d:Desk,grid:bo
 
 function Track({d}:{d:Desk}){
  const all=d.rows,lists=useLists()
- const list=args.get('list')||''
+ const locked=!token()
+ const ranges=locked?publicScopes:scopes,tabs=locked?publicTabs:watchTabs,sorts=locked?publicSorts:watchSorts
+ const list=locked?'':args.get('list')||''
  const [personal,focusList]=React.useState(Object.hasOwn(groups,list)?list:'')
  const canHide=(r:Row)=>!r.plan&&!!r.study&&!staleStudy(r)&&validPrice(r)&&r.close>=(r.study.entryLow||r.study.low)
  const direct=['q','sector','scope','sort','perm','list','style','verify'].some(k=>args.has(k))
@@ -412,8 +418,8 @@ function Track({d}:{d:Desk}){
  const issue=summary(all)
  const pending=!!(issue.missing.length||issue.suspended.length||issue.shut.length||d.partial)
  const showReady=!held&&!pending&&!all.some(atRisk)&&all.some(filters.ready)
- const scope=scopeKey==='auto'?(showReady&&!personal&&!q&&!industry&&!perm&&!style&&!verify?'ready':''):scopeKey
- const mode=sortKey==='auto'?(showReady&&scope==='ready'?'entry':'priority'):sortKey
+ const scope=Object.hasOwn(ranges,scopeKey)?scopeKey:showReady&&!personal&&!q&&!industry&&!perm&&!style&&!verify?'ready':''
+ const mode=Object.hasOwn(sorts,sortKey)?sortKey:showReady&&scope==='ready'?'entry':'priority'
  // Count each tab with the same filters that will apply after selecting it.
  const poolFor=(tab:string)=>all.filter(r=>(personal==='star'||personal==='pin'||personal==='hide'?!!token()&&lists[personal].includes(r.symbol):personal==='all'||direct||!!q||!!tab||!!industry||!!perm||!!style||!!verify||!canHide(r)||!lists.hide.includes(r.symbol))&&
  (!industry||r.industry===industry)&&(tab==='held'||((!style||r.study?.style===style)&&(!verify||r.study?.style==='兑现待验证')))&&(!perm||board(r.symbol)===perm)&&(r.name+r.symbol).toLowerCase().includes(q.trim().toLowerCase()))
@@ -424,9 +430,9 @@ function Track({d}:{d:Desk}){
   focusList('all')
   for(const f of [setS,setP,setQ,setI,setScope,setVerify])f('')
   choose('priority')
-  try{sessionStorage.removeItem('desk.v3.rp')}catch{}
+  try{sessionStorage.removeItem(prefKey('rp'))}catch{}
   if(direct){
-   try{for(const k of ['scope','industry','q','style','board','sort','tVerify'])sessionStorage.removeItem('desk.v3.'+k)}catch{}
+   try{for(const k of ['scope','industry','q','style','board','sort','tVerify'])sessionStorage.removeItem(prefKey(k))}catch{}
    location.replace(location.pathname+'?scope=all')
   }
  }
@@ -438,13 +444,11 @@ function Track({d}:{d:Desk}){
  }
  const tags:[string,()=>void][]=[
   [groups[personal as ListName]||'',()=>focusList('')],
-  [Object.hasOwn(watchTabs,scope)?'':scopes[scope]||scope,()=>setScope('')],
+  [Object.hasOwn(tabs,scope)?'':ranges[scope],()=>setScope('')],
   [industry,()=>setI('')],[perm,()=>setP('')],[style,()=>setS('')],[verify?'业绩待验证':'',()=>setVerify('')]
  ]
  const applied=tags.filter(([t])=>t)
  const industries:Record<string,string>=opts('全部行业',all.map(r=>r.industry))
- const locked=!token()
- const hiddenGroup=!!personal&&personal!=='all'&&locked
  const count=(key:string)=>{
   if(key==='held'&&!held)return '—'
   const pool=poolFor(key)
@@ -454,28 +458,28 @@ function Track({d}:{d:Desk}){
   }
   return key?pool.filter(filters[key]).length:pool.length
  }
- const empty=hiddenGroup?'解锁后查看个人列表':scope==='held'&&!held?(d.partial?'持仓未能加载，请重新检查。':'持仓需先解锁。'):
+ const empty=scope==='held'&&!held?(d.partial?'持仓未能加载，请重新检查。':'暂无持仓计划。'):
   pending&&['first','inside','ready','near','open','eligible','refIn'].includes(scope)?'区间或行情待核，筛选结果不完整。':
   (q||applied.length)&&allMatches?'当前分类没有匹配项':scope==='first'&&!q&&!applied.length?'暂无股票进入首笔区间':'没有符合条件的股票'
  return <div className="ds-page watch-center">
  <Head title="机会跟踪" note="A 股与港股　/　机会跟踪" d={d}/>
  {all.length>0&&<>
  <nav className="watch-tabs" aria-label="列表范围">
- {Object.entries(watchTabs).map(([k,v])=><button key={k} aria-pressed={k===scope} onClick={()=>chooseScope(k)}>
- {v}{k==='held'&&!held?<ArrowUpRight size={15}/>:<span>{count(k)}</span>}</button>)}
+ {Object.entries(tabs).map(([k,v])=><button key={k} aria-pressed={k===scope} onClick={()=>chooseScope(k)}>
+ {v}<span>{count(k)}</span></button>)}
  </nav>
  <div className="watch-filters">
  <label className="watch-search"><Search size={17}/><input type="search" aria-label="搜索股票" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)} placeholder="名称或代码"/></label>
  <label className="watch-pick watch-industry"><span>{industry||'全部行业'}</span><ChevronDown size={14}/>
  <select aria-label="行业" value={industry} onChange={e=>setI(e.target.value)}>{Object.entries(industries).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
  <button className="watch-filter-btn" aria-label="更多筛选" onClick={()=>filter.current?.showModal()}><ListFilter size={17}/><span>筛选</span>{applied.length||null}</button>
- <label className="watch-pick watch-sort"><ArrowUpDown size={16}/><span>{watchSorts[mode]}</span><ChevronDown size={14}/>
- <select aria-label="排序" value={mode} onChange={e=>choose(e.target.value)}>{Object.entries(watchSorts).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
+ <label className="watch-pick watch-sort"><ArrowUpDown size={16}/><span>{sorts[mode]}</span><ChevronDown size={14}/>
+ <select aria-label="排序" value={mode} onChange={e=>choose(e.target.value)}>{Object.entries(sorts).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
  <div className="watch-switch"><button aria-label="列表" title="列表" aria-pressed={!grid} onClick={()=>setV('list')}><Table2 size={16}/></button><button aria-label="卡片" title="卡片" aria-pressed={grid} onClick={()=>setV('grid')}><LayoutGrid size={16}/></button></div>
  </div>
  <dialog className="watch-filter-dialog" aria-label="筛选股票" ref={filter} onClick={e=>{if(e.target===filter.current)filter.current?.close()}}>
  <div><div><h2>筛选股票</h2><button aria-label="关闭筛选" onClick={()=>filter.current?.close()}><X size={18}/></button></div>
- <Select name="范围" v={scope} change={chooseScope} options={scopes}/>
+ <Select name="范围" v={scope} change={chooseScope} options={ranges}/>
  <Select name="行业" v={industry} change={setI} options={industries}/>
  <Select name="市场与类型" v={perm} change={setP} options={opts('全部市场',all.map(r=>board(r.symbol)))}/>
  {scope!=='held'&&<><Select name="投资风格" v={style} change={v=>{setS(v);if(v)setVerify('')}} options={opts('全部风格',all.map(r=>r.study?.style||'').filter(v=>v!=='兑现待验证'))}/>
@@ -486,15 +490,14 @@ function Track({d}:{d:Desk}){
  </div></dialog>
  {(!!applied.length||!!q)&&<div className="watch-applied">{applied.map(([text,reset],i)=><button key={i} onClick={reset}>{text}<X size={13}/></button>)}<button onClick={clear}>清空筛选</button></div>}
  {!rows.length&&!d.busy&&<div className="watch-empty"><ScanSearch size={28}/><h2>{empty}</h2>
- {locked&&(scope==='held'||hiddenGroup)?<a href={unlockLink()}>解锁并返回 <ArrowUpRight size={15}/></a>:
- d.partial&&scope==='held'?<button onClick={d.refresh}>重新检查</button>:allMatches&&scope?<button onClick={()=>chooseScope('')}>查看全部匹配 · {allMatches} 只</button>:<button onClick={clear}>清空筛选</button>}
+ {d.partial&&scope==='held'?<button onClick={d.refresh}>重新检查</button>:allMatches&&scope?<button onClick={()=>chooseScope('')}>查看全部匹配 · {allMatches} 只</button>:<button onClick={clear}>清空筛选</button>}
  </div>}
  <WatchResults rows={rows} grid={grid} d={d} mode={mode} choose={choose} scope={scope}/>
  {!!rows.length&&<div className="watch-foot"><span>共 {rows.length} 只 · {scope==='only'?'仅作研究，不计入首笔到价':scope==='held'?'持仓计划请按有效期复核':'按收盘价计算到首笔上沿的回落幅度'}</span>
  <span><i className="watch-mark"/>观察区间<i className="watch-mark inner"/>首笔区间<i className="watch-mark close"/>收盘价</span></div>}
  <details className="watch-rules"><summary>查看跟踪规则与研究排名</summary>
- <p>主板观察 {measure(eligible,r=>inside(r))}　首笔 {measure(eligible,r=>inside(r,true))}　仅研究到价 {measure(rows.filter(r=>!r.study?.eligible),r=>inside(r))}　持仓 {held?rows.filter(r=>r.plan).length:'—'}</p>
- <p>主板到价排除已解锁的持仓。收盘未更新、休市和停用的区间不参与到价统计。回落幅度以收盘价为基数，高于上沿的幅度以上沿为基数。到价后仍要核对经营、止跌、公告和预算。回补须有同账户减仓记录。</p><a href={monitor+'?view=research'}>四榜对照 ↗</a></details>
+ <p>主板观察 {measure(eligible,r=>inside(r))}　首笔 {measure(eligible,r=>inside(r,true))}　仅研究到价 {measure(rows.filter(r=>!r.study?.eligible),r=>inside(r))}{!locked&&<>　持仓 {held?rows.filter(r=>r.plan).length:'—'}</>}</p>
+ <p>{!locked&&'主板到价排除已解锁的持仓。'}收盘未更新、休市和停用的区间不参与到价统计。回落幅度以收盘价为基数，高于上沿的幅度以上沿为基数。到价后仍要核对经营、止跌、公告和预算。{!locked&&'回补须有同账户减仓记录。'}</p><a href={monitor+'?view=research'}>{locked?'查看行业研究':'四榜对照'} ↗</a></details>
  </>}</div>
 }
 
@@ -534,7 +537,9 @@ export function useReturnPosition(ready:boolean){
  },[])
 }
 export function Monitor({home=false}:{home?:boolean}){
- const view=args.get('view'),d=useDesk(!home&&view!=='today')
+ const requested=args.get('view')
+ const view=requested==='review'&&!token()?'today':requested
+ const d=useDesk(!!token()&&!home&&view!=='today')
  useReturnPosition(d.rows.length>0&&view!=='review'&&view!=='research')
  return <main className={'ds-main '+(home?'today-page':view==='review'?'review-page':view==='research'?'research-page':'watch-page')}>{home||view==='today'?<Snapshot d={d}/>:view==='research'?<React.Suspense fallback={<p>正在打开研究榜…</p>}><Research d={d}/></React.Suspense>:view==='review'?<React.Suspense fallback={<p>正在打开复盘…</p>}><Review {...d}/></React.Suspense>:<Track d={d}/>}</main>
 }

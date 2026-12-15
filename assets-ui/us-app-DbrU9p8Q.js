@@ -1,8 +1,7 @@
-import { n as e } from "./rolldown-runtime-CYdcPHCu.js";
-import { a as t, c as n, i as r, n as i, o as a, r as o, s, t as c } from "./plot-theme-mRBv3Wig.js";
-import { t as l } from "./sectors-wAZEkxLs.js";
-import { i as u } from "./FreshnessPanel-DXg9MRaf.js";
-import { H as d, _ as f, j as p, n as m } from "./createLucideIcon-D8vWyTnM.js";
+import { a as e, c as t, i as n, n as r, o as i, r as a, s as o, t as s } from "./plot-theme-mRBv3Wig.js";
+import { t as c } from "./sectors-D2S6gwBW.js";
+import { i as l } from "./FreshnessPanel-B2gufbWT.js";
+import { $ as u, V as d, Z as f, h as p, n as m } from "./preferences-CW3wt9_Q.js";
 // src/trade-import.ts
 function h(e) {
 	let t = [], n = [], r = "", i = !1, a = !1;
@@ -176,7 +175,7 @@ function C(e, t) {
 	};
 }
 // src/TradeImport.tsx
-var w = /* @__PURE__ */ e(d()), T = m(), E = "jybd-imported-trades-v1", D = {
+var w = /* @__PURE__ */ u(f()), T = m(), E = "jybd-imported-trades-v1", D = {
 	symbol: "股票代码",
 	side: "买卖方向",
 	quantity: "成交数量",
@@ -192,24 +191,24 @@ function O({ brokerTrades: e, onChange: t }) {
 		price: -1,
 		time: -1,
 		id: -1
-	}), [c, l] = w.useState(""), [u, d] = w.useState(""), [f, m] = w.useState(!1), [g, v] = w.useState(null), [C, O] = w.useState("");
+	}), [c, l] = w.useState(""), [u, f] = w.useState(""), [p, m] = w.useState(!1), [g, v] = w.useState(null), [C, O] = w.useState("");
 	w.useEffect(() => {
 		let e = !1;
 		return (async () => {
 			try {
-				let n = localStorage.getItem(E), i = p();
+				let n = localStorage.getItem(E), i = d();
 				if (n && !i) throw Error("本机成交记录密钥不可用");
 				let a = n ? await S(n, i) : [];
 				e || (r(a), t(a), m(!0));
 			} catch {
-				e || d("本机成交记录解密失败；已保留原数据，请检查解锁密钥。");
+				e || f("本机成交记录解密失败；已保留原数据，请检查解锁密钥。");
 			}
 		})(), () => {
 			e = !0;
 		};
 	}, [t]);
 	let k = async (e) => {
-		d(""), O(""), v(null);
+		f(""), O(""), v(null);
 		try {
 			let t = e.target.files?.[0];
 			if (!t) return;
@@ -217,26 +216,26 @@ function O({ brokerTrades: e, onChange: t }) {
 			let n = h(new TextDecoder("utf-8", { fatal: !0 }).decode(await t.arrayBuffer()));
 			a(n), s(_(n[0]));
 		} catch (e) {
-			a([]), d(e instanceof Error ? e.message : "读取失败，请使用 UTF-8 CSV 文件");
+			a([]), f(e instanceof Error ? e.message : "读取失败，请使用 UTF-8 CSV 文件");
 		}
 		e.target.value = "";
 	}, A = () => {
 		try {
-			d("");
+			f("");
 			let t = y(i, o, c), r = b(n, t), a = t.filter((t) => e.some((e) => e.source === t.source && e.symbol === t.symbol && e.side === t.side && e.quantity === t.quantity && e.price === t.price && Date.parse(e.time) === Date.parse(t.time)));
 			if (a.length) throw Error(`发现 ${a.length} 笔与已读取券商记录完全相同，请移除重复行后重试；不同来源不会自动合并。`);
 			v(t), O(`共 ${t.length} 笔，其中 ${r.duplicates} 笔与本机记录重复；保存后新增 ${t.length - r.duplicates} 笔。没有成交编号时，同账户、代码、方向、数量、价格及时间完全相同会视为重复，请核对。`);
 		} catch (e) {
-			v(null), d(e instanceof Error ? e.message : "校验失败");
+			v(null), f(e instanceof Error ? e.message : "校验失败");
 		}
 	}, j = async () => {
-		if (g && f) try {
-			let e = p();
+		if (g && p) try {
+			let e = d();
 			if (!e) throw Error("请先解锁报告");
 			let i = b(n, g), o = await x(i.trades, e);
-			localStorage.setItem(E, o), r(i.trades), t(i.trades), v(null), a([]), d(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
+			localStorage.setItem(E, o), r(i.trades), t(i.trades), v(null), a([]), f(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
 		} catch (e) {
-			d(e instanceof Error ? e.message : "加密保存失败，原记录未变");
+			f(e instanceof Error ? e.message : "加密保存失败，原记录未变");
 		}
 	};
 	return /* @__PURE__ */ (0, T.jsxs)("details", {
@@ -276,7 +275,7 @@ function O({ brokerTrades: e, onChange: t }) {
 						type: "file",
 						accept: ".csv,text/csv",
 						onChange: (e) => void k(e),
-						disabled: !f
+						disabled: !p
 					})]
 				})]
 			}),
@@ -366,16 +365,16 @@ var k = {
 function A(e) {
 	return `${e >= 0 ? "+" : ""}${e.toFixed(1)}%`;
 }
-function j({ series: e }) {
-	let n = w.useRef(null);
+function j({ series: t }) {
+	let r = w.useRef(null);
 	return w.useEffect(() => {
-		if (!n.current || e.length < 2) return;
-		let i = t(n.current, {
+		if (!r.current || t.length < 2) return;
+		let o = e(r.current, {
 			autoSize: !0,
 			height: 300,
 			layout: {
 				background: {
-					type: r.Solid,
+					type: n.Solid,
 					color: "#ffffff"
 				},
 				textColor: "#84958b",
@@ -400,31 +399,31 @@ function j({ series: e }) {
 				axisPressedMouseMove: !0
 			}
 		});
-		i.addSeries(o, {
+		o.addSeries(a, {
 			color: "#517cc8",
 			lineWidth: 2,
 			priceLineVisible: !1,
 			title: "收盘"
-		}).setData(e.map(([e, t]) => ({
+		}).setData(t.map(([e, t]) => ({
 			time: e,
 			value: t
-		}))), i.addSeries(o, {
+		}))), o.addSeries(a, {
 			color: "#c9944a",
 			lineWidth: 1,
-			lineStyle: a.Dashed,
+			lineStyle: i.Dashed,
 			priceLineVisible: !1,
 			lastValueVisible: !1,
 			title: "20 日均线"
-		}).setData(e.flatMap(([t], n) => n < 19 ? [] : [{
-			time: t,
-			value: e.slice(n - 19, n + 1).reduce((e, t) => e + t[1], 0) / 20
-		}])), i.timeScale().fitContent();
-		let s = c(i);
+		}).setData(t.flatMap(([e], n) => n < 19 ? [] : [{
+			time: e,
+			value: t.slice(n - 19, n + 1).reduce((e, t) => e + t[1], 0) / 20
+		}])), o.timeScale().fitContent();
+		let c = s(o);
 		return () => {
-			s(), i.remove();
+			c(), o.remove();
 		};
-	}, [e]), e.length < 2 ? /* @__PURE__ */ (0, T.jsx)("p", { children: "暂无足够数据" }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("div", {
-		ref: n,
+	}, [t]), t.length < 2 ? /* @__PURE__ */ (0, T.jsx)("p", { children: "暂无足够数据" }) : /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)("div", {
+		ref: r,
 		className: "us-chart",
 		role: "img",
 		"aria-label": "收盘与 20 日均线走势图，可缩放"
@@ -448,7 +447,7 @@ function M() {
 			if (!e.ok) throw Error();
 			return e.json();
 		}).then((e) => {
-			if (!u(e, "US")) return t("美股行业数据不完整或日期不一致，已暂停展示排名和图表。");
+			if (!l(e, "US")) return t("美股行业数据不完整或日期不一致，已暂停展示排名和图表。");
 			r({
 				...e,
 				series: Object.fromEntries(Object.entries(e.series).map(([e, t]) => [e, t.slice(-250)]))
@@ -469,7 +468,7 @@ function M() {
 		className: "us-main",
 		children: [/* @__PURE__ */ (0, T.jsx)("h1", { children: "美股行业走势" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "正在加载数据；若持续无法加载，请稍后重试。" })]
 	});
-	let c = Object.entries(n.series).filter(([e]) => e !== "SPY" && e !== "QQQ").map(([e, t]) => {
+	let u = Object.entries(n.series).filter(([e]) => e !== "SPY" && e !== "QQQ").map(([e, t]) => {
 		let n = t.at(-1)[1];
 		return {
 			s: e,
@@ -481,7 +480,7 @@ function M() {
 	return /* @__PURE__ */ (0, T.jsxs)("main", {
 		className: "us-main us-industry",
 		children: [
-			/* @__PURE__ */ (0, T.jsx)(l, {
+			/* @__PURE__ */ (0, T.jsx)(c, {
 				us: !0,
 				snapshot: /* @__PURE__ */ (0, T.jsxs)("details", {
 					className: "market-date",
@@ -505,13 +504,13 @@ function M() {
 				children: [
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "距离一年高点最远" }),
-						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[c[0].s] }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: A(c[0].draw) })
+						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[u[0].s] }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: A(u[0].draw) })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "距离一年高点最近" }),
-						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[c.at(-1).s] }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: A(c.at(-1).draw) })
+						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[u.at(-1).s] }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: A(u.at(-1).draw) })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "对照基准" }),
@@ -596,7 +595,7 @@ function M() {
 					}),
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "us-compare",
-						children: [[...c].sort((e, t) => t.ret - e.ret).map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [
+						children: [[...u].sort((e, t) => t.ret - e.ret).map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [
 							k[e.s],
 							"（",
 							e.s,
@@ -615,7 +614,7 @@ function M() {
 					}),
 					/* @__PURE__ */ (0, T.jsx)("div", {
 						className: "us-ranks",
-						children: c.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [
+						children: u.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, T.jsxs)("span", { children: [
 								k[e.s],
 								" ",
@@ -643,25 +642,25 @@ function N(e) {
 	}).formatToParts(new Date(e)), n = Number(t.find((e) => e.type === "hour")?.value), r = Number(t.find((e) => e.type === "minute")?.value), i = n * 60 + r;
 	return i < 570 ? "常规日盘前" : i >= 960 ? "常规日盘后" : i >= 780 ? "需核对提前收盘" : "常规时段参考";
 }
-function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, checkedAt: p }) {
-	let m = w.useRef(null), [h, g] = w.useState(90), [_, v] = w.useState(!1), [y, b] = w.useState("all"), [x, S] = w.useState("all"), [C, E] = w.useState(""), [D, O] = w.useState(null), k = w.useMemo(() => l.filter((t) => t.symbol === e && (y === "all" || t.source === y) && (x === "all" || t.side === x)).sort((e, t) => t.time.localeCompare(e.time)), [
+function P({ symbol: i, bars: c, trades: l, asOf: u, session: d, coverage: f, checkedAt: p }) {
+	let m = w.useRef(null), [h, g] = w.useState(90), [_, v] = w.useState(!1), [y, b] = w.useState("all"), [x, S] = w.useState("all"), [C, E] = w.useState(""), [D, O] = w.useState(null), k = w.useMemo(() => l.filter((e) => e.symbol === i && (y === "all" || e.source === y) && (x === "all" || e.side === x)).sort((e, t) => t.time.localeCompare(e.time)), [
 		l,
-		e,
+		i,
 		y,
 		x
 	]);
 	w.useEffect(() => {
 		v(!1), E(""), O(null);
-	}, [e]), w.useEffect(() => {
-		if (!m.current || a.length < 2) return;
-		let e = a.filter((e) => e.length === 5 && e.slice(1).every(Number.isFinite));
-		if (e.length < 2) return;
-		let l = t(m.current, {
+	}, [i]), w.useEffect(() => {
+		if (!m.current || c.length < 2) return;
+		let i = c.filter((e) => e.length === 5 && e.slice(1).every(Number.isFinite));
+		if (i.length < 2) return;
+		let l = e(m.current, {
 			autoSize: !0,
 			height: 360,
 			layout: {
 				background: {
-					type: r.Solid,
+					type: n.Solid,
 					color: "#fff"
 				},
 				textColor: "#758c80",
@@ -683,7 +682,7 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 				borderVisible: !1,
 				rightOffset: 4
 			},
-			crosshair: { mode: i.Normal },
+			crosshair: { mode: r.Normal },
 			handleScroll: {
 				mouseWheel: !1,
 				pressedMouseMove: !0,
@@ -695,7 +694,7 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 				pinch: !0,
 				axisPressedMouseMove: !0
 			}
-		}), u = l.addSeries(n, {
+		}), u = l.addSeries(t, {
 			upColor: "#d8665f",
 			downColor: "#25936e",
 			borderUpColor: "#d8665f",
@@ -705,23 +704,23 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 			priceLineVisible: !1,
 			title: "日K"
 		});
-		u.setData(e.map(([e, t, n, r, i]) => ({
+		u.setData(i.map(([e, t, n, r, i]) => ({
 			time: e,
 			open: t,
 			high: n,
 			low: r,
 			close: i
-		}))), l.addSeries(o, {
+		}))), l.addSeries(a, {
 			color: "#d09a47",
 			lineWidth: 2,
 			priceLineVisible: !1,
 			lastValueVisible: !1,
 			title: "MA20"
-		}).setData(e.flatMap(([t], n) => n < 19 ? [] : [{
-			time: t,
-			value: e.slice(n - 19, n + 1).reduce((e, t) => e + t[4], 0) / 20
+		}).setData(i.flatMap(([e], t) => t < 19 ? [] : [{
+			time: e,
+			value: i.slice(t - 19, t + 1).reduce((e, t) => e + t[4], 0) / 20
 		}]));
-		let d = new Set(e.map((e) => e[0])), f = /* @__PURE__ */ new Map();
+		let d = new Set(i.map((e) => e[0])), f = /* @__PURE__ */ new Map();
 		for (let e of k) {
 			if (!d.has(e.date)) continue;
 			let t = e.date + ":" + e.side, n = f.get(t) || {
@@ -742,7 +741,7 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 			shape: e.side === "BUY" ? "arrowUp" : "arrowDown",
 			text: `${e.side === "BUY" ? "买" : "卖"}${e.count > 1 ? e.count : ""}`
 		}));
-		s(u, p);
+		o(u, p);
 		let g = (e, t) => {
 			let n = typeof e == "string" ? f.get(e) : void 0;
 			if (!n || !t || !m.current) {
@@ -760,27 +759,27 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 				items: k.filter((e) => e.date === n.date && e.side === n.side)
 			});
 		};
-		l.subscribeCrosshairMove((t) => {
-			g(t.hoveredInfo?.objectId ?? t.hoveredObjectId, t.point);
-			let n = e.find((e) => e[0] === t.time);
-			E(n ? `${n[0]}  开 ${n[1].toFixed(2)}  高 ${n[2].toFixed(2)}  低 ${n[3].toFixed(2)}  收 ${n[4].toFixed(2)}` : "");
+		l.subscribeCrosshairMove((e) => {
+			g(e.hoveredInfo?.objectId ?? e.hoveredObjectId, e.point);
+			let t = i.find((t) => t[0] === e.time);
+			E(t ? `${t[0]}  开 ${t[1].toFixed(2)}  高 ${t[2].toFixed(2)}  低 ${t[3].toFixed(2)}  收 ${t[4].toFixed(2)}` : "");
 		}), l.subscribeClick((e) => g(e.hoveredInfo?.objectId ?? e.hoveredObjectId, e.point));
-		let _ = e[Math.max(0, e.length - h)][0], v = e[e.length - 1][0];
+		let _ = i[Math.max(0, i.length - h)][0], v = i[i.length - 1][0];
 		l.timeScale().setVisibleRange({
 			from: _,
 			to: v
 		});
-		let y = c(l);
+		let y = s(l);
 		return () => {
 			y(), l.remove();
 		};
 	}, [
-		e,
-		a,
+		i,
+		c,
 		k,
 		h
 	]);
-	let A = _ ? k : k.slice(0, 8), j = new Set(a.map((e) => e[0])), M = k.filter((e) => !j.has(e.date)).length;
+	let A = _ ? k : k.slice(0, 8), j = new Set(c.map((e) => e[0])), M = k.filter((e) => !j.has(e.date)).length;
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: "trade-chart",
 		children: [
@@ -814,7 +813,7 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 					children: [/* @__PURE__ */ (0, T.jsx)("option", {
 						value: "all",
 						children: "全部来源"
-					}), Array.from(new Set(l.filter((t) => t.symbol === e).map((e) => e.source))).map((e) => /* @__PURE__ */ (0, T.jsx)("option", {
+					}), Array.from(new Set(l.filter((e) => e.symbol === i).map((e) => e.source))).map((e) => /* @__PURE__ */ (0, T.jsx)("option", {
 						value: e,
 						children: e
 					}, e))]
@@ -841,13 +840,13 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 				className: "trade-ohlc",
 				children: C || "移动鼠标或触摸 K 线查看行情，悬停或点击买卖标记查看成交价"
 			}),
-			a.length >= 2 ? /* @__PURE__ */ (0, T.jsxs)("div", {
+			c.length >= 2 ? /* @__PURE__ */ (0, T.jsxs)("div", {
 				className: "trade-candle-wrap",
 				children: [/* @__PURE__ */ (0, T.jsx)("div", {
 					ref: m,
 					className: "trade-candles",
 					role: "img",
-					"aria-label": `${e} 日K线及成交价格标记，可缩放`
+					"aria-label": `${i} 日K线及成交价格标记，可缩放`
 				}), D && /* @__PURE__ */ (0, T.jsxs)("div", {
 					className: "trade-tooltip",
 					style: {
@@ -927,7 +926,7 @@ function P({ symbol: e, bars: a, trades: l, asOf: u, session: d, coverage: f, ch
 						children: [/* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("strong", { children: "实际成交明细" }), /* @__PURE__ */ (0, T.jsxs)("span", { children: [
 							k.length,
 							" 笔 · ",
-							e
+							i
 						] })] }), k.length > 8 && /* @__PURE__ */ (0, T.jsx)("button", {
 							type: "button",
 							onClick: () => v(!_),
@@ -985,7 +984,7 @@ function F({ payload: e }) {
 	w.useEffect(() => {
 		t && ["#funds", "#stock-detail"].includes(location.hash) && requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 	}, []);
-	let [r, i] = w.useState("rank"), [a, o] = w.useState("holdings"), [s, c] = w.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
+	let [r, i] = w.useState("rank"), [a, o] = w.useState("holdings"), [s, c] = w.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), f = [
 		...e.ibkr.positions.filter((e) => e.currency === "USD").map((e) => ({
 			symbol: e.contract_description,
 			name: l[e.contract_description] || e.contract_description,
@@ -1006,7 +1005,7 @@ function F({ payload: e }) {
 		...e,
 		price: Number(d[e.symbol]?.last_done) || void 0,
 		timestamp: d[e.symbol]?.timestamp
-	})), m = Object.values(p.reduce((e, t) => {
+	})), m = Object.values(f.reduce((e, t) => {
 		let n = e[t.symbol] || {
 			...t,
 			quantity: 0,
@@ -1111,8 +1110,8 @@ function F({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "持仓读取 · 北京时间" }),
-						/* @__PURE__ */ (0, T.jsxs)("b", { children: ["盈透 ", f(e.positionAsOf?.IBKR || "")] }),
-						/* @__PURE__ */ (0, T.jsxs)("span", { children: ["长桥 ", f(e.positionAsOf?.Longbridge || "")] })
+						/* @__PURE__ */ (0, T.jsxs)("b", { children: ["盈透 ", p(e.positionAsOf?.IBKR || "")] }),
+						/* @__PURE__ */ (0, T.jsxs)("span", { children: ["长桥 ", p(e.positionAsOf?.Longbridge || "")] })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "K 线" }),
@@ -1121,7 +1120,7 @@ function F({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "成交读取" }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: f(e.chartTradeCheckedAt || "") }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: p(e.chartTradeCheckedAt || "") }),
 						/* @__PURE__ */ (0, T.jsx)("span", { children: "详见成交覆盖" })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
@@ -1213,7 +1212,7 @@ function F({ payload: e }) {
 						className: "summary-grid",
 						children: [
 							/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-								/* @__PURE__ */ (0, T.jsxs)("small", { children: ["盈透美元现金 · ", f(e.cashAsOf?.IBKR || "")] }),
+								/* @__PURE__ */ (0, T.jsxs)("small", { children: ["盈透美元现金 · ", p(e.cashAsOf?.IBKR || "")] }),
 								/* @__PURE__ */ (0, T.jsx)("strong", { children: I ? `$${Number(I.cash_balance).toFixed(2)}` : "待核验" }),
 								/* @__PURE__ */ (0, T.jsx)("span", { children: I && Number(I.cash_balance) < 0 ? "现金为负，需核对融资" : "以账户实际状态为准" })
 							] }),
@@ -1235,9 +1234,9 @@ function F({ payload: e }) {
 							/* @__PURE__ */ (0, T.jsx)("summary", { children: "查看账户覆盖" }),
 							/* @__PURE__ */ (0, T.jsxs)("p", { children: [
 								"本次仅含连接账户。盈透持仓读取于 ",
-								f(e.positionAsOf?.IBKR || ""),
+								p(e.positionAsOf?.IBKR || ""),
 								"，长桥持仓读取于 ",
-								f(e.positionAsOf?.Longbridge || ""),
+								p(e.positionAsOf?.Longbridge || ""),
 								"，均为北京时间。"
 							] }),
 							/* @__PURE__ */ (0, T.jsx)("p", { children: "未连接账户请按最近一次有效记录核对，数量、现金与融资缺失时不计为零。" })

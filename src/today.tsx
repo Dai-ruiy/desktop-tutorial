@@ -102,17 +102,18 @@ function tasks(d: Desk, privateView: boolean) {
 }
 function Queue({ d, privateView }: { d: Desk; privateView: boolean }) {
   const groups = tasks(d, privateView)
+  const first = groups.findIndex((items) => items.length > 0)
   return (
     <div className="agenda-block queue">
       <p>
-        {!token() ? '未解锁，暂未排除已持有的股票。' : privateView ? '持仓计划已隐藏。' : ''}
+        {privateView && '持仓计划已隐藏。'}
         按已核实的收盘快照分组。接近首笔指进入观察区间后，距首笔上沿不超过 5% 或一倍
         ATR。仍需核对经营、止跌和预算。
       </p>
       {groups.map(
         (list, i) =>
           !!list.length && (
-            <details key={i} open={i === 0 || (i === 1 && groups[0].length === 0)}>
+            <details key={i} open={i === first}>
               <summary>
                 {kinds[i]}
                 <b>{list.length}</b>
@@ -143,10 +144,11 @@ function Queue({ d, privateView }: { d: Desk; privateView: boolean }) {
 type DateItem = { date: string; label: string; note: string; href: string; category: string }
 function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
   const [scope, filter] = React.useState('全部')
+  const unlocked = !!token()
   const today = day(),
     dates: DateItem[] = []
   const listing = new Set(d.rows.map((x) => x.symbol))
-  const external = appointments(d.hub?.agenda || [], today, listing)
+  const external = appointments((unlocked && d.hub?.agenda) || [], today, listing)
   for (const x of external)
     dates.push({
       date: x.start,
@@ -158,7 +160,7 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
   for (const r of d.rows) {
     const s = r.study,
       p = r.plan
-    if (p && !privateView && !stalePlan(r) && p.validOn >= today)
+    if (p && unlocked && !privateView && !stalePlan(r) && p.validOn >= today)
       dates.push({
         date: p.validOn,
         label: r.name + ' · ' + r.symbol,
@@ -180,22 +182,18 @@ function Calendar({ d, privateView }: { d: Desk; privateView: boolean }) {
     .sort((a, b) => a.date.localeCompare(b.date))
   return (
     <div className="agenda-block calendar">
-      <div className="choices" role="group" aria-label="日历类型">
+      {unlocked && <div className="choices" role="group" aria-label="日历类型">
         {['全部', '持仓计划', '区间复核', '财报', '会议']
-          .filter((k) => k !== '持仓计划' || (token() && !privateView))
+          .filter((k) => k !== '持仓计划' || !privateView)
           .map((k) => (
             <button key={k} aria-pressed={k === scope} onClick={() => filter(k)}>
               {k}
             </button>
           ))}
-      </div>
-      {scope === '财报' && !external.some((x) => x.kind === '财报') ? (
+      </div>}
+      {unlocked && scope === '财报' && !external.some((x) => x.kind === '财报') ? (
         <p>
-          {!token()
-            ? '解锁后可查看已核实的财报日程。'
-            : !d.hub
-              ? '研究资料未载入，财报日期待核。'
-              : '当前跟踪名单没有已核实的未来财报日期。'}
+          {!d.hub ? '研究资料未载入，财报日期待核。' : '当前跟踪名单没有已核实的未来财报日期。'}
           可查{' '}
           <a href="https://www.sse.com.cn/disclosure/listedinfo/periodic/" target="_blank" rel="noreferrer">
             上交所预约披露表 ↗
@@ -251,7 +249,7 @@ function Operations({ d, privateView }: { d: Desk; privateView: boolean }) {
       active = false
     }
   }, [reload])
-  const hub = privateView ? undefined : d.hub,
+  const hub = privateView || !token() ? undefined : d.hub,
     stat = hub?.status,
     days = [...new Set(d.rows.map((r) => marketOf(r.symbol) + ' ' + r.tradeDate))].map((x) =>
       x.replace(/^A /, 'A 股 ').replace(/^HK /, '港股 '),
@@ -310,17 +308,15 @@ function Operations({ d, privateView }: { d: Desk; privateView: boolean }) {
           </div>
         ))}
       </div>
-      <p>
+      {!!token() && <p>
         {hub
           ? '显示上次上传的记录。同步与备份时间不代表当前任务已经运行。'
           : d.busy
             ? '核对中…'
             : privateView
               ? '私人运行记录已隐藏。'
-              : token()
-                ? '私人记录未能读取，请重试。'
-                : '解锁可查看同步、提醒和备份记录。'}
-      </p>
+              : '私人记录未能读取，请重试。'}
+      </p>}
       <div className="choices">
         <button
           disabled={d.busy}
@@ -375,7 +371,7 @@ export function Daily({ d }: { d: Desk }) {
             : '查看分组',
     ],
     ['机会日历', next ? '最近 ' + next.slice(5) : '查看安排'],
-    ['运行状态', d.partial ? '持仓待核' : pending ? pending + ' 只待核' : '核对记录'],
+    [token() ? '运行状态' : '数据更新', d.partial ? '持仓待核' : pending ? pending + ' 只待核' : '核对记录'],
   ]
   return (
     <section className="daily ds-panel">
