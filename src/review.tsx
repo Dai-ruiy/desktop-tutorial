@@ -1,3 +1,5 @@
+import {matchedSnapshot,valuationSource} from './broker-snapshot'
+import {confirmationDay} from './freshness'
 import React from 'react'
 import {ArrowUpRight,RefreshCw} from 'lucide-react'
 import {DisplaySettings} from './nav'
@@ -5,12 +7,12 @@ import {Hub,Row,root,monitor,jump,localDate,token,decrypt,args} from './desk-dat
 type Asset={symbol:string,name:string,group:string,value:number,pnl:number|null,source:string}
 const sum=(a:Asset[])=>a.reduce((n,r)=>n+r.value,0)
 const fmt=(n:number)=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
-function Assets({rows,title,unit}:{rows:Asset[],title:string,unit:string}){
+function Assets({rows,title,unit,note}:{rows:Asset[],title:string,unit:string,note?:string}){
  const list=rows.filter(r=>Number.isFinite(r.value)&&r.value!==0)
  const full=sum(list),groups=[...new Set(list.map(r=>r.group))]
  return <section className="ds-panel review-assets">
  <div className="ds-title"><h2>{title}</h2><b>{list.length?fmt(full)+' '+unit:'待核'}</b></div>
- <p className="ds-note">仅列可估算的证券。占比以本表为基数，浮盈亏按已知成本和快照价估算，不含已实现收益、汇兑和分红。</p>
+ <p className="ds-note">{note||'仅列可估算的证券。占比以本表为基数，浮盈亏按已知成本和快照价估算，不含已实现收益、汇兑和分红。'}</p>
  <div className="ds-facts">{groups.map(g=><span key={g}>{g} {full>0?(sum(list.filter(r=>r.group===g))/full*100).toFixed(1)+'%':'待核'}</span>)}</div>
  <div className="ds-over"><table aria-label={title}><thead><tr><th scope="col">按持仓浮盈亏排序</th><th scope="col">市值<small className="compact-share">占比</small></th><th scope="col">占比</th><th scope="col">浮盈亏</th></tr></thead><tbody>
  {list.sort((a,b)=>(b.pnl??-Infinity)-(a.pnl??-Infinity)).map((x,i)=>{
@@ -54,7 +56,17 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
  const pos:any[]=a?[...a.stocks,...a.etfs]:[]
  const holdings=rows.filter(r=>r.plan)
  const mismatches=holdings.filter(r=>!r.symbol.endsWith('HK')&&(!a||a.snapshotDate!==r.tradeDate||!pos.some(x=>x.symbol===r.symbol&&x.price===r.close)))
- const cn:Asset[]=pos.filter(x=>Number.isFinite(x.shares)).map(x=>({symbol:x.symbol,name:x.name,group:holdings.find(r=>r.symbol===x.symbol)?.industry||'未分类',value:x.shares*x.price,pnl:Number.isFinite(x.cost)?(x.price-x.cost)*x.shares:null,source:'普通账户'}))
+ const holdingsDay=confirmationDay(a?.holdingsConfirmedAt)
+ const broker=matchedSnapshot(a,holdingsDay)
+ const source=valuationSource(holdingsDay,confirmationDay(a?.snapshotDate),broker)
+ const cn:Asset[]=source==='unavailable'?[]:pos.filter(x=>Number.isFinite(x.shares)).map(x=>{
+   const mark=source==='broker'?broker?.rows.find(r=>r.symbol===x.symbol):null
+   return {symbol:x.symbol,name:x.name,group:holdings.find(r=>r.symbol===x.symbol)?.industry||'未分类',
+     value:mark?mark.value:x.shares*x.price,pnl:mark?mark.pnl:Number.isFinite(x.cost)?(x.price-x.cost)*x.shares:null,source:'普通账户'}
+ })
+ const cnNote=source==='broker'&&broker
+   ? '市值和持仓盈亏取自普通账户 '+broker.date+' '+broker.time+' 盘中截图。占比只按截图中的证券计算。'
+   :source==='unavailable'?'等待与持仓匹配的行情。':undefined
  const us:Asset[]=[]
  if(u){
  const add=(s:string,q:number,cost:unknown,source:string)=>{
@@ -149,7 +161,7 @@ export function Review({rows,hub,version,message}:{rows:Row[],hub?:Hub,version:s
   <span>A 股持仓确认 {a?.holdingsConfirmedAt||'待核'} · 行情 {a?.snapshotDate||'待核'}</span>
   <span>美股收盘 {u?.asOf||'待核'}，盈透美元现金（{localDate(u?.cashAsOf?.IBKR||'')} 读取）{cash!=null?fmt(Number(cash)):'待核'}。</span>
  </div>
- <Assets rows={cn} title="A 股与场内 ETF" unit="元"/>
+ <Assets rows={cn} title="A 股与场内 ETF" unit="元" note={cnNote}/>
  <Assets rows={us} title="美股 · 盈透与长桥已覆盖部分" unit="美元"/>
  <section className="ds-panel"><h2>港股与场外基金</h2>
  {holdings.filter(r=>r.symbol.endsWith('.HK')).map(r=><p key={r.symbol}><a href={jump(r.symbol)}>{r.name}（{r.symbol}）</a>　{r.tradeDate} · {r.close} 港元，数量和市值待核。</p>)}

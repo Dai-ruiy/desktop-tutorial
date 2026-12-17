@@ -1,4 +1,4 @@
-import { tt as e } from "./preferences-CKseWsWD.js";
+import { st as e } from "./preferences-DaJMjOKY.js";
 // node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
 var t = {
 	name: "chevron-up",

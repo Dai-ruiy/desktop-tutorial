@@ -1,3 +1,5 @@
+import {matchedSnapshot} from './broker-snapshot'
+import {confirmationDay} from './freshness'
 import {Finder} from './finder'
 import {useChoice} from './preferences'
 import React from 'react'
@@ -178,12 +180,17 @@ export function Navigation(){
 
 export function HeldSummary(){
  const d=useDesk(),t=JSON.parse(document.querySelector('#holdings-map-data')?.textContent||'{}')
+ const confirmed=confirmationDay(t.holdingsConfirmedAt)
+ const broker=matchedSnapshot(t,confirmed)
+ const amount=(n:number)=>n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
  const status=t.updateStatus
  const rows=d.rows.filter(x=>x.plan&&!x.symbol.endsWith('HK')).sort((a,b)=>a.plan!.order-b.plan!.order)
  const mismatch=rows.some(x=>x.tradeDate!==t.snapshotDate||![...t.stocks,...t.etfs].some(s=>s.symbol===x.symbol&&s.price===x.close))
  const [symbol,select]=React.useState('')
  const [mode,choose]=React.useState<''|'reduce'|'cover'|'t'>('')
  const focus=rows.find(r=>r.symbol===symbol)||rows.find(r=>r.symbol===new URLSearchParams(location.search).get('stock'))||rows[0]
+ const mark=broker?.rows.find(r=>r.symbol===focus?.symbol)
+ const unit=t.etfs?.some((e:{symbol:string})=>e.symbol===focus?.symbol)?'份':'股'
  const plan=focus?.plan
  const ready=!!plan && !mismatch && planReady(focus)
  const switchAction=(v:typeof mode)=>{
@@ -193,8 +200,12 @@ export function HeldSummary(){
  const modes={reduce:'减仓',cover:'回补',t:'做 T'} as const
  return <section className="ds-held">
  <div className="ds-title"><h2>持仓复核</h2><a href={monitor+'?scope=held'}>全部计划 ↗</a></div>
- <p className={mismatch||status?.state!=='success'?'ds-alert':'ds-note'}>行情 {t.snapshotDate}　持仓确认 {t.holdingsConfirmedAt}　研究 {t.researchDate}。{mismatch?'跟踪页与持仓页日期或价格不同，先核对再操作。':status?.reason}{!rows.length&&!d.busy?'跟踪计划未加载。':''}</p>
- {t.holdingsConfirmedAt!==t.snapshotDate&&<aside className="freshness"><b>持仓与行情日期不同</b> 仓位按 {t.holdingsConfirmedAt||'未确认'} 的记录。请先核对此后成交和可用数量。{t.researchDate!==t.snapshotDate?'研究日期也早于行情，排名仅供参考。':''}</aside>}
+ <p className={mismatch||status?.state!=='success'?'ds-alert':'ds-note'}>持仓确认 {confirmed||'待核'} {broker?.time}　收盘行情 {t.snapshotDate}　研究 {t.researchDate}。{mismatch?'跟踪页与持仓页日期或价格不同，先核对再操作。':status?.state!=='success'&&status?.reason}{!rows.length&&!d.busy?'跟踪计划未加载。':''}</p>
+ {broker&&<div className="ds-facts broker-totals is-personal" aria-label="普通账户截图汇总">
+ <span>普通账户 · {broker.date} {broker.time} 盘中截图</span><span>{broker.rows.length} 项市值 <b>{amount(broker.value)} 元</b></span><span>持仓盈亏 {amount(broker.pnl)} 元</span><span>截图当日盈亏 {amount(broker.dayPnl)} 元（{broker.dayPct.toFixed(2)}%）</span>
+ </div>}
+ {broker&&confirmed>t.snapshotDate?<p className="ds-note">持仓比收盘行情新。行情和 K 线仍按上次收盘显示。</p>
+ :confirmed!==t.snapshotDate&&<aside className="freshness"><b>持仓与行情日期不同</b> 仓位按 {confirmed||'未确认'} 的记录。请先核对此后成交和可用数量。{t.researchDate<t.snapshotDate?'研究日期也早于行情，排名仅供参考。':''}</aside>}
  {plan&&<><div className="ds-tabs"><button aria-pressed={!mode} onClick={()=>switchAction('')}>全部持仓</button>{(Object.keys(modes) as (keyof typeof modes)[]).map(k=><button key={k} disabled={!ready} aria-pressed={mode===k} onClick={()=>switchAction(k)}>{modes[k]}</button>)}</div>
  <div className="hold-layout"><section className="ds-panel"><h3>复核顺序</h3>
  <div className="ds-themes held-picks">{rows.map(r=><a key={r.symbol} href={jump(r.symbol)} aria-current={focus===r?'true':undefined} onClick={e=>{
@@ -203,6 +214,11 @@ export function HeldSummary(){
  if(innerWidth<=800)requestAnimationFrame(()=>document.querySelector('.hold-action')?.scrollIntoView({block:'start'}))
  }}><div><b>{r.name}</b><small>{r.symbol} · {r.industry}</small></div><span className={'ds-tag '+(inDate(r)?'amber':'quiet')}>{planLabel(r)}</span></a>)}</div></section>
  <section className="ds-panel hold-action" aria-live="polite"><div className="ds-title"><h2>{focus.name}</h2><small>{focus.symbol}</small></div>
+ {broker&&mark&&<div className="broker-position is-personal">
+ <small>普通账户 · {broker.date} {broker.time} 截图</small>
+ <div>持仓 <b>{mark.shares.toLocaleString('zh-CN')} {unit}</b>　可用 {mark.available.toLocaleString('zh-CN')} {unit}　成本 {mark.cost.toFixed(4)} 元</div>
+ <div>截图价 {mark.price.toFixed(3)} 元　市值 {amount(mark.value)} 元　持仓盈亏 {amount(mark.pnl)} 元（{mark.pct.toFixed(2)}%）</div>
+ </div>}
  <div className="ds-facts"><span>{focus.tradeDate} 收盘 {focus.close} {focus.currency}</span><span>{planLabel(focus)} · {plan.validOn}</span></div>
  {!ready?<p className="ds-alert">{mismatch?'持仓与跟踪行情不一致':stalePlan(focus)?'计划已到期或暂停':planLabel(focus)}，暂停操作判断。可在完整计划中查看原记录。</p>:
  <div className="is-personal"><h3>{plan.priority}</h3><p>{plan.trigger}</p>

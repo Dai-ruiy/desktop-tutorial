@@ -1,6 +1,6 @@
-import { $ as e, it as t, n, nt as r, rt as i, tt as a } from "./preferences-CKseWsWD.js";
-import { n as o } from "./client-s59-eC6s.js";
-import { t as s } from "./chevron-up-BZM5ZcdD.js";
+import { at as e, c as t, ct as n, lt as r, st as i, ut as a } from "./preferences-DaJMjOKY.js";
+import { n as o } from "./client-CckF9edE.js";
+import { t as s } from "./chevron-up-CIpTiXtU.js";
 // node_modules/lucide-react/dist/esm/icons/check.mjs
 var c = {
 	name: "check",
@@ -11,7 +11,7 @@ var c = {
 	}]]
 };
 c.node;
-var l = a(c), u = /* @__PURE__ */ t(r(), 1), d = {
+var l = i(c), u = /* @__PURE__ */ a(n(), 1), d = {
 	clipPath: "inset(50%)",
 	overflow: "hidden",
 	whiteSpace: "nowrap",
@@ -93,7 +93,7 @@ function x(e, t) {
 	};
 }
 // node_modules/@base-ui/utils/useOnFirstRender.mjs
-var S = /* @__PURE__ */ t(o(), 1), C = n();
+var S = /* @__PURE__ */ a(o(), 1), C = t();
 function w(e) {
 	let t = u.useRef(!0);
 	t.current && (t.current = !1, e());
@@ -159,12 +159,12 @@ function L(e, t) {
 		return i.searchParams.set("code", n.toString()), r.forEach((e) => i.searchParams.append("args[]", e)), `${t} error #${n}; visit ${i} for the full message.`;
 	};
 }
-var R = L("https://base-ui.com/production-error", "Base UI"), z = /* @__PURE__ */ i(((e) => {
-	var t = r();
-	function n(e, t) {
+var R = L("https://base-ui.com/production-error", "Base UI"), z = /* @__PURE__ */ r(((e) => {
+	var t = n();
+	function r(e, t) {
 		return e === t && (e !== 0 || 1 / e == 1 / t) || e !== e && t !== t;
 	}
-	var i = typeof Object.is == "function" ? Object.is : n, a = t.useState, o = t.useEffect, s = t.useLayoutEffect, c = t.useDebugValue;
+	var i = typeof Object.is == "function" ? Object.is : r, a = t.useState, o = t.useEffect, s = t.useLayoutEffect, c = t.useDebugValue;
 	function l(e, t) {
 		var n = t(), r = a({ inst: {
 			value: n,
@@ -197,14 +197,14 @@ var R = L("https://base-ui.com/production-error", "Base UI"), z = /* @__PURE__ *
 	}
 	var f = typeof window > "u" || window.document === void 0 || window.document.createElement === void 0 ? d : l;
 	e.useSyncExternalStore = t.useSyncExternalStore === void 0 ? f : t.useSyncExternalStore;
-})), B = /* @__PURE__ */ i(((e, t) => {
+})), B = /* @__PURE__ */ r(((e, t) => {
 	t.exports = z();
-})), V = /* @__PURE__ */ i(((e) => {
-	var t = r(), n = B();
+})), V = /* @__PURE__ */ r(((e) => {
+	var t = n(), r = B();
 	function i(e, t) {
 		return e === t && (e !== 0 || 1 / e == 1 / t) || e !== e && t !== t;
 	}
-	var a = typeof Object.is == "function" ? Object.is : i, o = n.useSyncExternalStore, s = t.useRef, c = t.useEffect, l = t.useMemo, u = t.useDebugValue;
+	var a = typeof Object.is == "function" ? Object.is : i, o = r.useSyncExternalStore, s = t.useRef, c = t.useEffect, l = t.useMemo, u = t.useDebugValue;
 	e.useSyncExternalStoreWithSelector = function(e, t, n, r, i) {
 		var d = s(null);
 		if (d.current === null) {
@@ -244,7 +244,7 @@ var R = L("https://base-ui.com/production-error", "Base UI"), z = /* @__PURE__ *
 			f.hasValue = !0, f.value = p;
 		}, [p]), u(p), p;
 	};
-})), H = /* @__PURE__ */ i(((e, t) => {
+})), H = /* @__PURE__ */ r(((e, t) => {
 	t.exports = V();
 })), ee = B(), te = H(), U = 19;
 function W(e) {

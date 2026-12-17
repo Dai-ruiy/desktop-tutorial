@@ -1,10 +1,10 @@
-import { $ as e, A as t, C as n, D as r, F as i, G as a, K as o, M as s, N as c, P as l, S as u, U as d, V as f, Y as p, Z as m, _ as h, a as g, b as _, c as v, d as y, et as b, f as x, g as S, h as C, it as w, j as T, k as E, l as D, m as ee, n as O, nt as k, o as A, p as j, q as te, r as M, s as N, t as P, tt as F, v as I, w as L, x as ne, y as R } from "./preferences-CKseWsWD.js";
-import { l as re, t as ie, u as ae } from "./nav-ob_YQZgo.js";
-import { a as z, t as B } from "./FreshnessPanel-Dx7HOWZ6.js";
-import { t as V } from "./refresh-cw-CgjDyxye.js";
-import { t as oe } from "./chevron-up-BZM5ZcdD.js";
+import { $ as e, A as t, B as n, C as r, D as i, E as a, F as o, I as s, L as c, N as l, O as u, Q as d, R as f, S as p, T as m, V as h, Y as g, Z as _, _ as v, at as y, b, c as x, ct as S, d as C, f as w, h as T, k as E, l as D, m as O, ot as k, p as A, q as j, rt as M, st as N, t as P, tt as F, ut as I, v as L, w as R, x as z, y as B, z as ee } from "./preferences-DaJMjOKY.js";
+import { d as te, f as ne, t as re } from "./nav-CdNtt-Gt.js";
+import { r as V, t as ie } from "./FreshnessPanel-BupghFe9.js";
+import { t as ae } from "./refresh-cw-CAbX67L0.js";
+import { t as oe } from "./chevron-up-CIpTiXtU.js";
 // node_modules/lucide-react/dist/esm/icons/activity.mjs
-var H = {
+var se = {
 	name: "activity",
 	size: 24,
 	node: [["path", {
@@ -12,8 +12,8 @@ var H = {
 		key: "169zse"
 	}]]
 };
-H.node;
-var U = F(H), W = {
+se.node;
+var H = N(se), U = {
 	name: "arrow-right",
 	size: 24,
 	node: [["path", {
@@ -24,8 +24,8 @@ var U = F(H), W = {
 		key: "xquz4c"
 	}]]
 };
-W.node;
-var G = F(W), se = {
+U.node;
+var W = N(U), ce = {
 	name: "arrow-up-down",
 	size: 24,
 	node: [
@@ -47,8 +47,8 @@ var G = F(W), se = {
 		}]
 	]
 };
-se.node;
-var ce = F(se), le = {
+ce.node;
+var le = N(ce), G = {
 	name: "chevron-right",
 	size: 24,
 	node: [["path", {
@@ -56,8 +56,8 @@ var ce = F(se), le = {
 		key: "mthhwq"
 	}]]
 };
-le.node;
-var K = F(le), ue = {
+G.node;
+var K = N(G), ue = {
 	name: "file-text",
 	size: 24,
 	node: [
@@ -84,7 +84,7 @@ var K = F(le), ue = {
 	]
 };
 ue.node;
-var de = F(ue), fe = {
+var de = N(ue), fe = {
 	name: "layout-grid",
 	size: 24,
 	node: [
@@ -123,7 +123,7 @@ var de = F(ue), fe = {
 	]
 };
 fe.node;
-var pe = F(fe), me = {
+var pe = N(fe), me = {
 	name: "list-filter",
 	size: 24,
 	node: [
@@ -142,7 +142,7 @@ var pe = F(fe), me = {
 	]
 };
 me.node;
-var he = F(me), ge = {
+var he = N(me), ge = {
 	name: "scan-search",
 	size: 24,
 	node: [
@@ -175,7 +175,7 @@ var he = F(me), ge = {
 	]
 };
 ge.node;
-var _e = F(ge), ve = {
+var _e = N(ge), ve = {
 	name: "search",
 	size: 24,
 	node: [["path", {
@@ -189,7 +189,7 @@ var _e = F(ge), ve = {
 	}]]
 };
 ve.node;
-var ye = F(ve), be = {
+var ye = N(ve), be = {
 	name: "table-2",
 	size: 24,
 	node: [
@@ -212,7 +212,7 @@ var ye = F(ve), be = {
 	]
 };
 be.node;
-var xe = F(be), q = /* @__PURE__ */ w(k()), J = O(), Se = () => ({
+var xe = N(be), q = /* @__PURE__ */ I(S()), J = x(), Se = () => ({
 	star: [],
 	pin: [],
 	hide: [],
@@ -233,10 +233,10 @@ var Ae = {
 	compare: "加入对比"
 };
 async function je() {
-	let e = ++X, t = f();
+	let e = ++X, t = j();
 	try {
-		let n = localStorage.getItem(we), r = n && t ? await N(n, t) : Se();
-		if (e !== X || f() !== t) return;
+		let n = localStorage.getItem(we), r = n && t ? await A(n, t) : Se();
+		if (e !== X || j() !== t) return;
 		let i = Se();
 		for (let e of Object.keys(i)) Array.isArray(r[e]) && (i[e] = r[e].filter((e) => typeof e == "string" && /^\d{5,6}\.(SH|SZ|HK)$/.test(e)).slice(0, e === "compare" ? 4 : 150));
 		Ee = !0, Y = !1, Oe(i);
@@ -244,31 +244,31 @@ async function je() {
 		e === X && (Ee = !0, Y = !0, Oe(Se()));
 	}
 }
-f() && je(), window.addEventListener("private-space-ready", () => {
-	f() && je();
+j() && je(), window.addEventListener("private-space-ready", () => {
+	j() && je();
 }), addEventListener("storage", (e) => {
-	e.key === we && f() && je();
+	e.key === we && j() && je();
 }), addEventListener("pageshow", (e) => {
-	e.persisted && f() && je();
+	e.persisted && j() && je();
 });
 async function Me(e) {
-	let t = f();
+	let t = j();
 	if (!t || !Ee) return;
 	let n = ++X;
 	Oe(e);
 	try {
 		let r = await Le(t, e);
-		if (n !== X || f() !== t) return;
+		if (n !== X || j() !== t) return;
 		localStorage.setItem(we, r), Y && (Y = !1, Oe({ ...e }));
 	} catch {
 		n === X && (Y = !0, Oe({ ...e }));
 	}
 }
 function Ne() {
-	return !!f() && Ee;
+	return !!j() && Ee;
 }
 function Pe() {
-	return q.useSyncExternalStore(ke, () => f() ? Te : Ce);
+	return q.useSyncExternalStore(ke, () => j() ? Te : Ce);
 }
 function Fe(e, t) {
 	let n = { ...Te }, r = Te[t];
@@ -276,7 +276,7 @@ function Fe(e, t) {
 }
 function Ie({ code: e, tracked: t, held: n, canCompare: r }) {
 	let i = Pe();
-	if (!f()) return null;
+	if (!j()) return null;
 	let a = t ? n ? ["star", "pin"] : [
 		"star",
 		"pin",
@@ -315,7 +315,7 @@ var Re = "observation.private.editions.v1";
 function ze(e) {
 	let [t, n] = q.useState();
 	return q.useEffect(() => {
-		let t = f();
+		let t = j();
 		if (!t || !e) return;
 		let r = !0;
 		return (async () => {
@@ -326,21 +326,21 @@ function ze(e) {
 					rank: e.rank,
 					news: e.newsURL || ""
 				}]))
-			}, a = localStorage.getItem(Re), o = a ? await N(a, t) : void 0;
-			if (!r || t !== f() || !i.date || o && o.last.date > i.date) return;
+			}, a = localStorage.getItem(Re), o = a ? await A(a, t) : void 0;
+			if (!r || t !== j() || !i.date || o && o.last.date > i.date) return;
 			let s = o?.last.date === i.date ? o.prior : o?.last;
 			if (n(s), o && JSON.stringify(o.last) === JSON.stringify(i)) return;
 			let c = await Le(t, {
 				last: i,
 				prior: s
 			});
-			r && t === f() && a === localStorage.getItem(Re) && localStorage.setItem(Re, c);
+			r && t === j() && a === localStorage.getItem(Re) && localStorage.setItem(Re, c);
 		})().catch(() => {
 			r && n(void 0);
 		}), () => {
 			r = !1;
 		};
-	}, [e]), f() ? t : void 0;
+	}, [e]), j() ? t : void 0;
 }
 // src/close-change.ts
 var Be = (e) => /^\d{4}-\d\d-\d\d$/.test(e.tradeDate) && Number.isFinite(Date.parse(e.tradeDate)) && new Date(e.tradeDate).toISOString().slice(0, 10) === e.tradeDate && Number.isFinite(e.close) && e.close > 0, Ve = (e, t) => !!e && !!t && e > 0 && t >= e && Number.isFinite(t);
@@ -412,46 +412,46 @@ var Ye = [
 	"研究与数据复核",
 	"暂时观察"
 ];
-function Xe(e, n) {
-	let i = Ye.map(() => []), a = /* @__PURE__ */ new Map();
-	if (!n) for (let t of e.recent || []) a.has(t.symbol) || a.set(t.symbol, t);
-	for (let o of e.rows) {
-		let s = o.study, c = o.plan, l = o.previous, d = a.get(o.symbol);
-		if (c && n) continue;
-		let f = (e, t, n, r = j(o.symbol)) => i[e].push({
-			name: o.name,
-			code: o.symbol,
+function Xe(e, t) {
+	let n = Ye.map(() => []), i = /* @__PURE__ */ new Map();
+	if (!t) for (let t of e.recent || []) i.has(t.symbol) || i.set(t.symbol, t);
+	for (let c of e.rows) {
+		let d = c.study, f = c.plan, p = c.previous, m = i.get(c.symbol);
+		if (f && t) continue;
+		let h = (e, t, r, i = B(c.symbol)) => n[e].push({
+			name: c.name,
+			code: c.symbol,
 			title: t,
-			reason: n,
-			url: r
+			reason: r,
+			url: i
 		});
-		if (c) {
-			if (E(o) || !g(o) || o.note) {
-				f(0, "先核对原仓", o.note || (E(o) ? "原计划已到期或暂停，等新版计划。" : "收盘未更新，先核对行情。"));
+		if (f) {
+			if (o(c) || !C(c) || c.note) {
+				h(0, "先核对原仓", c.note || (o(c) ? "原计划已到期或暂停，等新版计划。" : "收盘未更新，先核对行情。"));
 				continue;
 			}
-			_(o) ? f(1, c.validOn.slice(5) + " · " + c.priority, c.trigger) : f(3, "计划日期待核", "仅在 " + c.validOn + " 按当日数据复核。");
-		} else s ? e.partial ? f(3, "持仓信息待核", "先重试持仓读取，再判断是否属于首笔候选。") : t(o) || !r(o) ? f(3, "暂不判断价格", t(o) ? "区间到期或暂停，先核对经营变化。" : "等待有效收盘数据。") : s.eligible && o.close < (s.entryLow || s.low) ? f(0, "收盘低于下沿", s.check) : l?.low && l.high && l.tradeDate <= o.tradeDate && (l.low !== s.low || l.high !== s.high || l.entryLow !== s.entryLow || l.entryHigh !== s.entryHigh) ? f(3, "区间有调整", "前次观察 " + l.low + "–" + l.high + "，本次 " + s.watch + "。核对调整依据。") : s.eligible && s.entryHigh && x(o) && (x(o, !0) || (o.close - s.entryHigh) / o.close <= .05 || o.close - s.entryHigh <= s.atr) ? f(2, u(o), s.check) : d ? f(3, d.time + " · 近期复核", d.title, h + "?view=review&event=" + encodeURIComponent(d.id)) : s.eligible ? f(4, x(o) ? "仅到观察位" : D(o, !1) <= .0300001 ? "接近观察位" : "等待回落", u(o) + "。" + s.check) : f(4, s.permission + " · 仅研究", s.alternative ? "主板候补 " + s.alternative : s.check) : f(3, "数据待核", "缺少研究记录。");
+			a(c) ? h(1, f.validOn.slice(5) + " · " + f.priority, f.trigger) : h(3, "计划日期待核", "仅在 " + f.validOn + " 按当日数据复核。");
+		} else d ? e.partial ? h(3, "持仓信息待核", "先重试持仓读取，再判断是否属于首笔候选。") : s(c) || !l(c) ? h(3, "暂不判断价格", s(c) ? "区间到期或暂停，先核对经营变化。" : "等待有效收盘数据。") : d.eligible && c.close < (d.entryLow || d.low) ? h(0, "收盘低于下沿", d.check) : p?.low && p.high && p.tradeDate <= c.tradeDate && (p.low !== d.low || p.high !== d.high || p.entryLow !== d.entryLow || p.entryHigh !== d.entryHigh) ? h(3, "区间有调整", "前次观察 " + p.low + "–" + p.high + "，本次 " + d.watch + "。核对调整依据。") : d.eligible && d.entryHigh && L(c) && (L(c, !0) || (c.close - d.entryHigh) / c.close <= .05 || c.close - d.entryHigh <= d.atr) ? h(2, u(c), d.check) : m ? h(3, m.time + " · 近期复核", m.title, r + "?view=review&event=" + encodeURIComponent(m.id)) : d.eligible ? h(4, L(c) ? "仅到观察位" : T(c, !1) <= .0300001 ? "接近观察位" : "等待回落", u(c) + "。" + d.check) : h(4, d.permission + " · 仅研究", d.alternative ? "主板候补 " + d.alternative : d.check) : h(3, "数据待核", "缺少研究记录。");
 	}
-	return i;
+	return n;
 }
-function Ze({ d: t, privateView: n }) {
-	let r = Xe(t, n), i = r.findIndex((e) => e.length > 0);
+function Ze({ d: e, privateView: t }) {
+	let n = Xe(e, t), r = n.findIndex((e) => e.length > 0);
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "agenda-block queue",
-		children: [/* @__PURE__ */ (0, J.jsxs)("p", { children: [n && "持仓计划已隐藏。", "按已核实的收盘快照分组。接近首笔指进入观察区间后，距首笔上沿不超过 5% 或一倍 ATR。仍需核对经营、止跌和预算。"] }), r.map((t, n) => !!t.length && /* @__PURE__ */ (0, J.jsxs)("details", {
-			open: n === i,
+		children: [/* @__PURE__ */ (0, J.jsxs)("p", { children: [t && "持仓计划已隐藏。", "按已核实的收盘快照分组。接近首笔指进入观察区间后，距首笔上沿不超过 5% 或一倍 ATR。仍需核对经营、止跌和预算。"] }), n.map((e, t) => !!e.length && /* @__PURE__ */ (0, J.jsxs)("details", {
+			open: t === r,
 			children: [
 				/* @__PURE__ */ (0, J.jsxs)("summary", { children: [
-					Ye[n],
-					/* @__PURE__ */ (0, J.jsx)("b", { children: t.length }),
-					/* @__PURE__ */ (0, J.jsx)(e, {
+					Ye[t],
+					/* @__PURE__ */ (0, J.jsx)("b", { children: e.length }),
+					/* @__PURE__ */ (0, J.jsx)(y, {
 						size: 16,
 						"aria-hidden": "true"
 					})
 				] }),
-				n === 1 && /* @__PURE__ */ (0, J.jsx)("p", { children: "按计划日期复核减仓、回补和做 T。可卖数量和同账户减仓记录需单独确认，盘中信号看提醒。" }),
-				t.map((e) => /* @__PURE__ */ (0, J.jsxs)("a", {
+				t === 1 && /* @__PURE__ */ (0, J.jsx)("p", { children: "按计划日期复核减仓、回补和做 T。可卖数量和同账户减仓记录需单独确认，盘中信号看提醒。" }),
+				e.map((e) => /* @__PURE__ */ (0, J.jsxs)("a", {
 					href: e.url,
 					children: [
 						/* @__PURE__ */ (0, J.jsxs)("span", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: e.name }), /* @__PURE__ */ (0, J.jsx)("small", { children: e.code })] }),
@@ -463,39 +463,39 @@ function Ze({ d: t, privateView: n }) {
 					]
 				}, e.code))
 			]
-		}, n))]
+		}, t))]
 	});
 }
-function Qe({ d: n, privateView: r }) {
-	let [i, a] = q.useState("全部"), s = !!f(), c = A(), l = [], u = new Set(n.rows.map((e) => e.symbol)), d = Je(s && n.hub?.agenda || [], c, u);
-	for (let e of d) l.push({
+function Qe({ d: e, privateView: t }) {
+	let [n, r] = q.useState("全部"), i = !!j(), c = w(), l = [], u = new Set(e.rows.map((e) => e.symbol)), f = Je(i && e.hub?.agenda || [], c, u);
+	for (let e of f) l.push({
 		date: e.start,
 		label: (e.symbol ? e.symbol + " · " : "") + e.title + (e.end ? " · 至 " + e.end.slice(5) : ""),
 		note: e.note,
 		href: e.source,
 		category: e.kind
 	});
-	for (let e of n.rows) {
-		let n = e.study, i = e.plan;
-		i && s && !r && !E(e) && i.validOn >= c && l.push({
-			date: i.validOn,
-			label: e.name + " · " + e.symbol,
-			note: (_(e) ? i.priority + "。" : "") + "先核实仓位、成交和计划状态。",
-			href: j(e.symbol),
+	for (let n of e.rows) {
+		let e = n.study, r = n.plan;
+		r && i && !t && !o(n) && r.validOn >= c && l.push({
+			date: r.validOn,
+			label: n.name + " · " + n.symbol,
+			note: (a(n) ? r.priority + "。" : "") + "先核实仓位、成交和计划状态。",
+			href: B(n.symbol),
 			category: "持仓计划"
-		}), n && !t(e) && n.validThrough >= c && l.push({
-			date: n.validThrough,
-			label: e.name + " · " + e.symbol,
-			note: (o(e.symbol) === "HK" ? "港股" : "A 股") + "收盘到期 · " + n.check,
-			href: j(e.symbol),
+		}), e && !s(n) && e.validThrough >= c && l.push({
+			date: e.validThrough,
+			label: n.name + " · " + n.symbol,
+			note: (d(n.symbol) === "HK" ? "港股" : "A 股") + "收盘到期 · " + e.check,
+			href: B(n.symbol),
 			category: "区间复核"
 		});
 	}
-	let p = l.filter((e) => i === "全部" || i === e.category).sort((e, t) => e.date.localeCompare(t.date));
+	let p = l.filter((e) => n === "全部" || n === e.category).sort((e, t) => e.date.localeCompare(t.date));
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "agenda-block calendar",
 		children: [
-			s && /* @__PURE__ */ (0, J.jsx)("div", {
+			i && /* @__PURE__ */ (0, J.jsx)("div", {
 				className: "choices",
 				role: "group",
 				"aria-label": "日历类型",
@@ -505,14 +505,14 @@ function Qe({ d: n, privateView: r }) {
 					"区间复核",
 					"财报",
 					"会议"
-				].filter((e) => e !== "持仓计划" || !r).map((e) => /* @__PURE__ */ (0, J.jsx)("button", {
-					"aria-pressed": e === i,
-					onClick: () => a(e),
+				].filter((e) => e !== "持仓计划" || !t).map((e) => /* @__PURE__ */ (0, J.jsx)("button", {
+					"aria-pressed": e === n,
+					onClick: () => r(e),
 					children: e
 				}, e))
 			}),
-			s && i === "财报" && !d.some((e) => e.kind === "财报") ? /* @__PURE__ */ (0, J.jsxs)("p", { children: [
-				n.hub ? "当前跟踪名单没有已核实的未来财报日期。" : "研究资料未载入，财报日期待核。",
+			i && n === "财报" && !f.some((e) => e.kind === "财报") ? /* @__PURE__ */ (0, J.jsxs)("p", { children: [
+				e.hub ? "当前跟踪名单没有已核实的未来财报日期。" : "研究资料未载入，财报日期待核。",
 				"可查",
 				" ",
 				/* @__PURE__ */ (0, J.jsx)("a", {
@@ -522,18 +522,18 @@ function Qe({ d: n, privateView: r }) {
 					children: "上交所预约披露表 ↗"
 				})
 			] }) : p.length ? null : /* @__PURE__ */ (0, J.jsx)("p", { children: "暂无已确认的安排。" }),
-			[...new Set(p.map((e) => e.date))].map((t, n) => {
-				let r = p.filter((e) => e.date === t);
+			[...new Set(p.map((e) => e.date))].map((e, t) => {
+				let r = p.filter((t) => t.date === e);
 				return /* @__PURE__ */ (0, J.jsxs)("details", {
-					open: n === 0 && r.length <= 4,
+					open: t === 0 && r.length <= 4,
 					children: [/* @__PURE__ */ (0, J.jsxs)("summary", { children: [
 						/* @__PURE__ */ (0, J.jsx)("time", {
-							dateTime: t,
-							children: t
+							dateTime: e,
+							children: e
 						}),
 						/* @__PURE__ */ (0, J.jsx)("span", { children: [...new Set(r.map((e) => e.category))].join(" · ") }),
 						/* @__PURE__ */ (0, J.jsxs)("small", { children: [r.length, " 项"] }),
-						/* @__PURE__ */ (0, J.jsx)(e, {
+						/* @__PURE__ */ (0, J.jsx)(y, {
 							size: 16,
 							"aria-hidden": "true"
 						})
@@ -546,40 +546,40 @@ function Qe({ d: n, privateView: r }) {
 						children: [
 							/* @__PURE__ */ (0, J.jsx)("span", { children: e.label }),
 							/* @__PURE__ */ (0, J.jsx)("small", { children: e.note }),
-							/* @__PURE__ */ (0, J.jsx)(b, {
+							/* @__PURE__ */ (0, J.jsx)(k, {
 								size: 15,
 								"aria-hidden": "true"
 							})
 						]
 					}, e.href + e.category + e.label))]
-				}, t + i);
+				}, e + n);
 			})
 		]
 	});
 }
 function $e({ d: e, privateView: t }) {
-	let [n, i] = q.useState(""), [a, s] = q.useState(0);
+	let [n, i] = q.useState(""), [a, o] = q.useState(0);
 	q.useEffect(() => {
 		let e = !0;
-		return i(""), fetch(h, {
+		return i(""), fetch(r, {
 			method: "HEAD",
 			cache: "no-store",
 			signal: AbortSignal.timeout(8e3)
 		}).then((t) => {
 			let n = t.ok ? t.headers.get("last-modified") : "";
-			e && i(n && Number.isFinite(Date.parse(n)) ? C(n) : "待核");
+			e && i(n && Number.isFinite(Date.parse(n)) ? z(n) : "待核");
 		}).catch(() => {
 			e && i("待核");
 		}), () => {
 			e = !1;
 		};
 	}, [a]);
-	let c = t || !f() ? void 0 : e.hub, l = c?.status, u = [...new Set(e.rows.map((e) => o(e.symbol) + " " + e.tradeDate))].map((e) => e.replace(/^A /, "A 股 ").replace(/^HK /, "港股 ")), d = e.rows.filter((e) => !r(e)), p = u.join(" · "), m = l?.coverage, g = m != null && m !== e.rows.length, _ = [
+	let s = t || !j() ? void 0 : e.hub, c = s?.status, u = [...new Set(e.rows.map((e) => d(e.symbol) + " " + e.tradeDate))].map((e) => e.replace(/^A /, "A 股 ").replace(/^HK /, "港股 ")), f = e.rows.filter((e) => !l(e)), p = u.join(" · "), m = c?.coverage, h = m != null && m !== e.rows.length, g = [
 		[
 			"收盘快照",
 			p || "待核",
-			d.length ? d.length + " 只行情待核或休市" : e.partial ? "仅公开研究 · 持仓未核实" : "交易日期 · 非实时",
-			!!d.length || !p || e.partial
+			f.length ? f.length + " 只行情待核或休市" : e.partial ? "仅公开研究 · 持仓未核实" : "交易日期 · 非实时",
+			!!f.length || !p || e.partial
 		],
 		[
 			"网站发布",
@@ -587,30 +587,30 @@ function $e({ d: e, privateView: t }) {
 			"服务器文件更新时间 · 北京时间",
 			n === "待核"
 		],
-		...c ? [
+		...s ? [
 			[
 				"盘中行情检查",
-				c.lastQuote ? C(c.lastQuote) : "待核",
-				c.lastQuote ? "最近一笔行情记录，不代表提醒已送达" : "暂无已核实记录",
-				!c.lastQuote
+				s.lastQuote ? z(s.lastQuote) : "待核",
+				s.lastQuote ? "最近一笔行情记录，不代表提醒已送达" : "暂无已核实记录",
+				!s.lastQuote
 			],
 			[
 				"公告检查",
-				C(c.lastCheck),
-				c.checked + " 只留有记录 · 最近一次",
-				!c.lastCheck
+				z(s.lastCheck),
+				s.checked + " 只留有记录 · 最近一次",
+				!s.lastCheck
 			],
 			[
 				"Notion 同步",
-				l?.checked || "待核",
-				g ? "上次核对数量和本期不符" : "上次三端回读 · " + (m ?? "—") + " 只",
-				g || !l?.checked || !m
+				c?.checked || "待核",
+				h ? "上次核对数量和本期不符" : "上次三端回读 · " + (m ?? "—") + " 只",
+				h || !c?.checked || !m
 			],
 			[
 				"私人备份",
-				l?.backup || "待核",
-				(l?.backupVerified ? "该版恢复已验证" : "恢复待核") + " · " + (l?.backupFiles ?? "—") + " 个文件",
-				!l?.backupVerified
+				c?.backup || "待核",
+				(c?.backupVerified ? "该版恢复已验证" : "恢复待核") + " · " + (c?.backupFiles ?? "—") + " 个文件",
+				!c?.backupVerified
 			]
 		] : []
 	];
@@ -619,7 +619,7 @@ function $e({ d: e, privateView: t }) {
 		children: [
 			/* @__PURE__ */ (0, J.jsx)("div", {
 				className: "op-grid",
-				children: _.map(([e, t, n, r]) => /* @__PURE__ */ (0, J.jsxs)("div", {
+				children: g.map(([e, t, n, r]) => /* @__PURE__ */ (0, J.jsxs)("div", {
 					className: r ? "op-check" : "",
 					children: [
 						/* @__PURE__ */ (0, J.jsx)("small", { children: e }),
@@ -628,20 +628,20 @@ function $e({ d: e, privateView: t }) {
 					]
 				}, String(e)))
 			}),
-			!!f() && /* @__PURE__ */ (0, J.jsx)("p", { children: c ? "显示上次上传的记录。同步与备份时间不代表当前任务已经运行。" : e.busy ? "核对中…" : t ? "私人运行记录已隐藏。" : "私人记录未能读取，请重试。" }),
+			!!j() && /* @__PURE__ */ (0, J.jsx)("p", { children: s ? "显示上次上传的记录。同步与备份时间不代表当前任务已经运行。" : e.busy ? "核对中…" : t ? "私人运行记录已隐藏。" : "私人记录未能读取，请重试。" }),
 			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "choices",
 				children: [/* @__PURE__ */ (0, J.jsxs)("button", {
 					disabled: e.busy,
 					onClick: () => {
-						e.refresh(), s(a + 1);
+						e.refresh(), o(a + 1);
 					},
-					children: [/* @__PURE__ */ (0, J.jsx)(V, {
+					children: [/* @__PURE__ */ (0, J.jsx)(ae, {
 						size: 14,
 						"aria-hidden": "true"
 					}), " 重新核对"]
-				}), c && /* @__PURE__ */ (0, J.jsx)("a", {
-					href: h + "?view=review#system",
+				}), s && /* @__PURE__ */ (0, J.jsx)("a", {
+					href: r + "?view=review#system",
 					children: "查看核对明细 ↗"
 				})]
 			})
@@ -649,9 +649,9 @@ function $e({ d: e, privateView: t }) {
 	});
 }
 function et({ tab: e, privateView: t }) {
-	let n = s(!!f() && !t);
+	let n = f(!!j() && !t);
 	return q.useEffect(() => {
-		f() && !t && !n.hub && n.refresh();
+		j() && !t && !n.hub && n.refresh();
 	}, [t]), e === 1 ? /* @__PURE__ */ (0, J.jsx)(Qe, {
 		privateView: t,
 		d: n
@@ -660,11 +660,11 @@ function et({ tab: e, privateView: t }) {
 		d: n
 	});
 }
-function tt({ d: n }) {
-	let [i, a] = q.useState(-1), [o] = P("privacy"), s = o && !!f(), c = Xe(n, s), l = n.rows.flatMap((e) => [!s && e.plan && !E(e) && e.plan.validOn || "", e.study && !t(e) && e.study.validThrough || ""]).filter((e) => e >= A()).sort()[0], u = n.rows.filter((e) => !(s && e.plan) && (!r(e) || e.study && t(e) || e.plan && E(e))).length, d = [
-		["今日清单", c[0].length ? c[0].length + " 项风险待核" : c[1].length ? c[1].length + " 份持仓计划" : c[2].length ? c[2].length + " 只临近首笔" : "查看分组"],
-		["机会日历", l ? "最近 " + l.slice(5) : "查看安排"],
-		[f() ? "运行状态" : "数据更新", n.partial ? "持仓待核" : u ? u + " 只待核" : "核对记录"]
+function tt({ d: e }) {
+	let [t, n] = q.useState(-1), [r] = P("privacy"), i = r && !!j(), a = Xe(e, i), c = e.rows.flatMap((e) => [!i && e.plan && !o(e) && e.plan.validOn || "", e.study && !s(e) && e.study.validThrough || ""]).filter((e) => e >= w()).sort()[0], u = e.rows.filter((e) => !(i && e.plan) && (!l(e) || e.study && s(e) || e.plan && o(e))).length, d = [
+		["今日清单", a[0].length ? a[0].length + " 项风险待核" : a[1].length ? a[1].length + " 份持仓计划" : a[2].length ? a[2].length + " 只临近首笔" : "查看分组"],
+		["机会日历", c ? "最近 " + c.slice(5) : "查看安排"],
+		[j() ? "运行状态" : "数据更新", e.partial ? "持仓待核" : u ? u + " 只待核" : "核对记录"]
 	];
 	return /* @__PURE__ */ (0, J.jsxs)("section", {
 		className: "daily ds-panel",
@@ -672,24 +672,24 @@ function tt({ d: n }) {
 			className: "daily-nav",
 			role: "group",
 			"aria-label": "今日安排",
-			children: d.map(([t, n], r) => /* @__PURE__ */ (0, J.jsxs)("button", {
-				"aria-expanded": r === i,
-				onClick: () => a(r === i ? -1 : r),
+			children: d.map(([e, r], i) => /* @__PURE__ */ (0, J.jsxs)("button", {
+				"aria-expanded": i === t,
+				onClick: () => n(i === t ? -1 : i),
 				children: [
-					/* @__PURE__ */ (0, J.jsx)("b", { children: t }),
-					/* @__PURE__ */ (0, J.jsx)("small", { children: n }),
-					/* @__PURE__ */ (0, J.jsx)(e, {
+					/* @__PURE__ */ (0, J.jsx)("b", { children: e }),
+					/* @__PURE__ */ (0, J.jsx)("small", { children: r }),
+					/* @__PURE__ */ (0, J.jsx)(y, {
 						size: 16,
 						"aria-hidden": "true"
 					})
 				]
-			}, r))
-		}), i === 0 ? /* @__PURE__ */ (0, J.jsx)(Ze, {
-			d: n,
-			privateView: s
-		}) : i > 0 ? /* @__PURE__ */ (0, J.jsx)(et, {
-			tab: i,
-			privateView: s
+			}, i))
+		}), t === 0 ? /* @__PURE__ */ (0, J.jsx)(Ze, {
+			d: e,
+			privateView: i
+		}) : t > 0 ? /* @__PURE__ */ (0, J.jsx)(et, {
+			tab: t,
+			privateView: i
 		}) : null]
 	});
 }
@@ -700,7 +700,7 @@ function nt({ title: e, note: t, link: n, retry: r, emphasis: i, action: a }) {
 		children: [
 			/* @__PURE__ */ (0, J.jsxs)("span", {
 				className: "lead-caption",
-				children: [/* @__PURE__ */ (0, J.jsx)(U, { size: 17 }), "收盘摘要"]
+				children: [/* @__PURE__ */ (0, J.jsx)(H, { size: 17 }), "收盘摘要"]
 			}),
 			/* @__PURE__ */ (0, J.jsx)("h2", { children: e }),
 			/* @__PURE__ */ (0, J.jsx)("p", { children: t }),
@@ -710,7 +710,7 @@ function nt({ title: e, note: t, link: n, retry: r, emphasis: i, action: a }) {
 			}),
 			n ? /* @__PURE__ */ (0, J.jsxs)("a", {
 				href: n,
-				children: [a, /* @__PURE__ */ (0, J.jsx)(G, { size: 15 })]
+				children: [a, /* @__PURE__ */ (0, J.jsx)(W, { size: 15 })]
 			}) : /* @__PURE__ */ (0, J.jsx)("button", {
 				onClick: r,
 				children: a
@@ -767,33 +767,33 @@ function it({ value: e }) {
 		children: e
 	}) : null;
 }
-function at({ r: e, expanded: n = !1 }) {
-	let i = e.study;
-	if (!i || !r(e) || t(e)) return null;
-	let a = i.entryLow, o = i.entryHigh, s = Math.min(i.low, a ?? i.low, e.close), c = Math.max(i.high, o ?? i.high, e.close), l = o || i.high, u = Math.min(l * .785, s), d = Math.max(l * 1.125, c);
+function at({ r: e, expanded: t = !1 }) {
+	let n = e.study;
+	if (!n || !l(e) || s(e)) return null;
+	let r = n.entryLow, i = n.entryHigh, a = Math.min(n.low, r ?? n.low, e.close), o = Math.max(n.high, i ?? n.high, e.close), c = i || n.high, u = Math.min(c * .785, a), d = Math.max(c * 1.125, o);
 	if (d <= u) return null;
 	let f = (e) => 4 + 92 * (e - u) / (d - u), p = (e, t) => ({
 		left: f(e) + "%",
 		width: f(t) - f(e) + "%"
-	}), m = "观察 " + i.watch + "　" + (a != null && o != null ? "首笔 " + i.entry + "　" : "") + "收盘 " + e.close + " " + e.currency;
+	}), m = "观察 " + n.watch + "　" + (r != null && i != null ? "首笔 " + n.entry + "　" : "") + "收盘 " + e.close + " " + e.currency;
 	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("span", {
 		className: "price-scale",
 		title: m,
 		role: "img",
 		"aria-label": m,
 		children: [
-			/* @__PURE__ */ (0, J.jsx)("i", { style: p(i.low, i.high) }),
-			a != null && o != null && /* @__PURE__ */ (0, J.jsx)("i", {
+			/* @__PURE__ */ (0, J.jsx)("i", { style: p(n.low, n.high) }),
+			r != null && i != null && /* @__PURE__ */ (0, J.jsx)("i", {
 				className: "entry",
-				style: p(a, o)
+				style: p(r, i)
 			}),
 			/* @__PURE__ */ (0, J.jsx)("b", { style: { left: f(e.close) + "%" } })
 		]
-	}), n && /* @__PURE__ */ (0, J.jsxs)("span", {
+	}), t && /* @__PURE__ */ (0, J.jsxs)("span", {
 		className: "scale-values",
 		children: [
-			/* @__PURE__ */ (0, J.jsxs)("span", { children: ["观察 ", i.watch] }),
-			a != null && o != null && /* @__PURE__ */ (0, J.jsxs)("span", { children: ["首笔 ", i.entry] }),
+			/* @__PURE__ */ (0, J.jsxs)("span", { children: ["观察 ", n.watch] }),
+			r != null && i != null && /* @__PURE__ */ (0, J.jsxs)("span", { children: ["首笔 ", n.entry] }),
 			/* @__PURE__ */ (0, J.jsxs)("span", { children: ["收盘 ", e.close] })
 		]
 	})] });
@@ -809,18 +809,18 @@ function ot() {
 		]
 	});
 }
-function st({ rows: e, incomplete: t, coverage: n, risk: r }) {
+function st({ rows: e, incomplete: t, coverage: n, risk: i }) {
 	return /* @__PURE__ */ (0, J.jsxs)("section", {
 		className: "ds-panel proximity",
 		children: [/* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-title",
 			children: [/* @__PURE__ */ (0, J.jsxs)("h2", { children: [
-				r ? "优先核对下沿风险" : "距首笔最近",
+				i ? "优先核对下沿风险" : "距首笔最近",
 				" ",
 				/* @__PURE__ */ (0, J.jsxs)("small", { children: ["主板", n && " · " + n] })
 			] }), /* @__PURE__ */ (0, J.jsxs)("a", {
-				href: h + "?scope=all",
-				children: ["全部跟踪 ", /* @__PURE__ */ (0, J.jsx)(G, { size: 15 })]
+				href: r + "?scope=all",
+				children: ["全部跟踪 ", /* @__PURE__ */ (0, J.jsx)(W, { size: 15 })]
 			})]
 		}), e.length ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			/* @__PURE__ */ (0, J.jsxs)("div", {
@@ -834,7 +834,7 @@ function st({ rows: e, incomplete: t, coverage: n, risk: r }) {
 			}),
 			e.map((e) => /* @__PURE__ */ (0, J.jsxs)("a", {
 				className: "ds-mini range-row",
-				href: j(e.symbol),
+				href: B(e.symbol),
 				children: [
 					/* @__PURE__ */ (0, J.jsxs)("span", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: e.name }), /* @__PURE__ */ (0, J.jsxs)("small", { children: [
 						e.industry,
@@ -903,14 +903,14 @@ function lt({ dialog: e, name: t, symbol: n, close: r, children: i, header: a })
 			] }), /* @__PURE__ */ (0, J.jsx)("button", {
 				"aria-label": "关闭详情",
 				onClick: () => e.current?.close(),
-				children: /* @__PURE__ */ (0, J.jsx)(re, { size: 19 })
+				children: /* @__PURE__ */ (0, J.jsx)(te, { size: 19 })
 			})]
 		}), i] })
 	});
 }
 // src/compare.tsx
-function ut(e, i, a) {
-	let o = [
+function ut(e, t, n) {
+	let r = [
 		["行业内排名", (e) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			e.industry,
 			" · 第 ",
@@ -930,7 +930,7 @@ function ut(e, i, a) {
 			/* @__PURE__ */ (0, J.jsx)("small", { children: /* @__PURE__ */ (0, J.jsx)(it, { value: e.style }) }),
 			!!e.alt && e.permission !== "主板" && /* @__PURE__ */ (0, J.jsxs)("small", { children: ["主板候补 ", e.alt] })
 		] })],
-		["收盘快照", (e, t) => t && r(t) ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+		["收盘快照", (e, t) => t && l(t) ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			t.close,
 			" ",
 			t.currency,
@@ -938,18 +938,18 @@ function ut(e, i, a) {
 		] }) : t ? "行情待核" : "未日常跟踪"],
 		["观察 / 首笔", (e, n) => {
 			if (!n?.study) return n ? "无研究区间" : "研究候选 · 未设区间";
-			if (t(n) || !r(n)) return "区间待核";
-			let a = n.study;
-			return a.eligible ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
-				a.watch,
+			if (s(n) || !l(n)) return "区间待核";
+			let r = n.study;
+			return r.eligible ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+				r.watch,
 				" / ",
-				a.entry,
-				/* @__PURE__ */ (0, J.jsx)("small", { children: n.plan ? i ? "仅看模型" : "已有持仓 · 看原仓计划" : u(n) }),
-				/* @__PURE__ */ (0, J.jsxs)("small", { children: ["有效至 ", a.validThrough] })
+				r.entry,
+				/* @__PURE__ */ (0, J.jsx)("small", { children: n.plan ? t ? "仅看模型" : "已有持仓 · 看原仓计划" : u(n) }),
+				/* @__PURE__ */ (0, J.jsxs)("small", { children: ["有效至 ", r.validThrough] })
 			] }) : /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 				"仅研究 · ",
-				a.watch,
-				/* @__PURE__ */ (0, J.jsxs)("small", { children: ["有效至 ", a.validThrough] })
+				r.watch,
+				/* @__PURE__ */ (0, J.jsxs)("small", { children: ["有效至 ", r.validThrough] })
 			] });
 		}],
 		["估值基准", (e) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
@@ -958,7 +958,7 @@ function ut(e, i, a) {
 			e.currency,
 			/* @__PURE__ */ (0, J.jsx)("small", { children: e.date })
 		] })],
-		["滚动 PE / PB", (e) => p(e.pe) + " / " + p(e.pb)],
+		["滚动 PE / PB", (e) => F(e.pe) + " / " + F(e.pb)],
 		["正 PE 分位", (e) => e.pct && e.pct[1] > 0 ? e.pct[0] + "% · " + e.pct[1] + " 天" : Number(e.pe) < 0 ? "亏损不计" : "待核"],
 		["研究日期", (e) => e.researchedOn || "待核"],
 		["2027 预测 PE", (e) => e.forward || "—"],
@@ -971,7 +971,7 @@ function ut(e, i, a) {
 		["估值与风险", (e) => e.value],
 		["下一步核实", (e, t) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [e.next, t?.study?.check && e.next !== t.study.check && /* @__PURE__ */ (0, J.jsx)("small", { children: t.study.check })] })],
 		["查看依据", (e, t) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)("a", {
-			href: t ? j(e.symbol) : n(e.symbol),
+			href: t ? B(e.symbol) : E(e.symbol),
 			children: "个股详情"
 		}), e.url?.startsWith("https://") && /* @__PURE__ */ (0, J.jsx)("a", {
 			href: e.url,
@@ -980,8 +980,8 @@ function ut(e, i, a) {
 			children: "公司披露 ↗"
 		})] })]
 	];
-	return a?.previousDate && o.splice(1, 0, ["综合排名变化", (e) => {
-		let t = m(e, a);
+	return n?.previousDate && r.splice(1, 0, ["综合排名变化", (e) => {
+		let t = M(e, n);
 		return t ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			"上期第 ",
 			t.previous,
@@ -1005,7 +1005,7 @@ function ut(e, i, a) {
 					e.name,
 					/* @__PURE__ */ (0, J.jsx)("small", { children: e.symbol })
 				]
-			}, e.symbol))] }) }), /* @__PURE__ */ (0, J.jsx)("tbody", { children: o.map(([t, n]) => /* @__PURE__ */ (0, J.jsxs)("tr", { children: [/* @__PURE__ */ (0, J.jsx)("th", {
+			}, e.symbol))] }) }), /* @__PURE__ */ (0, J.jsx)("tbody", { children: r.map(([t, n]) => /* @__PURE__ */ (0, J.jsxs)("tr", { children: [/* @__PURE__ */ (0, J.jsx)("th", {
 				scope: "row",
 				children: t
 			}), e.map(({ f: e, r: t }) => /* @__PURE__ */ (0, J.jsx)("td", { children: n(e, t) || "—" }, e.symbol))] }, t)) })]
@@ -1115,57 +1115,57 @@ function dt({ d: e }) {
 	})] });
 }
 // src/monitor.tsx
-var ft = q.lazy(() => import("./research-BZxcVSQG.js")), pt = q.lazy(() => import("./review-C5keVICq.js").then((e) => ({ default: e.Review }))), mt = (e) => [...new Set(e.filter(Boolean))], Z = (e) => e.plan ? R(e) : ee(e);
+var ft = q.lazy(() => import("./research-DkJC0_H4.js")), pt = q.lazy(() => import("./review-B8nv1jah.js").then((e) => ({ default: e.Review }))), mt = (e) => [...new Set(e.filter(Boolean))], Z = (e) => e.plan ? m(e) : b(e);
 function ht(e) {
-	return !r(e) || e.plan && E(e) || !e.plan && e.study && t(e) ? "quiet" : e.plan ? y(e) ? "amber" : "quiet" : e.study?.eligible ? e.close < (e.study.entryLow || e.study.low) ? "red" : x(e, !0) ? "blue" : x(e) ? "jade" : Ot(e) ? "amber" : "soft" : "quiet";
+	return !l(e) || e.plan && o(e) || !e.plan && e.study && s(e) ? "quiet" : e.plan ? v(e) ? "amber" : "quiet" : e.study?.eligible ? e.close < (e.study.entryLow || e.study.low) ? "red" : L(e, !0) ? "blue" : L(e) ? "jade" : Ot(e) ? "amber" : "soft" : "quiet";
 }
 function gt(e) {
-	let n = e.filter((e) => e.study), i = n.filter(t);
+	let t = e.filter((e) => e.study), n = t.filter(s);
 	return {
-		suspended: i,
-		missing: e.filter((e) => !r(e) && !g(e)),
-		shut: n.filter((e) => e.note === "休市"),
-		expired: n.length > 0 && i.length === n.length
+		suspended: n,
+		missing: e.filter((e) => !l(e) && !C(e)),
+		shut: t.filter((e) => e.note === "休市"),
+		expired: t.length > 0 && n.length === t.length
 	};
 }
-function Q(e, n) {
-	let i = e.filter((e) => e.study), a = i.filter((e) => r(e) && !t(e)), o = a.filter(n).length;
-	return i.length ? a.length ? a.length < i.length ? o ? o + " · 部分" : "待核" : o : i.every(t) ? "待复核" : i.every((e) => e.note === "休市") ? "休市" : "待核" : "—";
+function Q(e, t) {
+	let n = e.filter((e) => e.study), r = n.filter((e) => l(e) && !s(e)), i = r.filter(t).length;
+	return n.length ? r.length ? r.length < n.length ? i ? i + " · 部分" : "待核" : i : n.every(s) ? "待复核" : n.every((e) => e.note === "休市") ? "休市" : "待核" : "—";
 }
-function _t({ title: t, note: n, d: i }) {
-	let { suspended: a, missing: s, expired: c, shut: l } = gt(i.rows), [u, d] = q.useState(!1), p = ["A", "HK"].flatMap((e) => {
-		let t = i.rows.filter((t) => o(t.symbol) === e), n = mt(t.map((e) => e.tradeDate)).sort(), a = T(e);
+function _t({ title: e, note: t, d: n }) {
+	let { suspended: r, missing: i, expired: a, shut: o } = gt(n.rows), [s, u] = q.useState(!1), f = ["A", "HK"].flatMap((e) => {
+		let t = n.rows.filter((t) => d(t.symbol) === e), r = mt(t.map((e) => e.tradeDate)).sort(), i = c(e);
 		return t.length ? [{
-			...a,
+			...i,
 			name: e === "A" ? "A 股" : "港股",
-			dates: n,
-			waiting: a.pending && t.some(r)
+			dates: r,
+			waiting: i.pending && t.some(l)
 		}] : [];
-	}), m = p.map((e) => e.name + " " + (e.dates.length === 1 ? e.dates[0].slice(5).replace("-", "/") : "多个日期")).join(" · "), h = p.filter((e) => e.waiting), g = p.filter((e) => e.live).map((e) => e.name).join("、"), _ = h.map((e) => e.name).join("、"), v = mt(h.map((e) => e.displayDay)), y = v.length === 1 ? v[0].slice(5).replace("-", "/") : "各自上一交易日", b = !f();
+	}), p = f.map((e) => e.name + " " + (e.dates.length === 1 ? e.dates[0].slice(5).replace("-", "/") : "多个日期")).join(" · "), m = f.filter((e) => e.waiting), h = f.filter((e) => e.live).map((e) => e.name).join("、"), g = m.map((e) => e.name).join("、"), _ = mt(m.map((e) => e.displayDay)), v = _.length === 1 ? _[0].slice(5).replace("-", "/") : "各自上一交易日", b = !j();
 	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 		/* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-head",
 			children: [/* @__PURE__ */ (0, J.jsx)("div", { children: /* @__PURE__ */ (0, J.jsx)("h1", {
-				title: n,
-				children: t
+				title: t,
+				children: e
 			}) }), /* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "desk-tools",
-				children: [/* @__PURE__ */ (0, J.jsx)(ie, {}), !b && t !== "今日关注" && i.hub && /* @__PURE__ */ (0, J.jsx)(dt, { d: i })]
+				children: [/* @__PURE__ */ (0, J.jsx)(re, {}), !b && e !== "今日关注" && n.hub && /* @__PURE__ */ (0, J.jsx)(dt, { d: n })]
 			})]
 		}),
 		/* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-meta",
 			children: [/* @__PURE__ */ (0, J.jsxs)("button", {
 				className: "meta-dates",
-				"aria-expanded": u,
-				onClick: () => d(!u),
+				"aria-expanded": s,
+				onClick: () => u(!s),
 				title: "查看交易日与市场状态",
 				children: [
-					/* @__PURE__ */ (0, J.jsx)(z, { size: 14 }),
+					/* @__PURE__ */ (0, J.jsx)(V, { size: 14 }),
 					/* @__PURE__ */ (0, J.jsxs)("span", {
 						className: "meta-stamp",
 						children: [
-							m,
+							p,
 							" 收盘",
 							/* @__PURE__ */ (0, J.jsx)("span", {
 								className: "meta-kind",
@@ -1173,7 +1173,7 @@ function _t({ title: t, note: n, d: i }) {
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, J.jsx)(e, { size: 12 })
+					/* @__PURE__ */ (0, J.jsx)(y, { size: 12 })
 				]
 			}), /* @__PURE__ */ (0, J.jsxs)("span", {
 				className: "meta-state",
@@ -1182,23 +1182,23 @@ function _t({ title: t, note: n, d: i }) {
 					/* @__PURE__ */ (0, J.jsx)("i", {}),
 					/* @__PURE__ */ (0, J.jsx)("span", {
 						role: "status",
-						children: i.busy ? "正在核对" : i.message
+						children: n.busy ? "正在核对" : n.message
 					}),
 					/* @__PURE__ */ (0, J.jsx)("button", {
 						className: "ds-refresh",
-						onClick: i.refresh,
-						disabled: i.busy,
+						onClick: n.refresh,
+						disabled: n.busy,
 						"aria-label": "检查更新",
 						title: "检查更新",
-						children: /* @__PURE__ */ (0, J.jsx)(V, { size: 14 })
+						children: /* @__PURE__ */ (0, J.jsx)(ae, { size: 14 })
 					})
 				]
 			})]
 		}),
-		u && /* @__PURE__ */ (0, J.jsxs)("div", {
+		s && /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "meta-more",
 			children: [
-				p.map((e) => /* @__PURE__ */ (0, J.jsxs)("span", { children: [
+				f.map((e) => /* @__PURE__ */ (0, J.jsxs)("span", { children: [
 					e.name,
 					" ",
 					e.dates.join(" / "),
@@ -1206,59 +1206,59 @@ function _t({ title: t, note: n, d: i }) {
 					e.label,
 					e.waiting && " · 等待更新"
 				] }, e.name)),
-				/* @__PURE__ */ (0, J.jsx)("span", { children: i.message }),
+				/* @__PURE__ */ (0, J.jsx)("span", { children: n.message }),
 				/* @__PURE__ */ (0, J.jsx)("button", {
-					onClick: i.refresh,
-					disabled: i.busy,
-					children: i.busy ? "核对中" : "检查更新"
+					onClick: n.refresh,
+					disabled: n.busy,
+					children: n.busy ? "核对中" : "检查更新"
 				})
 			]
 		}),
-		h.length > 0 ? /* @__PURE__ */ (0, J.jsxs)("div", {
+		m.length > 0 ? /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "session-note",
 			role: "status",
 			children: [
-				/* @__PURE__ */ (0, J.jsxs)("strong", { children: [_, "已收盘"] }),
-				g && "，" + g + "交易中",
+				/* @__PURE__ */ (0, J.jsxs)("strong", { children: [g, "已收盘"] }),
+				h && "，" + h + "交易中",
 				"。",
-				h.some((e) => e.due) ? "今日收盘数据尚未发布" : "预计 16:30 开始更新",
+				m.some((e) => e.due) ? "今日收盘数据尚未发布" : "预计 16:30 开始更新",
 				"，",
-				h.length < p.length && !g ? _ : "当前",
+				m.length < f.length && !h ? g : "当前",
 				"仍按 ",
-				y,
+				v,
 				" 收盘价筛选。"
 			]
-		}) : g && /* @__PURE__ */ (0, J.jsxs)("div", {
+		}) : h && /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "session-note",
 			children: [
-				g,
+				h,
 				"交易中，页面显示上次收盘数据。",
 				!b && "盘中触发请看提醒。"
 			]
 		}),
-		i.error ? /* @__PURE__ */ (0, J.jsxs)("div", {
+		n.error ? /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-alert",
 			role: "alert",
 			children: ["未取得完整数据，无法判断到价情况。", /* @__PURE__ */ (0, J.jsx)("button", {
-				onClick: i.refresh,
+				onClick: n.refresh,
 				children: "重试"
 			})]
 		}) : null,
-		(a.length > 0 || s.length > 0 || l.length > 0 || i.partial) && /* @__PURE__ */ (0, J.jsxs)("div", {
+		(r.length > 0 || i.length > 0 || o.length > 0 || n.partial) && /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-alert",
 			role: "status",
 			children: [
-				c ? "全部研究区间已到期或暂停，等待复核。" : a.length > 0 ? a.length + " 只研究区间已停用。" : "",
-				s.length > 0 && s.length + " 只收盘或交易日待核。",
-				l.length > 0 && l.length + " 只休市，保留上次收盘。",
-				i.partial && "持仓未核实。",
+				a ? "全部研究区间已到期或暂停，等待复核。" : r.length > 0 ? r.length + " 只研究区间已停用。" : "",
+				i.length > 0 && i.length + " 只收盘或交易日待核。",
+				o.length > 0 && o.length + " 只休市，保留上次收盘。",
+				n.partial && "持仓未核实。",
 				"仅统计可核实项目。"
 			]
 		})
 	] });
 }
 function vt({ row: e }) {
-	return !e.study || t(e) || !r(e) ? null : /* @__PURE__ */ (0, J.jsxs)("div", {
+	return !e.study || s(e) || !l(e) ? null : /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "detail-scale",
 		children: [/* @__PURE__ */ (0, J.jsx)(at, {
 			r: e,
@@ -1280,8 +1280,8 @@ function yt({ f: e }) {
 						" ",
 						e.currency
 					] }),
-					/* @__PURE__ */ (0, J.jsxs)("span", { children: ["滚动 PE ", p(e.pe)] }),
-					/* @__PURE__ */ (0, J.jsxs)("span", { children: ["PB ", p(e.pb)] }),
+					/* @__PURE__ */ (0, J.jsxs)("span", { children: ["滚动 PE ", F(e.pe)] }),
+					/* @__PURE__ */ (0, J.jsxs)("span", { children: ["PB ", F(e.pb)] }),
 					/* @__PURE__ */ (0, J.jsx)("span", { children: e.pct ? "正 PE 分位 " + e.pct[0] + "% · " + e.pct[1] + " 天" : Number(e.pe) < 0 ? "亏损不计市盈率分位" : "历史分位待核" })
 				]
 			}),
@@ -1328,48 +1328,48 @@ function bt({ name: e }) {
 	if (!e) return null;
 	let t = e.match(/[\d]{5,6}\.(?:SZ|SH|HK)/)?.[0];
 	return /* @__PURE__ */ (0, J.jsxs)("p", { children: ["主板候补　", t ? /* @__PURE__ */ (0, J.jsxs)("a", {
-		href: h + "?view=research&q=" + t,
+		href: r + "?view=research&q=" + t,
 		children: [e, " ↗"]
 	}) : e] });
 }
 function xt({ r: e }) {
-	let t = e.plan;
-	if (!t) return null;
-	let n = !_(e), i = E(e) ? "原计划已到期或暂停 · 仅回看" : r(e) ? A() < t.validOn ? "待生效 · 仅 " + t.validOn + " 有效" : R(e) + " · 计划日 " + t.validOn : "收盘待核 · 仅回看", a = /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
-		y(e) && /* @__PURE__ */ (0, J.jsx)("p", {
+	let n = e.plan;
+	if (!n) return null;
+	let r = !a(e), i = o(e) ? "原计划已到期或暂停 · 仅回看" : l(e) ? w() < n.validOn ? "待生效 · 仅 " + n.validOn + " 有效" : m(e) + " · 计划日 " + n.validOn : "收盘待核 · 仅回看", s = /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+		v(e) && /* @__PURE__ */ (0, J.jsx)("p", {
 			className: "ds-alert",
 			children: "这里只有上次收盘价。盘中是否触发，请以核实过的提醒为准。"
 		}),
 		/* @__PURE__ */ (0, J.jsxs)("p", { children: [
-			t.priority,
+			n.priority,
 			" · 计划日 ",
-			t.validOn
+			n.validOn
 		] }),
-		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "减仓" }), t.reduce] }),
-		/* @__PURE__ */ (0, J.jsx)("p", { children: t.trigger }),
-		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "回补" }), t.cover] }),
-		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "做 T" }), t.t] }),
-		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "取消" }), t.cancel] }),
+		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "减仓" }), n.reduce] }),
+		/* @__PURE__ */ (0, J.jsx)("p", { children: n.trigger }),
+		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "回补" }), n.cover] }),
+		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "做 T" }), n.t] }),
+		/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "取消" }), n.cancel] }),
 		/* @__PURE__ */ (0, J.jsxs)("details", { children: [
 			/* @__PURE__ */ (0, J.jsx)("summary", { children: "加仓限制与经营条件" }),
-			/* @__PURE__ */ (0, J.jsx)("p", { children: t.limit }),
-			/* @__PURE__ */ (0, J.jsx)("p", { children: t.business }),
-			/* @__PURE__ */ (0, J.jsx)("p", { children: t.guard })
+			/* @__PURE__ */ (0, J.jsx)("p", { children: n.limit }),
+			/* @__PURE__ */ (0, J.jsx)("p", { children: n.business }),
+			/* @__PURE__ */ (0, J.jsx)("p", { children: n.guard })
 		] })
 	] });
 	return /* @__PURE__ */ (0, J.jsxs)("section", {
 		className: "watch-held is-personal",
-		children: [n ? /* @__PURE__ */ (0, J.jsxs)("details", {
+		children: [r ? /* @__PURE__ */ (0, J.jsxs)("details", {
 			className: "retired",
-			children: [/* @__PURE__ */ (0, J.jsx)("summary", { children: i }), a]
-		}) : /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: i }), a] }), e.symbol.endsWith(".HK") ? null : /* @__PURE__ */ (0, J.jsx)("a", {
-			href: L + "h/?stock=" + e.symbol,
+			children: [/* @__PURE__ */ (0, J.jsx)("summary", { children: i }), s]
+		}) : /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: i }), s] }), e.symbol.endsWith(".HK") ? null : /* @__PURE__ */ (0, J.jsx)("a", {
+			href: t + "h/?stock=" + e.symbol,
 			children: "持仓详情与 K 线 ↗"
 		})]
 	});
 }
-function St({ r: e, f: n, extra: i }) {
-	let a = e.study, o = e.plan, s = !!a && !t(e) && r(e);
+function St({ r: e, f: t, extra: n }) {
+	let r = e.study, i = e.plan, a = !!r && !s(e) && l(e);
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "ds-body",
 		children: [
@@ -1389,103 +1389,103 @@ function St({ r: e, f: n, extra: i }) {
 						" 收盘 · ",
 						e.currency
 					] }),
-					a && /* @__PURE__ */ (0, J.jsxs)("span", { children: [
-						a.permission,
+					r && /* @__PURE__ */ (0, J.jsxs)("span", { children: [
+						r.permission,
 						" · ",
-						/* @__PURE__ */ (0, J.jsx)(it, { value: a.style }),
+						/* @__PURE__ */ (0, J.jsx)(it, { value: r.style }),
 						" · ",
-						a.researchRank ? "行业综合" : "跟踪表原",
+						r.researchRank ? "行业综合" : "跟踪表原",
 						"排名第 ",
-						a.researchRank ?? a.rank,
+						r.researchRank ?? r.rank,
 						" 名"
 					] })
 				]
 			}),
 			/* @__PURE__ */ (0, J.jsx)("p", {
 				className: "ds-note close-change",
-				children: Ue(e, r(e), !!s)
+				children: Ue(e, l(e), !!a)
 			}),
 			/* @__PURE__ */ (0, J.jsx)(Ie, {
 				code: e.symbol,
 				tracked: !0,
-				held: !!o,
-				canCompare: !!n
+				held: !!i,
+				canCompare: !!t
 			}),
 			e.note && /* @__PURE__ */ (0, J.jsxs)("p", { children: ["保留原收盘 · ", e.note] }),
-			o && /* @__PURE__ */ (0, J.jsx)(xt, { r: e }),
-			a && !s && /* @__PURE__ */ (0, J.jsxs)("details", {
+			i && /* @__PURE__ */ (0, J.jsx)(xt, { r: e }),
+			r && !a && /* @__PURE__ */ (0, J.jsxs)("details", {
 				className: "retired",
 				children: [
-					/* @__PURE__ */ (0, J.jsx)("summary", { children: t(e) ? "区间到期或暂停 · 查看历史观察区间" : "收盘待核 · 查看历史区间" }),
+					/* @__PURE__ */ (0, J.jsx)("summary", { children: s(e) ? "区间到期或暂停 · 查看历史观察区间" : "收盘待核 · 查看历史区间" }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						e.tradeDate,
 						" 快照，仅供回看。原观察 ",
-						a.watch,
+						r.watch,
 						"，原首笔 ",
-						a.entry,
+						r.entry,
 						"。"
 					] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						"原有效期至 ",
-						a.validThrough,
+						r.validThrough,
 						" · ",
-						a.review
+						r.review
 					] }),
-					/* @__PURE__ */ (0, J.jsx)("p", { children: a.check }),
-					!i && /* @__PURE__ */ (0, J.jsx)(bt, { name: a.alternative })
+					/* @__PURE__ */ (0, J.jsx)("p", { children: r.check }),
+					!n && /* @__PURE__ */ (0, J.jsx)(bt, { name: r.alternative })
 				]
 			}),
-			a && s && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+			r && a && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 				/* @__PURE__ */ (0, J.jsx)(vt, { row: e }),
 				/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 					/* @__PURE__ */ (0, J.jsx)("b", { children: "观察区间" }),
-					a.watch,
+					r.watch,
 					"　",
-					a.distanceText
+					r.distanceText
 				] }),
 				/* @__PURE__ */ (0, J.jsxs)("p", { children: [
-					/* @__PURE__ */ (0, J.jsx)("b", { children: e.plan ? "原首笔模型 · 已持有" : a.eligible ? "首笔建仓" : "首笔模型 · 仅研究" }),
-					a.entry,
+					/* @__PURE__ */ (0, J.jsx)("b", { children: e.plan ? "原首笔模型 · 已持有" : r.eligible ? "首笔建仓" : "首笔模型 · 仅研究" }),
+					r.entry,
 					"　",
-					a.entryHigh === null ? "" : a.entryDistanceText
+					r.entryHigh === null ? "" : r.entryDistanceText
 				] }),
-				!o && a.eligible && /* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "从收盘价算" }), u(e)] }),
-				/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "还需核实" }), a.check] }),
-				!i && /* @__PURE__ */ (0, J.jsx)(bt, { name: a.alternative }),
+				!i && r.eligible && /* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "从收盘价算" }), u(e)] }),
+				/* @__PURE__ */ (0, J.jsxs)("p", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: "还需核实" }), r.check] }),
+				!n && /* @__PURE__ */ (0, J.jsx)(bt, { name: r.alternative }),
 				/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 					"有效至 ",
-					a.validThrough,
+					r.validThrough,
 					" · 经营核对 ",
-					a.businessDate,
+					r.businessDate,
 					"　",
 					/* @__PURE__ */ (0, J.jsx)("a", {
-						href: a.businessEvidence,
+						href: r.businessEvidence,
 						target: "_blank",
 						rel: "noreferrer",
 						children: "核验依据 ↗"
 					})
 				] }),
-				/* @__PURE__ */ (0, J.jsx)("p", { children: a.review })
+				/* @__PURE__ */ (0, J.jsx)("p", { children: r.review })
 			] }),
-			i,
-			n && /* @__PURE__ */ (0, J.jsxs)("details", {
-				open: !!i,
-				children: [/* @__PURE__ */ (0, J.jsx)("summary", { children: "订单、业绩与估值" }), /* @__PURE__ */ (0, J.jsx)(yt, { f: n })]
+			n,
+			t && /* @__PURE__ */ (0, J.jsxs)("details", {
+				open: !!n,
+				children: [/* @__PURE__ */ (0, J.jsx)("summary", { children: "订单、业绩与估值" }), /* @__PURE__ */ (0, J.jsx)(yt, { f: t })]
 			})
 		]
 	});
 }
 function Ct({ r: e, d: t }) {
-	let n = !!f(), r = n && t.hub?.events.filter((t) => t.symbol === e.symbol).slice(0, 4) || [];
+	let n = !!j(), i = n && t.hub?.events.filter((t) => t.symbol === e.symbol).slice(0, 4) || [];
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "stock-links",
 		children: [
-			r.length > 0 && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)("b", {
+			i.length > 0 && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)("b", {
 				className: "is-personal",
 				children: "相关记录"
-			}), r.map((e) => /* @__PURE__ */ (0, J.jsxs)("a", {
+			}), i.map((e) => /* @__PURE__ */ (0, J.jsxs)("a", {
 				className: "is-personal",
-				href: h + "?view=review&event=" + encodeURIComponent(e.id),
+				href: r + "?view=review&event=" + encodeURIComponent(e.id),
 				children: [
 					e.time,
 					" · ",
@@ -1494,11 +1494,11 @@ function Ct({ r: e, d: t }) {
 				]
 			}, e.id))] }),
 			e.study && /* @__PURE__ */ (0, J.jsxs)("a", {
-				href: h + "?view=research&q=" + encodeURIComponent(e.symbol),
+				href: r + "?view=research&q=" + encodeURIComponent(e.symbol),
 				children: [n ? "查行业排名、订单与估值" : "查看行业研究", " ↗"]
 			}),
 			n && e.plan && /* @__PURE__ */ (0, J.jsx)("a", {
-				href: h + "?view=review&stock=" + e.symbol,
+				href: r + "?view=review&stock=" + e.symbol,
 				children: "核对提醒与成交记录 ↗"
 			})
 		]
@@ -1507,7 +1507,7 @@ function Ct({ r: e, d: t }) {
 function wt({ r: e }) {
 	return /* @__PURE__ */ (0, J.jsxs)("a", {
 		className: "ds-mini",
-		href: j(e.symbol),
+		href: B(e.symbol),
 		children: [
 			/* @__PURE__ */ (0, J.jsxs)("div", { children: [/* @__PURE__ */ (0, J.jsx)("b", { children: e.name }), /* @__PURE__ */ (0, J.jsxs)("small", { children: [
 				e.symbol,
@@ -1525,16 +1525,16 @@ function wt({ r: e }) {
 		]
 	});
 }
-var Tt = (e) => e.plan ? _(e) ? e.plan.order : 85 : e.study?.eligible ? !r(e) || t(e) ? 80 : e.close < (e.study.entryLow || e.study.low) ? 10 : x(e, !0) ? 11 : x(e) ? 12 : D(e, !1) <= .0300001 ? 13 : 14 : 100;
+var Tt = (e) => e.plan ? a(e) ? e.plan.order : 85 : e.study?.eligible ? !l(e) || s(e) ? 80 : e.close < (e.study.entryLow || e.study.low) ? 10 : L(e, !0) ? 11 : L(e) ? 12 : T(e, !1) <= .0300001 ? 13 : 14 : 100;
 function Et(e) {
-	let n = e.previous, i = e.study;
-	return !!(n?.low && n.high && i && r(e) && !t(e) && He(e, !0) && (n.low !== i.low || n.high !== i.high || n.entryLow !== i.entryLow || n.entryHigh !== i.entryHigh));
+	let t = e.previous, n = e.study;
+	return !!(t?.low && t.high && n && l(e) && !s(e) && He(e, !0) && (t.low !== n.low || t.high !== n.high || t.entryLow !== n.entryLow || t.entryHigh !== n.entryHigh));
 }
 function Dt({ rows: e }) {
-	let n = e.filter((e) => e.study && (He(e) || Et(e)) && r(e) && !t(e)), i = n.flatMap((e) => {
+	let t = e.filter((e) => e.study && (He(e) || Et(e)) && l(e) && !s(e)), n = t.flatMap((e) => {
 		let t = e.previous, n = e.study;
 		if (!t.low || !t.high) return [];
-		let r = Et(e) ? "区间有调整" : e.close < n.low && t.close >= t.low ? "跌破观察下沿" : x(e, !0) && t.entryLow && t.entryHigh && (t.close < t.entryLow || t.close > t.entryHigh) ? n.eligible && !e.plan ? "进入首笔区间 · 待核" : "进入参考区间" : x(e) && (t.close < t.low || t.close > t.high) ? "已回到观察区间" : !x(e) && t.close >= t.low && t.close <= t.high ? "离开观察区间" : "";
+		let r = Et(e) ? "区间有调整" : e.close < n.low && t.close >= t.low ? "跌破观察下沿" : L(e, !0) && t.entryLow && t.entryHigh && (t.close < t.entryLow || t.close > t.entryHigh) ? n.eligible && !e.plan ? "进入首笔区间 · 待核" : "进入参考区间" : L(e) && (t.close < t.low || t.close > t.high) ? "已回到观察区间" : !L(e) && t.close >= t.low && t.close <= t.high ? "离开观察区间" : "";
 		return r ? [{
 			r: e,
 			kind: r
@@ -1544,19 +1544,19 @@ function Dt({ rows: e }) {
 		className: "ds-panel latest",
 		children: [/* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "ds-title",
-			children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "与上次收盘相比" }), !!f() && /* @__PURE__ */ (0, J.jsx)("a", {
-				href: h + "?view=review",
+			children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "与上次收盘相比" }), !!j() && /* @__PURE__ */ (0, J.jsx)("a", {
+				href: r + "?view=review",
 				children: "公告与复盘 ↗"
 			})]
-		}), n.length ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("small", { children: [
+		}), t.length ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("small", { children: [
 			"可比较 ",
-			n.length,
+			t.length,
 			" 只 · ",
-			i.length,
+			n.length,
 			" 只变化"
-		] }), i.map(({ r: e, kind: t }) => /* @__PURE__ */ (0, J.jsxs)("a", {
+		] }), n.map(({ r: e, kind: t }) => /* @__PURE__ */ (0, J.jsxs)("a", {
 			className: "ds-mini",
-			href: j(e.symbol),
+			href: B(e.symbol),
 			children: [/* @__PURE__ */ (0, J.jsxs)("b", { children: [
 				e.name,
 				" · ",
@@ -1568,13 +1568,13 @@ function Dt({ rows: e }) {
 		})]
 	});
 }
-var Ot = (e) => !!(e.study && i(e) && e.close > e.study.high && D(e, !1) <= .0300001);
+var Ot = (e) => !!(e.study && h(e) && e.close > e.study.high && T(e, !1) <= .0300001);
 function kt({ d: e }) {
-	let t = !!f(), n = e.rows.filter((e) => e.plan), r = e.rows.filter(i), a = e.rows.filter((e) => e.study?.eligible && !e.plan), o = e.rows.filter((e) => e.study && !e.study.eligible), s = (e) => [...e].sort((e, t) => D(e, !0) - D(t, !0) || Tt(e) - Tt(t) || e.symbol.localeCompare(t.symbol)), l = Q(a, (e) => x(e, !0)), u = r.filter((e) => e.close < (e.study?.entryLow || e.study?.low || 0)), p = n.filter(y), { suspended: m, missing: g, expired: _, shut: v } = gt(e.rows), S = !!(m.length || g.length || v.length || e.partial), C = t ? n.length ? "不含已持有" : "持仓重合待核" : "", w = [
-		t ? [
+	let n = !!j(), i = e.rows.filter((e) => e.plan), a = e.rows.filter(h), o = e.rows.filter((e) => e.study?.eligible && !e.plan), s = e.rows.filter((e) => e.study && !e.study.eligible), c = (e) => [...e].sort((e, t) => T(e, !0) - T(t, !0) || Tt(e) - Tt(t) || e.symbol.localeCompare(t.symbol)), l = Q(o, (e) => L(e, !0)), u = a.filter((e) => e.close < (e.study?.entryLow || e.study?.low || 0)), d = i.filter(v), { suspended: f, missing: p, expired: m, shut: _ } = gt(e.rows), y = !!(f.length || p.length || _.length || e.partial), b = n ? i.length ? "不含已持有" : "持仓重合待核" : "", x = [
+		n ? [
 			"持仓计划",
-			n.length || "—",
-			n.length ? p.length + " 条处于交易时段" : e.partial ? "读取待核" : "暂无计划",
+			i.length || "—",
+			i.length ? d.length + " 条处于交易时段" : e.partial ? "读取待核" : "暂无计划",
 			"held"
 		] : [
 			"全部跟踪",
@@ -1584,14 +1584,14 @@ function kt({ d: e }) {
 		],
 		[
 			"接近观察",
-			Q(a, Ot),
+			Q(o, Ot),
 			"上沿外 3% 以内",
 			"near"
 		],
 		[
 			"主板观察区间内",
-			Q(a, (e) => x(e)),
-			C || "按收盘价统计",
+			Q(o, (e) => L(e)),
+			b || "按收盘价统计",
 			"ready"
 		],
 		[
@@ -1602,40 +1602,40 @@ function kt({ d: e }) {
 		],
 		[
 			"仅研究到价",
-			Q(o, (e) => x(e)),
+			Q(s, (e) => L(e)),
 			"受限或仅参考",
 			"refIn"
 		]
-	], T = c(e.busy), E = [...s(u), ...s(r.filter((e) => !u.includes(e) && (x(e) || Ot(e))))], ee = n.slice().sort((e, t) => Number(y(t)) - Number(y(e)) || e.plan.order - t.plan.order), O = r.filter((e) => x(e, !0)).length, k = r.filter((e) => x(e) && !x(e, !0)).length, j = r.filter((e) => Ot(e) && !x(e, !0)).length, te = _ ? "区间到期，先复核" : S ? "部分数据待核" : u.length ? u.length + " 只跌破下沿，先核风险" : l === 0 ? "主板暂无股票进入首笔区间" : l === "—" ? "暂无主板样本" : l + " 只进入首笔区间，条件待核", [M, N] = e.partial ? [void 0, "重新读取"] : S || u.length ? [t ? h : h + "?scope=all", "复核跟踪"] : O ? [h + "?scope=first", "查看首笔条件"] : t && n.length ? [L + "h/", "查看持仓"] : [h + "?scope=all", "查看全部跟踪"], P = e.partial ? "持仓未核实，暂时无法排除已持有的股票。" : t && n.length ? p.length ? "盘中条件和送达状态请查看实际提醒。" : "当前为收盘复核。" : "", F = t && e.recent || [], I = S ? "先核对数据，再看区间" : u.length ? "低于下沿需先排查风险" : O ? "先核订单兑现和止跌条件" : k || j ? "仅观察 " + k + " 只　接近观察 " + j + " 只" : "暂无接近观察位的主板候选";
+	], S = ee(e.busy), C = [...c(u), ...c(a.filter((e) => !u.includes(e) && (L(e) || Ot(e))))], E = i.slice().sort((e, t) => Number(v(t)) - Number(v(e)) || e.plan.order - t.plan.order), D = a.filter((e) => L(e, !0)).length, O = a.filter((e) => L(e) && !L(e, !0)).length, A = a.filter((e) => Ot(e) && !L(e, !0)).length, M = m ? "区间到期，先复核" : y ? "部分数据待核" : u.length ? u.length + " 只跌破下沿，先核风险" : l === 0 ? "主板暂无股票进入首笔区间" : l === "—" ? "暂无主板样本" : l + " 只进入首笔区间，条件待核", [N, P] = e.partial ? [void 0, "重新读取"] : y || u.length ? [n ? r : r + "?scope=all", "复核跟踪"] : D ? [r + "?scope=first", "查看首笔条件"] : n && i.length ? [t + "h/", "查看持仓"] : [r + "?scope=all", "查看全部跟踪"], F = e.partial ? "持仓未核实，暂时无法排除已持有的股票。" : n && i.length ? d.length ? "盘中条件和送达状态请查看实际提醒。" : "当前为收盘复核。" : "", I = n && e.recent || [], R = y ? "先核对数据，再看区间" : u.length ? "低于下沿需先排查风险" : D ? "先核订单兑现和止跌条件" : O || A ? "仅观察 " + O + " 只　接近观察 " + A + " 只" : "暂无接近观察位的主板候选";
 	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 		/* @__PURE__ */ (0, J.jsx)(_t, {
 			d: e,
 			title: "今日关注",
 			note: "投资观察　/　收盘速览"
 		}),
-		/* @__PURE__ */ (0, J.jsx)(B, {
+		/* @__PURE__ */ (0, J.jsx)(ie, {
 			d: e,
-			outlook: T
+			outlook: S
 		}),
 		!!e.rows.length && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "day-grid",
 				children: [/* @__PURE__ */ (0, J.jsx)(nt, {
-					title: te,
-					emphasis: I,
-					note: P + "收盘到价仍需核实。",
-					link: M,
+					title: M,
+					emphasis: R,
+					note: F + "收盘到价仍需核实。",
+					link: N,
 					retry: e.refresh,
-					action: N
+					action: P
 				}), /* @__PURE__ */ (0, J.jsx)(rt, {
 					counts: [
+						D,
 						O,
-						k,
-						j,
-						r.length - O - k - j
+						A,
+						a.length - D - O - A
 					],
-					total: a.length,
-					coverage: C
+					total: o.length,
+					coverage: b
 				})]
 			}),
 			/* @__PURE__ */ (0, J.jsx)(tt, { d: e }),
@@ -1643,22 +1643,22 @@ function kt({ d: e }) {
 				className: "day-grid",
 				children: [/* @__PURE__ */ (0, J.jsx)(st, {
 					risk: u.length > 0,
-					rows: E.slice(0, 5),
-					incomplete: S,
-					coverage: C
-				}), t ? F.length ? /* @__PURE__ */ (0, J.jsxs)("section", {
+					rows: C.slice(0, 5),
+					incomplete: y,
+					coverage: b
+				}), n ? I.length ? /* @__PURE__ */ (0, J.jsxs)("section", {
 					className: "ds-panel today-news",
 					children: [/* @__PURE__ */ (0, J.jsxs)("div", {
 						className: "ds-title",
 						children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "最近变化" }), /* @__PURE__ */ (0, J.jsxs)("a", {
-							href: h + "?view=review",
-							children: ["查看复盘 ", /* @__PURE__ */ (0, J.jsx)(G, { size: 15 })]
+							href: r + "?view=review",
+							children: ["查看复盘 ", /* @__PURE__ */ (0, J.jsx)(W, { size: 15 })]
 						})]
 					}), /* @__PURE__ */ (0, J.jsx)("div", {
 						className: "bulletins",
-						children: F.slice(0, 4).map((t) => /* @__PURE__ */ (0, J.jsxs)("a", {
+						children: I.slice(0, 4).map((t) => /* @__PURE__ */ (0, J.jsxs)("a", {
 							className: "ds-mini",
-							href: h + "?view=review&event=" + encodeURIComponent(t.id),
+							href: r + "?view=review&event=" + encodeURIComponent(t.id),
 							children: [
 								/* @__PURE__ */ (0, J.jsx)("i", { children: /* @__PURE__ */ (0, J.jsx)(de, { size: 17 }) }),
 								/* @__PURE__ */ (0, J.jsxs)("div", { children: [
@@ -1681,43 +1681,43 @@ function kt({ d: e }) {
 			}),
 			/* @__PURE__ */ (0, J.jsx)("section", {
 				className: "ds-metrics",
-				children: w.map(([e, t, n, r]) => /* @__PURE__ */ (0, J.jsxs)("a", {
-					href: h + "?scope=" + r,
+				children: x.map(([e, t, n, i]) => /* @__PURE__ */ (0, J.jsxs)("a", {
+					href: r + "?scope=" + i,
 					children: [
-						/* @__PURE__ */ (0, J.jsxs)("span", { children: [e, /* @__PURE__ */ (0, J.jsx)(b, { size: 14 })] }),
+						/* @__PURE__ */ (0, J.jsxs)("span", { children: [e, /* @__PURE__ */ (0, J.jsx)(k, { size: 14 })] }),
 						/* @__PURE__ */ (0, J.jsx)("b", { children: t }),
 						/* @__PURE__ */ (0, J.jsx)("small", { children: n })
 					]
-				}, r))
+				}, i))
 			}),
 			/* @__PURE__ */ (0, J.jsxs)("div", {
-				className: t ? "ds-split more-today" : "more-today",
-				children: [t && /* @__PURE__ */ (0, J.jsxs)("section", {
+				className: n ? "ds-split more-today" : "more-today",
+				children: [n && /* @__PURE__ */ (0, J.jsxs)("section", {
 					className: "ds-panel",
 					children: [/* @__PURE__ */ (0, J.jsxs)("div", {
 						className: "ds-title",
 						children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "持仓风险与计划" }), /* @__PURE__ */ (0, J.jsx)("a", {
-							href: h + "?scope=held",
+							href: r + "?scope=held",
 							children: "全部持仓 ↗"
 						})]
-					}), n.length ? ee.slice(0, 5).map((e) => /* @__PURE__ */ (0, J.jsx)(wt, { r: e }, e.symbol)) : /* @__PURE__ */ (0, J.jsx)("p", { children: e.partial ? "读取持仓失败，请检查更新后重试。" : "暂无持仓计划。" })]
-				}), /* @__PURE__ */ (0, J.jsxs)("div", { children: [t && /* @__PURE__ */ (0, J.jsx)(Dt, { rows: e.rows }), /* @__PURE__ */ (0, J.jsxs)("section", {
+					}), i.length ? E.slice(0, 5).map((e) => /* @__PURE__ */ (0, J.jsx)(wt, { r: e }, e.symbol)) : /* @__PURE__ */ (0, J.jsx)("p", { children: e.partial ? "读取持仓失败，请检查更新后重试。" : "暂无持仓计划。" })]
+				}), /* @__PURE__ */ (0, J.jsxs)("div", { children: [n && /* @__PURE__ */ (0, J.jsx)(Dt, { rows: e.rows }), /* @__PURE__ */ (0, J.jsxs)("section", {
 					className: "ds-panel",
 					children: [
 						/* @__PURE__ */ (0, J.jsxs)("div", {
 							className: "ds-title",
 							children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "市场判断" }), /* @__PURE__ */ (0, J.jsx)("a", {
-								href: h + "?view=research",
+								href: r + "?view=research",
 								children: "观点与行业排名 ↗"
 							})]
 						}),
-						T ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("small", { children: [
-							T.date,
+						S ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("small", { children: [
+							S.date,
 							" 更新 · ",
-							d(T.validThrough, A())
-						] }), /* @__PURE__ */ (0, J.jsx)("p", { children: T.validThrough && T.validThrough < A() ? "上期判断已到期，可在研究页查看历史依据。" : T.summary })] }) : /* @__PURE__ */ (0, J.jsx)("p", { children: T === void 0 ? "正在读取观点…" : "观点未载入，请检查更新。" }),
+							g(S.validThrough, w())
+						] }), /* @__PURE__ */ (0, J.jsx)("p", { children: S.validThrough && S.validThrough < w() ? "上期判断已到期，可在研究页查看历史依据。" : S.summary })] }) : /* @__PURE__ */ (0, J.jsx)("p", { children: S === void 0 ? "正在读取观点…" : "观点未载入，请检查更新。" }),
 						/* @__PURE__ */ (0, J.jsx)("a", {
-							href: L + "#industry",
+							href: t + "#industry",
 							children: "行业强弱与轮动 →"
 						})
 					]
@@ -1728,7 +1728,7 @@ function kt({ d: e }) {
 }
 function At() {
 	try {
-		return sessionStorage.getItem(ne("rp")) === "主板" ? "主板" : "";
+		return sessionStorage.getItem(i("rp")) === "主板" ? "主板" : "";
 	} catch {
 		return "";
 	}
@@ -1745,13 +1745,13 @@ function $({ name: e, v: t, change: n, options: r }) {
 }
 var jt = (e, t) => Object.fromEntries([["", e], ...mt(t).map((e) => [e, e])]), Mt = {
 	held: (e) => !!e.plan,
-	eligible: v,
-	open: i,
+	eligible: O,
+	open: h,
 	research: (e) => !!e.study,
-	inside: (e) => x(e),
-	ready: (e) => i(e) && x(e),
-	first: (e) => i(e) && x(e, !0),
-	refIn: (e) => !e.study?.eligible && x(e),
+	inside: (e) => L(e),
+	ready: (e) => h(e) && L(e),
+	first: (e) => h(e) && L(e, !0),
+	refIn: (e) => !e.study?.eligible && L(e),
 	near: Ot,
 	only: (e) => !!e.study && !e.study.eligible
 }, Nt = {
@@ -1774,7 +1774,7 @@ var jt = (e, t) => Object.fromEntries([["", e], ...mt(t).map((e) => [e, e])]), M
 	only: "仅研究",
 	held: "持仓"
 }, Ft = {
-	...S,
+	...p,
 	entry: "距首笔最近",
 	far: "距首笔最远",
 	high: "收盘价从高到低",
@@ -1784,57 +1784,57 @@ var jt = (e, t) => Object.fromEntries([["", e], ...mt(t).map((e) => [e, e])]), M
 	pin: "置顶",
 	hide: "已隐藏"
 }, Vt = (e) => e.currency === "人民币" ? "元" : e.currency, Ht = (e) => e.toFixed(Math.abs(e * 100 - Math.round(e * 100)) > 1e-7 ? 3 : 2);
-function Ut(e) {
-	let t = e.study;
-	return !i(e) || !t?.entryLow || !t.entryHigh || e.close <= t.entryHigh ? null : {
-		amount: Ht(e.close - t.entryHigh),
-		pct: te(e.close, t.entryHigh)
+function Ut(t) {
+	let n = t.study;
+	return !h(t) || !n?.entryLow || !n.entryHigh || t.close <= n.entryHigh ? null : {
+		amount: Ht(t.close - n.entryHigh),
+		pct: e(t.close, n.entryHigh)
 	};
 }
-var Wt = (e) => i(e) && e.close < (e.study.entryLow || e.study.low);
+var Wt = (e) => h(e) && e.close < (e.study.entryLow || e.study.low);
 function Gt(e, t) {
-	let n = (t) => e === "rank" ? t.study?.researchRank ?? t.study?.rank ?? 99 : e === "risk" ? t.plan?.order ?? 99 : e === "priority" ? Tt(t) : e === "low" ? t.close : e === "high" ? -t.close : e === "far" ? i(t) && Number.isFinite(D(t, !0)) ? -D(t, !0) : Infinity : D(t, e === "entry");
-	return (r, a) => (e === "priority" ? Number(t.includes(a.symbol)) - Number(t.includes(r.symbol)) : 0) || (e === "rank" ? r.industry.localeCompare(a.industry, "zh") : 0) || (e === "entry" || e === "far" ? Number(i(a)) - Number(i(r)) : 0) || n(r) - n(a) || Tt(r) - Tt(a) || D(r, !0) - D(a, !0) || r.symbol.localeCompare(a.symbol);
+	let n = (t) => e === "rank" ? t.study?.researchRank ?? t.study?.rank ?? 99 : e === "risk" ? t.plan?.order ?? 99 : e === "priority" ? Tt(t) : e === "low" ? t.close : e === "high" ? -t.close : e === "far" ? h(t) && Number.isFinite(T(t, !0)) ? -T(t, !0) : Infinity : T(t, e === "entry");
+	return (r, i) => (e === "priority" ? Number(t.includes(i.symbol)) - Number(t.includes(r.symbol)) : 0) || (e === "rank" ? r.industry.localeCompare(i.industry, "zh") : 0) || (e === "entry" || e === "far" ? Number(h(i)) - Number(h(r)) : 0) || n(r) - n(i) || Tt(r) - Tt(i) || T(r, !0) - T(i, !0) || r.symbol.localeCompare(i.symbol);
 }
 function Kt({ r: e }) {
-	let n = e.study;
-	if (!n || e.plan || !r(e) || t(e)) return null;
-	let i = n.eligible && n.entryLow != null && n.entryHigh != null, a = Math.min(n.low, e.close, i ? n.entryLow : n.low), o = Math.max(n.high, e.close, i ? n.entryHigh : n.high);
-	if (!(o > a)) return null;
-	let s = (e) => (e - a) / (o - a) * 100, c = (e, t) => ({
-		left: s(e) + "%",
-		width: s(t) - s(e) + "%"
-	}), l = "观察 " + n.watch + (i ? " · 首笔 " + n.entry : " · 仅研究") + " · 收盘 " + e.close + " " + e.currency;
+	let t = e.study;
+	if (!t || e.plan || !l(e) || s(e)) return null;
+	let n = t.eligible && t.entryLow != null && t.entryHigh != null, r = Math.min(t.low, e.close, n ? t.entryLow : t.low), i = Math.max(t.high, e.close, n ? t.entryHigh : t.high);
+	if (!(i > r)) return null;
+	let a = (e) => (e - r) / (i - r) * 100, o = (e, t) => ({
+		left: a(e) + "%",
+		width: a(t) - a(e) + "%"
+	}), c = "观察 " + t.watch + (n ? " · 首笔 " + t.entry : " · 仅研究") + " · 收盘 " + e.close + " " + e.currency;
 	return /* @__PURE__ */ (0, J.jsxs)("span", {
 		className: "watch-range",
 		role: "img",
-		"aria-label": l,
-		title: l,
+		"aria-label": c,
+		title: c,
 		children: [
-			/* @__PURE__ */ (0, J.jsx)("i", { style: c(n.low, n.high) }),
-			i && /* @__PURE__ */ (0, J.jsx)("i", {
+			/* @__PURE__ */ (0, J.jsx)("i", { style: o(t.low, t.high) }),
+			n && /* @__PURE__ */ (0, J.jsx)("i", {
 				className: "inner",
-				style: c(n.entryLow, n.entryHigh)
+				style: o(t.entryLow, t.entryHigh)
 			}),
-			/* @__PURE__ */ (0, J.jsx)("b", { style: { left: s(e.close) + "%" } })
+			/* @__PURE__ */ (0, J.jsx)("b", { style: { left: a(e.close) + "%" } })
 		]
 	});
 }
-function qt({ r: e, d: n }) {
-	let i = e.study, o = n.hub?.stocks.find((t) => t.symbol === e.symbol), s = Pe().star.includes(e.symbol), c = i && r(e) && !t(e), l = Ut(e), d = Ue(e, r(e), !!c), [p, ...m] = i?.review.split("，") || [];
+function qt({ r: e, d: t }) {
+	let n = e.study, r = t.hub?.stocks.find((t) => t.symbol === e.symbol), i = Pe().star.includes(e.symbol), a = n && l(e) && !s(e), o = Ut(e), c = Ue(e, l(e), !!a), [d, ...f] = n?.review.split("，") || [];
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "watch-detail",
 		children: [
 			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "watch-name",
-				children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: e.name }), !!f() && /* @__PURE__ */ (0, J.jsx)("button", {
-					"aria-label": s ? "取消收藏" : "收藏股票",
-					"aria-pressed": s,
+				children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: e.name }), !!j() && /* @__PURE__ */ (0, J.jsx)("button", {
+					"aria-label": i ? "取消收藏" : "收藏股票",
+					"aria-pressed": i,
 					disabled: !Ne(),
 					onClick: () => Fe(e.symbol, "star"),
-					children: /* @__PURE__ */ (0, J.jsx)(ae, {
+					children: /* @__PURE__ */ (0, J.jsx)(ne, {
 						size: 17,
-						fill: s ? "currentColor" : "none"
+						fill: i ? "currentColor" : "none"
 					})
 				})]
 			}),
@@ -1845,7 +1845,7 @@ function qt({ r: e, d: n }) {
 					" ",
 					/* @__PURE__ */ (0, J.jsx)("i", {}),
 					" ",
-					i?.permission || a(e.symbol),
+					n?.permission || _(e.symbol),
 					" ",
 					/* @__PURE__ */ (0, J.jsx)("i", {}),
 					" ",
@@ -1864,170 +1864,170 @@ function qt({ r: e, d: n }) {
 				})]
 			}),
 			e.note && /* @__PURE__ */ (0, J.jsxs)("p", { children: ["保留原收盘 · ", e.note] }),
-			r(e) && !g(e) && /* @__PURE__ */ (0, J.jsx)("p", {
+			l(e) && !C(e) && /* @__PURE__ */ (0, J.jsx)("p", {
 				className: "ds-note",
 				children: "今日收盘待更新，以下为上一交易日的结果。"
 			}),
 			/* @__PURE__ */ (0, J.jsx)("p", {
 				className: "ds-note close-change",
-				children: d
+				children: c
 			}),
 			/* @__PURE__ */ (0, J.jsx)(xt, { r: e }),
-			i && (c ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+			n && (a ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 				!e.plan && /* @__PURE__ */ (0, J.jsx)(Kt, { r: e }),
 				/* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "watch-info",
-					children: [/* @__PURE__ */ (0, J.jsxs)("span", { children: [/* @__PURE__ */ (0, J.jsx)("i", { className: "watch-mark" }), "观察区间"] }), /* @__PURE__ */ (0, J.jsx)("b", { children: i.watch })]
+					children: [/* @__PURE__ */ (0, J.jsxs)("span", { children: [/* @__PURE__ */ (0, J.jsx)("i", { className: "watch-mark" }), "观察区间"] }), /* @__PURE__ */ (0, J.jsx)("b", { children: n.watch })]
 				}),
 				/* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "watch-info",
-					children: [/* @__PURE__ */ (0, J.jsxs)("span", { children: [!e.plan && i.eligible && /* @__PURE__ */ (0, J.jsx)("i", { className: "watch-mark inner" }), e.plan ? "原首笔模型 · 已持有" : i.eligible ? "首笔区间" : "跟踪用途"] }), /* @__PURE__ */ (0, J.jsx)("b", { children: e.plan || i.eligible ? i.entry : i.entryHigh ? "仅研究，参考 " + i.entry : "仅压力测试" })]
+					children: [/* @__PURE__ */ (0, J.jsxs)("span", { children: [!e.plan && n.eligible && /* @__PURE__ */ (0, J.jsx)("i", { className: "watch-mark inner" }), e.plan ? "原首笔模型 · 已持有" : n.eligible ? "首笔区间" : "跟踪用途"] }), /* @__PURE__ */ (0, J.jsx)("b", { children: e.plan || n.eligible ? n.entry : n.entryHigh ? "仅研究，参考 " + n.entry : "仅压力测试" })]
 				}),
-				!e.plan && i.eligible && /* @__PURE__ */ (0, J.jsxs)("div", {
+				!e.plan && n.eligible && /* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "watch-info watch-amount",
-					children: [/* @__PURE__ */ (0, J.jsx)("span", { children: l ? "距首笔上沿" : "首笔区间位置" }), /* @__PURE__ */ (0, J.jsx)("b", { children: l ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+					children: [/* @__PURE__ */ (0, J.jsx)("span", { children: o ? "距首笔上沿" : "首笔区间位置" }), /* @__PURE__ */ (0, J.jsx)("b", { children: o ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 						"还需回落 ",
-						l.amount,
+						o.amount,
 						" ",
 						Vt(e),
 						/* @__PURE__ */ (0, J.jsxs)("span", { children: [
 							"（",
-							l.pct,
+							o.pct,
 							"）"
 						] })
 					] }) : u(e) })]
 				}),
-				/* @__PURE__ */ (0, J.jsx)(bt, { name: i.alternative }),
+				/* @__PURE__ */ (0, J.jsx)(bt, { name: n.alternative }),
 				/* @__PURE__ */ (0, J.jsx)("hr", {}),
 				/* @__PURE__ */ (0, J.jsx)("h3", { children: "下一步核实什么" }),
-				/* @__PURE__ */ (0, J.jsx)("p", { children: i.check }),
+				/* @__PURE__ */ (0, J.jsx)("p", { children: n.check }),
 				/* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "watch-review",
-					children: [/* @__PURE__ */ (0, J.jsxs)("b", { children: [/* @__PURE__ */ (0, J.jsx)(z, { size: 15 }), p || "有效至 " + i.validThrough] }), !!m.length && /* @__PURE__ */ (0, J.jsx)("p", { children: m.join("，") })]
+					children: [/* @__PURE__ */ (0, J.jsxs)("b", { children: [/* @__PURE__ */ (0, J.jsx)(V, { size: 15 }), d || "有效至 " + n.validThrough] }), !!f.length && /* @__PURE__ */ (0, J.jsx)("p", { children: f.join("，") })]
 				}),
 				/* @__PURE__ */ (0, J.jsx)("hr", {}),
 				/* @__PURE__ */ (0, J.jsxs)("details", { children: [
 					/* @__PURE__ */ (0, J.jsxs)("summary", { children: ["区间依据与有效期", /* @__PURE__ */ (0, J.jsx)(K, { size: 16 })] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						"有效至 ",
-						i.validThrough,
+						n.validThrough,
 						" · 经营核对 ",
-						i.businessDate
+						n.businessDate
 					] }),
-					/* @__PURE__ */ (0, J.jsxs)("p", { children: [i.style, !!f() && " · " + (i.researchRank ? "行业综合" : "跟踪表原") + "排名第 " + (i.researchRank ?? i.rank) + " 名"] }),
+					/* @__PURE__ */ (0, J.jsxs)("p", { children: [n.style, !!j() && " · " + (n.researchRank ? "行业综合" : "跟踪表原") + "排名第 " + (n.researchRank ?? n.rank) + " 名"] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						"观察区间 ",
-						i.watch,
+						n.watch,
 						"　",
-						i.distanceText
+						n.distanceText
 					] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
-						e.plan ? "原首笔模型 · 已持有" : i.eligible ? "首笔区间" : "首笔模型 · 仅研究",
+						e.plan ? "原首笔模型 · 已持有" : n.eligible ? "首笔区间" : "首笔模型 · 仅研究",
 						" ",
-						i.entry,
+						n.entry,
 						"　",
-						i.entryHigh === null ? "" : i.entryDistanceText
+						n.entryHigh === null ? "" : n.entryDistanceText
 					] }),
 					/* @__PURE__ */ (0, J.jsx)("p", { children: "还需回落按收盘价计算，高于上沿的幅度按上沿计算。" })
 				] }),
-				i.businessEvidence?.startsWith("https://") && /* @__PURE__ */ (0, J.jsxs)("a", {
+				n.businessEvidence?.startsWith("https://") && /* @__PURE__ */ (0, J.jsxs)("a", {
 					className: "watch-link",
-					href: i.businessEvidence,
+					href: n.businessEvidence,
 					target: "_blank",
 					rel: "noreferrer",
-					children: ["查看公司披露", /* @__PURE__ */ (0, J.jsx)(b, { size: 15 })]
+					children: ["查看公司披露", /* @__PURE__ */ (0, J.jsx)(k, { size: 15 })]
 				})
 			] }) : /* @__PURE__ */ (0, J.jsxs)("details", {
 				className: "retired",
 				children: [
-					/* @__PURE__ */ (0, J.jsxs)("summary", { children: [t(e) ? "区间到期或暂停 · 查看历史观察区间" : "收盘待核 · 查看历史区间", /* @__PURE__ */ (0, J.jsx)(K, { size: 16 })] }),
+					/* @__PURE__ */ (0, J.jsxs)("summary", { children: [s(e) ? "区间到期或暂停 · 查看历史观察区间" : "收盘待核 · 查看历史区间", /* @__PURE__ */ (0, J.jsx)(K, { size: 16 })] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						e.tradeDate,
 						" 快照，仅供回看。原观察 ",
-						i.watch,
+						n.watch,
 						"，原首笔 ",
-						i.entry,
+						n.entry,
 						"。"
 					] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						"原有效期至 ",
-						i.validThrough,
+						n.validThrough,
 						" · ",
-						i.review
+						n.review
 					] }),
-					/* @__PURE__ */ (0, J.jsx)("p", { children: i.check }),
-					/* @__PURE__ */ (0, J.jsx)(bt, { name: i.alternative })
+					/* @__PURE__ */ (0, J.jsx)("p", { children: n.check }),
+					/* @__PURE__ */ (0, J.jsx)(bt, { name: n.alternative })
 				]
 			})),
-			o && /* @__PURE__ */ (0, J.jsxs)("details", { children: [/* @__PURE__ */ (0, J.jsxs)("summary", { children: ["订单、业绩与估值", /* @__PURE__ */ (0, J.jsx)(K, { size: 16 })] }), /* @__PURE__ */ (0, J.jsx)(yt, { f: o })] }),
+			r && /* @__PURE__ */ (0, J.jsxs)("details", { children: [/* @__PURE__ */ (0, J.jsxs)("summary", { children: ["订单、业绩与估值", /* @__PURE__ */ (0, J.jsx)(K, { size: 16 })] }), /* @__PURE__ */ (0, J.jsx)(yt, { f: r })] }),
 			/* @__PURE__ */ (0, J.jsx)(Ct, {
 				r: e,
-				d: n
+				d: t
 			}),
 			/* @__PURE__ */ (0, J.jsx)(Ie, {
 				code: e.symbol,
 				tracked: !0,
 				held: !!e.plan,
-				canCompare: !!o
+				canCompare: !!r
 			}),
-			c && !e.plan && /* @__PURE__ */ (0, J.jsx)("small", { children: i.eligible ? "进入观察区间后，仍需核实业绩、走势和预算。" : "仅作研究，不计入首笔到价统计。" })
+			a && !e.plan && /* @__PURE__ */ (0, J.jsx)("small", { children: n.eligible ? "进入观察区间后，仍需核实业绩、走势和预算。" : "仅作研究，不计入首笔到价统计。" })
 		]
 	});
 }
-function Jt({ r: e, grid: n, star: i, pinned: o }) {
-	let s = e.study, c = e.plan, l = s && !t(e) && r(e), d = u(e), f = Ut(e)?.pct || (x(e, !0) && s?.eligible ? "区间内 · 待核" : d), p = /* @__PURE__ */ (0, J.jsxs)("span", {
+function Jt({ r: e, grid: t, star: n, pinned: r }) {
+	let i = e.study, o = e.plan, c = i && !s(e) && l(e), d = u(e), f = Ut(e)?.pct || (L(e, !0) && i?.eligible ? "区间内 · 待核" : d), p = /* @__PURE__ */ (0, J.jsxs)("span", {
 		className: "wr-sector",
-		children: [e.industry, /* @__PURE__ */ (0, J.jsx)("small", { children: s?.style || a(e.symbol) })]
-	}), m = c ? /* @__PURE__ */ (0, J.jsx)("span", {
+		children: [e.industry, /* @__PURE__ */ (0, J.jsx)("small", { children: i?.style || _(e.symbol) })]
+	}), h = o ? /* @__PURE__ */ (0, J.jsx)("span", {
 		className: "private-note",
-		children: I(e)
-	}) : l ? s.eligible ? s.entry : s.permission : "待核实";
+		children: R(e)
+	}) : c ? i.eligible ? i.entry : i.permission : "待核实";
 	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 		/* @__PURE__ */ (0, J.jsxs)("span", {
 			className: "wr-name",
 			children: [
 				/* @__PURE__ */ (0, J.jsx)("strong", { children: e.name }),
-				o ? /* @__PURE__ */ (0, J.jsx)("i", { children: "顶" }) : i ? /* @__PURE__ */ (0, J.jsx)(ae, {
+				r ? /* @__PURE__ */ (0, J.jsx)("i", { children: "顶" }) : n ? /* @__PURE__ */ (0, J.jsx)(ne, {
 					size: 12,
 					fill: "currentColor"
 				}) : null,
-				/* @__PURE__ */ (0, J.jsxs)("small", { children: [e.symbol, n && " · " + e.industry] }),
+				/* @__PURE__ */ (0, J.jsxs)("small", { children: [e.symbol, t && " · " + e.industry] }),
 				Et(e) && /* @__PURE__ */ (0, J.jsx)("small", { children: "区间有调整" })
 			]
 		}),
-		!n && p,
+		!t && p,
 		/* @__PURE__ */ (0, J.jsxs)("span", {
 			className: "wr-price",
 			children: [
 				e.currency === "港元" ? "HK$" : "",
 				Ht(e.close),
-				/* @__PURE__ */ (0, J.jsx)("small", { children: n ? Z(e) : e.industry })
+				/* @__PURE__ */ (0, J.jsx)("small", { children: t ? Z(e) : e.industry })
 			]
 		}),
 		/* @__PURE__ */ (0, J.jsx)("span", {
 			className: "wr-band",
-			children: m
+			children: h
 		}),
 		/* @__PURE__ */ (0, J.jsxs)("span", {
-			className: "wr-gap" + (c || !l || !s.eligible ? " muted" : ""),
-			children: [c ? R(e) : f, /* @__PURE__ */ (0, J.jsx)("small", { children: m })]
+			className: "wr-gap" + (o || !c || !i.eligible ? " muted" : ""),
+			children: [o ? m(e) : f, /* @__PURE__ */ (0, J.jsx)("small", { children: h })]
 		}),
 		/* @__PURE__ */ (0, J.jsx)("span", {
 			className: "wr-plot",
-			children: c ? /* @__PURE__ */ (0, J.jsx)("span", {
+			children: o ? /* @__PURE__ */ (0, J.jsx)("span", {
 				className: "private-note",
 				children: "减仓 / 回补"
-			}) : l ? /* @__PURE__ */ (0, J.jsx)(Kt, { r: e }) : Z(e)
+			}) : c ? /* @__PURE__ */ (0, J.jsx)(Kt, { r: e }) : Z(e)
 		}),
-		n && /* @__PURE__ */ (0, J.jsx)("span", {
+		t && /* @__PURE__ */ (0, J.jsx)("span", {
 			className: "wr-card-note",
-			children: c ? /* @__PURE__ */ (0, J.jsxs)("span", {
+			children: o ? /* @__PURE__ */ (0, J.jsxs)("span", {
 				className: "private-note",
-				children: [_(e) ? c.priority + " · " : "", I(e)]
-			}) : l ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
-				s.style,
+				children: [a(e) ? o.priority + " · " : "", R(e)]
+			}) : c ? /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+				i.style,
 				" · ",
-				s.eligible ? "观察 " + s.watch + " · 首笔 " + s.entry + " · " + d : s.permission + " · " + d
+				i.eligible ? "观察 " + i.watch + " · 首笔 " + i.entry + " · " + d : i.permission + " · " + d
 			] }) : Z(e)
 		})
 	] });
@@ -2073,110 +2073,110 @@ function Yt({ scope: e, mode: t, choose: n }) {
 		]
 	});
 }
-function Xt({ rows: t, d: n, grid: r, mode: i, choose: a, scope: o }) {
-	let s = Pe(), [c, l] = q.useState(() => matchMedia("(max-width:1050px)").matches), [u, d] = q.useState(() => history.state?.watch?.open === !1 || c && !(t.length === 1 && M.get("q")) && !history.state?.watch?.open ? null : t[history.state?.watch?.row || 0]?.symbol || ""), f = q.useRef(null), p = q.useRef(null), m = q.useRef(null), h = t.findIndex((e) => e.symbol === u), g = u === null ? void 0 : t[Math.max(0, h)], _ = (e, n = !1) => {
-		t[e] && (d(t[e].symbol), c || requestAnimationFrame(() => {
-			let t = m.current?.querySelectorAll("button[data-stock]")[e];
-			t?.scrollIntoView({ block: "nearest" }), n && t?.focus({ preventScroll: !0 });
+function Xt({ rows: e, d: t, grid: n, mode: r, choose: i, scope: a }) {
+	let o = Pe(), [s, c] = q.useState(() => matchMedia("(max-width:1050px)").matches), [l, u] = q.useState(() => history.state?.watch?.open === !1 || s && !(e.length === 1 && D.get("q")) && !history.state?.watch?.open ? null : e[history.state?.watch?.row || 0]?.symbol || ""), d = q.useRef(null), f = q.useRef(null), p = q.useRef(null), m = e.findIndex((e) => e.symbol === l), h = l === null ? void 0 : e[Math.max(0, m)], g = (t, n = !1) => {
+		e[t] && (u(e[t].symbol), s || requestAnimationFrame(() => {
+			let e = p.current?.querySelectorAll("button[data-stock]")[t];
+			e?.scrollIntoView({ block: "nearest" }), n && e?.focus({ preventScroll: !0 });
 		}));
-	}, v = () => {
-		p.current?.open && p.current.close(), d(null), f.current?.contains(document.activeElement) && m.current?.querySelector("[aria-pressed=true]")?.focus();
+	}, _ = () => {
+		f.current?.open && f.current.close(), u(null), d.current?.contains(document.activeElement) && p.current?.querySelector("[aria-pressed=true]")?.focus();
 	};
 	q.useEffect(() => {
 		let e = matchMedia("(max-width:1050px)"), t = () => {
-			l(e.matches), d(e.matches ? null : "");
+			c(e.matches), u(e.matches ? null : "");
 		};
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []), q.useLayoutEffect(() => {
-		g && g.symbol !== u && d(g.symbol), g && c && !p.current?.open && p.current?.showModal(), f.current && (f.current.scrollTop = 0), p.current && (p.current.scrollTop = 0);
-	}, [g?.symbol, c]), q.useEffect(() => {
-		t.length && history.replaceState({
+		h && h.symbol !== l && u(h.symbol), h && s && !f.current?.open && f.current?.showModal(), d.current && (d.current.scrollTop = 0), f.current && (f.current.scrollTop = 0);
+	}, [h?.symbol, s]), q.useEffect(() => {
+		e.length && history.replaceState({
 			...history.state,
 			watch: {
-				row: Math.max(0, h),
-				open: !!g
+				row: Math.max(0, m),
+				open: !!h
 			}
 		}, "");
 	}, [
-		h,
-		!!g,
-		t.length
+		m,
+		!!h,
+		e.length
 	]), q.useEffect(() => {
 		let e = (e) => {
 			if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.isComposing) return;
 			let t = e.target;
-			t.closest("input,textarea,select,[contenteditable=true]") || document.querySelector("dialog[open]:not(.watch-page .stock-sheet)") || (e.key === "Escape" && !c && g ? v() : ["ArrowDown", "ArrowUp"].includes(e.key) && (t.closest(".watch-page") || t === document.body) && (!c || g || t.closest("[data-stock]")) && (e.preventDefault(), _(g ? Math.max(0, h) + (e.key === "ArrowDown" ? 1 : -1) : 0, !c)));
+			t.closest("input,textarea,select,[contenteditable=true]") || document.querySelector("dialog[open]:not(.watch-page .stock-sheet)") || (e.key === "Escape" && !s && h ? _() : ["ArrowDown", "ArrowUp"].includes(e.key) && (t.closest(".watch-page") || t === document.body) && (!s || h || t.closest("[data-stock]")) && (e.preventDefault(), g(h ? Math.max(0, m) + (e.key === "ArrowDown" ? 1 : -1) : 0, !s)));
 		};
 		return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
 	});
-	let y = Math.max(0, h), b = /* @__PURE__ */ (0, J.jsxs)("div", {
+	let v = Math.max(0, m), b = /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "watch-detail-head",
 		children: [
 			/* @__PURE__ */ (0, J.jsx)("h2", { children: "个股详情" }),
 			/* @__PURE__ */ (0, J.jsxs)("small", { children: [
-				y + 1,
+				v + 1,
 				" / ",
-				t.length
+				e.length
 			] }),
 			/* @__PURE__ */ (0, J.jsx)("button", {
 				"aria-label": "上一只",
-				disabled: !y,
-				onClick: () => _(y - 1),
+				disabled: !v,
+				onClick: () => g(v - 1),
 				children: /* @__PURE__ */ (0, J.jsx)(oe, { size: 16 })
 			}),
 			/* @__PURE__ */ (0, J.jsx)("button", {
 				"aria-label": "下一只",
-				disabled: y >= t.length - 1,
-				onClick: () => _(y + 1),
-				children: /* @__PURE__ */ (0, J.jsx)(e, { size: 16 })
+				disabled: v >= e.length - 1,
+				onClick: () => g(v + 1),
+				children: /* @__PURE__ */ (0, J.jsx)(y, { size: 16 })
 			}),
 			/* @__PURE__ */ (0, J.jsx)("button", {
 				"aria-label": "关闭详情",
-				onClick: v,
-				children: /* @__PURE__ */ (0, J.jsx)(re, { size: 17 })
+				onClick: _,
+				children: /* @__PURE__ */ (0, J.jsx)(te, { size: 17 })
 			})
 		]
-	}), x = g && /* @__PURE__ */ (0, J.jsx)(qt, {
-		r: g,
-		d: n
-	}, g.symbol);
+	}), x = h && /* @__PURE__ */ (0, J.jsx)(qt, {
+		r: h,
+		d: t
+	}, h.symbol);
 	return /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsxs)("div", {
-		className: r ? "watch-tiles" : "watch-list",
-		ref: m,
-		children: [!r && t.length > 0 && /* @__PURE__ */ (0, J.jsx)(Yt, {
-			scope: o,
-			mode: i,
-			choose: a
-		}), t.map((e, t) => /* @__PURE__ */ (0, J.jsx)("button", {
+		className: n ? "watch-tiles" : "watch-list",
+		ref: p,
+		children: [!n && e.length > 0 && /* @__PURE__ */ (0, J.jsx)(Yt, {
+			scope: a,
+			mode: r,
+			choose: i
+		}), e.map((e, t) => /* @__PURE__ */ (0, J.jsx)("button", {
 			"data-stock": e.symbol,
 			"data-code": e.symbol,
-			className: r ? "watch-tile" : "watch-row",
-			"aria-pressed": e === g,
+			className: n ? "watch-tile" : "watch-row",
+			"aria-pressed": e === h,
 			title: e.tradeDate + " 收盘 · " + Z(e),
-			onClick: () => _(t),
+			onClick: () => g(t),
 			children: /* @__PURE__ */ (0, J.jsx)(Jt, {
 				r: e,
-				grid: r,
-				star: s.star.includes(e.symbol),
-				pinned: s.pin.includes(e.symbol)
+				grid: n,
+				star: o.star.includes(e.symbol),
+				pinned: o.pin.includes(e.symbol)
 			})
 		}, e.symbol))]
-	}), g && (c ? /* @__PURE__ */ (0, J.jsx)(lt, {
-		dialog: p,
-		name: g.name,
-		symbol: g.symbol,
-		close: v,
+	}), h && (s ? /* @__PURE__ */ (0, J.jsx)(lt, {
+		dialog: f,
+		name: h.name,
+		symbol: h.symbol,
+		close: _,
 		header: b,
 		children: x
 	}) : /* @__PURE__ */ (0, J.jsxs)("aside", {
 		className: "watch-aside",
 		"aria-label": "个股详情",
-		ref: f,
+		ref: d,
 		children: [b, x]
 	}))] });
 }
-function Zt({ d: n }) {
-	let i = n.rows, o = Pe(), s = !f(), c = s ? Lt : Nt, u = s ? Rt : Pt, d = s ? zt : Ft, p = s ? "" : M.get("list") || "", [m, g] = q.useState(Object.hasOwn(Bt, p) ? p : ""), _ = (e) => !e.plan && !!e.study && !t(e) && r(e) && e.close >= (e.study.entryLow || e.study.low), v = [
+function Zt({ d: e }) {
+	let t = e.rows, a = Pe(), o = !j(), c = o ? Lt : Nt, u = o ? Rt : Pt, d = o ? zt : Ft, f = o ? "" : D.get("list") || "", [p, m] = q.useState(Object.hasOwn(Bt, f) ? f : ""), h = (e) => !e.plan && !!e.study && !s(e) && l(e) && e.close >= (e.study.entryLow || e.study.low), g = [
 		"q",
 		"sector",
 		"scope",
@@ -2185,21 +2185,21 @@ function Zt({ d: n }) {
 		"list",
 		"style",
 		"verify"
-	].some((e) => M.has(e)), y = (e) => v ? M.get(e) || "" : null, [b, S] = l("sort", "auto", v ? M.get("sort") || "priority" : null), [C, w] = l("scope", "auto", M.get("scope") === "all" ? "" : y("scope")), [T, E] = l("industry", "", y("sector")), [D, ee] = l("q", "", y("q")), [O, k] = l("style", "", y("style")), [A, j] = l("board", At(), y("perm")), [te, N] = l("view", "list"), [P, F] = l("tVerify", "", y("verify")), I = q.useRef(null), L = i.some((e) => e.plan), R = gt(i), ie = !!(R.missing.length || R.suspended.length || R.shut.length || n.partial), ae = !L && !ie && !i.some(Wt) && i.some(Mt.ready), z = Object.hasOwn(c, C) ? C : ae && !m && !D && !T && !A && !O && !P ? "ready" : "", B = Object.hasOwn(d, b) ? b : ae && z === "ready" ? "entry" : "priority", V = (e) => i.filter((t) => (m === "star" || m === "pin" || m === "hide" ? !!f() && o[m].includes(t.symbol) : m === "all" || v || !!D || !!e || !!T || !!A || !!O || !!P || !_(t) || !o.hide.includes(t.symbol)) && (!T || t.industry === T) && (e === "held" || (!O || t.study?.style === O) && (!P || t.study?.style === "兑现待验证")) && (!A || a(t.symbol) === A) && (t.name + t.symbol).toLowerCase().includes(D.trim().toLowerCase())), oe = V(z), H = z ? V("").length : oe.length, U = oe.filter((e) => !z || Mt[z]?.(e)).sort(Gt(B, o.pin)), W = () => {
-		g("all");
+	].some((e) => D.has(e)), v = (e) => g ? D.get(e) || "" : null, [b, x] = n("sort", "auto", g ? D.get("sort") || "priority" : null), [S, C] = n("scope", "auto", D.get("scope") === "all" ? "" : v("scope")), [w, T] = n("industry", "", v("sector")), [E, O] = n("q", "", v("q")), [k, A] = n("style", "", v("style")), [M, N] = n("board", At(), v("perm")), [P, F] = n("view", "list"), [I, R] = n("tVerify", "", v("verify")), z = q.useRef(null), B = t.some((e) => e.plan), ee = gt(t), ne = !!(ee.missing.length || ee.suspended.length || ee.shut.length || e.partial), re = !B && !ne && !t.some(Wt) && t.some(Mt.ready), V = Object.hasOwn(c, S) ? S : re && !p && !E && !w && !M && !k && !I ? "ready" : "", ie = Object.hasOwn(d, b) ? b : re && V === "ready" ? "entry" : "priority", ae = (e) => t.filter((t) => (p === "star" || p === "pin" || p === "hide" ? !!j() && a[p].includes(t.symbol) : p === "all" || g || !!E || !!e || !!w || !!M || !!k || !!I || !h(t) || !a.hide.includes(t.symbol)) && (!w || t.industry === w) && (e === "held" || (!k || t.study?.style === k) && (!I || t.study?.style === "兑现待验证")) && (!M || _(t.symbol) === M) && (t.name + t.symbol).toLowerCase().includes(E.trim().toLowerCase())), oe = ae(V), se = V ? ae("").length : oe.length, H = oe.filter((e) => !V || Mt[V]?.(e)).sort(Gt(ie, a.pin)), U = () => {
+		m("all");
 		for (let e of [
-			k,
-			j,
-			ee,
-			E,
-			w,
-			F
+			A,
+			N,
+			O,
+			T,
+			C,
+			R
 		]) e("");
-		S("priority");
+		x("priority");
 		try {
-			sessionStorage.removeItem(ne("rp"));
+			sessionStorage.removeItem(i("rp"));
 		} catch {}
-		if (v) {
+		if (g) {
 			try {
 				for (let e of [
 					"scope",
@@ -2209,28 +2209,28 @@ function Zt({ d: n }) {
 					"board",
 					"sort",
 					"tVerify"
-				]) sessionStorage.removeItem(ne(e));
+				]) sessionStorage.removeItem(i(e));
 			} catch {}
 			location.replace(location.pathname + "?scope=all");
 		}
-	}, G = te === "grid", se = U.filter((e) => e.study?.eligible && !e.plan), le = (e) => {
-		w(e), e === "held" && (k(""), F(""));
+	}, W = P === "grid", ce = H.filter((e) => e.study?.eligible && !e.plan), G = (e) => {
+		C(e), e === "held" && (A(""), R(""));
 	}, K = [
-		[Bt[m] || "", () => g("")],
-		[Object.hasOwn(u, z) ? "" : c[z], () => w("")],
-		[T, () => E("")],
-		[A, () => j("")],
-		[O, () => k("")],
-		[P ? "业绩待验证" : "", () => F("")]
-	].filter(([e]) => e), ue = jt("全部行业", i.map((e) => e.industry)), de = (e) => {
-		if (e === "held" && !L) return "—";
-		let t = V(e);
+		[Bt[p] || "", () => m("")],
+		[Object.hasOwn(u, V) ? "" : c[V], () => C("")],
+		[w, () => T("")],
+		[M, () => N("")],
+		[k, () => A("")],
+		[I ? "业绩待验证" : "", () => R("")]
+	].filter(([e]) => e), ue = jt("全部行业", t.map((e) => e.industry)), de = (e) => {
+		if (e === "held" && !B) return "—";
+		let t = ae(e);
 		if (e === "ready" || e === "first" || e === "near") {
 			let n = t.filter((e) => e.study?.eligible && !e.plan);
 			return n.length ? Q(n, Mt[e]) : 0;
 		}
 		return e ? t.filter(Mt[e]).length : t.length;
-	}, fe = z === "held" && !L ? n.partial ? "持仓未能加载，请重新检查。" : "暂无持仓计划。" : ie && [
+	}, fe = V === "held" && !B ? e.partial ? "持仓未能加载，请重新检查。" : "暂无持仓计划。" : ne && [
 		"first",
 		"inside",
 		"ready",
@@ -2238,20 +2238,20 @@ function Zt({ d: n }) {
 		"open",
 		"eligible",
 		"refIn"
-	].includes(z) ? "区间或行情待核，筛选结果不完整。" : (D || K.length) && H ? "当前分类没有匹配项" : z === "first" && !D && !K.length ? "暂无股票进入首笔区间" : "没有符合条件的股票";
+	].includes(V) ? "区间或行情待核，筛选结果不完整。" : (E || K.length) && se ? "当前分类没有匹配项" : V === "first" && !E && !K.length ? "暂无股票进入首笔区间" : "没有符合条件的股票";
 	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "ds-page watch-center",
 		children: [/* @__PURE__ */ (0, J.jsx)(_t, {
 			title: "机会跟踪",
 			note: "A 股与港股　/　机会跟踪",
-			d: n
-		}), i.length > 0 && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+			d: e
+		}), t.length > 0 && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
 			/* @__PURE__ */ (0, J.jsx)("nav", {
 				className: "watch-tabs",
 				"aria-label": "列表范围",
 				children: Object.entries(u).map(([e, t]) => /* @__PURE__ */ (0, J.jsxs)("button", {
-					"aria-pressed": e === z,
-					onClick: () => le(e),
+					"aria-pressed": e === V,
+					onClick: () => G(e),
 					children: [t, /* @__PURE__ */ (0, J.jsx)("span", { children: de(e) })]
 				}, e))
 			}),
@@ -2264,20 +2264,20 @@ function Zt({ d: n }) {
 							type: "search",
 							"aria-label": "搜索股票",
 							autoComplete: "off",
-							value: D,
-							onChange: (e) => ee(e.target.value),
+							value: E,
+							onChange: (e) => O(e.target.value),
 							placeholder: "名称或代码"
 						})]
 					}),
 					/* @__PURE__ */ (0, J.jsxs)("label", {
 						className: "watch-pick watch-industry",
 						children: [
-							/* @__PURE__ */ (0, J.jsx)("span", { children: T || "全部行业" }),
-							/* @__PURE__ */ (0, J.jsx)(e, { size: 14 }),
+							/* @__PURE__ */ (0, J.jsx)("span", { children: w || "全部行业" }),
+							/* @__PURE__ */ (0, J.jsx)(y, { size: 14 }),
 							/* @__PURE__ */ (0, J.jsx)("select", {
 								"aria-label": "行业",
-								value: T,
-								onChange: (e) => E(e.target.value),
+								value: w,
+								onChange: (e) => T(e.target.value),
 								children: Object.entries(ue).map(([e, t]) => /* @__PURE__ */ (0, J.jsx)("option", {
 									value: e,
 									children: t
@@ -2288,7 +2288,7 @@ function Zt({ d: n }) {
 					/* @__PURE__ */ (0, J.jsxs)("button", {
 						className: "watch-filter-btn",
 						"aria-label": "更多筛选",
-						onClick: () => I.current?.showModal(),
+						onClick: () => z.current?.showModal(),
 						children: [
 							/* @__PURE__ */ (0, J.jsx)(he, { size: 17 }),
 							/* @__PURE__ */ (0, J.jsx)("span", { children: "筛选" }),
@@ -2298,13 +2298,13 @@ function Zt({ d: n }) {
 					/* @__PURE__ */ (0, J.jsxs)("label", {
 						className: "watch-pick watch-sort",
 						children: [
-							/* @__PURE__ */ (0, J.jsx)(ce, { size: 16 }),
-							/* @__PURE__ */ (0, J.jsx)("span", { children: d[B] }),
-							/* @__PURE__ */ (0, J.jsx)(e, { size: 14 }),
+							/* @__PURE__ */ (0, J.jsx)(le, { size: 16 }),
+							/* @__PURE__ */ (0, J.jsx)("span", { children: d[ie] }),
+							/* @__PURE__ */ (0, J.jsx)(y, { size: 14 }),
 							/* @__PURE__ */ (0, J.jsx)("select", {
 								"aria-label": "排序",
-								value: B,
-								onChange: (e) => S(e.target.value),
+								value: ie,
+								onChange: (e) => x(e.target.value),
 								children: Object.entries(d).map(([e, t]) => /* @__PURE__ */ (0, J.jsx)("option", {
 									value: e,
 									children: t
@@ -2317,14 +2317,14 @@ function Zt({ d: n }) {
 						children: [/* @__PURE__ */ (0, J.jsx)("button", {
 							"aria-label": "列表",
 							title: "列表",
-							"aria-pressed": !G,
-							onClick: () => N("list"),
+							"aria-pressed": !W,
+							onClick: () => F("list"),
 							children: /* @__PURE__ */ (0, J.jsx)(xe, { size: 16 })
 						}), /* @__PURE__ */ (0, J.jsx)("button", {
 							"aria-label": "卡片",
 							title: "卡片",
-							"aria-pressed": G,
-							onClick: () => N("grid"),
+							"aria-pressed": W,
+							onClick: () => F("grid"),
 							children: /* @__PURE__ */ (0, J.jsx)(pe, { size: 16 })
 						})]
 					})
@@ -2333,61 +2333,61 @@ function Zt({ d: n }) {
 			/* @__PURE__ */ (0, J.jsx)("dialog", {
 				className: "watch-filter-dialog",
 				"aria-label": "筛选股票",
-				ref: I,
+				ref: z,
 				onClick: (e) => {
-					e.target === I.current && I.current?.close();
+					e.target === z.current && z.current?.close();
 				},
 				children: /* @__PURE__ */ (0, J.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, J.jsxs)("div", { children: [/* @__PURE__ */ (0, J.jsx)("h2", { children: "筛选股票" }), /* @__PURE__ */ (0, J.jsx)("button", {
 						"aria-label": "关闭筛选",
-						onClick: () => I.current?.close(),
-						children: /* @__PURE__ */ (0, J.jsx)(re, { size: 18 })
+						onClick: () => z.current?.close(),
+						children: /* @__PURE__ */ (0, J.jsx)(te, { size: 18 })
 					})] }),
 					/* @__PURE__ */ (0, J.jsx)($, {
 						name: "范围",
-						v: z,
-						change: le,
+						v: V,
+						change: G,
 						options: c
 					}),
 					/* @__PURE__ */ (0, J.jsx)($, {
 						name: "行业",
-						v: T,
-						change: E,
+						v: w,
+						change: T,
 						options: ue
 					}),
 					/* @__PURE__ */ (0, J.jsx)($, {
 						name: "市场与类型",
-						v: A,
-						change: j,
-						options: jt("全部市场", i.map((e) => a(e.symbol)))
+						v: M,
+						change: N,
+						options: jt("全部市场", t.map((e) => _(e.symbol)))
 					}),
-					z !== "held" && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)($, {
+					V !== "held" && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)($, {
 						name: "投资风格",
-						v: O,
+						v: k,
 						change: (e) => {
-							k(e), e && F("");
+							A(e), e && R("");
 						},
-						options: jt("全部风格", i.map((e) => e.study?.style || "").filter((e) => e !== "兑现待验证"))
+						options: jt("全部风格", t.map((e) => e.study?.style || "").filter((e) => e !== "兑现待验证"))
 					}), /* @__PURE__ */ (0, J.jsxs)("label", { children: [/* @__PURE__ */ (0, J.jsx)("input", {
 						type: "checkbox",
-						checked: !!P,
+						checked: !!I,
 						onChange: (e) => {
-							F(e.target.checked ? "1" : ""), k("");
+							R(e.target.checked ? "1" : ""), A("");
 						}
 					}), "仅看业绩待验证"] })] }),
-					!s && /* @__PURE__ */ (0, J.jsx)($, {
+					!o && /* @__PURE__ */ (0, J.jsx)($, {
 						name: "个人列表",
-						v: m === "all" ? "" : m,
-						change: g,
+						v: p === "all" ? "" : p,
+						change: m,
 						options: {
 							"": "全部",
-							...Object.fromEntries(Object.keys(Bt).map((e) => [e, Bt[e] + " · " + o[e].length]))
+							...Object.fromEntries(Object.keys(Bt).map((e) => [e, Bt[e] + " · " + a[e].length]))
 						}
 					}),
 					/* @__PURE__ */ (0, J.jsx)($, {
 						name: "布局",
-						v: te,
-						change: N,
+						v: P,
+						change: F,
 						options: {
 							list: "列表",
 							grid: "卡片"
@@ -2395,65 +2395,65 @@ function Zt({ d: n }) {
 					}),
 					/* @__PURE__ */ (0, J.jsxs)("div", { children: [/* @__PURE__ */ (0, J.jsx)("button", {
 						onClick: () => {
-							I.current?.close(), W();
+							z.current?.close(), U();
 						},
 						children: "清空筛选"
 					}), /* @__PURE__ */ (0, J.jsxs)("button", {
-						onClick: () => I.current?.close(),
+						onClick: () => z.current?.close(),
 						children: [
 							"查看 ",
-							U.length,
+							H.length,
 							" 只"
 						]
 					})] })
 				] })
 			}),
-			(!!K.length || !!D) && /* @__PURE__ */ (0, J.jsxs)("div", {
+			(!!K.length || !!E) && /* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "watch-applied",
 				children: [K.map(([e, t], n) => /* @__PURE__ */ (0, J.jsxs)("button", {
 					onClick: t,
-					children: [e, /* @__PURE__ */ (0, J.jsx)(re, { size: 13 })]
+					children: [e, /* @__PURE__ */ (0, J.jsx)(te, { size: 13 })]
 				}, n)), /* @__PURE__ */ (0, J.jsx)("button", {
-					onClick: W,
+					onClick: U,
 					children: "清空筛选"
 				})]
 			}),
-			!U.length && !n.busy && /* @__PURE__ */ (0, J.jsxs)("div", {
+			!H.length && !e.busy && /* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "watch-empty",
 				children: [
 					/* @__PURE__ */ (0, J.jsx)(_e, { size: 28 }),
 					/* @__PURE__ */ (0, J.jsx)("h2", { children: fe }),
-					n.partial && z === "held" ? /* @__PURE__ */ (0, J.jsx)("button", {
-						onClick: n.refresh,
+					e.partial && V === "held" ? /* @__PURE__ */ (0, J.jsx)("button", {
+						onClick: e.refresh,
 						children: "重新检查"
-					}) : H && z ? /* @__PURE__ */ (0, J.jsxs)("button", {
-						onClick: () => le(""),
+					}) : se && V ? /* @__PURE__ */ (0, J.jsxs)("button", {
+						onClick: () => G(""),
 						children: [
 							"查看全部匹配 · ",
-							H,
+							se,
 							" 只"
 						]
 					}) : /* @__PURE__ */ (0, J.jsx)("button", {
-						onClick: W,
+						onClick: U,
 						children: "清空筛选"
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, J.jsx)(Xt, {
-				rows: U,
-				grid: G,
-				d: n,
-				mode: B,
-				choose: S,
-				scope: z
+				rows: H,
+				grid: W,
+				d: e,
+				mode: ie,
+				choose: x,
+				scope: V
 			}),
-			!!U.length && /* @__PURE__ */ (0, J.jsxs)("div", {
+			!!H.length && /* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "watch-foot",
 				children: [/* @__PURE__ */ (0, J.jsxs)("span", { children: [
 					"共 ",
-					U.length,
+					H.length,
 					" 只 · ",
-					z === "only" ? "仅作研究，不计入首笔到价" : z === "held" ? "持仓计划请按有效期复核" : "按收盘价计算到首笔上沿的回落幅度"
+					V === "only" ? "仅作研究，不计入首笔到价" : V === "held" ? "持仓计划请按有效期复核" : "按收盘价计算到首笔上沿的回落幅度"
 				] }), /* @__PURE__ */ (0, J.jsxs)("span", { children: [
 					/* @__PURE__ */ (0, J.jsx)("i", { className: "watch-mark" }),
 					"观察区间",
@@ -2469,21 +2469,21 @@ function Zt({ d: n }) {
 					/* @__PURE__ */ (0, J.jsx)("summary", { children: "查看跟踪规则与研究排名" }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
 						"主板观察 ",
-						Q(se, (e) => x(e)),
+						Q(ce, (e) => L(e)),
 						"　首笔 ",
-						Q(se, (e) => x(e, !0)),
+						Q(ce, (e) => L(e, !0)),
 						"　仅研究到价 ",
-						Q(U.filter((e) => !e.study?.eligible), (e) => x(e)),
-						!s && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: ["　持仓 ", L ? U.filter((e) => e.plan).length : "—"] })
+						Q(H.filter((e) => !e.study?.eligible), (e) => L(e)),
+						!o && /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: ["　持仓 ", B ? H.filter((e) => e.plan).length : "—"] })
 					] }),
 					/* @__PURE__ */ (0, J.jsxs)("p", { children: [
-						!s && "主板到价排除已解锁的持仓。",
+						!o && "主板到价排除已解锁的持仓。",
 						"等待更新时按各市场上一交易日收盘价筛选。行情异常、休市和停用的区间不参与统计。回落幅度以收盘价为基数，高于上沿的幅度以上沿为基数。到价后仍要核对经营、止跌、公告和预算。",
-						!s && "回补须有同账户减仓记录。"
+						!o && "回补须有同账户减仓记录。"
 					] }),
 					/* @__PURE__ */ (0, J.jsxs)("a", {
-						href: h + "?view=research",
-						children: [s ? "查看行业研究" : "四榜对照", " ↗"]
+						href: r + "?view=research",
+						children: [o ? "查看行业研究" : "四榜对照", " ↗"]
 					})
 				]
 			})
@@ -2528,7 +2528,7 @@ function Qt(e) {
 	}, []);
 }
 function $t({ home: e = !1 }) {
-	let t = M.get("view"), n = t === "review" && !f() ? "today" : t, r = s(!!f() && !e && n !== "today");
+	let t = D.get("view"), n = t === "review" && !j() ? "today" : t, r = f(!!j() && !e && n !== "today");
 	return Qt(r.rows.length > 0 && n !== "review" && n !== "research"), /* @__PURE__ */ (0, J.jsx)("main", {
 		className: "ds-main " + (e ? "today-page" : n === "review" ? "review-page" : n === "research" ? "research-page" : "watch-page"),
 		children: e || n === "today" ? /* @__PURE__ */ (0, J.jsx)(kt, { d: r }) : n === "research" ? /* @__PURE__ */ (0, J.jsx)(q.Suspense, {

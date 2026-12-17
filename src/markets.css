@@ -272,6 +272,9 @@ body[data-page=hold] #holdings-map {
   & #map-report :is(h2, h3, h4) { font-weight: 645; }
   & #map-report .ds-held > .ds-title { margin-bottom: 4px; }
   & .ds-held { padding-bottom: 6px; }
+  & .ds-held .broker-position { font-size: 14px; line-height: 1.85; margin: 10px 0; text-wrap: pretty; }
+  & .ds-held .broker-totals span { background: var(--soft); color: var(--fg); }
+  & .ds-held :is(.broker-totals, .broker-position) { font-variant-numeric: tabular-nums; }
   & .ds-held .ds-note { color: var(--dim); }
   & .ds-held :is(.freshness, .ds-alert), & #map-report .map-freshness {
     background: var(--sand) !important;
