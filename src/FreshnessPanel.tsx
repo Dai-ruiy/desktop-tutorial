@@ -4,6 +4,7 @@ import { day, decrypt, getHub, marketOf, root, trackingStatus, snapshotPrice, to
 import { confirmationDay, dateRange, industryDates, industryGap, lastClose, quoteStatus, type Sessions, type Status } from './freshness'
 import { useChoice } from './preferences'
 import { reviewStatus } from './outlook'
+import { matchesTracking } from './rank-update'
 import './freshness.css'
 
 type Desk = ReturnType<typeof useDesk>
@@ -103,10 +104,13 @@ function PrivateDates({ d, sessions }: { d: Desk; sessions?: Sessions | null }) 
     const k = token()
     if (!k) throw Error()
     const hub = d.hub || await getHub(k)
-    if (token() !== k || hub.version !== d.version ||
-        d.rows.some(r => r.study && !hub.stocks.some(x =>
-          x.symbol === r.symbol && x.rank === r.study!.rank && x.industry === r.industry))) throw Error()
-    return dateRange(hub.stocks.filter(x => x.pct).map(x => x.date))
+    if (token() !== k || !matchesTracking(hub, d.rows, d.version)) throw Error()
+    return {
+      rank: hub.rankUpdate?.rankDate || hub.stamp,
+      dates: dateRange(hub.stocks.map(x => x.date)),
+      sample: hub.stocks.filter(x => x.pct).length,
+      total: hub.stocks.length,
+    }
   }, d.checked)
   const ready = (data: unknown, status: Status) => data === undefined ? loading : data === null ? failure : status
   const coverage = us?.coverage === 'partial' ? '部分覆盖' : us?.coverage === 'success' ?
@@ -117,7 +121,9 @@ function PrivateDates({ d, sessions }: { d: Desk; sessions?: Sessions | null }) 
     { name: 'A 股持仓确认', ...ready(a, dateInfo(a?.confirmed || '', '仅普通账户')) },
     { name: '盈透持仓读取', ...ready(us, dateInfo(us?.ib || '', '北京时间')) },
     { name: '长桥持仓读取', ...ready(us, dateInfo(us?.lb || '', '北京时间')) },
-    { name: '样本估值', ...ready(valuation, dateInfo(valuation || '', '有 PE 分位的研究样本')) },
+    { name: '八行业排名', ...ready(valuation, dateInfo(valuation?.rank || '', '综合排名复核日')) },
+    { name: '样本估值', ...ready(valuation, dateInfo(valuation?.dates || '',
+      valuation?.sample + '/' + valuation?.total + ' 家有正 PE 分位')) },
   ]}/>
     <p>美股{coverage}。盈透和长桥的读取日期仅对应各自记录，不代表全部账户已核实。</p>
   </div>
@@ -157,7 +163,7 @@ export function FreshnessPanel({ d, outlook }: { d: Desk; outlook?: ReturnType<t
     { name: '研究观点', ...(outlook ? { value: outlook.date,
         note: reviewStatus(outlook.validThrough, day()),
         alert: !!outlook.validThrough && outlook.validThrough < day() } : outlook === null ? failure : loading) },
-    { name: '研究排名', ...(outlook === undefined ? loading : dateInfo(outlook?.rankingDate || '', '榜单日期')) },
+    { name: '历史四行业榜', ...(outlook === undefined ? loading : dateInfo(outlook?.rankingDate || '', '存档日期')) },
   ]
   const pending = rows.filter(x => x.pending)
   const message = warnings.length ? warnings.map(x => x.name).join('、') + '待核'

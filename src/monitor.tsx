@@ -1,3 +1,4 @@
+import {metric} from './rank-update'
 import {DisplaySettings} from './nav'
 import {Controls,useLists,toggle,listsReady} from './organize'
 import {FreshnessPanel} from './FreshnessPanel'
@@ -80,7 +81,8 @@ function Gauge({row:r}:{row:Row}){
 }
 export function Evidence({f}:{f:Firm}){
  return <section className="ds-evidence">
- <div className="ds-facts"><span>{f.date} · {f.price} {f.currency}</span><span>滚动 PE {f.pe||'—'}</span><span>PB {f.pb||'—'}</span><span>2027 预测 PE {f.forward||'—'}</span><span>预期计入 {f.priced||'待核'}</span><span>{f.pct?'正 PE 分位 '+f.pct[0]+'% · '+f.pct[1]+' 天':'历史分位待核'}</span></div>
+ <div className="ds-facts"><span>{f.date||'日期待核'} 收盘 · {f.price||'—'} {f.currency}</span><span>滚动 PE {metric(f.pe)}</span><span>PB {metric(f.pb)}</span><span>{f.pct?'正 PE 分位 '+f.pct[0]+'% · '+f.pct[1]+' 天':Number(f.pe)<0?'亏损不计市盈率分位':'历史分位待核'}</span></div>
+ <p><b>{f.researchedOn} 研究判断</b>2027 预测 PE {f.forward||'—'} · 预期计入 {f.priced||'待核'}</p>
  <p><b>业务与订单</b>{f.evidence||f.thesis}</p>
  <p><b>业绩</b>{f.period} · 营收同比 {f.revenue||'—'} · 归母同比 {f.income||'—'} · 经营现金流 {f.cash||'—'} 亿 {f.unit}</p>
  <p><b>估值判断</b>{f.value}</p><p><b>下次核对</b>{f.next}</p>
@@ -108,7 +110,7 @@ function HeldPlan({r}:{r:Row}){
 export function Body({r,f,extra}:{r:Row;f?:Firm;extra?:React.ReactNode}){
  const s=r.study,p=r.plan,liveStudy=!!s&&!staleStudy(r)&&snapshotPrice(r)
  return <div className="ds-body"><div className="stock-quote"><b>{r.currency==='港元'?'HK$':'¥'}{r.close}</b><span className={'ds-tag '+state(r)}>{who(r)}</span></div>
- <div className="ds-facts"><b>{r.industry}</b><span>{r.tradeDate} 收盘 · {r.currency}</span>{s&&<span>{s.permission} · <StyleFlag value={s.style}/> · 行业内第 {s.rank} 名</span>}</div>
+ <div className="ds-facts"><b>{r.industry}</b><span>{r.tradeDate} 收盘 · {r.currency}</span>{s&&<span>{s.permission} · <StyleFlag value={s.style}/> · {s.researchRank?'行业综合':'跟踪表原'}排名第 {s.researchRank??s.rank} 名</span>}</div>
  <p className="ds-note close-change">{closeChange(r,snapshotPrice(r),!!liveStudy)}</p>
  <Controls code={r.symbol} tracked held={!!p} canCompare={!!f}/>
  {r.note&&<p>保留原收盘 · {r.note}</p>}
@@ -238,7 +240,7 @@ function watchGap(r:Row){
 }
 const atRisk=(r:Row)=>waiting(r)&&r.close<(r.study!.entryLow||r.study!.low)
 function compareRows(mode:string,pins:string[]){
- const sort=(r:Row)=>mode==='rank'?r.study?.rank??99:mode==='risk'?r.plan?.order??99:
+ const sort=(r:Row)=>mode==='rank'?r.study?.researchRank??r.study?.rank??99:mode==='risk'?r.plan?.order??99:
   mode==='priority'?priority(r):mode==='low'?r.close:mode==='high'?-r.close:
   mode==='far'?(waiting(r)&&Number.isFinite(gap(r,true))?-gap(r,true):Infinity):gap(r,mode==='entry')
  return (a:Row,b:Row)=>
@@ -294,7 +296,7 @@ function WatchDetail({r,d}:{r:Row,d:Desk}){
  <div className="watch-review"><b><Clock3 size={15}/>{review||'有效至 '+s.validThrough}</b>{!!rest.length&&<p>{rest.join('，')}</p>}</div>
  <hr/><details><summary>区间依据与有效期<ChevronRight size={16}/></summary>
  <p>有效至 {s.validThrough} · 经营核对 {s.businessDate}</p>
- <p>{s.style}{!!token()&&' · 行业内第 '+s.rank+' 名'}</p>
+ <p>{s.style}{!!token()&&' · '+(s.researchRank?'行业综合':'跟踪表原')+'排名第 '+(s.researchRank??s.rank)+' 名'}</p>
  <p>观察区间 {s.watch}　{s.distanceText}</p>
  <p>{r.plan?'原首笔模型 · 已持有':s.eligible?'首笔区间':'首笔模型 · 仅研究'} {s.entry}　{s.entryHigh!==null?s.entryDistanceText:''}</p>
  <p>还需回落按收盘价计算，高于上沿的幅度按上沿计算。</p>

@@ -1,3 +1,4 @@
+import {matchesTracking,type RankUpdate} from './rank-update'
 import {Calendar,Market,board,phase,trackingPhase,localDay,marketOf,pullback,matching} from './session'
 export {board,marketOf,matching}
 let calendar:Calendar={A:{},HK:{}}
@@ -8,7 +9,7 @@ import {readOutlook} from './outlook'
 
 export type Quote = {planExpiresAt?:string;symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
 export type Plan = {paused?:boolean;guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
-export type Study = {paused?:boolean;studyExpiresAt:string;permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
+export type Study = {researchRank?:number;paused?:boolean;studyExpiresAt:string;permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
 export type Row = Quote & {previous?:Previous;study?:Study;plan?:Plan}
 export type PublicRow = Quote & Study
 export const modes = {priority:'先看需要复核的',entry:'离首笔区间最近',watch:'离观察区间最近',risk:'持仓风险优先',rank:'行业内综合排名'}
@@ -80,8 +81,8 @@ export const args=new URLSearchParams(location.search)
 export const monitor=root+'monitor/'
 export const jump=(code:string)=>monitor+'?q='+encodeURIComponent(code)
 
-export type Firm={symbol:string;name:string;industry:string;rank:number;ind:number;pen:number;star:number|null;raw:number|null;verified:string;sourceCount:string;score:number;price:string;date:string;currency:string;style:string;permission:string;role:string;pe:string;pb:string;forward:string;priced:string;pct:[number,number]|null;next:string;evidence:string;value:string;url:string;alt:string;news:string;newsURL:string;thesis:string;period:string;cash:string;unit:string;income:string;revenue:string}
-export type Hub={agenda?:import('./agenda').Appointment[];events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
+export type Firm={valuationStatus?:string;trackingRank?:number;previousRank?:number|null;rankReason?:string;researchedOn?:string;symbol:string;name:string;industry:string;rank:number;ind:number;pen:number;star:number|null;raw:number|null;verified:string;sourceCount:string;score:number;price:string|number|null;date:string;currency:string;style:string;permission:string;role:string;pe:string|number|null;pb:string|number|null;forward:string;priced:string;pct:[number,number]|null;next:string;evidence:string;value:string;url:string;alt:string;news:string;newsURL:string;thesis:string;period:string;cash:string;unit:string;income:string;revenue:string}
+export type Hub={rankUpdate?:RankUpdate;agenda?:import('./agenda').Appointment[];events:{id:string;time:string;symbol:string;title:string;origin:string;result:string;verify:string;revision:number;closed:boolean}[];ranks:Record<string,string[]>;version:string;stocks:Firm[];stamp:string;timeline:{event_id?:string;symbol:string;kind:string;time:string;note:string}[];status:Record<string,any>;lastCheck:string;lastQuote:string;checked:number;funds:Record<string,string>[]}
 export async function decrypt(text:string,t:string){
  const bytes=(v:string)=>Uint8Array.from(atob(v),x=>x.charCodeAt(0))
  const buf=bytes(text.trim()),k=await crypto.subtle.importKey('raw',bytes(t.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt'])
@@ -98,7 +99,7 @@ export async function sealed<T>(name:string,t:string):Promise<T>{
 export async function getHub(t:string):Promise<Hub>{
  const o=await sealed<Hub>('hub.enc',t)
  if(!o.version||!o.stocks?.length||!o.ranks||!matching(Object.values(o.ranks).flat(),o.stocks.map(x=>x.symbol))||o.stocks.some(f=>o.ranks[f.industry]?.[f.rank-1]!==f.symbol))throw Error('研究版本')
- return o
+ return {...o,stocks:o.stocks.map(f=>({...f,researchedOn:o.stamp}))}
 }
 type Brief=Pick<Hub['events'][number],'symbol'|'time'|'title'|'id'|'revision'>
 type Snapshot={recent?:Brief[],rows:Row[],version:string,hub?:Hub,message:string,busy:boolean,partial?:boolean,error?:boolean,checked?:number}
@@ -118,12 +119,16 @@ const start=()=> {
   let message='公开研究',shown=rows,hub:Hub|undefined,partial=false
   if(t){
    const [v,b]=await Promise.allSettled([openPlans(t,version,rows),needHub?getHub(t):Promise.resolve(undefined)])
-   if(b.status==='fulfilled'&&b.value?.version===version&&rows.every(r=>b.value!.stocks.some(x=>x.symbol===r.symbol&&x.rank===r.study!.rank&&x.industry===r.industry)))hub=b.value
+   if(b.status==='fulfilled'&&b.value&&matchesTracking(b.value,rows,version))hub=b.value
    if(v.status==='fulfilled'){
     shown=v.value.rows;recent=v.value.recent;message='持仓已解锁'+(needHub&&!hub?' · 研究版本待核':'')
    }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'授权失效，请锁定后重新解锁';partial=true}
   }
   if(token()===t){
+   if(hub){
+    const rank=new Map(hub.stocks.map(f=>[f.symbol,f.rank]))
+    shown=shown.map(r=>r.study?{...r,study:{...r.study,researchRank:rank.get(r.symbol)}}:r)
+   }
    calendar=sessions
    latest={A:'',HK:''}
    for(const r of shown){

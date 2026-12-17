@@ -1,4 +1,4 @@
-import { Q as e, Z as t } from "./preferences-BvHMIwR_.js";
+import { nt as e, tt as t } from "./preferences-Zir4t2s2.js";
 // node_modules/scheduler/cjs/scheduler.production.js
 var n = /* @__PURE__ */ e(((e) => {
 	function t(e, t) {

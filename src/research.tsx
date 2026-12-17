@@ -1,8 +1,10 @@
 import {Controls,useChanges} from './organize'
 import {Sheet,StyleFlag} from './visual'
 import React from 'react'
-import {ChevronDown,ListFilter,Search} from 'lucide-react'
+import {ChevronDown,CalendarClock,ListFilter,Search} from 'lucide-react'
 import {token,type Firm,type Hub,monitor,day,sectorLink,usePref,useOutlook,args,source} from './desk-data'
+import {metric,nextRun,rankChange,type RankUpdate} from './rank-update'
+import {dateRange} from './freshness'
 import {reviewStatus} from './outlook'
 import {alternatives,board} from './session'
 import {intervalChanged,Body,Connections,Alt,Evidence,Head,Select,unique,opts,useReturnPosition,type Desk} from './monitor'
@@ -10,10 +12,10 @@ import {comparePublicFirms,filterResearch,readPublicResearch,type PublicResearch
 import {HistoricalResearch} from './history-report'
 import './public-research.css'
 
-function Substitute({f,items,tracked}:{f:Firm;items:Firm[];tracked:Set<string>}){
+function Substitute({f,items,tracked,excluded}:{f:Firm;items:Firm[];tracked:Set<string>;excluded:Set<string>}){
  if(f.permission==='主板')return null
- if(f.alt)return <div className="primary-alt"><Alt name={f.alt}/><small>沿用已核实的日常候补</small></div>
- const candidates=alternatives(f,items)
+ if(f.alt)return <div className="primary-alt"><Alt name={f.alt}/><small>按本期综合排名顺延，仅供研究。日常跟踪名单单独确认。</small></div>
+ const candidates=alternatives(f,items).filter(x=>!excluded.has(x.symbol))
  const next=candidates[0]
  return !next?<p className="fallback-none">本行业后续名次没有主板候补。</p>:
  <div className="fallback"><p>主板顺延 · <a href={monitor+'?view=research&q='+next.symbol}>{next.name}（{next.symbol}）↗</a> · 第 {next.rank} 名</p>
@@ -99,7 +101,7 @@ function useRankFilters<T extends FilterFirm>(items:T[],guest:boolean){
  <div className={'ds-controls research-tools '+(more?'show':'')}>
  <label>排序<select value={sort} onChange={e=>{k(e.target.value);if(guest)setValue(e.target.value==='rank'?'rank':'value')}}>
  {guest?<><option value="rank">独立排名</option><option value="pe">PE 从低到高</option><option value="pb">PB 从低到高</option></>:
- <><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'弛策评分':'弛策暂无原分'}</option></>}
+ <><option value="rank">综合排名</option><option value="ind">独立排名</option><option value="pen">企鹅法则</option><option value="star" disabled={!anyStar}>{anyStar?'星球评分':'星球暂无原分'}</option></>}
  </select></label>
  <Select name="市场" v={perm} change={setP} options={opts('全部市场',items.map(x=>x.permission))}/>
  <Select name="投资风格" v={style} change={v=>{setS(v);if(v)setPending('')}} options={opts('全部风格',styles)}/>
@@ -132,7 +134,7 @@ function PublicRankings({busy}:{busy:boolean}){
  if(!data)return <p role="status">{data===undefined||busy?'正在读取独立研究…':'独立排名未载入或版本待核，请点「检查更新」重试。'}</p>
  const valuations=value==='value'
  return <>
-  <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{data.stamp} 独立研究 · {data.date} 估值</small></div>
+  <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>公开存档 · 研究 {data.stamp} · 估值 {data.date}</small></div>
   {filters}
   <div className="ds-section-summary">行业内排名依据业务兑现 30%、增长可见度 25%、利润与收现质量 25%、估值余地 20%。{sort==='pe'&&'亏损公司排在正市盈率公司之后。'}</div>
   {unique(choices.map(f=>f.industry)).map(name=>{
@@ -159,31 +161,108 @@ function PublicRankings({busy}:{busy:boolean}){
  </>
 }
 
+function Schedule({update}:{update:RankUpdate}){
+ const runs=[
+  ['估值',nextRun(update.nextValuation,'16:30')],
+  ['排名复核',nextRun(update.nextRank,'10:00')],
+  ['候选复筛',nextRun(update.nextScreen,'10:00')],
+ ] as const
+ return <div className="rank-schedule">
+  <span><CalendarClock size={15} aria-hidden="true"/>下次更新 <span>· 北京时间</span></span>
+  {runs.map(([name,run])=><span key={name}>
+   {name} <time dateTime={run.stamp}>{run.label}</time>{run.due&&<em>待更新</em>}
+  </span>)}
+ </div>
+}
+
+type Change=ReturnType<typeof rankChange>
+function Trend({change}:{change:Change}){
+ if(!change)return <span>暂无上期</span>
+ return <span className={'rank-delta '+(change.delta>0?'up':change.delta<0?'down':'flat')}>
+  <span>上期 {change.previous}</span>
+  <em title={change.label}>{change.delta===0?'持平':(change.delta>0?'↑ ':'↓ ')+Math.abs(change.delta)}</em>
+ </span>
+}
+
+function RankDetail({f,change,update}:{f:Firm;change:Change;update?:RankUpdate}){
+ return <section className="rank-detail">
+  <div><b>行业综合第 {f.rank} 名</b>
+   {change&&<span>上期第 {change.previous} 名 · {change.label}</span>}
+  </div>
+  {change&&change.delta!==0&&<p>{f.rankReason||'排名变化原因待核。'}</p>}
+  <small>{change&&(update?.previousDate===update?.rankDate?'同日上一版':update?.previousDate)+' → '}{update?.rankDate||f.researchedOn} · {f.score} 分 · {f.sourceCount}</small>
+ </section>
+}
+
 function PrivateRankings({d,hub}:{d:Desk;hub:Hub}){
- const items=hub.stocks,tracked=new Set(d.rows.map(x=>x.symbol))
+ const items=hub.stocks,tracked=new Set(d.rows.map(x=>x.symbol)),update=hub.rankUpdate
+ const excluded=new Set(d.rows.filter(r=>r.study&&!r.study.eligible&&r.study.entryHigh==null).map(r=>r.symbol))
+ // Local history only tracks announcement links. Rank comparisons use the signed-in edition.
  const baseline=useChanges(hub)
  useReturnPosition(true)
  const {choices,sort,perm,value,filters}=useRankFilters(items,false)
  const score=(f:Firm)=>sort==='star'?f.star??999:sort==='ind'?f.ind:sort==='pen'?f.pen:f.rank
  const coverage=items.filter(x=>x.star!=null).length
+ const withHistory=!!update?.previousDate&&items.some(f=>rankChange(f,update))
+ const valuations=value==='value'
+ const valuationDate=update?.valuationDate||dateRange(items.map(f=>f.date))||'待核'
+ const count=update?.valuationCoverage
  return <>
- <div className="ds-title ranking-top"><h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small><small>{hub.stamp} 研究 · {items[0]?.date||'待核'} 估值</small></div>
+ <div className="ds-title ranking-top">
+  <h2>行业排名</h2><small>{unique(items.map(x=>x.industry)).length} 行业 · {items.length} 家</small>
+  <small className="rank-dates">
+   <span>{!update||update.rankDate===hub.stamp?'研究与排名':'研究'} {hub.stamp}</span>
+   {update&&update.rankDate!==hub.stamp&&<span>排名 {update.rankDate}</span>}
+   <span>估值 {valuationDate}{count!=null&&count<items.length&&' · 估值已核 '+count+'/'+items.length}</span>
+  </small>
+ </div>
+ {update&&<Schedule update={update}/>}
  {filters}
- <div className="ds-section-summary">原分覆盖 {coverage}/{items.length} · 其余按两榜综合，缺分不计零{baseline&&' · 变化对比本机 '+baseline.date+' 版本'}</div>
+ <div className="ds-section-summary rank-note">
+  <span>{withHistory?'较 '+(update.previousDate===update.rankDate?'同日上一版':update.previousDate)+' · 全榜 '+update.updatedCount+' 家综合名次有变化':'暂无上期排名，首次重排后显示升降'}</span>
+  <span>{valuations?'取最近 120–750 个正市盈率样本，亏损时不计算分位':'星球原分 '+coverage+'/'+items.length+' · 其余按两榜综合，缺分不计零'}</span>
+ </div>
  {unique(choices.map(f=>f.industry)).map(name=>{
  const group=items.filter(f=>f.industry===name)
  const n=group.filter(x=>x.star!=null).length
- return <section className={'ds-panel ds-ranking '+value} key={name}><div className="ds-title"><div><h2>{name}</h2><small>{n?'弛策原分 '+n+' / '+group.length:'无原分 · 采用两榜'}{!n&&sort==='star'?' · 按综合排序':''}</small></div><a href={sectorLink(name,perm==='主板'||perm==='港股'?perm:/创业/.test(perm)?'创业板':/科创/.test(perm)?'科创板':/港股/.test(perm)?'港股':'')}>日常跟踪 ↗</a></div>
- <div className="ds-rankrow ds-headrow"><span>股票 / 市场</span><span>综合</span><span>独立</span><span>企鹅</span><span>弛策 / 分</span><span className="wide-value">估值</span><span className="rank-value">估值</span><span className="rank-value">风格</span></div>
+ return <section className={'ds-panel ds-ranking private-ranks '+(valuations?'valuation-view':'blend-view')+(withHistory?' with-history':'')} key={name}>
+ <div className="ds-title"><div><h2>{name}</h2><small>{n?'星球原分 '+n+' / '+group.length:'无原分 · 采用两榜'}{!n&&sort==='star'?' · 按综合排序':''}</small></div><a href={sectorLink(name,perm==='主板'||perm==='港股'?perm:/创业/.test(perm)?'创业板':/科创/.test(perm)?'科创板':/港股/.test(perm)?'港股':'')}>日常跟踪 ↗</a></div>
+ <div className="ds-rankrow ds-headrow">
+  <span>股票 / 市场</span><span className="rank-current">综合</span>
+  {withHistory&&<span className="rank-history">上期 / 升降</span>}
+  {valuations?<><span>收盘</span><span>PE / PB</span><span>正 PE 分位</span><span className="rank-style">风格</span></>:
+   <><span>独立</span><span>企鹅</span><span>星球 / 分</span><span className="rank-style">估值</span></>}
+ </div>
  {choices.filter(f=>f.industry===name).sort((a,b)=>score(a)-score(b)||a.rank-b.rank).map(f=>{
- const price=f.pe?'PE '+f.pe:'PB '+(f.pb||'—'),style=f.style==='兑现待验证'?'—':f.style
+ const pe=metric(f.pe),pb=metric(f.pb),style=f.style==='兑现待验证'?'业绩兑现待验证':f.style
+ const stamp=(f.valuationStatus==='stale'||f.valuationStatus==='missing')?(f.date?'上次 '+f.date:'收盘待核'):f.date||'日期待核'
  const r=d.rows.find(x=>x.symbol===f.symbol)
  const last=baseline?.items[f.symbol]
- const movement=last&&last.industry===f.industry?last.rank-f.rank:0
+ const change=rankChange(f,update)
  const changed=last&&f.newsURL&&last.news!==f.newsURL
- const extra=<><b>{f.role} · {style==='—'?'业绩兑现待验证':style}</b><p>{f.thesis}</p><p>弛策原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked}/></>
+ const detail=<RankDetail f={f} change={change} update={update}/>
+ const extra=<><b>{f.role} · {style}</b><p>{hub.stamp} 研究 · {f.thesis}</p><p>星球原表核对　{f.verified}</p><Substitute f={f} items={items} tracked={tracked} excluded={excluded}/></>
  return <Sheet key={f.symbol} stock={f.symbol} name={f.name} symbol={f.symbol} single={choices.length===1} summary={
- <summary className="ds-rankrow"><span><b>{f.name}</b>{!!movement&&<em className="change-badge">{movement>0?'升':'降'}{Math.abs(movement)}名</em>}{changed&&<em className="change-badge">公告更新</em>}{r&&intervalChanged(r)&&<em className="change-badge">区间有调整</em>}<small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small></span><span><b className={f.rank===1?'number-one':undefined}>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span><span className="wide-value">{price}<small><StyleFlag value={f.style}/></small></span><span className="rank-value">{price}<small>{f.priced}</small></span><span className="rank-value"><StyleFlag value={f.style}/></span></summary>}>
- {r?<><Body r={r} f={f} extra={extra}/><Connections r={r} d={d}/></>:<div className="ds-body"><Controls code={f.symbol} tracked={false} held={false} canCompare/>{extra}<Evidence f={f}/></div>}</Sheet>})}</section>})}
+ <summary className="ds-rankrow">
+  <span className="rank-firm">
+   <b>{f.name}</b>{changed&&<em className="change-badge" title={'对比本机 '+baseline?.date+' 版本'}>公告有变</em>}{r&&intervalChanged(r)&&<em className="change-badge">区间有调整</em>}
+   <small className="ticker"><span>{f.symbol}</span><span className={/创业|科创/.test(f.permission)?'restricted':''}>{f.permission}</span></small>
+   {valuations?<span className="rank-mobile">综合第 {f.rank} 名</span>:withHistory&&<span className="rank-mobile"><Trend change={change}/></span>}
+  </span>
+  <span className="rank-current"><b>{f.rank}</b><small>{f.score}<span className="score-src"> · {f.sourceCount}</span></small></span>
+  {withHistory&&<span className="rank-history">
+    <Trend change={change}/>
+    {!!change?.delta&&<small title={f.rankReason}>{f.rankReason||'原因待核'}</small>}
+  </span>}
+  {valuations?<><span>{f.price?<>{f.currency==='HKD'?'HK$':'¥'}{f.price}</>:'待核'}<small>{stamp}</small></span>
+   <span>{pe}<small>{pb}</small></span>
+   <span>{f.pct?f.pct[0]+'%':'—'}<small className="rank-days">{f.pct?f.pct[1]+' 天':Number(f.pe)<0?'亏损不计':'待核'}</small><span className="rank-mobile"><StyleFlag value={f.style}/></span></span>
+   <span className="rank-style"><StyleFlag value={f.style}/></span></>:
+   <><span>{f.ind}</span><span>{f.pen}</span><span>{f.star??'—'}<small>{f.raw??'无原分'}</small></span>
+   <span className="rank-style">{pe!=='—'?'PE '+pe:pb!=='—'?'PB '+pb:'估值待核'}<small>{f.date!==valuationDate?stamp:<StyleFlag value={f.style}/>}</small></span></>}
+ </summary>}>
+ {detail}
+ {r?<><Body r={r} f={f} extra={extra}/><Connections r={r} d={d}/></>:<div className="ds-body"><Controls code={f.symbol} tracked={false} held={false} canCompare/>{extra}<Evidence f={f}/></div>}
+ </Sheet>})}</section>})}
  </>
 }

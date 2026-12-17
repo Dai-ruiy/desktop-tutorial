@@ -4,9 +4,10 @@ import { useLists, save, toggle } from './organize'
 import { type Firm, type Row, remaining, staleStudy, snapshotPrice, researchLink, jump } from './desk-data'
 import { StyleFlag } from './visual'
 import { useChoice } from './preferences'
+import { rankChange,metric,type RankUpdate } from './rank-update'
 
 type Item = { f: Firm; r?: Row }
-function table(items: Item[], masked: boolean) {
+function table(items: Item[], masked: boolean, update?: RankUpdate) {
   const rows: [string, (f: Firm, r?: Row) => React.ReactNode][] = [
     [
       '行业内排名',
@@ -14,7 +15,7 @@ function table(items: Item[], masked: boolean) {
         <>
           {f.industry} · 第 {f.rank} 名
           <small>
-            独立 {f.ind} / 企鹅 {f.pen} / 弛策 {f.star ?? '—'}
+            独立 {f.ind} / 企鹅 {f.pen} / 星球 {f.star ?? '—'}
           </small>
         </>
       ),
@@ -71,13 +72,14 @@ function table(items: Item[], masked: boolean) {
       '估值基准',
       (f) => (
         <>
-          {f.price} {f.currency}
+          {f.price || '—'} {f.currency}
           <small>{f.date}</small>
         </>
       ),
     ],
-    ['滚动 PE / PB', (f) => (f.pe || '—') + ' / ' + (f.pb || '—')],
-    ['正 PE 分位', (f) => (f.pct && f.pct[1] > 0 ? f.pct[0] + '% · ' + f.pct[1] + ' 天' : '待核')],
+    ['滚动 PE / PB', (f) => metric(f.pe) + ' / ' + metric(f.pb)],
+    ['正 PE 分位', (f) => (f.pct && f.pct[1] > 0 ? f.pct[0] + '% · ' + f.pct[1] + ' 天' : Number(f.pe)<0?'亏损不计':'待核')],
+    ['研究日期', (f) => f.researchedOn || '待核'],
     ['2027 预测 PE', (f) => f.forward || '—'],
     ['预期计入', (f) => f.priced || '待核'],
     ['报告期', (f) => f.period],
@@ -109,6 +111,13 @@ function table(items: Item[], masked: boolean) {
       ),
     ],
   ]
+  if (update?.previousDate) {
+    rows.splice(1, 0, ['综合排名变化', f => {
+      const change = rankChange(f, update)
+      return change ? <>上期第 {change.previous} 名 · {change.label}
+        {change.delta !== 0 && <small>{f.rankReason || '原因待核'}</small>}</> : '暂无上期'
+    }])
+  }
   return (
     <div className="compare-scroll" tabIndex={0}>
       <table style={{ minWidth: 'calc(var(--label-w) + ' + items.length + ' * var(--company-w))' }}>
@@ -236,9 +245,9 @@ export function Comparer({ d }: { d: Desk }) {
             ) : (
               <>
                 <small className="cmp-hint">
-                  排名仅在各自行业内比较。估值按研究日计算，收盘单独更新。横滑查看更多。
+                  排名仅在各自行业内比较。滚动估值按各行日期，预测与判断按研究日期。横滑查看更多。
                 </small>
-                {table(selected, masked)}
+                {table(selected, masked, d.hub?.rankUpdate)}
               </>
             )}
           </div>
