@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { metric, nextRun, matchesTracking, rankChange } from '../src/rank-update.ts'
+import { displayResearch, metric, nextRun, matchesTracking, rankChange } from '../src/rank-update.ts'
 
 const dates = { previousDate: '2026-12-12', rankDate: '2026-12-19' }
 
@@ -56,4 +56,28 @@ test('同日二次复核按存档修订号显示升降', () => {
   const same = {...dates,previousDate:dates.rankDate}
   assert.equal(rankChange(f,{...same,revision:1}),null)
   assert.equal(rankChange(f,{...same,revision:2}).label,'升 1 名')
+})
+
+test('候补随已解锁的行业榜变更，跳过仅做压力测试的公司且不覆盖跟踪表', () => {
+  const rows = [
+    {symbol:'00100.HK',study:{rank:1,eligible:false,entryHigh:10,alternative:'旧候补（600001.SH）'}},
+    {symbol:'600001.SH',study:{rank:2,eligible:false,entryHigh:null}},
+  ]
+  const hub = {rankUpdate:dates,stocks:[
+    {symbol:'00100.HK',industry:'甲',rank:2,permission:'港股',alt:'新候补（600002.SH）'},
+    {symbol:'600001.SH',industry:'甲',rank:3,permission:'主板'},
+    {symbol:'600002.SH',industry:'甲',rank:4,permission:'主板',name:'新候补'},
+  ]}
+  assert.equal(displayResearch(rows)[0].study.alternative,'')
+  assert.equal(displayResearch(rows,hub)[0].study.alternative,'新候补（600002.SH）')
+  hub.stocks[1].alt='新候补（600002.SH）'
+  assert.equal(displayResearch(rows,hub)[1].study.alternative,'新候补（600002.SH）')
+  hub.stocks[0].alt='旧候补（600001.SH）'
+  assert.equal(displayResearch(rows,hub)[0].study.alternative,'新候补（600002.SH）')
+  hub.stocks[0].alt=''
+  const shown=displayResearch(rows,hub)[0].study
+  assert.equal(shown.alternative,'新候补（600002.SH）')
+  assert.equal(shown.researchRank,2)
+  assert.equal(shown.rank,1)
+  assert.equal(rows[0].study.alternative,'旧候补（600001.SH）')
 })

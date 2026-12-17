@@ -59,3 +59,29 @@ export function metric(value: string | number | null | undefined) {
   return value != null && String(value).trim() && Number.isFinite(Number(value))
     ? Number(value).toFixed(2) : '—'
 }
+
+export function safeAlternative(name: string | undefined, blocked: Set<string>) {
+  const code = name?.match(/[0-9]{5,6}\.(?:SH|SZ|HK)/)?.[0]
+  return code && blocked.has(code) ? '' : name || ''
+}
+
+// Keep fallback names separate from the approved tracking data and its permissions.
+export function displayResearch(rows: Row[], hub?: Hub): Row[] {
+  const blocked = new Set(rows.filter(r => r.study && !r.study.eligible && r.study.entryHigh == null).map(r => r.symbol))
+  const firms = new Map(hub?.stocks.map(f => [f.symbol, f]))
+  return rows.map(r => {
+    if (!r.study) return r
+    const firm = firms.get(r.symbol)
+    let alternative = r.study.alternative || ''
+    if (firm && hub?.rankUpdate) {
+      alternative = safeAlternative(firm.alt, blocked)
+      if (!alternative && firm.permission !== '主板') {
+        const next = hub.stocks.filter(x => x.industry === firm.industry && x.permission === '主板' &&
+          x.rank > firm.rank && !blocked.has(x.symbol)).sort((a, b) => a.rank - b.rank)[0]
+        if (next) alternative = next.name + '（' + next.symbol + '）'
+      }
+    }
+    alternative = safeAlternative(alternative, blocked)
+    return { ...r, study: { ...r.study, alternative, researchRank: firm?.rank } }
+  })
+}

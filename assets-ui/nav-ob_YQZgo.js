@@ -1,5 +1,5 @@
-import { $ as e, B as t, C as n, G as r, H as i, I as a, L as o, M as s, O as c, Q as l, V as u, _ as d, b as f, d as p, et as m, k as h, n as g, o as _, p as v, r as y, rt as b, s as ee, t as x, tt as S, w as C, y as w, z as T } from "./preferences-Zir4t2s2.js";
-import { n as te, t as ne } from "./client-zV2JVBmz.js";
+import { $ as e, B as t, C as n, G as r, H as i, I as a, L as o, M as s, O as c, V as l, _ as u, b as d, d as f, et as p, it as m, k as h, n as g, nt as _, o as v, p as y, r as b, s as ee, t as x, tt as S, w as C, y as w, z as T } from "./preferences-CKseWsWD.js";
+import { n as te, t as ne } from "./client-s59-eC6s.js";
 // node_modules/lucide-react/dist/esm/icons/book-open.mjs
 var re = {
 	name: "book-open",
@@ -13,7 +13,7 @@ var re = {
 	}]]
 };
 re.node;
-var ie = m(re), ae = {
+var ie = S(re), ae = {
 	name: "chart-no-axes-combined",
 	size: 24,
 	node: [
@@ -44,7 +44,7 @@ var ie = m(re), ae = {
 	]
 };
 ae.node;
-var oe = m(ae), se = {
+var oe = S(ae), se = {
 	name: "ellipsis",
 	size: 24,
 	node: [
@@ -70,7 +70,7 @@ var oe = m(ae), se = {
 	aliases: ["more-horizontal"]
 };
 se.node;
-var ce = m(se), le = {
+var ce = S(se), le = {
 	name: "eye-off",
 	size: 24,
 	node: [
@@ -93,7 +93,7 @@ var ce = m(se), le = {
 	]
 };
 le.node;
-var E = m(le), ue = {
+var E = S(le), ue = {
 	name: "eye",
 	size: 24,
 	node: [["path", {
@@ -107,7 +107,7 @@ var E = m(le), ue = {
 	}]]
 };
 ue.node;
-var de = m(ue), D = {
+var de = S(ue), D = {
 	name: "house",
 	size: 24,
 	node: [["path", {
@@ -120,7 +120,7 @@ var de = m(ue), D = {
 	aliases: ["home"]
 };
 D.node;
-var fe = m(D), O = {
+var fe = S(D), O = {
 	name: "lock-keyhole-open",
 	size: 24,
 	node: [
@@ -146,7 +146,7 @@ var fe = m(D), O = {
 	aliases: ["unlock-keyhole"]
 };
 O.node;
-var pe = m(O), k = {
+var pe = S(O), k = {
 	name: "lock-keyhole",
 	size: 24,
 	node: [
@@ -171,7 +171,7 @@ var pe = m(O), k = {
 	]
 };
 k.node;
-var A = m(k), j = {
+var A = S(k), j = {
 	name: "moon",
 	size: 24,
 	node: [["path", {
@@ -180,7 +180,7 @@ var A = m(k), j = {
 	}]]
 };
 j.node;
-var me = m(j), M = {
+var me = S(j), M = {
 	name: "panel-left",
 	size: 24,
 	node: [["rect", {
@@ -197,7 +197,7 @@ var me = m(j), M = {
 	aliases: ["sidebar"]
 };
 M.node;
-var N = m(M), P = {
+var N = S(M), P = {
 	name: "rotate-ccw-clock",
 	size: 24,
 	node: [
@@ -217,7 +217,7 @@ var N = m(M), P = {
 	aliases: ["history"]
 };
 P.node;
-var he = m(P), F = {
+var he = S(P), F = {
 	name: "scan-line",
 	size: 24,
 	node: [
@@ -244,7 +244,7 @@ var he = m(P), F = {
 	]
 };
 F.node;
-var ge = m(F), I = {
+var ge = S(F), I = {
 	name: "settings-2",
 	size: 24,
 	node: [
@@ -271,7 +271,7 @@ var ge = m(F), I = {
 	]
 };
 I.node;
-var _e = m(I), L = {
+var _e = S(I), L = {
 	name: "star",
 	size: 24,
 	node: [["path", {
@@ -280,7 +280,7 @@ var _e = m(I), L = {
 	}]]
 };
 L.node;
-var R = m(L), z = {
+var R = S(L), z = {
 	name: "sun",
 	size: 24,
 	node: [
@@ -325,7 +325,7 @@ var R = m(L), z = {
 	]
 };
 z.node;
-var ve = m(z), B = {
+var ve = S(z), B = {
 	name: "wallet",
 	size: 24,
 	node: [["path", {
@@ -337,7 +337,7 @@ var ve = m(z), B = {
 	}]]
 };
 B.node;
-var ye = m(B), V = {
+var ye = S(B), V = {
 	name: "x",
 	size: 24,
 	node: [["path", {
@@ -349,7 +349,7 @@ var ye = m(B), V = {
 	}]]
 };
 V.node;
-var H = m(V), be = /* @__PURE__ */ b(te()), U = /* @__PURE__ */ b(S()), xe = ne(), W = g();
+var H = S(V), be = /* @__PURE__ */ m(te()), U = /* @__PURE__ */ m(_()), xe = ne(), W = g();
 function Se() {
 	let [e, t] = U.useState(!1), [n, r] = U.useState(!1), [a, o] = U.useState(""), s = U.useRef(null), c = U.useRef(null), l = U.useRef(null);
 	U.useEffect(() => () => l.current?.abort(), []);
@@ -424,15 +424,15 @@ function Se() {
 	});
 }
 async function Ce(e, t, n) {
-	let r = u();
+	let r = l();
 	if (r) try {
 		let i = t ? await fetch(C + "us/portfolio.enc", { cache: "no-store" }).then((e) => {
 			if (!e.ok) throw Error();
 			return e.text();
 		}) : document.querySelector("#mobile-ciphertext")?.textContent, a = await ee(i?.trim() || "", r);
-		r === u() && (e.replaceChildren(), n(a));
+		r === l() && (e.replaceChildren(), n(a));
 	} catch {
-		r === u() && (0, xe.createRoot)(e).render(/* @__PURE__ */ (0, W.jsxs)("section", {
+		r === l() && (0, xe.createRoot)(e).render(/* @__PURE__ */ (0, W.jsxs)("section", {
 			role: "alert",
 			children: ["报告读取失败，请检查网络后重试。", /* @__PURE__ */ (0, W.jsx)("button", {
 				className: "ds-primary",
@@ -557,22 +557,22 @@ function Ne() {
 	}), e && /* @__PURE__ */ (0, W.jsx)(Pe, { close: () => t(!1) })] });
 }
 function Pe({ close: e }) {
-	let t = U.useRef(null), i = U.useRef(null), [a, o] = U.useState(""), [l, d] = U.useState(!1), [f, p] = U.useState(), [m, h] = U.useState(!1), g = !!u(), y = s(g), [b, x] = U.useState();
+	let t = U.useRef(null), i = U.useRef(null), [a, o] = U.useState(""), [u, d] = U.useState(!1), [f, p] = U.useState(), [m, h] = U.useState(!1), g = !!l(), _ = s(g), [b, x] = U.useState();
 	U.useEffect(() => {
-		t.current?.showModal(), i.current?.focus(), u() && !y.hub && y.refresh();
+		t.current?.showModal(), i.current?.focus(), l() && !_.hub && _.refresh();
 	}, []), U.useEffect(() => {
 		if (g) return;
 		let e = !0;
 		return c("public-research.json").then((e) => e.json()).then((t) => {
-			e && x(Ae(t, _()));
+			e && x(Ae(t, v()));
 		}).catch(() => {
 			e && x(null);
 		}), () => {
 			e = !1;
 		};
 	}, [g]), U.useEffect(() => {
-		let e = u();
-		if (!l || !e || f) return;
+		let e = l();
+		if (!u || !e || f) return;
 		let t = new AbortController();
 		return h(!1), fetch(C + "us/portfolio.enc", {
 			cache: "no-store",
@@ -581,7 +581,7 @@ function Pe({ close: e }) {
 			if (!e.ok) throw Error();
 			return e.text();
 		}).then((t) => ee(t, e)).then((n) => {
-			if (t.signal.aborted || u() !== e) return;
+			if (t.signal.aborted || l() !== e) return;
 			let r = /* @__PURE__ */ new Map(), i = (e, t) => {
 				if (!e) return;
 				let i = e.replace(/\.US$/, "");
@@ -599,26 +599,26 @@ function Pe({ close: e }) {
 		}).catch(() => {
 			t.signal.aborted || h(!0);
 		}), () => t.abort();
-	}, [l, f]);
+	}, [u, f]);
 	let S = /* @__PURE__ */ new Map();
-	if (g && l) for (let e of f || []) S.set(e.symbol, e);
+	if (g && u) for (let e of f || []) S.set(e.symbol, e);
 	else {
-		let e = g ? y.hub?.stocks : b?.stocks;
+		let e = g ? _.hub?.stocks : b?.stocks;
 		for (let t of e || []) S.set(t.symbol, {
 			name: t.name,
 			symbol: t.symbol,
 			note: t.industry + " · " + ("permission" in t ? t.permission : r(t.symbol)),
 			href: n(t.symbol)
 		});
-		for (let e of y.rows) (g || e.study) && S.set(e.symbol, {
+		for (let e of _.rows) (g || e.study) && S.set(e.symbol, {
 			symbol: e.symbol,
 			name: e.name,
-			href: v(e.symbol),
+			href: y(e.symbol),
 			note: e.industry + (g && e.plan ? " · 持仓" : " · 跟踪"),
 			research: S.has(e.symbol)
 		});
 	}
-	let w = a.trim().toUpperCase(), T = [...S.values()].filter((e) => (e.name + " " + e.symbol + " " + e.note).toUpperCase().includes(w)), te = l ? !f && !m : y.busy || !g && b === void 0, ne = l ? m : y.error && (g || b === null);
+	let w = a.trim().toUpperCase(), T = [...S.values()].filter((e) => (e.name + " " + e.symbol + " " + e.note).toUpperCase().includes(w)), te = u ? !f && !m : _.busy || !g && b === void 0, ne = u ? m : _.error && (g || b === null);
 	return /* @__PURE__ */ (0, W.jsx)("dialog", {
 		ref: t,
 		className: "finder",
@@ -649,12 +649,12 @@ function Pe({ close: e }) {
 				className: "choices",
 				children: [
 					/* @__PURE__ */ (0, W.jsx)("button", {
-						"aria-pressed": !l,
+						"aria-pressed": !u,
 						onClick: () => d(!1),
 						children: "A 股与港股"
 					}),
 					g && /* @__PURE__ */ (0, W.jsx)("button", {
-						"aria-pressed": l,
+						"aria-pressed": u,
 						onClick: () => d(!0),
 						children: "美股持仓"
 					}),
@@ -675,11 +675,11 @@ function Pe({ close: e }) {
 					children: "研究 ↗"
 				})] }, e.symbol)), !T.length && /* @__PURE__ */ (0, W.jsx)("p", { children: ne ? "读取失败，请重新打开搜索。" : te ? "正在读取…" : "没有匹配结果" })]
 			}),
-			!g && !y.error && b === null && /* @__PURE__ */ (0, W.jsx)("p", {
+			!g && !_.error && b === null && /* @__PURE__ */ (0, W.jsx)("p", {
 				role: "status",
 				children: "研究榜暂未载入，搜索仅覆盖机会跟踪。"
 			}),
-			!g && y.error && b && /* @__PURE__ */ (0, W.jsx)("p", {
+			!g && _.error && b && /* @__PURE__ */ (0, W.jsx)("p", {
 				role: "status",
 				children: "跟踪数据暂未载入，搜索仅覆盖研究榜。"
 			})
@@ -687,7 +687,7 @@ function Pe({ close: e }) {
 	});
 }
 // src/nav.tsx
-var Fe = location.pathname, K = /\/(h|us\/holdings)\/|mobile-holdings\.html/.test(Fe), q = Fe.includes("/us/"), J = !!document.querySelector("#industry-root") && location.hash === "#industry", Ie = !!document.querySelector("#industry-root") && !J, Le = y.get("view") || "watch", Y = Ie ? "today" : K ? "hold" : J || q ? "sector" : [
+var Fe = location.pathname, K = /\/(h|us\/holdings)\/|mobile-holdings\.html/.test(Fe), q = Fe.includes("/us/"), J = !!document.querySelector("#industry-root") && location.hash === "#industry", Ie = !!document.querySelector("#industry-root") && !J, Le = b.get("view") || "watch", Y = Ie ? "today" : K ? "hold" : J || q ? "sector" : [
 	"today",
 	"research",
 	"review"
@@ -701,7 +701,7 @@ var Fe = location.pathname, K = /\/(h|us\/holdings)\/|mobile-holdings\.html/.tes
 	watch: [
 		"机会跟踪",
 		"跟踪",
-		d,
+		u,
 		ge
 	],
 	hold: [
@@ -719,13 +719,13 @@ var Fe = location.pathname, K = /\/(h|us\/holdings)\/|mobile-holdings\.html/.tes
 	research: [
 		"2027 研究",
 		"研究",
-		d + "?view=research",
+		u + "?view=research",
 		ie
 	],
 	review: [
 		"投资复盘",
 		"复盘",
-		d + "?view=review",
+		u + "?view=review",
 		he
 	]
 };
@@ -863,71 +863,71 @@ function $({ id: e, short: t = !1 }) {
 		children: [/* @__PURE__ */ (0, W.jsx)(a, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: t ? r : n })]
 	});
 }
-function ze({ id: e }) {
-	let t = e === "hold", n = t ? "持仓" : "行业", [r, i] = U.useState(!1);
+function ze({ id: t }) {
+	let n = t === "hold", r = n ? "持仓" : "行业", [i, a] = U.useState(!1);
 	return /* @__PURE__ */ (0, W.jsxs)(W.Fragment, { children: [/* @__PURE__ */ (0, W.jsxs)("div", {
 		className: "os-group",
-		children: [/* @__PURE__ */ (0, W.jsx)($, { id: e }), /* @__PURE__ */ (0, W.jsx)("button", {
+		children: [/* @__PURE__ */ (0, W.jsx)($, { id: t }), /* @__PURE__ */ (0, W.jsx)("button", {
 			className: "os-icon",
-			"aria-label": n + "市场",
-			"aria-expanded": r,
-			onClick: () => i(!r),
-			children: /* @__PURE__ */ (0, W.jsx)(l, {})
+			"aria-label": r + "市场",
+			"aria-expanded": i,
+			onClick: () => a(!i),
+			children: /* @__PURE__ */ (0, W.jsx)(e, {})
 		})]
-	}), r && /* @__PURE__ */ (0, W.jsxs)("div", {
+	}), i && /* @__PURE__ */ (0, W.jsxs)("div", {
 		className: "os-children",
 		children: [/* @__PURE__ */ (0, W.jsxs)("a", {
-			href: X[e][2],
-			children: ["A 股", n]
+			href: X[t][2],
+			children: ["A 股", r]
 		}), /* @__PURE__ */ (0, W.jsxs)("a", {
-			href: C + "us/" + (t ? "holdings/" : ""),
-			children: ["美股", n]
+			href: C + "us/" + (n ? "holdings/" : ""),
+			children: ["美股", r]
 		})]
 	})] });
 }
 function Be() {
-	let t = K ? "持仓" : "行业";
+	let e = K ? "持仓" : "行业";
 	return /* @__PURE__ */ (0, W.jsxs)("nav", {
 		className: "ds-sub",
-		"aria-label": t + "市场切换",
+		"aria-label": e + "市场切换",
 		children: [
 			/* @__PURE__ */ (0, W.jsxs)("a", {
 				"aria-current": q ? void 0 : "page",
 				href: X[K ? "hold" : "sector"][2],
-				children: ["A 股", t]
+				children: ["A 股", e]
 			}),
 			/* @__PURE__ */ (0, W.jsxs)("a", {
 				"aria-current": q ? "page" : void 0,
 				href: C + "us/" + (K ? "holdings/" : ""),
-				children: ["美股", t]
+				children: ["美股", e]
 			}),
 			K && /* @__PURE__ */ (0, W.jsxs)("a", {
 				href: X.review[2],
-				children: ["资产与复盘 ", /* @__PURE__ */ (0, W.jsx)(e, { size: 14 })]
+				children: ["资产与复盘 ", /* @__PURE__ */ (0, W.jsx)(p, { size: 14 })]
 			})
 		]
 	});
 }
 function Ve() {
-	let n = !!u(), r = o(), [i, s] = x("night"), [c, l] = x("slim"), [f, p] = U.useState(""), m = () => p("");
+	let e = !!l(), n = o(), [r, i] = x("night"), [s, c] = x("slim"), [d, f] = U.useState(""), m = () => f("");
 	U.useEffect(() => {
-		let e = () => p("space");
+		let e = () => f("space");
 		return window.addEventListener("unlock-request", e), () => window.removeEventListener("unlock-request", e);
 	}, []);
-	let h = n && /* @__PURE__ */ (0, W.jsxs)("a", {
+	let h = e && /* @__PURE__ */ (0, W.jsxs)("a", {
 		className: "os-item",
-		href: d + "?list=star",
+		href: u + "?list=star",
 		title: "我的收藏",
 		children: [/* @__PURE__ */ (0, W.jsx)(R, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: "我的收藏" })]
-	}), g = n ? "已解锁" : r ? "公开视图" : "解锁私人空间", _ = /* @__PURE__ */ (0, W.jsxs)("button", {
+	}), g = e ? "已解锁" : n ? "公开视图" : "解锁私人空间", _ = /* @__PURE__ */ (0, W.jsxs)("button", {
 		type: "button",
-		onClick: () => p("space"),
+		onClick: () => f("space"),
 		"aria-label": g,
 		className: "os-lock",
 		title: g,
 		"aria-haspopup": "dialog",
-		children: [/* @__PURE__ */ (0, W.jsx)(n ? pe : r ? E : A, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: g })]
-	}), v = n && (Y === "sector" || Y === "review"), y = n ? [
+		children: [/* @__PURE__ */ (0, W.jsx)(e ? pe : n ? E : A, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: g })]
+	}), v = e && (Y === "sector" || Y === "review"), y = e ? [
 		"today",
 		"watch",
 		"hold",
@@ -971,15 +971,15 @@ function Ve() {
 						}),
 						/* @__PURE__ */ (0, W.jsx)("button", {
 							className: "os-icon os-fold",
-							"aria-label": c ? "展开侧栏" : "收起侧栏",
+							"aria-label": s ? "展开侧栏" : "收起侧栏",
 							title: "切换侧栏",
-							onClick: l,
+							onClick: c,
 							children: /* @__PURE__ */ (0, W.jsx)(N, {})
 						}),
 						/* @__PURE__ */ (0, W.jsx)("button", {
 							className: "os-icon os-open",
 							"aria-label": "展开导航",
-							onClick: () => p("menu"),
+							onClick: () => f("menu"),
 							children: /* @__PURE__ */ (0, W.jsx)(N, {})
 						})
 					]
@@ -999,14 +999,14 @@ function Ve() {
 						}),
 						/* @__PURE__ */ (0, W.jsx)($, { id: "today" }),
 						/* @__PURE__ */ (0, W.jsx)($, { id: "watch" }),
-						n && /* @__PURE__ */ (0, W.jsx)(ze, { id: "hold" }),
+						e && /* @__PURE__ */ (0, W.jsx)(ze, { id: "hold" }),
 						/* @__PURE__ */ (0, W.jsx)("div", {
 							className: "os-section",
-							children: n ? "研究与复盘" : "研究"
+							children: e ? "研究与复盘" : "研究"
 						}),
 						/* @__PURE__ */ (0, W.jsx)(ze, { id: "sector" }),
 						/* @__PURE__ */ (0, W.jsx)($, { id: "research" }),
-						n && /* @__PURE__ */ (0, W.jsx)($, { id: "review" })
+						e && /* @__PURE__ */ (0, W.jsx)($, { id: "review" })
 					]
 				}),
 				/* @__PURE__ */ (0, W.jsx)("div", {
@@ -1018,11 +1018,11 @@ function Ve() {
 					children: [/* @__PURE__ */ (0, W.jsx)("button", {
 						type: "button",
 						className: "os-icon",
-						"aria-pressed": i,
+						"aria-pressed": r,
 						"aria-label": "深色模式",
-						title: i ? "切换浅色" : "切换深色",
-						onClick: s,
-						children: i ? /* @__PURE__ */ (0, W.jsx)(ve, {}) : /* @__PURE__ */ (0, W.jsx)(me, {})
+						title: r ? "切换浅色" : "切换深色",
+						onClick: i,
+						children: r ? /* @__PURE__ */ (0, W.jsx)(ve, {}) : /* @__PURE__ */ (0, W.jsx)(me, {})
 					}), _]
 				})
 			]
@@ -1035,21 +1035,21 @@ function Ve() {
 				short: !0
 			}, e)), /* @__PURE__ */ (0, W.jsxs)("button", {
 				"aria-label": "更多栏目",
-				"aria-expanded": f === "more",
+				"aria-expanded": d === "more",
 				"aria-current": v ? "page" : void 0,
 				className: "os-item",
-				onClick: () => p("more"),
+				onClick: () => f("more"),
 				children: [/* @__PURE__ */ (0, W.jsx)(ce, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: v ? X[Y][1] : "更多" })]
 			})]
 		}),
-		(f === "menu" || f === "more") && /* @__PURE__ */ (0, W.jsx)(Z, {
-			label: f === "more" ? "更多栏目" : "投资观察",
+		(d === "menu" || d === "more") && /* @__PURE__ */ (0, W.jsx)(Z, {
+			label: d === "more" ? "更多栏目" : "投资观察",
 			close: m,
 			children: /* @__PURE__ */ (0, W.jsxs)("nav", {
 				className: "os-more",
 				children: [
-					f === "menu" && y.map((e) => /* @__PURE__ */ (0, W.jsx)($, { id: e }, e)),
-					n && /* @__PURE__ */ (0, W.jsxs)(W.Fragment, { children: [
+					d === "menu" && y.map((e) => /* @__PURE__ */ (0, W.jsx)($, { id: e }, e)),
+					e && /* @__PURE__ */ (0, W.jsxs)(W.Fragment, { children: [
 						/* @__PURE__ */ (0, W.jsx)($, { id: "sector" }),
 						/* @__PURE__ */ (0, W.jsx)($, { id: "review" }),
 						h
@@ -1057,12 +1057,12 @@ function Ve() {
 					/* @__PURE__ */ (0, W.jsxs)("a", {
 						className: "os-item",
 						href: C + "us/",
-						children: ["美股行业 ", /* @__PURE__ */ (0, W.jsx)(e, {})]
+						children: ["美股行业 ", /* @__PURE__ */ (0, W.jsx)(p, {})]
 					}),
-					n && /* @__PURE__ */ (0, W.jsxs)("a", {
+					e && /* @__PURE__ */ (0, W.jsxs)("a", {
 						className: "os-item",
 						href: C + "us/holdings/",
-						children: ["美股持仓 ", /* @__PURE__ */ (0, W.jsx)(e, {})]
+						children: ["美股持仓 ", /* @__PURE__ */ (0, W.jsx)(p, {})]
 					}),
 					/* @__PURE__ */ (0, W.jsx)(Q, {
 						rail: !0,
@@ -1071,17 +1071,17 @@ function Ve() {
 				]
 			})
 		}),
-		f === "space" && /* @__PURE__ */ (0, W.jsx)(Z, {
-			label: n || r ? "私人空间" : "解锁私人空间",
+		d === "space" && /* @__PURE__ */ (0, W.jsx)(Z, {
+			label: e || n ? "私人空间" : "解锁私人空间",
 			close: m,
-			children: n || r ? /* @__PURE__ */ (0, W.jsxs)("div", {
+			children: e || n ? /* @__PURE__ */ (0, W.jsxs)("div", {
 				className: "space-controls",
 				children: [
 					/* @__PURE__ */ (0, W.jsxs)("p", { children: [T() ? "已记住此浏览器。" : "仅当前标签页已授权。", "临时隐藏后可直接恢复。借给别人使用前，请先锁定。"] }),
 					/* @__PURE__ */ (0, W.jsxs)("button", {
 						className: "os-item",
-						onClick: () => t(C, !r),
-						children: [r ? /* @__PURE__ */ (0, W.jsx)(de, {}) : /* @__PURE__ */ (0, W.jsx)(E, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: r ? "恢复私人内容" : "临时隐藏私人内容" })]
+						onClick: () => t(C, !n),
+						children: [n ? /* @__PURE__ */ (0, W.jsx)(de, {}) : /* @__PURE__ */ (0, W.jsx)(E, {}), /* @__PURE__ */ (0, W.jsx)("span", { children: n ? "恢复私人内容" : "临时隐藏私人内容" })]
 					}),
 					/* @__PURE__ */ (0, W.jsxs)("button", {
 						className: "os-item",
@@ -1095,9 +1095,9 @@ function Ve() {
 	] });
 }
 function He() {
-	let e = s(), t = JSON.parse(document.querySelector("#holdings-map-data")?.textContent || "{}"), n = t.updateStatus, r = e.rows.filter((e) => e.plan && !e.symbol.endsWith("HK")).sort((e, t) => e.plan.order - t.plan.order), i = r.some((e) => e.tradeDate !== t.snapshotDate || ![...t.stocks, ...t.etfs].some((t) => t.symbol === e.symbol && t.price === e.close)), [a, o] = U.useState(""), [c, l] = U.useState(""), u = r.find((e) => e.symbol === a) || r.find((e) => e.symbol === new URLSearchParams(location.search).get("stock")) || r[0], m = u?.plan, g = !!m && !i && f(u), _ = (e) => {
+	let e = s(), t = JSON.parse(document.querySelector("#holdings-map-data")?.textContent || "{}"), n = t.updateStatus, r = e.rows.filter((e) => e.plan && !e.symbol.endsWith("HK")).sort((e, t) => e.plan.order - t.plan.order), i = r.some((e) => e.tradeDate !== t.snapshotDate || ![...t.stocks, ...t.etfs].some((t) => t.symbol === e.symbol && t.price === e.close)), [a, o] = U.useState(""), [c, l] = U.useState(""), p = r.find((e) => e.symbol === a) || r.find((e) => e.symbol === new URLSearchParams(location.search).get("stock")) || r[0], m = p?.plan, g = !!m && !i && d(p), _ = (e) => {
 		l(e), innerWidth <= 800 && requestAnimationFrame(() => document.querySelector(e ? ".hold-action" : ".held-picks")?.scrollIntoView({ block: "start" }));
-	}, y = {
+	}, v = {
 		reduce: "减仓",
 		cover: "回补",
 		t: "做 T"
@@ -1108,7 +1108,7 @@ function He() {
 			/* @__PURE__ */ (0, W.jsxs)("div", {
 				className: "ds-title",
 				children: [/* @__PURE__ */ (0, W.jsx)("h2", { children: "持仓复核" }), /* @__PURE__ */ (0, W.jsx)("a", {
-					href: d + "?scope=held",
+					href: u + "?scope=held",
 					children: "全部计划 ↗"
 				})]
 			}),
@@ -1142,11 +1142,11 @@ function He() {
 					"aria-pressed": !c,
 					onClick: () => _(""),
 					children: "全部持仓"
-				}), Object.keys(y).map((e) => /* @__PURE__ */ (0, W.jsx)("button", {
+				}), Object.keys(v).map((e) => /* @__PURE__ */ (0, W.jsx)("button", {
 					disabled: !g,
 					"aria-pressed": c === e,
 					onClick: () => _(e),
-					children: y[e]
+					children: v[e]
 				}, e))]
 			}), /* @__PURE__ */ (0, W.jsxs)("div", {
 				className: "hold-layout",
@@ -1155,8 +1155,8 @@ function He() {
 					children: [/* @__PURE__ */ (0, W.jsx)("h3", { children: "复核顺序" }), /* @__PURE__ */ (0, W.jsx)("div", {
 						className: "ds-themes held-picks",
 						children: r.map((e) => /* @__PURE__ */ (0, W.jsxs)("a", {
-							href: v(e.symbol),
-							"aria-current": u === e ? "true" : void 0,
+							href: y(e.symbol),
+							"aria-current": p === e ? "true" : void 0,
 							onClick: (t) => {
 								t.ctrlKey || t.metaKey || t.shiftKey || t.altKey || (t.preventDefault(), l(""), o(e.symbol), innerWidth <= 800 && requestAnimationFrame(() => document.querySelector(".hold-action")?.scrollIntoView({ block: "start" })));
 							},
@@ -1165,7 +1165,7 @@ function He() {
 								" · ",
 								e.industry
 							] })] }), /* @__PURE__ */ (0, W.jsx)("span", {
-								className: "ds-tag " + (p(e) ? "amber" : "quiet"),
+								className: "ds-tag " + (f(e) ? "amber" : "quiet"),
 								children: w(e)
 							})]
 						}, e.symbol))
@@ -1176,18 +1176,18 @@ function He() {
 					children: [
 						/* @__PURE__ */ (0, W.jsxs)("div", {
 							className: "ds-title",
-							children: [/* @__PURE__ */ (0, W.jsx)("h2", { children: u.name }), /* @__PURE__ */ (0, W.jsx)("small", { children: u.symbol })]
+							children: [/* @__PURE__ */ (0, W.jsx)("h2", { children: p.name }), /* @__PURE__ */ (0, W.jsx)("small", { children: p.symbol })]
 						}),
 						/* @__PURE__ */ (0, W.jsxs)("div", {
 							className: "ds-facts",
 							children: [/* @__PURE__ */ (0, W.jsxs)("span", { children: [
-								u.tradeDate,
+								p.tradeDate,
 								" 收盘 ",
-								u.close,
+								p.close,
 								" ",
-								u.currency
+								p.currency
 							] }), /* @__PURE__ */ (0, W.jsxs)("span", { children: [
-								w(u),
+								w(p),
 								" · ",
 								m.validOn
 							] })]
@@ -1197,13 +1197,13 @@ function He() {
 							children: [
 								/* @__PURE__ */ (0, W.jsx)("h3", { children: m.priority }),
 								/* @__PURE__ */ (0, W.jsx)("p", { children: m.trigger }),
-								p(u) && /* @__PURE__ */ (0, W.jsx)("p", {
+								f(p) && /* @__PURE__ */ (0, W.jsx)("p", {
 									className: "ds-alert",
 									children: "盘中请看已核实的提醒，收盘快照不能确认是否触发。"
 								}),
-								Object.keys(y).filter((e) => !c || e === c).map((e) => /* @__PURE__ */ (0, W.jsxs)("div", {
+								Object.keys(v).filter((e) => !c || e === c).map((e) => /* @__PURE__ */ (0, W.jsxs)("div", {
 									className: "hold-line",
-									children: [/* @__PURE__ */ (0, W.jsx)("b", { children: y[e] }), /* @__PURE__ */ (0, W.jsx)("span", { children: m[e] })]
+									children: [/* @__PURE__ */ (0, W.jsx)("b", { children: v[e] }), /* @__PURE__ */ (0, W.jsx)("span", { children: m[e] })]
 								}, e)),
 								/* @__PURE__ */ (0, W.jsxs)("div", {
 									className: "hold-line",
@@ -1212,22 +1212,22 @@ function He() {
 							]
 						}) : /* @__PURE__ */ (0, W.jsxs)("p", {
 							className: "ds-alert",
-							children: [i ? "持仓与跟踪行情不一致" : h(u) ? "计划已到期或暂停" : w(u), "，暂停操作判断。可在完整计划中查看原记录。"]
+							children: [i ? "持仓与跟踪行情不一致" : h(p) ? "计划已到期或暂停" : w(p), "，暂停操作判断。可在完整计划中查看原记录。"]
 						}),
 						/* @__PURE__ */ (0, W.jsxs)("div", {
 							className: "ds-title",
 							children: [
 								/* @__PURE__ */ (0, W.jsx)("a", {
-									href: v(u.symbol),
+									href: y(p.symbol),
 									children: "核对完整计划 ↗"
 								}),
 								/* @__PURE__ */ (0, W.jsx)("a", {
-									href: d + "?view=review&stock=" + u.symbol,
+									href: u + "?view=review&stock=" + p.symbol,
 									children: "该股复盘 ↗"
 								}),
 								/* @__PURE__ */ (0, W.jsxs)("a", {
-									href: C + "h/?stock=" + u.symbol,
-									children: [t.stocks.some((e) => e.symbol === u.symbol) ? "个股与 K 线" : "基金详情", " ↗"]
+									href: C + "h/?stock=" + p.symbol,
+									children: [t.stocks.some((e) => e.symbol === p.symbol) ? "个股与 K 线" : "基金详情", " ↗"]
 								})
 							]
 						}),

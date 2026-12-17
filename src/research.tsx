@@ -3,7 +3,7 @@ import {Sheet,StyleFlag} from './visual'
 import React from 'react'
 import {ChevronDown,CalendarClock,ListFilter,Search} from 'lucide-react'
 import {token,type Firm,type Hub,monitor,day,sectorLink,usePref,useOutlook,args,source} from './desk-data'
-import {metric,nextRun,rankChange,type RankUpdate} from './rank-update'
+import {metric,nextRun,safeAlternative,rankChange,type RankUpdate} from './rank-update'
 import {dateRange} from './freshness'
 import {reviewStatus} from './outlook'
 import {alternatives,board} from './session'
@@ -13,8 +13,9 @@ import {HistoricalResearch} from './history-report'
 import './public-research.css'
 
 function Substitute({f,items,tracked,excluded}:{f:Firm;items:Firm[];tracked:Set<string>;excluded:Set<string>}){
+ const alt=safeAlternative(f.alt,excluded)
+ if(alt)return <div className="primary-alt"><Alt name={alt}/><small>按本期综合排名顺延，仅供研究。日常跟踪名单单独确认。</small></div>
  if(f.permission==='主板')return null
- if(f.alt)return <div className="primary-alt"><Alt name={f.alt}/><small>按本期综合排名顺延，仅供研究。日常跟踪名单单独确认。</small></div>
  const candidates=alternatives(f,items).filter(x=>!excluded.has(x.symbol))
  const next=candidates[0]
  return !next?<p className="fallback-none">本行业后续名次没有主板候补。</p>:

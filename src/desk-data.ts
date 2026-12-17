@@ -1,4 +1,4 @@
-import {matchesTracking,type RankUpdate} from './rank-update'
+import {matchesTracking,displayResearch,type RankUpdate} from './rank-update'
 import {Calendar,Market,board,phase,trackingPhase,localDay,marketOf,pullback,matching} from './session'
 export {board,marketOf,matching}
 let calendar:Calendar={A:{},HK:{}}
@@ -125,10 +125,7 @@ const start=()=> {
    }else {message=/^[A-Za-z0-9_-]{43}$/.test(t)?'持仓读取失败或版本不符 · 仅展示公开研究':'授权失效，请锁定后重新解锁';partial=true}
   }
   if(token()===t){
-   if(hub){
-    const rank=new Map(hub.stocks.map(f=>[f.symbol,f.rank]))
-    shown=shown.map(r=>r.study?{...r,study:{...r.study,researchRank:rank.get(r.symbol)}}:r)
-   }
+   shown=displayResearch(shown,hub)
    calendar=sessions
    latest={A:'',HK:''}
    for(const r of shown){
