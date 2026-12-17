@@ -1,4 +1,6 @@
 import {metric} from './rank-update'
+import {ReviewNote} from './ReviewNote'
+import {reviewState} from './position-review'
 import {DisplaySettings} from './nav'
 import {Controls,useLists,toggle,listsReady} from './organize'
 import {FreshnessPanel} from './FreshnessPanel'
@@ -99,12 +101,13 @@ function HeldPlan({r}:{r:Row}){
  const p=r.plan
  if(!p)return null
  const historical=!planReady(r)
- const title=stalePlan(r)?'原计划已到期或暂停 · 仅回看':!snapshotPrice(r)?'收盘待核 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn
+ const review=reviewState(r)
+ const title=stalePlan(r)?p.validOn+' 旧计划 · 仅回看':!snapshotPrice(r)?'收盘待核 · 仅回看':day()<p.validOn?'待生效 · 仅 '+p.validOn+' 有效':planLabel(r)+' · 计划日 '+p.validOn
  const details=<>
  {inDate(r)&&<p className="ds-alert">这里只有上次收盘价。盘中是否触发，请以核实过的提醒为准。</p>}<p>{p.priority} · 计划日 {p.validOn}</p><p><b>减仓</b>{p.reduce}</p><p>{p.trigger}</p><p><b>回补</b>{p.cover}</p>
  <p><b>做 T</b>{p.t}</p><p><b>取消</b>{p.cancel}</p><details><summary>加仓限制与经营条件</summary><p>{p.limit}</p><p>{p.business}</p><p>{p.guard}</p></details>
  </>
- return <section className="watch-held is-personal">{historical?<details className="retired"><summary>{title}</summary>{details}</details>:<><b>{title}</b>{details}</>}
+ return <section className="watch-held is-personal">{review&&<ReviewNote review={review}/>}{historical?<details className="retired"><summary>{title}</summary>{details}</details>:<><b>{title}</b>{details}</>}
  {r.symbol.endsWith('.HK')?null:<a href={root+'h/?stock='+r.symbol}>持仓详情与 K 线 ↗</a>}</section>
 }
 export function Body({r,f,extra}:{r:Row;f?:Firm;extra?:React.ReactNode}){

@@ -6,11 +6,14 @@ let latest:Record<Market,string>={A:'',HK:''}
 type Previous={close:number;tradeDate:string;low?:number;high?:number;entryLow?:number;entryHigh?:number}
 import React from 'react'
 import {readOutlook} from './outlook'
+import {matchesPosition,reviewState,type PositionReview} from './position-review'
+import {matchedSnapshot} from './broker-snapshot'
+import {confirmationDay} from './freshness'
 
 export type Quote = {planExpiresAt?:string;symbol:string;tradeDate:string;close:number;note:string;name:string;industry:string;currency:string}
 export type Plan = {paused?:boolean;guard?:string;order:number;priority:string;reduce:string;trigger:string;cover:string;t:string;limit:string;cancel:string;business:string;validOn:string}
 export type Study = {researchRank?:number;paused?:boolean;studyExpiresAt:string;permission:string;style:string;rank:number;watch:string;entry:string;eligible:boolean;low:number;high:number;entryLow:number|null;entryHigh:number|null;check:string;businessDate:string;businessEvidence:string;validThrough:string;review:string;alternative:string;distanceText:string;entryDistanceText:string;version:string;atr:number}
-export type Row = Quote & {previous?:Previous;study?:Study;plan?:Plan}
+export type Row = Quote & {previous?:Previous;study?:Study;plan?:Plan;positionReview?:PositionReview}
 export type PublicRow = Quote & Study
 export const modes = {priority:'先看需要复核的',entry:'离首笔区间最近',watch:'离观察区间最近',risk:'持仓风险优先',rank:'行业内综合排名'}
 export type Mode=keyof typeof modes
@@ -28,16 +31,36 @@ export async function source(path:string){
 }
 import {token} from './private-space'
 export {token} from './private-space'
+async function reviewSnapshot(key:string){
+ // The same ordinary-account evidence must back the encrypted notes on every page.
+ // A stale or unavailable copy must not block the other plans.
+ try {
+  const local=document.querySelector('#holdings-map-data')?.textContent
+  if(local){
+   const report=JSON.parse(local)
+   return matchedSnapshot(report,confirmationDay(report.holdingsConfirmedAt))
+  }
+  const res=await fetch(root+'h/',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+  if(!res.ok||token()!==key)return null
+  const cipher=(await res.text()).match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1]
+  if(!cipher)return null
+  const report=await decrypt(cipher,key)
+  return matchedSnapshot(report,confirmationDay(report.holdingsConfirmedAt))
+ }catch{return null}
+}
 export async function openPlans(token:string,version:string,rows:Row[]){
- const data=await sealed<{recent?:Brief[],symbols:string[],overlap:string[],universe:number,previous?:Record<string,Previous>,version:string;guard:string;positions:(Quote&{plan:Plan})[]}>('strategies.enc',token)
+ const data=await sealed<{recent?:Brief[],symbols:string[],overlap:string[],universe:number,previous?:Record<string,Previous>,version:string;guard:string;positions:(Quote&{plan:Plan})[];positionReviews?:Record<string,PositionReview>}>('strategies.enc',token)
  if(!data.guard||data.version!==version||!matching(data.symbols,data.positions.map(p=>p.symbol))||!matching(data.overlap,rows.filter(r=>data.symbols.includes(r.symbol)).map(r=>r.symbol)))throw Error()
  const map=new Map(rows.map(r=>[r.symbol,r]))
+ const snapshot=data.positionReviews?await reviewSnapshot(token):null
  for(const p of data.positions){
   const r=map.get(p.symbol)
   if(!p.planExpiresAt||!p.plan||!p.plan.validOn||!p.plan.t||!p.plan.cover||!p.plan.reduce||!Number.isFinite(p.close)||!(p.close>0)||!p.tradeDate)throw Error()
   if(r&&(r.close!==p.close||r.tradeDate!==p.tradeDate||r.name!==p.name||r.currency!==p.currency))throw Error()
   p.plan.guard=data.guard
-  map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt}:{...p,previous:data.previous?.[p.symbol]})
+  const candidate=data.positionReviews?.[p.symbol]
+  const positionReview=candidate&&matchesPosition(candidate,snapshot,p.symbol)?candidate:undefined
+  map.set(p.symbol,r?{...r,plan:p.plan,planExpiresAt:p.planExpiresAt,positionReview}:{...p,previous:data.previous?.[p.symbol],positionReview})
  }
  if(map.size!==data.universe)throw Error()
  return {rows:Array.from(map.values()),recent:data.recent}
@@ -65,7 +88,7 @@ export function gap(r:Row,first:boolean){
 export function label(r:Row){
  const s=r.study
  if(r.note)return r.note
- if(r.plan)return stalePlan(r)?'持仓待复核':day()<r.plan.validOn?'下个有效日复核':r.plan.priority
+ if(r.plan)return stalePlan(r)?planLabel(r):day()<r.plan.validOn?'下个有效日复核':r.plan.priority
  if(!snapshotPrice(r))return "收盘待核"
  if(!s||staleStudy(r))return '区间待复核'
  if(!s.eligible)return s.entryLow===null?'仅压力测试':'仅研究'
@@ -178,7 +201,10 @@ export function remaining(r:Row){
  return '还需回落 '+pullback(r.close,s.entryHigh)
 }
 export function planLabel(r:Row){
- if(!r.plan||stalePlan(r))return '原计划到期或暂停'
+ const review=reviewState(r)
+ if(review)return review.historical?review.date.slice(5)+' 复核':review.data.label
+ if(r.plan?.paused)return '旧计划暂停'
+ if(!r.plan||stalePlan(r))return '计划到期'
  if(r.note)return r.note
  if(!current(r)||r.note)return snapshotPrice(r)?'等待收盘更新':'收盘待核'
  if(day()<r.plan.validOn)return r.plan.validOn.slice(5)+' 待复核'
@@ -193,7 +219,11 @@ export const planReady=(r:Row)=>!!r.plan&&day()===r.plan.validOn&&!stalePlan(r)&
 export const inDate=(r:Row)=>planReady(r)&&status(marketOf(r.symbol)).live
 export function band(text=''){const m=text.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);return m?[+m[1],+m[2]]:null}
 // A verified close is historical during the next session. Never compute a live trade distance from it.
-export const planHint=(r:Row)=>stalePlan(r)?'已到期或暂停':inDate(r)?'盘中看提醒':!current(r)?(snapshotPrice(r)?'等待收盘更新':'收盘待核'):'计划日 '+r.plan!.validOn.slice(5)
+export const planHint=(r:Row)=>{
+ const review=reviewState(r)
+ if(review)return review.historical?'仅回看':review.date.slice(5)+' 盘中复核'
+ return stalePlan(r)?'仅回看':inDate(r)?'盘中看提醒':!current(r)?(snapshotPrice(r)?'等待收盘更新':'收盘待核'):'计划日 '+r.plan!.validOn.slice(5)
+}
 export const researchLink=(symbol:string)=>monitor+'?view=research&q='+encodeURIComponent(symbol)
 export const sectorLink=(sector:string,permission='')=>monitor+'?sector='+encodeURIComponent(sector)+(permission?'&perm='+encodeURIComponent(permission):'')
 export const localDate=(date:string)=>!date?'尚无记录':date.length===10?date:isNaN(Date.parse(date))?'待核':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(date))

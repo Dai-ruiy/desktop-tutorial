@@ -1,6 +1,6 @@
 import { a as e, c as t, i as n, n as r, o as i, r as a, s as o, t as s } from "./plot-theme-mRBv3Wig.js";
-import { t as c } from "./sectors-fnsP-pte.js";
-import { c as l, ct as u, i as d, q as f, ut as p, x as m } from "./preferences-DaJMjOKY.js";
+import { t as c } from "./sectors-DVQ6X504.js";
+import { G as l, V as u, ft as d, h as f, mt as p, n as m } from "./preferences-D_4EUIQN.js";
 // src/trade-import.ts
 function h(e) {
 	let t = [], n = [], r = "", i = !1, a = !1;
@@ -174,7 +174,7 @@ function C(e, t) {
 	};
 }
 // src/TradeImport.tsx
-var w = /* @__PURE__ */ p(u()), T = l(), E = "jybd-imported-trades-v1", D = {
+var w = /* @__PURE__ */ p(d()), T = m(), E = "jybd-imported-trades-v1", D = {
 	symbol: "股票代码",
 	side: "买卖方向",
 	quantity: "成交数量",
@@ -190,24 +190,24 @@ function O({ brokerTrades: e, onChange: t }) {
 		price: -1,
 		time: -1,
 		id: -1
-	}), [c, l] = w.useState(""), [u, d] = w.useState(""), [p, m] = w.useState(!1), [g, v] = w.useState(null), [C, O] = w.useState("");
+	}), [c, l] = w.useState(""), [d, f] = w.useState(""), [p, m] = w.useState(!1), [g, v] = w.useState(null), [C, O] = w.useState("");
 	w.useEffect(() => {
 		let e = !1;
 		return (async () => {
 			try {
-				let n = localStorage.getItem(E), i = f();
+				let n = localStorage.getItem(E), i = u();
 				if (n && !i) throw Error("本机成交记录密钥不可用");
 				let a = n ? await S(n, i) : [];
 				e || (r(a), t(a), m(!0));
 			} catch {
-				e || d("本机成交记录解密失败；已保留原数据，请检查解锁密钥。");
+				e || f("本机成交记录解密失败；已保留原数据，请检查解锁密钥。");
 			}
 		})(), () => {
 			e = !0;
 		};
 	}, [t]);
 	let k = async (e) => {
-		d(""), O(""), v(null);
+		f(""), O(""), v(null);
 		try {
 			let t = e.target.files?.[0];
 			if (!t) return;
@@ -215,26 +215,26 @@ function O({ brokerTrades: e, onChange: t }) {
 			let n = h(new TextDecoder("utf-8", { fatal: !0 }).decode(await t.arrayBuffer()));
 			a(n), s(_(n[0]));
 		} catch (e) {
-			a([]), d(e instanceof Error ? e.message : "读取失败，请使用 UTF-8 CSV 文件");
+			a([]), f(e instanceof Error ? e.message : "读取失败，请使用 UTF-8 CSV 文件");
 		}
 		e.target.value = "";
 	}, A = () => {
 		try {
-			d("");
+			f("");
 			let t = y(i, o, c), r = b(n, t), a = t.filter((t) => e.some((e) => e.source === t.source && e.symbol === t.symbol && e.side === t.side && e.quantity === t.quantity && e.price === t.price && Date.parse(e.time) === Date.parse(t.time)));
 			if (a.length) throw Error(`发现 ${a.length} 笔与已读取券商记录完全相同，请移除重复行后重试；不同来源不会自动合并。`);
 			v(t), O(`共 ${t.length} 笔，其中 ${r.duplicates} 笔与本机记录重复；保存后新增 ${t.length - r.duplicates} 笔。没有成交编号时，同账户、代码、方向、数量、价格及时间完全相同会视为重复，请核对。`);
 		} catch (e) {
-			v(null), d(e instanceof Error ? e.message : "校验失败");
+			v(null), f(e instanceof Error ? e.message : "校验失败");
 		}
 	}, j = async () => {
 		if (g && p) try {
-			let e = f();
+			let e = u();
 			if (!e) throw Error("请先解锁报告");
 			let i = b(n, g), o = await x(i.trades, e);
-			localStorage.setItem(E, o), r(i.trades), t(i.trades), v(null), a([]), d(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
+			localStorage.setItem(E, o), r(i.trades), t(i.trades), v(null), a([]), f(""), O(`已加密保存到当前浏览器，共 ${i.trades.length} 笔。`);
 		} catch (e) {
-			d(e instanceof Error ? e.message : "加密保存失败，原记录未变");
+			f(e instanceof Error ? e.message : "加密保存失败，原记录未变");
 		}
 	};
 	return /* @__PURE__ */ (0, T.jsxs)("details", {
@@ -307,10 +307,10 @@ function O({ brokerTrades: e, onChange: t }) {
 				role: "status",
 				children: C
 			}),
-			u && /* @__PURE__ */ (0, T.jsx)("p", {
+			d && /* @__PURE__ */ (0, T.jsx)("p", {
 				className: "import-error",
 				role: "alert",
-				children: u
+				children: d
 			}),
 			g && /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 				/* @__PURE__ */ (0, T.jsx)("div", {
@@ -446,7 +446,7 @@ function M() {
 			if (!e.ok) throw Error();
 			return e.json();
 		}).then((e) => {
-			if (!d(e, "US")) return t("美股行业数据不完整或日期不一致，已暂停展示排名和图表。");
+			if (!l(e, "US")) return t("美股行业数据不完整或日期不一致，已暂停展示排名和图表。");
 			r({
 				...e,
 				series: Object.fromEntries(Object.entries(e.series).map(([e, t]) => [e, t.slice(-250)]))
@@ -467,7 +467,7 @@ function M() {
 		className: "us-main",
 		children: [/* @__PURE__ */ (0, T.jsx)("h1", { children: "美股行业走势" }), /* @__PURE__ */ (0, T.jsx)("p", { children: "正在加载数据；若持续无法加载，请稍后重试。" })]
 	});
-	let l = Object.entries(n.series).filter(([e]) => e !== "SPY" && e !== "QQQ").map(([e, t]) => {
+	let u = Object.entries(n.series).filter(([e]) => e !== "SPY" && e !== "QQQ").map(([e, t]) => {
 		let n = t.at(-1)[1];
 		return {
 			s: e,
@@ -503,13 +503,13 @@ function M() {
 				children: [
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "距离一年高点最远" }),
-						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[l[0].s] }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: A(l[0].draw) })
+						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[u[0].s] }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: A(u[0].draw) })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "距离一年高点最近" }),
-						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[l.at(-1).s] }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: A(l.at(-1).draw) })
+						/* @__PURE__ */ (0, T.jsx)("h3", { children: k[u.at(-1).s] }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: A(u.at(-1).draw) })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("article", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "对照基准" }),
@@ -594,7 +594,7 @@ function M() {
 					}),
 					/* @__PURE__ */ (0, T.jsxs)("div", {
 						className: "us-compare",
-						children: [[...l].sort((e, t) => t.ret - e.ret).map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [
+						children: [[...u].sort((e, t) => t.ret - e.ret).map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsxs)("span", { children: [
 							k[e.s],
 							"（",
 							e.s,
@@ -613,7 +613,7 @@ function M() {
 					}),
 					/* @__PURE__ */ (0, T.jsx)("div", {
 						className: "us-ranks",
-						children: l.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [
+						children: u.map((e) => /* @__PURE__ */ (0, T.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, T.jsxs)("span", { children: [
 								k[e.s],
 								" ",
@@ -983,7 +983,7 @@ function F({ payload: e }) {
 	w.useEffect(() => {
 		t && ["#funds", "#stock-detail"].includes(location.hash) && requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 	}, []);
-	let [r, i] = w.useState("rank"), [a, o] = w.useState("holdings"), [s, c] = w.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), f = [
+	let [r, i] = w.useState("rank"), [a, o] = w.useState("holdings"), [s, c] = w.useState([]), l = e.display || {}, u = e.research || {}, d = Object.fromEntries(e.quotes.map((e) => [e.symbol.replace(".US", ""), e])), p = [
 		...e.ibkr.positions.filter((e) => e.currency === "USD").map((e) => ({
 			symbol: e.contract_description,
 			name: l[e.contract_description] || e.contract_description,
@@ -1004,15 +1004,15 @@ function F({ payload: e }) {
 		...e,
 		price: Number(d[e.symbol]?.last_done) || void 0,
 		timestamp: d[e.symbol]?.timestamp
-	})), p = Object.values(f.reduce((e, t) => {
+	})), m = Object.values(p.reduce((e, t) => {
 		let n = e[t.symbol] || {
 			...t,
 			quantity: 0,
 			account: ""
 		};
 		return n.quantity = n.quantity === null || t.quantity === null ? null : n.quantity + t.quantity, n.account += (n.account ? " / " : "") + t.account, e[t.symbol] = n, e;
-	}, {})), h = p.filter((t) => !(e.fundSymbols || []).includes(t.symbol));
-	for (let t of Object.keys(d)) !p.some((e) => e.symbol === t) && !e.fundSymbols?.includes(t) && h.push({
+	}, {})), h = m.filter((t) => !(e.fundSymbols || []).includes(t.symbol));
+	for (let t of Object.keys(d)) !m.some((e) => e.symbol === t) && !e.fundSymbols?.includes(t) && h.push({
 		symbol: t,
 		name: l[t] || t,
 		quantity: null,
@@ -1109,8 +1109,8 @@ function F({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "持仓读取 · 北京时间" }),
-						/* @__PURE__ */ (0, T.jsxs)("b", { children: ["盈透 ", m(e.positionAsOf?.IBKR || "")] }),
-						/* @__PURE__ */ (0, T.jsxs)("span", { children: ["长桥 ", m(e.positionAsOf?.Longbridge || "")] })
+						/* @__PURE__ */ (0, T.jsxs)("b", { children: ["盈透 ", f(e.positionAsOf?.IBKR || "")] }),
+						/* @__PURE__ */ (0, T.jsxs)("span", { children: ["长桥 ", f(e.positionAsOf?.Longbridge || "")] })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "K 线" }),
@@ -1119,7 +1119,7 @@ function F({ payload: e }) {
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, T.jsx)("small", { children: "成交读取" }),
-						/* @__PURE__ */ (0, T.jsx)("b", { children: m(e.chartTradeCheckedAt || "") }),
+						/* @__PURE__ */ (0, T.jsx)("b", { children: f(e.chartTradeCheckedAt || "") }),
 						/* @__PURE__ */ (0, T.jsx)("span", { children: "详见成交覆盖" })
 					] }),
 					/* @__PURE__ */ (0, T.jsxs)("div", { children: [
@@ -1211,7 +1211,7 @@ function F({ payload: e }) {
 						className: "summary-grid",
 						children: [
 							/* @__PURE__ */ (0, T.jsxs)("div", { children: [
-								/* @__PURE__ */ (0, T.jsxs)("small", { children: ["盈透美元现金 · ", m(e.cashAsOf?.IBKR || "")] }),
+								/* @__PURE__ */ (0, T.jsxs)("small", { children: ["盈透美元现金 · ", f(e.cashAsOf?.IBKR || "")] }),
 								/* @__PURE__ */ (0, T.jsx)("strong", { children: I ? `$${Number(I.cash_balance).toFixed(2)}` : "待核验" }),
 								/* @__PURE__ */ (0, T.jsx)("span", { children: I && Number(I.cash_balance) < 0 ? "现金为负，需核对融资" : "以账户实际状态为准" })
 							] }),
@@ -1233,9 +1233,9 @@ function F({ payload: e }) {
 							/* @__PURE__ */ (0, T.jsx)("summary", { children: "查看账户覆盖" }),
 							/* @__PURE__ */ (0, T.jsxs)("p", { children: [
 								"本次仅含连接账户。盈透持仓读取于 ",
-								m(e.positionAsOf?.IBKR || ""),
+								f(e.positionAsOf?.IBKR || ""),
 								"，长桥持仓读取于 ",
-								m(e.positionAsOf?.Longbridge || ""),
+								f(e.positionAsOf?.Longbridge || ""),
 								"，均为北京时间。"
 							] }),
 							/* @__PURE__ */ (0, T.jsx)("p", { children: "未连接账户请按最近一次有效记录核对，数量、现金与融资缺失时不计为零。" })
@@ -1677,7 +1677,7 @@ function F({ payload: e }) {
 							["债券 ETF", (e) => g(e) === "债券 ETF"],
 							["杠杆基金", (e) => g(e) === "杠杆基金"]
 						].map(([t, n]) => {
-							let r = p.filter((t) => (e.fundSymbols || []).includes(t.symbol) && n(t));
+							let r = m.filter((t) => (e.fundSymbols || []).includes(t.symbol) && n(t));
 							return /* @__PURE__ */ (0, T.jsxs)("div", { children: [/* @__PURE__ */ (0, T.jsx)("h3", { children: t }), r.length ? r.map((e) => /* @__PURE__ */ (0, T.jsxs)("p", { children: [
 								e.name,
 								"（",

@@ -311,6 +311,9 @@ body[data-page=hold] #holdings-map {
   & .ds-held .held-picks a[aria-current] { background: var(--choice); border-left-color: var(--accent); }
   & .ds-held .held-picks a:focus-visible { outline-offset: -2px; }
   & .ds-held .held-picks small { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  & .ds-held .held-picks .ds-tag { max-width: none; white-space: nowrap; }
+  & .ds-held .held-picks a > div { min-width: 0; overflow-wrap: anywhere; }
+  & .hold-action .position-review .ds-note { color: var(--dim); font-size: 12px; }
   & .ds-held .ds-tag.quiet { background: var(--soft); color: var(--fg); }
   & .ds-held .ds-tag.amber { background: var(--sand); color: var(--gold); }
   & .ds-held .hold-action { padding: 8px 0 8px var(--market-gap); border-left: 1px solid var(--line); }

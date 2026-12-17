@@ -18,6 +18,7 @@ import {
   current,
 } from './desk-data'
 import { appointments } from './agenda'
+import {reviewState} from './position-review'
 import type { Desk } from './monitor'
 import { useChoice } from './preferences'
 type Task = { name: string; code: string; title: string; reason: string; url: string }
@@ -35,11 +36,16 @@ function tasks(d: Desk, privateView: boolean) {
     const add = (i: number, title: string, reason: string, url = jump(r.symbol)) =>
       buckets[i].push({ name: r.name, code: r.symbol, title, reason, url })
     if (p) {
+      const review = reviewState(r)
+      if (review && !review.historical && current(r)) {
+        add(1, review.stamp.slice(5) + ' · ' + review.data.label, review.data.summary)
+        continue
+      }
       if (stalePlan(r) || !current(r) || r.note) {
         add(
           0,
           '先核对原仓',
-          r.note || (stalePlan(r) ? '原计划已到期或暂停，等新版计划。' : '收盘未更新，先核对行情。'),
+          r.note || (review ? review.stamp+' 有复核记录，旧价已停用。' : stalePlan(r) ? '旧计划已停用，需重新复核。' : '收盘未更新，先核对行情。'),
         )
         continue
       }
@@ -107,7 +113,7 @@ function Queue({ d, privateView }: { d: Desk; privateView: boolean }) {
     <div className="agenda-block queue">
       <p>
         {privateView && '持仓计划已隐藏。'}
-        按已核实的收盘快照分组。接近首笔指进入观察区间后，距首笔上沿不超过 5% 或一倍
+        盘中复核单独标注时间，其余按已核实的收盘快照分组。接近首笔指进入观察区间后，距首笔上沿不超过 5% 或一倍
         ATR。仍需核对经营、止跌和预算。
       </p>
       {groups.map(

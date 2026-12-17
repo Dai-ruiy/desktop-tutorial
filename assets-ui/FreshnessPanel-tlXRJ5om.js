@@ -1,4 +1,4 @@
-import { A as e, L as t, N as n, Q as r, Y as i, a, at as o, c as s, ct as c, et as l, f as u, g as d, i as f, n as p, o as m, p as h, q as g, r as _, s as v, st as y, t as b, ut as x } from "./preferences-DaJMjOKY.js";
+import { $ as e, D as t, G as n, J as r, K as i, U as a, V as o, W as s, dt as c, ft as l, it as u, j as d, lt as f, mt as p, n as m, nt as h, o as g, q as _, s as v, t as y, u as b, w as x } from "./preferences-D_4EUIQN.js";
 // node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var S = {
 	name: "calendar-clock",
@@ -33,7 +33,7 @@ var S = {
 	]
 };
 S.node;
-var C = y(S), w = {
+var C = c(S), w = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -47,7 +47,7 @@ var C = y(S), w = {
 	}]]
 };
 w.node;
-var T = y(w), E = /* @__PURE__ */ x(c()), D = s(), O = {
+var T = c(w), E = /* @__PURE__ */ p(l()), D = m(), O = {
 	value: "核对中",
 	note: ""
 }, k = {
@@ -55,13 +55,13 @@ var T = y(w), E = /* @__PURE__ */ x(c()), D = s(), O = {
 	note: "读取失败",
 	alert: !0
 };
-async function A(t, n) {
-	let r = await fetch(e + t, {
+async function A(e, t) {
+	let n = await fetch(x + e, {
 		cache: "no-store",
-		signal: n
+		signal: t
 	});
-	if (!r.ok) throw Error();
-	return r;
+	if (!n.ok) throw Error();
+	return n;
 }
 function j(e, t) {
 	let [n, r] = E.useState();
@@ -79,12 +79,12 @@ function M(e) {
 	return j(async (e) => (await A("market-sessions.json", e)).json(), e);
 }
 function N(e, t, n) {
-	let r = n.at(-1);
-	return a(e, t, n) ? {
-		value: r,
+	let a = n.at(-1);
+	return i(e, t, n) ? {
+		value: a,
 		note: "交易日序列与日历不一致",
 		alert: !0
-	} : v([r], m(e, t));
+	} : r([a], _(e, t));
 }
 function P({ us: e, dates: t, behind: n }) {
 	let r = M(), [, i] = E.useReducer((e) => e + 1, 0);
@@ -106,7 +106,7 @@ function P({ us: e, dates: t, behind: n }) {
 	});
 }
 function F(e, t) {
-	return !e || e.split(" 至 ").at(-1) > u() ? {
+	return !e || e.split(" 至 ").at(-1) > g() ? {
 		value: "待核",
 		note: t,
 		alert: !0
@@ -130,74 +130,74 @@ function I({ items: e }) {
 }
 function L({ d: e, sessions: t }) {
 	let n = j(async (e) => {
-		let t = g(), n = (await (await A("h/", e)).text()).match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1];
-		if (!t || g() !== t || !n) throw Error();
-		let r = await h(n, t);
-		if (g() !== t) throw Error();
+		let t = o(), n = (await (await A("h/", e)).text()).match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1];
+		if (!t || o() !== t || !n) throw Error();
+		let r = await v(n, t);
+		if (o() !== t) throw Error();
 		return {
 			date: r.snapshotDate,
-			confirmed: p(r.holdingsConfirmedAt)
+			confirmed: a(r.holdingsConfirmedAt)
 		};
-	}, e.checked), r = j(async (e) => {
-		let t = g(), n = await (await A("us/portfolio.enc", e)).text();
-		if (!t || g() !== t) throw Error();
-		let r = await h(n, t);
-		if (g() !== t) throw Error();
+	}, e.checked), i = j(async (e) => {
+		let t = o(), n = await (await A("us/portfolio.enc", e)).text();
+		if (!t || o() !== t) throw Error();
+		let r = await v(n, t);
+		if (o() !== t) throw Error();
 		return {
 			date: r.asOf,
 			coverage: r.refreshStatus?.sections?.holdings?.state,
-			ib: p(r.positionAsOf?.IBKR),
-			lb: p(r.positionAsOf?.Longbridge)
+			ib: a(r.positionAsOf?.IBKR),
+			lb: a(r.positionAsOf?.Longbridge)
 		};
-	}, e.checked), i = j(async () => {
-		let t = g();
+	}, e.checked), c = j(async () => {
+		let t = o();
 		if (!t) throw Error();
-		let n = e.hub || await d(t);
-		if (g() !== t || !l(n, e.rows, e.version)) throw Error();
+		let n = e.hub || await b(t);
+		if (o() !== t || !u(n, e.rows, e.version)) throw Error();
 		return {
 			rank: n.rankUpdate?.rankDate || n.stamp,
-			dates: _(n.stocks.map((e) => e.date)),
+			dates: s(n.stocks.map((e) => e.date)),
 			sample: n.stocks.filter((e) => e.pct).length,
 			total: n.stocks.length
 		};
-	}, e.checked), a = (e, t) => e === void 0 ? O : e === null ? k : t, o = r?.coverage === "partial" ? "部分覆盖" : r?.coverage === "success" ? "仅含已连接账户" : "覆盖范围待核";
+	}, e.checked), l = (e, t) => e === void 0 ? O : e === null ? k : t, d = i?.coverage === "partial" ? "部分覆盖" : i?.coverage === "success" ? "仅含已连接账户" : "覆盖范围待核";
 	return /* @__PURE__ */ (0, D.jsxs)("div", { children: [/* @__PURE__ */ (0, D.jsx)(I, { items: [
 		{
 			name: "A 股持仓行情",
-			...a(n, v([n?.date], m(t, "A")))
+			...l(n, r([n?.date], _(t, "A")))
 		},
 		{
 			name: "美股持仓行情",
-			...a(r, v([r?.date], m(t, "US")))
+			...l(i, r([i?.date], _(t, "US")))
 		},
 		{
 			name: "A 股持仓确认",
-			...a(n, F(n?.confirmed || "", "仅普通账户"))
+			...l(n, F(n?.confirmed || "", "仅普通账户"))
 		},
 		{
 			name: "盈透持仓读取",
-			...a(r, F(r?.ib || "", "北京时间"))
+			...l(i, F(i?.ib || "", "北京时间"))
 		},
 		{
 			name: "长桥持仓读取",
-			...a(r, F(r?.lb || "", "北京时间"))
+			...l(i, F(i?.lb || "", "北京时间"))
 		},
 		{
 			name: "八行业排名",
-			...a(i, F(i?.rank || "", "综合排名复核日"))
+			...l(c, F(c?.rank || "", "综合排名复核日"))
 		},
 		{
 			name: "样本估值",
-			...a(i, F(i?.dates || "", i?.sample + "/" + i?.total + " 家有正 PE 分位"))
+			...l(c, F(c?.dates || "", c?.sample + "/" + c?.total + " 家有正 PE 分位"))
 		}
 	] }), /* @__PURE__ */ (0, D.jsxs)("p", { children: [
 		"美股",
-		o,
+		d,
 		"。盈透和长桥的读取日期仅对应各自记录，不代表全部账户已核实。"
 	] })] });
 }
-function R({ d: e, outlook: a }) {
-	let s = e.checked ?? (e.error ? -1 : 0), c = M(s), [l] = b("privacy"), [d, p] = E.useState(!1), h = j(async (e) => f(await (await A("industry-data.json", e)).json(), "A"), s), _ = j(async (e) => f(await (await A("us/industry-data.json", e)).json(), "US"), s), y = (e, t, n) => t === void 0 || c === void 0 ? {
+function R({ d: i, outlook: a }) {
+	let s = i.checked ?? (i.error ? -1 : 0), c = M(s), [l] = y("privacy"), [u, p] = E.useState(!1), m = j(async (e) => n(await (await A("industry-data.json", e)).json(), "A"), s), v = j(async (e) => n(await (await A("us/industry-data.json", e)).json(), "US"), s), b = (e, t, n) => t === void 0 || c === void 0 ? {
 		name: e,
 		...O
 	} : t === null ? {
@@ -211,33 +211,33 @@ function R({ d: e, outlook: a }) {
 		value: "待核",
 		note: "行业序列缺失或不一致",
 		alert: !0
-	}, x = !!g() && !l && !e.partial && !!e.version, S = (i, a) => {
-		let o = e.rows.filter((e) => (x || e.study) && r(e.symbol) === a);
-		if (c === void 0 || !o.length && e.busy) return {
-			name: i,
+	}, x = !!o() && !l && !i.partial && !!i.version, S = (e, n) => {
+		let a = i.rows.filter((e) => (x || e.study) && h(e.symbol) === n);
+		if (c === void 0 || !a.length && i.busy) return {
+			name: e,
 			...O
 		};
-		let s = t(a), l = m(c, a);
-		return s.pending && l === s.expected && o.length && o.every(n) ? {
-			name: i,
-			value: s.displayDay,
+		let o = d(n), s = _(c, n);
+		return o.pending && s === o.expected && a.length && a.every(t) ? {
+			name: e,
+			value: o.displayDay,
 			pending: !0,
 			note: "按上一交易日筛选，等待今日收盘更新"
 		} : {
-			name: i,
-			...v(o.map((e) => e.tradeDate), l, o.some((e) => !!e.note && e.note !== "休市"))
+			name: e,
+			...r(a.map((e) => e.tradeDate), s, a.some((e) => !!e.note && e.note !== "休市"))
 		};
 	}, w = [
 		S("A 股跟踪", "A"),
 		S("港股跟踪", "HK"),
-		y("A 股行业", h, "A"),
-		y("美股行业", _, "US")
+		b("A 股行业", m, "A"),
+		b("美股行业", v, "US")
 	], T = w.filter((e) => e.alert), P = [{
 		name: "研究观点",
 		...a ? {
 			value: a.date,
-			note: i(a.validThrough, u()),
-			alert: !!a.validThrough && a.validThrough < u()
+			note: e(a.validThrough, g()),
+			alert: !!a.validThrough && a.validThrough < g()
 		} : a === null ? k : O
 	}, {
 		name: "历史四行业榜",
@@ -256,18 +256,18 @@ function R({ d: e, outlook: a }) {
 				className: T.length ? "fresh-warning" : "",
 				children: z
 			}),
-			/* @__PURE__ */ (0, D.jsx)(o, {
+			/* @__PURE__ */ (0, D.jsx)(f, {
 				size: 15,
 				"aria-hidden": "true"
 			})
-		] }), d && /* @__PURE__ */ (0, D.jsxs)("div", {
+		] }), u && /* @__PURE__ */ (0, D.jsxs)("div", {
 			className: "fresh-contents",
 			children: [/* @__PURE__ */ (0, D.jsx)("p", { children: "按各市场最近一次收盘核对。美股按美东交易日。" }), /* @__PURE__ */ (0, D.jsxs)("div", {
 				className: "fresh-grid",
-				children: [/* @__PURE__ */ (0, D.jsx)(I, { items: [...w, ...P] }), g() ? x ? /* @__PURE__ */ (0, D.jsx)(L, {
-					d: e,
+				children: [/* @__PURE__ */ (0, D.jsx)(I, { items: [...w, ...P] }), o() ? x ? /* @__PURE__ */ (0, D.jsx)(L, {
+					d: i,
 					sessions: c
-				}) : /* @__PURE__ */ (0, D.jsx)("p", { children: l ? "隐私模式已隐藏持仓和样本估值。" : e.busy ? "正在核对持仓资料。" : "持仓与估值版本待核，请重新检查更新。" }) : null]
+				}) : /* @__PURE__ */ (0, D.jsx)("p", { children: l ? "隐私模式已隐藏持仓和样本估值。" : i.busy ? "正在核对持仓资料。" : "持仓与估值版本待核，请重新检查更新。" }) : null]
 			})]
 		})]
 	});

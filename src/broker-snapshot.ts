@@ -1,7 +1,7 @@
 // This is an optional part of the decrypted report. Never replace closing prices with these quotes.
 type Position = {symbol:string; shares:number|null; cost:number|null; positionDate:string; quantityScope:string}
 type BrokerRow = {symbol:string; shares:number; available:number; price:number; cost:number; value:number; pnl:number; pct:number}
-type Snapshot = {date:string; time:string; value:number; pnl:number; dayPnl:number; dayPct:number; rows:BrokerRow[]}
+type Snapshot = {sourceId?:string; date:string; time:string; value:number; pnl:number; dayPnl:number; dayPct:number; rows:BrokerRow[]}
 type Report = {brokerSnapshot?:Snapshot; stocks:Position[]; etfs:Position[]}
 
 export function matchedSnapshot(report:Report|null, confirmed:string):Snapshot|null {

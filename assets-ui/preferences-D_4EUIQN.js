@@ -9,43 +9,43 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 	value: n,
 	enumerable: !0
 }) : o, n)), l = /* @__PURE__ */ o(((e) => {
-	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.portal"), r = Symbol.for("react.fragment"), i = Symbol.for("react.strict_mode"), a = Symbol.for("react.profiler"), o = Symbol.for("react.consumer"), s = Symbol.for("react.context"), c = Symbol.for("react.forward_ref"), l = Symbol.for("react.suspense"), u = Symbol.for("react.memo"), d = Symbol.for("react.lazy"), f = Symbol.for("react.activity"), ee = Symbol.for("react.view_transition"), p = Symbol.iterator;
-	function te(e) {
-		return typeof e != "object" || !e ? null : (e = p && e[p] || e["@@iterator"], typeof e == "function" ? e : null);
+	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.portal"), r = Symbol.for("react.fragment"), i = Symbol.for("react.strict_mode"), a = Symbol.for("react.profiler"), o = Symbol.for("react.consumer"), s = Symbol.for("react.context"), c = Symbol.for("react.forward_ref"), l = Symbol.for("react.suspense"), u = Symbol.for("react.memo"), d = Symbol.for("react.lazy"), ee = Symbol.for("react.activity"), te = Symbol.for("react.view_transition"), f = Symbol.iterator;
+	function ne(e) {
+		return typeof e != "object" || !e ? null : (e = f && e[f] || e["@@iterator"], typeof e == "function" ? e : null);
 	}
-	var m = {
+	var p = {
 		isMounted: function() {
 			return !1;
 		},
 		enqueueForceUpdate: function() {},
 		enqueueReplaceState: function() {},
 		enqueueSetState: function() {}
-	}, h = Object.assign, g = {};
-	function _(e, t, n) {
-		this.props = e, this.context = t, this.refs = g, this.updater = n || m;
+	}, m = Object.assign, h = {};
+	function g(e, t, n) {
+		this.props = e, this.context = t, this.refs = h, this.updater = n || p;
 	}
-	_.prototype.isReactComponent = {}, _.prototype.setState = function(e, t) {
+	g.prototype.isReactComponent = {}, g.prototype.setState = function(e, t) {
 		if (typeof e != "object" && typeof e != "function" && e != null) throw Error("takes an object of state variables to update or a function which returns an object of state variables.");
 		this.updater.enqueueSetState(this, e, t, "setState");
-	}, _.prototype.forceUpdate = function(e) {
+	}, g.prototype.forceUpdate = function(e) {
 		this.updater.enqueueForceUpdate(this, e, "forceUpdate");
 	};
-	function ne() {}
-	ne.prototype = _.prototype;
-	function v(e, t, n) {
-		this.props = e, this.context = t, this.refs = g, this.updater = n || m;
+	function re() {}
+	re.prototype = g.prototype;
+	function _(e, t, n) {
+		this.props = e, this.context = t, this.refs = h, this.updater = n || p;
 	}
-	var y = v.prototype = new ne();
-	y.constructor = v, h(y, _.prototype), y.isPureReactComponent = !0;
-	var re = Array.isArray;
-	function b() {}
-	var x = {
+	var v = _.prototype = new re();
+	v.constructor = _, m(v, g.prototype), v.isPureReactComponent = !0;
+	var ie = Array.isArray;
+	function y() {}
+	var b = {
 		H: null,
 		A: null,
 		T: null,
 		S: null
-	}, S = Object.prototype.hasOwnProperty;
-	function C(e, n, r) {
+	}, x = Object.prototype.hasOwnProperty;
+	function S(e, n, r) {
 		var i = r.ref;
 		return {
 			$$typeof: t,
@@ -55,13 +55,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			props: r
 		};
 	}
-	function ie(e, t) {
-		return C(e.type, t, e.props);
+	function ae(e, t) {
+		return S(e.type, t, e.props);
 	}
-	function w(e) {
+	function C(e) {
 		return typeof e == "object" && !!e && e.$$typeof === t;
 	}
-	function ae(e) {
+	function oe(e) {
 		var t = {
 			"=": "=0",
 			":": "=2"
@@ -70,15 +70,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			return t[e];
 		});
 	}
-	var T = /\/+/g;
-	function oe(e, t) {
-		return typeof e == "object" && e && e.key != null ? ae("" + e.key) : t.toString(36);
+	var w = /\/+/g;
+	function T(e, t) {
+		return typeof e == "object" && e && e.key != null ? oe("" + e.key) : t.toString(36);
 	}
 	function se(e) {
 		switch (e.status) {
 			case "fulfilled": return e.value;
 			case "rejected": throw e.reason;
-			default: switch (typeof e.status == "string" ? e.then(b, b) : (e.status = "pending", e.then(function(t) {
+			default: switch (typeof e.status == "string" ? e.then(y, y) : (e.status = "pending", e.then(function(t) {
 				e.status === "pending" && (e.status = "fulfilled", e.value = t);
 			}, function(t) {
 				e.status === "pending" && (e.status = "rejected", e.reason = t);
@@ -108,13 +108,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 				case d: return c = e._init, E(c(e._payload), r, i, a, o);
 			}
 		}
-		if (c) return o = o(e), c = a === "" ? "." + oe(e, 0) : a, re(o) ? (i = "", c != null && (i = c.replace(T, "$&/") + "/"), E(o, r, i, "", function(e) {
+		if (c) return o = o(e), c = a === "" ? "." + T(e, 0) : a, ie(o) ? (i = "", c != null && (i = c.replace(w, "$&/") + "/"), E(o, r, i, "", function(e) {
 			return e;
-		})) : o != null && (w(o) && (o = ie(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(T, "$&/") + "/") + c)), r.push(o)), 1;
+		})) : o != null && (C(o) && (o = ae(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(w, "$&/") + "/") + c)), r.push(o)), 1;
 		c = 0;
 		var l = a === "" ? "." : a + ":";
-		if (re(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + oe(a, u), c += E(a, r, i, s, o);
-		else if (u = te(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + oe(a, u++), c += E(a, r, i, s, o);
+		if (ie(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + T(a, u), c += E(a, r, i, s, o);
+		else if (u = ne(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + T(a, u++), c += E(a, r, i, s, o);
 		else if (s === "object") {
 			if (typeof e.then == "function") return E(se(e), r, i, a, o);
 			throw r = String(e), Error("Objects are not valid as a React child (found: " + (r === "[object Object]" ? "object with keys {" + Object.keys(e).join(", ") + "}" : r) + "). If you meant to render a collection of children, use an array instead.");
@@ -156,19 +156,19 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		console.error(e);
 	};
 	function k(e) {
-		var t = x.T, n = {};
-		n.types = t === null ? null : t.types, x.T = n;
+		var t = b.T, n = {};
+		n.types = t === null ? null : t.types, b.T = n;
 		try {
-			var r = e(), i = x.S;
-			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(b, O);
+			var r = e(), i = b.S;
+			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(y, O);
 		} catch (e) {
 			O(e);
 		} finally {
-			t !== null && n.types !== null && (t.types = n.types), x.T = t;
+			t !== null && n.types !== null && (t.types = n.types), b.T = t;
 		}
 	}
 	function le(e) {
-		var t = x.T;
+		var t = b.T;
 		if (t !== null) {
 			var n = t.types;
 			n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e);
@@ -193,14 +193,14 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			}) || [];
 		},
 		only: function(e) {
-			if (!w(e)) throw Error("React.Children.only expected to receive a single React element child.");
+			if (!C(e)) throw Error("React.Children.only expected to receive a single React element child.");
 			return e;
 		}
 	};
-	e.Activity = f, e.Children = ue, e.Component = _, e.Fragment = r, e.Profiler = a, e.PureComponent = v, e.StrictMode = i, e.Suspense = l, e.ViewTransition = ee, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = x, e.__COMPILER_RUNTIME = {
+	e.Activity = ee, e.Children = ue, e.Component = g, e.Fragment = r, e.Profiler = a, e.PureComponent = _, e.StrictMode = i, e.Suspense = l, e.ViewTransition = te, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = b, e.__COMPILER_RUNTIME = {
 		__proto__: null,
 		c: function(e) {
-			return x.H.useMemoCache(e);
+			return b.H.useMemoCache(e);
 		}
 	}, e.addTransitionType = le, e.cache = function(e) {
 		return function() {
@@ -210,15 +210,15 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		return null;
 	}, e.cloneElement = function(e, t, n) {
 		if (e == null) throw Error("The argument must be a React element, but you passed " + e + ".");
-		var r = h({}, e.props), i = e.key;
-		if (t != null) for (a in t.key !== void 0 && (i = "" + t.key), t) !S.call(t, a) || a === "key" || a === "__self" || a === "__source" || a === "ref" && t.ref === void 0 || (r[a] = t[a]);
+		var r = m({}, e.props), i = e.key;
+		if (t != null) for (a in t.key !== void 0 && (i = "" + t.key), t) !x.call(t, a) || a === "key" || a === "__self" || a === "__source" || a === "ref" && t.ref === void 0 || (r[a] = t[a]);
 		var a = arguments.length - 2;
 		if (a === 1) r.children = n;
 		else if (1 < a) {
 			for (var o = Array(a), s = 0; s < a; s++) o[s] = arguments[s + 2];
 			r.children = o;
 		}
-		return C(e.type, i, r);
+		return S(e.type, i, r);
 	}, e.createContext = function(e) {
 		return e = {
 			$$typeof: s,
@@ -233,7 +233,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}, e;
 	}, e.createElement = function(e, t, n) {
 		var r, i = {}, a = null;
-		if (t != null) for (r in t.key !== void 0 && (a = "" + t.key), t) S.call(t, r) && r !== "key" && r !== "__self" && r !== "__source" && (i[r] = t[r]);
+		if (t != null) for (r in t.key !== void 0 && (a = "" + t.key), t) x.call(t, r) && r !== "key" && r !== "__self" && r !== "__source" && (i[r] = t[r]);
 		var o = arguments.length - 2;
 		if (o === 1) i.children = n;
 		else if (1 < o) {
@@ -241,7 +241,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			i.children = s;
 		}
 		if (e && e.defaultProps) for (r in o = e.defaultProps, o) i[r] === void 0 && (i[r] = o[r]);
-		return C(e, a, i);
+		return S(e, a, i);
 	}, e.createRef = function() {
 		return { current: null };
 	}, e.forwardRef = function(e) {
@@ -249,7 +249,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			$$typeof: c,
 			render: e
 		};
-	}, e.isValidElement = w, e.lazy = function(e) {
+	}, e.isValidElement = C, e.lazy = function(e) {
 		return {
 			$$typeof: d,
 			_payload: {
@@ -265,66 +265,66 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 			compare: t === void 0 ? null : t
 		};
 	}, e.startTransition = k, e.unstable_useCacheRefresh = function() {
-		return x.H.useCacheRefresh();
+		return b.H.useCacheRefresh();
 	}, e.use = function(e) {
-		return x.H.use(e);
+		return b.H.use(e);
 	}, e.useActionState = function(e, t, n) {
-		return x.H.useActionState(e, t, n);
+		return b.H.useActionState(e, t, n);
 	}, e.useCallback = function(e, t) {
-		return x.H.useCallback(e, t);
+		return b.H.useCallback(e, t);
 	}, e.useContext = function(e) {
-		return x.H.useContext(e);
+		return b.H.useContext(e);
 	}, e.useDebugValue = function() {}, e.useDeferredValue = function(e, t) {
-		return x.H.useDeferredValue(e, t);
+		return b.H.useDeferredValue(e, t);
 	}, e.useEffect = function(e, t) {
-		return x.H.useEffect(e, t);
+		return b.H.useEffect(e, t);
 	}, e.useEffectEvent = function(e) {
-		return x.H.useEffectEvent(e);
+		return b.H.useEffectEvent(e);
 	}, e.useId = function() {
-		return x.H.useId();
+		return b.H.useId();
 	}, e.useImperativeHandle = function(e, t, n) {
-		return x.H.useImperativeHandle(e, t, n);
+		return b.H.useImperativeHandle(e, t, n);
 	}, e.useInsertionEffect = function(e, t) {
-		return x.H.useInsertionEffect(e, t);
+		return b.H.useInsertionEffect(e, t);
 	}, e.useLayoutEffect = function(e, t) {
-		return x.H.useLayoutEffect(e, t);
+		return b.H.useLayoutEffect(e, t);
 	}, e.useMemo = function(e, t) {
-		return x.H.useMemo(e, t);
+		return b.H.useMemo(e, t);
 	}, e.useOptimistic = function(e, t) {
-		return x.H.useOptimistic(e, t);
+		return b.H.useOptimistic(e, t);
 	}, e.useReducer = function(e, t, n) {
-		return x.H.useReducer(e, t, n);
+		return b.H.useReducer(e, t, n);
 	}, e.useRef = function(e) {
-		return x.H.useRef(e);
+		return b.H.useRef(e);
 	}, e.useState = function(e) {
-		return x.H.useState(e);
+		return b.H.useState(e);
 	}, e.useSyncExternalStore = function(e, t, n) {
-		return x.H.useSyncExternalStore(e, t, n);
+		return b.H.useSyncExternalStore(e, t, n);
 	}, e.useTransition = function() {
-		return x.H.useTransition();
+		return b.H.useTransition();
 	}, e.version = "19.3.1";
 })), u = /* @__PURE__ */ o(((e, t) => {
 	t.exports = l();
-})), d = /* @__PURE__ */ c(u(), 1), f = (e) => e?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+})), d = /* @__PURE__ */ c(u(), 1), ee = (e) => e?.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 // node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
-function ee(e, t, n = []) {
+function te(e, t, n = []) {
 	if (t == null) throw Error("[lucide]: iconNode is required when icon name is used");
 	return {
-		name: f(e),
+		name: ee(e),
 		size: 24,
 		node: t,
 		...n.length > 0 ? { aliases: n } : {}
 	};
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
-var p = (e) => {
+var f = (e) => {
 	let t = "", n = !1;
 	for (let r of e) r === "-" || r === "_" || r <= " " ? n = t.length > 0 : (t.length === 0 ? t += r.toLowerCase() : t += n ? r.toUpperCase() : r, n = !1);
 	return t;
-}, te = (e) => {
-	let t = p(e);
+}, ne = (e) => {
+	let t = f(e);
 	return t.charAt(0).toUpperCase() + t.slice(1);
-}, m = (...e) => e.filter((e, t, n) => !!e && e.trim() !== "" && n.indexOf(e) === t).join(" ").trim(), h = {
+}, p = (...e) => e.filter((e, t, n) => !!e && e.trim() !== "" && n.indexOf(e) === t).join(" ").trim(), m = {
 	xmlns: "http://www.w3.org/2000/svg",
 	width: 24,
 	height: 24,
@@ -336,22 +336,22 @@ var p = (e) => {
 	"stroke-linejoin": "round"
 };
 // node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
-function g(e) {
+function h(e) {
 	return e != null;
 }
-function _(e, t = {}) {
-	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? h.width, a = e.size ?? e.height ?? h.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? m(...c) : m("lucide", ...s, ...c), u = t.absoluteStrokeWidth ? Number(t.strokeWidth ?? h["stroke-width"]) * Number(e.size ?? e.width ?? h.width) / Number(t.size ?? t.width ?? h.width) : t.strokeWidth ?? h["stroke-width"];
+function g(e, t = {}) {
+	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? m.width, a = e.size ?? e.height ?? m.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? p(...c) : p("lucide", ...s, ...c), u = t.absoluteStrokeWidth ? Number(t.strokeWidth ?? m["stroke-width"]) * Number(e.size ?? e.width ?? m.width) / Number(t.size ?? t.width ?? m.width) : t.strokeWidth ?? m["stroke-width"];
 	return [
 		"svg",
 		{
-			...Object.entries(h).reduce((e, [t, n]) => (e[r(t)] = n, e), {}),
+			...Object.entries(m).reduce((e, [t, n]) => (e[r(t)] = n, e), {}),
 			..."color" in t && t.color && { [r("stroke")]: t.color },
-			..."size" in t && g(t.size) && {
+			..."size" in t && h(t.size) && {
 				[r("width")]: t.size,
 				[r("height")]: t.size
 			},
-			..."width" in t && g(t.width) && { [r("width")]: t.width },
-			..."height" in t && g(t.height) && { [r("height")]: t.height },
+			..."width" in t && h(t.width) && { [r("width")]: t.width },
+			..."height" in t && h(t.height) && { [r("height")]: t.height },
 			[r("stroke-width")]: u,
 			...l && { [r("class")]: l },
 			[r("viewBox")]: `0 0 ${i} ${a}`,
@@ -372,8 +372,8 @@ function _(e, t = {}) {
 	];
 }
 // node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
-function ne(e, t = {}) {
-	return _(e, {
+function re(e, t = {}) {
+	return g(e, {
 		...t,
 		attributeNames: {
 			...t.attributeNames,
@@ -386,42 +386,42 @@ function ne(e, t = {}) {
 	});
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
-var v = (e) => {
+var _ = (e) => {
 	for (let t in e) if (t.startsWith("aria-") || t === "role" || t === "title") return !0;
 	return !1;
-}, y = (0, d.createContext)({}), re = () => (0, d.useContext)(y), b = (0, d.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
+}, v = (0, d.createContext)({}), ie = () => (0, d.useContext)(v), y = (0, d.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
 	node: l,
 	aliases: [],
 	size: 24
-}, ...f }, ee) => {
-	let { size: p = 24, strokeWidth: te = 2, absoluteStrokeWidth: h = !1, nonScalingStroke: g = !1, color: _ = "currentColor", className: y = "" } = re() ?? {}, b = !!c || v(f), [x, S, C = []] = ne(u, {
-		color: e ?? _,
-		width: n ?? t ?? p,
-		height: r ?? t ?? p,
-		strokeWidth: i ?? te,
-		absoluteStrokeWidth: a ?? h,
-		nonScalingStroke: o ?? g,
-		className: m(y, s),
-		hasA11yProp: b,
-		attributes: f
+}, ...ee }, te) => {
+	let { size: f = 24, strokeWidth: ne = 2, absoluteStrokeWidth: m = !1, nonScalingStroke: h = !1, color: g = "currentColor", className: v = "" } = ie() ?? {}, y = !!c || _(ee), [b, x, S = []] = re(u, {
+		color: e ?? g,
+		width: n ?? t ?? f,
+		height: r ?? t ?? f,
+		strokeWidth: i ?? ne,
+		absoluteStrokeWidth: a ?? m,
+		nonScalingStroke: o ?? h,
+		className: p(v, s),
+		hasA11yProp: y,
+		attributes: ee
 	});
-	return (0, d.createElement)(x, {
-		ref: ee,
-		...S
-	}, [...C.map(([e, t]) => (0, d.createElement)(e, t)), ...Array.isArray(c) ? c : [c]]);
+	return (0, d.createElement)(b, {
+		ref: te,
+		...x
+	}, [...S.map(([e, t]) => (0, d.createElement)(e, t)), ...Array.isArray(c) ? c : [c]]);
 });
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
-function x(e, t = [], n = []) {
-	let r = typeof e == "string" ? ee(e, t, n) : e, i = (0, d.forwardRef)(({ className: e, ...t }, n) => (0, d.createElement)(b, {
+function b(e, t = [], n = []) {
+	let r = typeof e == "string" ? te(e, t, n) : e, i = (0, d.forwardRef)(({ className: e, ...t }, n) => (0, d.createElement)(y, {
 		ref: n,
 		icon: r,
 		className: e,
 		...t
 	}));
-	return r.name && (i.displayName = te(r.name)), i;
+	return r.name && (i.displayName = ne(r.name)), i;
 }
 // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
-var S = {
+var x = {
 	name: "arrow-up-right",
 	size: 24,
 	node: [["path", {
@@ -432,8 +432,8 @@ var S = {
 		key: "1vkiza"
 	}]]
 };
-S.node;
-var C = x(S), ie = {
+x.node;
+var S = b(x), ae = {
 	name: "chevron-down",
 	size: 24,
 	node: [["path", {
@@ -441,10 +441,10 @@ var C = x(S), ie = {
 		key: "qrunsl"
 	}]]
 };
-ie.node;
-var w = x(ie);
+ae.node;
+var C = b(ae);
 // src/rank-update.ts
-function ae(e, t, n) {
+function oe(e, t, n) {
 	if (e.version !== n) return !1;
 	let r = new Map(e.stocks.map((e) => [e.symbol, e]));
 	return t.every(({ symbol: t, industry: n, study: i }) => {
@@ -453,12 +453,12 @@ function ae(e, t, n) {
 		return !!a && a.industry === n && Number.isInteger(i.rank) && (e.rankUpdate ? a.trackingRank : a.rank) === i.rank;
 	});
 }
-function T(e) {
+function w(e) {
 	return !!e && /^\d{4}-\d{2}-\d{2}$/.test(e) && Number.isFinite(Date.parse(e)) && new Date(e).toISOString().slice(0, 10) === e;
 }
-function oe(e, t) {
+function T(e, t) {
 	let n = e.previousRank;
-	if (!t || !T(t.previousDate) || !T(t.rankDate) || t.previousDate > t.rankDate || t.previousDate === t.rankDate && !(Number.isInteger(t.revision) && (t.revision ?? 0) >= 2) || !Number.isInteger(n) || n == null || n < 1 || n > 10 || !Number.isInteger(e.rank) || e.rank < 1 || e.rank > 10) return null;
+	if (!t || !w(t.previousDate) || !w(t.rankDate) || t.previousDate > t.rankDate || t.previousDate === t.rankDate && !(Number.isInteger(t.revision) && (t.revision ?? 0) >= 2) || !Number.isInteger(n) || n == null || n < 1 || n > 10 || !Number.isInteger(e.rank) || e.rank < 1 || e.rank > 10) return null;
 	let r = n - e.rank;
 	return {
 		previous: n,
@@ -467,7 +467,7 @@ function oe(e, t) {
 	};
 }
 function se(e, t, n = Date.now()) {
-	if (!T(e)) return {
+	if (!w(e)) return {
 		label: "时间待核",
 		due: !1
 	};
@@ -613,67 +613,215 @@ function be(e, t) {
 function xe(e, t) {
 	return e ? e < t ? e + " 已到期 · 待复核" : e === t ? "今日复核" : e + " 复核" : "复核日待定";
 }
+// src/position-review.ts
+function Se(e, t = Date.now()) {
+	let n = e.positionReview;
+	if (!e.plan?.paused || !n || n.forPlan !== e.plan.validOn || [
+		n.label,
+		n.summary,
+		n.reduce,
+		n.cover,
+		n.t,
+		n.cancel
+	].some((e) => typeof e != "string" || !e.trim())) return null;
+	let r = [
+		n.sourceAt,
+		n.asOf,
+		n.until
+	];
+	if (r.some((e) => typeof e != "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/.test(e))) return null;
+	let [i, a, o] = r.map((e) => Date.parse(e)), s = n.asOf.slice(0, 10);
+	return !r.every((e) => e.startsWith(s)) || s < n.forPlan || !(i <= a && a <= t && a < o) ? null : {
+		data: n,
+		historical: t >= o || e.tradeDate >= s || !!e.note,
+		date: s,
+		stamp: s + " " + n.asOf.slice(11, 16)
+	};
+}
+function Ce(e, t, n) {
+	let r = t?.rows.find((e) => e.symbol === n);
+	return !!t && !!r && /^[a-f0-9]{64}$/.test(e.sourceId) && t.sourceId === e.sourceId && t.date + "T" + t.time === e.sourceAt.slice(0, 16) && r.shares === e.shares && r.available === e.available && r.cost === e.cost;
+}
+// src/broker-snapshot.ts
+function we(e, t) {
+	let n = e?.brokerSnapshot;
+	if (!e || !n || !t || n.date !== t || !/^([01]\d|2[0-3]):[0-5]\d$/.test(n.time)) return null;
+	let r = [...e.stocks, ...e.etfs];
+	if (!Array.isArray(n.rows) || !n.rows.length || n.rows.length !== r.length || ![
+		n.value,
+		n.pnl,
+		n.dayPnl,
+		n.dayPct
+	].every(Number.isFinite)) return null;
+	let i = new Map(n.rows.map((e) => [e.symbol, e]));
+	if (i.size !== r.length || new Set(r.map((e) => e.symbol)).size !== r.length) return null;
+	for (let e of r) {
+		let n = i.get(e.symbol);
+		if (!n || e.positionDate !== t || !["ordinary", "ordinary_partial"].includes(e.quantityScope) || n.shares !== e.shares || n.cost !== e.cost || !Number.isSafeInteger(n.shares) || n.shares <= 0 || !Number.isSafeInteger(n.available) || n.available < 0 || n.available > n.shares || ![
+			n.price,
+			n.value,
+			n.cost,
+			n.pnl,
+			n.pct
+		].every(Number.isFinite) || n.price <= 0 || Math.abs(n.shares * n.price - n.value) > .005) return null;
+	}
+	for (let e of ["value", "pnl"]) if (Math.abs(n.rows.reduce((t, n) => t + n[e], 0) - n[e]) > .005) return null;
+	return n;
+}
+function Te(e, t, n) {
+	return e ? t && t >= e ? "close" : n?.date === e ? "broker" : "unavailable" : "unavailable";
+}
+// src/freshness.ts
+function N(e) {
+	return typeof e == "string" && /^\d{4}-\d{2}-\d{2}$/.test(e) && Number.isFinite(Date.parse(e)) && new Date(e).toISOString().slice(0, 10) === e;
+}
+var Ee = (e) => new Intl.DateTimeFormat("en-US", {
+	timeZone: e,
+	hourCycle: "h23",
+	year: "numeric",
+	month: "2-digit",
+	day: "2-digit",
+	hour: "2-digit",
+	minute: "2-digit"
+}), De = Ee("America/New_York"), Oe = Ee("Asia/Shanghai");
+function ke(e, t, n = /* @__PURE__ */ new Date()) {
+	let r = e?.[t];
+	if (!r || !Number.isFinite(n.getTime())) return "";
+	let i = (t === "US" ? De : Oe).formatToParts(n), a = (e) => i.find((t) => t.type === e)?.value, o = Date.parse([
+		a("year"),
+		a("month"),
+		a("day")
+	].join("-")), s = Number(a("hour")) * 60 + Number(a("minute"));
+	for (let e = 0; e <= 15; e++) {
+		let t = (/* @__PURE__ */ new Date(o - e * 864e5)).toISOString().slice(0, 10), n = r[t];
+		if (!Number.isInteger(n) || n < 0 || n >= 1440) return "";
+		if (n && (e || s >= n)) return t;
+	}
+	return "";
+}
+function Ae(e) {
+	if (!e.length || !e.every(N)) return "";
+	let t = [...e].sort();
+	return t[0] === t.at(-1) ? t[0] : t[0] + " 至 " + t.at(-1);
+}
+function je(e, t, n = !1) {
+	let r = Ae(e), i = (e) => ({
+		value: r || "待核",
+		note: e,
+		alert: !0
+	});
+	return r ? N(t) ? r.includes(" 至 ") ? i("日期不一，应为 " + t) : r < t ? i("滞后，应为 " + t) : r > t ? i("早于收盘或日期有误") : n ? i("部分报价待核") : {
+		value: r,
+		note: "与最近收盘日一致"
+	} : i("交易日历待核") : i("日期缺失或有误");
+}
+function Me(e) {
+	if (N(e)) return e;
+	if (typeof e != "string" || !N(e.slice(0, 10)) || !/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?$/.test(e)) return "";
+	let t = e.replace(" ", "T"), n = Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(e) ? t : t + "+08:00");
+	return Number.isFinite(n) ? new Date(n + 288e5).toISOString().slice(0, 10) : "";
+}
+var Ne = [
+	"SPY",
+	"QQQ",
+	"XLK",
+	"XLC",
+	"XLY",
+	"XLP",
+	"XLF",
+	"XLV",
+	"XLI",
+	"XLE",
+	"XLB",
+	"XLU",
+	"XLRE",
+	"SMH",
+	"IGV"
+];
+function Pe(e, t) {
+	if (!e || typeof e != "object") return "";
+	let { asOf: n, date: r, series: i } = e, a = t === "A" ? n : r;
+	if (!N(a) || !i || typeof i != "object") return "";
+	let o;
+	if (t === "A") {
+		if (!Array.isArray(i) || i.length !== 21) return "";
+		let e = i;
+		if (e.some((e) => !e || !e.name || typeof e.name != "string" || e.end !== a || !Array.isArray(e.daily) || e.current !== e.daily.at(-1)?.[1])) return "";
+		let t = new Set(e.map((e) => e.name));
+		if (t.size !== e.length || !t.has("沪深300")) return "";
+		o = e.map((e) => e.daily);
+	} else {
+		if (Object.keys(i).length !== Ne.length) return "";
+		o = Ne.map((e) => i[e]);
+	}
+	let s = o[0];
+	return !Array.isArray(s) || s.length < 61 || s.at(-1)?.[0] !== a || s.some((e, t) => !Array.isArray(e) || !N(e[0]) || t && e[0] <= s[t - 1][0]) || o.some((e) => !Array.isArray(e) || e.length !== s.length || e.some((e, t) => !Array.isArray(e) || e[0] !== s[t][0] || !Number.isFinite(e[1]) || e[1] <= 0)) ? "" : s.map((e) => e[0]);
+}
+function Fe(e, t, n) {
+	let r = new Set(n);
+	return Object.entries(e?.[t] || {}).some(([e, t]) => e >= n[0] && e <= n.at(-1) && t > 0 !== r.has(e));
+}
 // src/access-crypto.ts
-var Se = "investment-observation/private-space/v1", N = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), Ce = (e) => btoa(String.fromCharCode(...new Uint8Array(e))), we = (e) => new TextEncoder().encode(e);
-async function Te(e, t) {
-	if (t.v !== 1 || t.iterations !== 12e5 || N(t.salt).length !== 24 || N(t.iv).length !== 12 || N(t.wrapped).length !== 48) throw Error("format");
-	let n = await crypto.subtle.importKey("raw", we(e.normalize("NFC")), "PBKDF2", !1, ["deriveKey"]), r = await crypto.subtle.deriveKey({
+var Ie = "investment-observation/private-space/v1", P = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), Le = (e) => btoa(String.fromCharCode(...new Uint8Array(e))), Re = (e) => new TextEncoder().encode(e);
+async function ze(e, t) {
+	if (t.v !== 1 || t.iterations !== 12e5 || P(t.salt).length !== 24 || P(t.iv).length !== 12 || P(t.wrapped).length !== 48) throw Error("format");
+	let n = await crypto.subtle.importKey("raw", Re(e.normalize("NFC")), "PBKDF2", !1, ["deriveKey"]), r = await crypto.subtle.deriveKey({
 		name: "PBKDF2",
 		iterations: t.iterations,
 		hash: "SHA-256",
-		salt: N(t.salt)
+		salt: P(t.salt)
 	}, n, {
 		name: "AES-GCM",
 		length: 256
 	}, !1, ["decrypt"]);
 	try {
-		return await De(t, r, Se);
+		return await Ve(t, r, Ie);
 	} catch {
 		throw Error("password");
 	}
 }
-async function Ee(e, t, n) {
+async function Be(e, t, n) {
 	let r = crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(12)), i = await crypto.subtle.encrypt({
 		name: "AES-GCM",
 		iv: r,
-		additionalData: we(n)
+		additionalData: Re(n)
 	}, t, e);
 	return {
-		iv: Ce(r.buffer),
-		wrapped: Ce(i)
+		iv: Le(r.buffer),
+		wrapped: Le(i)
 	};
 }
-async function De(e, t, n) {
+async function Ve(e, t, n) {
 	return crypto.subtle.decrypt({
 		name: "AES-GCM",
-		iv: N(e.iv),
-		additionalData: we(n)
-	}, t, N(e.wrapped));
+		iv: P(e.iv),
+		additionalData: Re(n)
+	}, t, P(e.wrapped));
 }
-var Oe = (e) => {
+var He = (e) => {
 	if (e.byteLength !== 32) throw Error("length");
-	return Ce(e).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
-}, P = "observation.space.v1", F = "desk.lock", I = "observation.public-mode", ke = "jybd-device-access", Ae = typeof BroadcastChannel == "function" ? new BroadcastChannel("observation.access-change") : null, L = "", je = !1, R = "", z = !1, B = () => je ? "" : L, Me = () => je && !!L;
-function Ne() {
+	return Le(e).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}, F = "observation.space.v1", I = "desk.lock", L = "observation.public-mode", Ue = "jybd-device-access", We = typeof BroadcastChannel == "function" ? new BroadcastChannel("observation.access-change") : null, R = "", Ge = !1, z = "", B = !1, V = () => Ge ? "" : R, Ke = () => Ge && !!R;
+function qe() {
 	try {
-		return !!localStorage.getItem(P);
+		return !!localStorage.getItem(F);
 	} catch {
 		return !1;
 	}
 }
-var Pe = () => [
-	localStorage.getItem(F),
+var Je = () => [
 	localStorage.getItem(I),
-	localStorage.getItem(P),
-	sessionStorage.getItem(P)
-].join("|"), Fe = () => location.origin + "/observation/device/" + (localStorage.getItem(F) || "initial");
-async function Ie(e) {
+	localStorage.getItem(L),
+	localStorage.getItem(F),
+	sessionStorage.getItem(F)
+].join("|"), Ye = () => location.origin + "/observation/device/" + (localStorage.getItem(I) || "initial");
+async function Xe(e) {
 	let t = e ? await crypto.subtle.generateKey({
 		name: "AES-GCM",
 		length: 256
 	}, !1, ["encrypt", "decrypt"]) : void 0;
 	return new Promise((n, r) => {
-		let i = indexedDB.open(ke, 1);
+		let i = indexedDB.open(Ue, 1);
 		i.onupgradeneeded = () => i.result.createObjectStore("keys"), i.onerror = i.onblocked = () => r(Error("storage")), i.onsuccess = () => {
 			let a = i.result, o = a.transaction("keys", e ? "readwrite" : "readonly"), s = o.objectStore("keys"), c = s.get("current"), l;
 			c.onsuccess = () => {
@@ -686,18 +834,18 @@ async function Ie(e) {
 		};
 	});
 }
-function Le() {
-	sessionStorage.removeItem(P);
+function Ze() {
+	sessionStorage.removeItem(F);
 	for (let e of Object.keys(sessionStorage)) e.startsWith("desk.") && sessionStorage.removeItem(e);
 }
-function Re() {
+function Qe() {
 	return /\/(?:h|us\/holdings)(?:\/|$)|\/mobile-holdings\.html$/.test(location.pathname) || new URLSearchParams(location.search).get("view") === "review";
 }
-function V(e, t) {
-	if (z) return;
-	z = !0, L = "", document.body.replaceChildren();
+function H(e, t) {
+	if (B) return;
+	B = !0, R = "", document.body.replaceChildren();
 	let n = new URL(location.href);
-	if (t && Re()) location.replace(e);
+	if (t && Qe()) location.replace(e);
 	else {
 		if (t) {
 			let e = n.searchParams.get("view");
@@ -706,69 +854,69 @@ function V(e, t) {
 		location.reload();
 	}
 }
-function ze() {
-	L = "", z = !0;
+function $e() {
+	R = "", B = !0;
 	let e = document.createElement("p");
 	e.setAttribute("role", "alert"), e.textContent = "浏览器存储受限，无法确认授权已清除。请关闭本站所有标签页，并在浏览器设置中清除本站的访问授权。", document.body.replaceChildren(e);
 }
-function Be(e, t) {
-	if (L) try {
-		t ? localStorage.setItem(I, "1") : localStorage.removeItem(I), V(e, t);
+function et(e, t) {
+	if (R) try {
+		t ? localStorage.setItem(L, "1") : localStorage.removeItem(L), H(e, t);
 	} catch {
-		Ve(e);
+		tt(e);
 	}
 }
-function Ve(e) {
-	L = "", document.body.replaceChildren();
+function tt(e) {
+	R = "", document.body.replaceChildren();
 	let t = !1;
 	for (let e of [
-		() => localStorage.removeItem(P),
-		Le,
-		() => localStorage.setItem(F, crypto.randomUUID()),
-		() => localStorage.removeItem(I),
-		() => indexedDB.deleteDatabase(ke),
-		() => Ae?.postMessage("locked")
+		() => localStorage.removeItem(F),
+		Ze,
+		() => localStorage.setItem(I, crypto.randomUUID()),
+		() => localStorage.removeItem(L),
+		() => indexedDB.deleteDatabase(Ue),
+		() => We?.postMessage("locked")
 	]) try {
 		e();
 	} catch {
 		t = !0;
 	}
-	t ? ze() : V(e, !0);
+	t ? $e() : H(e, !0);
 }
-async function He(e, t) {
+async function nt(e, t) {
 	let n = location.hash, r = /^#(portfolio|events|stock-ranking|valuation-detail|trade-detail|funds|stock-detail|deals|system|map-[a-z-]+)$/.test(n);
-	n && n !== "#industry" && !r && history.replaceState(null, "", location.pathname + location.search), Ae?.addEventListener("message", (t) => {
-		if (!(t.data !== "locked" || z)) try {
-			Le(), V(e, !0);
+	n && n !== "#industry" && !r && history.replaceState(null, "", location.pathname + location.search), We?.addEventListener("message", (t) => {
+		if (!(t.data !== "locked" || B)) try {
+			Ze(), H(e, !0);
 		} catch {
-			ze();
+			$e();
 		}
 	});
 	try {
 		let t = "jybd-report-key-v1";
-		if ((localStorage.getItem(t) || sessionStorage.getItem(t)) && (localStorage.removeItem(t), sessionStorage.removeItem(t), localStorage.getItem(P) || localStorage.setItem(F, crypto.randomUUID())), localStorage.removeItem("desk.remember"), !localStorage.getItem("observation.pair-retired")) try {
+		if ((localStorage.getItem(t) || sessionStorage.getItem(t)) && (localStorage.removeItem(t), sessionStorage.removeItem(t), localStorage.getItem(F) || localStorage.setItem(I, crypto.randomUUID())), localStorage.removeItem("desk.remember"), !localStorage.getItem("observation.pair-retired")) try {
 			indexedDB.deleteDatabase("jybd-device-v1"), localStorage.setItem("observation.pair-retired", "1");
 		} catch {}
-		localStorage.removeItem("observation.ui.privacy"), document.documentElement.classList.remove("privacy"), sessionStorage.getItem("desk.epoch") !== (localStorage.getItem(F) || "") && (Le(), sessionStorage.setItem("desk.epoch", localStorage.getItem(F) || "")), R = Pe();
+		localStorage.removeItem("observation.ui.privacy"), document.documentElement.classList.remove("privacy"), sessionStorage.getItem("desk.epoch") !== (localStorage.getItem(I) || "") && (Ze(), sessionStorage.setItem("desk.epoch", localStorage.getItem(I) || "")), z = Je();
 		let n = () => {
 			try {
-				R !== Pe() && V(e, !0);
+				z !== Je() && H(e, !0);
 			} catch {
-				L && ze();
+				R && $e();
 			}
 		};
 		window.addEventListener("storage", n), window.addEventListener("pageshow", n), window.addEventListener("focus", n), document.addEventListener("visibilitychange", n);
-		let r = localStorage.getItem(P) || sessionStorage.getItem(P);
+		let r = localStorage.getItem(F) || sessionStorage.getItem(F);
 		if (r) {
-			let e = await Ie(!1), t = await De(JSON.parse(r), e, Fe());
-			if (n(), z) return !1;
-			L = Oe(t), je = localStorage.getItem(I) === "1";
+			let e = await Xe(!1), t = await Ve(JSON.parse(r), e, Ye());
+			if (n(), B) return !1;
+			R = He(t), Ge = localStorage.getItem(L) === "1";
 		}
 	} catch {
-		L = "";
+		R = "";
 	}
-	if (!B() && Re()) return document.body.replaceChildren(), location.replace(e), !1;
-	if (!B()) {
+	if (!V() && Qe()) return document.body.replaceChildren(), location.replace(e), !1;
+	if (!V()) {
 		let e = new URL(location.href), n = [
 			"stock",
 			"event",
@@ -779,66 +927,90 @@ async function He(e, t) {
 		for (let r of n) e.searchParams.delete(r), t.delete(r);
 		r && (e.hash = ""), e.href !== location.href && history.replaceState(null, "", e.href);
 	}
-	return B() && window.dispatchEvent(new Event("private-space-ready")), !z;
+	return V() && window.dispatchEvent(new Event("private-space-ready")), !B;
 }
-async function Ue(e, t, n, r) {
+async function rt(e, t, n, r) {
 	let i = await fetch(e + "private-access.json", {
 		cache: "no-store",
 		signal: AbortSignal.any([r, AbortSignal.timeout(15e3)])
 	});
 	if (!i.ok) throw Error("network");
-	let a = await Te(t, await i.json());
+	let a = await ze(t, await i.json());
 	try {
-		let t = await Ee(a, await Ie(!0), Fe());
-		if (r.aborted || z) return;
-		if (!R || R !== Pe()) throw Error("storage");
-		(n ? localStorage : sessionStorage).setItem(P, JSON.stringify(t)), n ? sessionStorage.removeItem(P) : localStorage.removeItem(P), localStorage.removeItem(I), V(e, !1);
+		let t = await Be(a, await Xe(!0), Ye());
+		if (r.aborted || B) return;
+		if (!z || z !== Je()) throw Error("storage");
+		(n ? localStorage : sessionStorage).setItem(F, JSON.stringify(t)), n ? sessionStorage.removeItem(F) : localStorage.removeItem(F), localStorage.removeItem(L), H(e, !1);
 	} catch {
 		throw Error("storage");
 	}
 }
 // src/desk-data.ts
-var We = {
+var it = {
 	A: {},
 	HK: {}
-}, H = {
+}, U = {
 	A: "",
 	HK: ""
-}, Ge = {
+}, at = {
 	priority: "先看需要复核的",
 	entry: "离首笔区间最近",
 	watch: "离观察区间最近",
 	risk: "持仓风险优先",
 	rank: "行业内综合排名"
-}, U = () => O();
-function W(e) {
+}, W = () => O();
+function G(e) {
 	return !e.study || e.study.paused || !(Date.parse(e.study.studyExpiresAt) > Date.now());
 }
-function G(e) {
+function K(e) {
 	return !e.plan || e.plan.paused || !(Date.parse(e.planExpiresAt || "") > Date.now());
 }
-async function K(e) {
-	let t = await fetch(Ye + "monitor/" + e, {
+async function q(e) {
+	let t = await fetch(ut + "monitor/" + e, {
 		cache: "no-store",
 		signal: AbortSignal.timeout(15e3)
 	});
 	if (!t.ok) throw Error();
 	return t;
 }
-async function Ke(e, t, n) {
-	let r = await et("strategies.enc", e);
+async function ot(e) {
+	try {
+		let t = document.querySelector("#holdings-map-data")?.textContent;
+		if (t) {
+			let e = JSON.parse(t);
+			return we(e, Me(e.holdingsConfirmedAt));
+		}
+		let n = await fetch(ut + "h/", {
+			cache: "no-store",
+			signal: AbortSignal.timeout(5e3)
+		});
+		if (!n.ok || V() !== e) return null;
+		let r = (await n.text()).match(/id="mobile-ciphertext"[^>]*>([^<]+)/)?.[1];
+		if (!r) return null;
+		let i = await mt(r, e);
+		return we(i, Me(i.holdingsConfirmedAt));
+	} catch {
+		return null;
+	}
+}
+async function st(e, t, n) {
+	let r = await Y("strategies.enc", e);
 	if (!r.guard || r.version !== t || !A(r.symbols, r.positions.map((e) => e.symbol)) || !A(r.overlap, n.filter((e) => r.symbols.includes(e.symbol)).map((e) => e.symbol))) throw Error();
-	let i = new Map(n.map((e) => [e.symbol, e]));
+	let i = new Map(n.map((e) => [e.symbol, e])), a = r.positionReviews ? await ot(e) : null;
 	for (let e of r.positions) {
 		let t = i.get(e.symbol);
 		if (!e.planExpiresAt || !e.plan || !e.plan.validOn || !e.plan.t || !e.plan.cover || !e.plan.reduce || !Number.isFinite(e.close) || !(e.close > 0) || !e.tradeDate || t && (t.close !== e.close || t.tradeDate !== e.tradeDate || t.name !== e.name || t.currency !== e.currency)) throw Error();
-		e.plan.guard = r.guard, i.set(e.symbol, t ? {
+		e.plan.guard = r.guard;
+		let n = r.positionReviews?.[e.symbol], o = n && Ce(n, a, e.symbol) ? n : void 0;
+		i.set(e.symbol, t ? {
 			...t,
 			plan: e.plan,
-			planExpiresAt: e.planExpiresAt
+			planExpiresAt: e.planExpiresAt,
+			positionReview: o
 		} : {
 			...e,
-			previous: r.previous?.[e.symbol]
+			previous: r.previous?.[e.symbol],
+			positionReview: o
 		});
 	}
 	if (i.size !== r.universe) throw Error();
@@ -847,8 +1019,8 @@ async function Ke(e, t, n) {
 		recent: r.recent
 	};
 }
-async function qe() {
-	let [e, t] = await Promise.all([K("confirmed.json").then((e) => e.json()), K("closes.json").then((e) => e.json())]);
+async function ct() {
+	let [e, t] = await Promise.all([q("confirmed.json").then((e) => e.json()), q("closes.json").then((e) => e.json())]);
 	if (e.schema !== 6 || !e.version || !e.stocks.length || !e.sessions.A || !e.sessions.HK || !A(e.symbols, e.stocks.map((e) => e.symbol)) || !A(e.symbols, t.map((e) => e.symbol))) throw Error();
 	return {
 		rows: e.stocks.map((n) => {
@@ -868,37 +1040,37 @@ async function qe() {
 		sessions: e.sessions
 	};
 }
-function q(e, t) {
+function J(e, t) {
 	let n = e.study;
-	if (!n || !Q(e) || W(e)) return Infinity;
+	if (!n || !$(e) || G(e)) return Infinity;
 	let [r, i] = t ? [n.entryLow, n.entryHigh] : [n.low, n.high];
 	return r == null || i == null ? Infinity : Math.max(0, e.close / i - 1, 1 - e.close / r);
 }
-function Je(e) {
+function lt(e) {
 	let t = e.study;
-	return e.note ? e.note : e.plan ? G(e) ? "持仓待复核" : U() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : Q(e) ? !t || W(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : q(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : q(e, !1) === 0 ? "观察区间内" : q(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
+	return e.note ? e.note : e.plan ? K(e) ? kt(e) : W() < e.plan.validOn ? "下个有效日复核" : e.plan.priority : $(e) ? !t || G(e) ? "区间待复核" : t.eligible ? e.close < t.low ? "跌破观察下沿" : J(e, !0) === 0 ? "首笔待核" : t.entryLow && e.close < t.entryLow ? "低于首笔 · 先核风险" : J(e, !1) === 0 ? "观察区间内" : J(e, !1) <= .0300001 ? "接近观察位" : "等价格" : t.entryLow === null ? "仅压力测试" : "仅研究" : "收盘待核";
 }
-var Ye = new URL(/\/us\/holdings\//.test(location.pathname) ? "../../" : /\/(h|us|monitor|pair)\//.test(location.pathname) ? "../" : "./", location.href).href, Xe = new URLSearchParams(location.search), J = Ye + "monitor/", Ze = (e) => J + "?q=" + encodeURIComponent(e);
-async function Qe(e, t) {
+var ut = new URL(/\/us\/holdings\//.test(location.pathname) ? "../../" : /\/(h|us|monitor|pair)\//.test(location.pathname) ? "../" : "./", location.href).href, dt = new URLSearchParams(location.search), ft = ut + "monitor/", pt = (e) => ft + "?q=" + encodeURIComponent(e);
+async function mt(e, t) {
 	let n = (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0)), r = n(e.trim()), i = await crypto.subtle.importKey("raw", n(t.replace(/-/g, "+").replace(/_/g, "/")), "AES-GCM", !1, ["decrypt"]);
 	return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({
 		name: "AES-GCM",
 		iv: r.slice(0, 12)
 	}, i, r.slice(12))));
 }
-var $e = /* @__PURE__ */ new Map();
-async function et(e, t) {
-	let n = (await (await K(e)).text()).trim(), r = $e.get(e);
+var ht = /* @__PURE__ */ new Map();
+async function Y(e, t) {
+	let n = (await (await q(e)).text()).trim(), r = ht.get(e);
 	if (r?.raw === n && r.key === t) return r.value;
-	let i = await Qe(n, t);
-	return B() === t && $e.set(e, {
+	let i = await mt(n, t);
+	return V() === t && ht.set(e, {
 		raw: n,
 		key: t,
 		value: i
 	}), i;
 }
-async function tt(e) {
-	let t = await et("hub.enc", e);
+async function gt(e) {
+	let t = await Y("hub.enc", e);
 	if (!t.version || !t.stocks?.length || !t.ranks || !A(Object.values(t.ranks).flat(), t.stocks.map((e) => e.symbol)) || t.stocks.some((e) => t.ranks[e.industry]?.[e.rank - 1] !== e.symbol)) throw Error("研究版本");
 	return {
 		...t,
@@ -908,33 +1080,33 @@ async function tt(e) {
 		}))
 	};
 }
-var Y = {
+var X = {
 	rows: [],
 	version: "",
 	message: "正在核对收盘与区间版本",
 	busy: !0
-}, X = /* @__PURE__ */ new Set(), nt = (e) => {
-	Y = e, X.forEach((e) => e());
-}, rt, it = !1, at = () => rt || (nt({
-	...Y,
+}, Z = /* @__PURE__ */ new Set(), _t = (e) => {
+	X = e, Z.forEach((e) => e());
+}, vt, yt = !1, bt = () => vt || (_t({
+	...X,
 	busy: !0
-}), rt = (async () => {
+}), vt = (async () => {
 	try {
-		let { rows: e, version: t, sessions: n } = await qe(), r = B(), i, a = "公开研究", o = e, s, c = !1;
+		let { rows: e, version: t, sessions: n } = await ct(), r = V(), i, a = "公开研究", o = e, s, c = !1;
 		if (r) {
-			let [n, l] = await Promise.allSettled([Ke(r, t, e), it ? tt(r) : Promise.resolve(void 0)]);
-			l.status === "fulfilled" && l.value && ae(l.value, e, t) && (s = l.value), n.status === "fulfilled" ? (o = n.value.rows, i = n.value.recent, a = "持仓已解锁" + (it && !s ? " · 研究版本待核" : "")) : (a = /^[A-Za-z0-9_-]{43}$/.test(r) ? "持仓读取失败或版本不符 · 仅展示公开研究" : "授权失效，请锁定后重新解锁", c = !0);
+			let [n, l] = await Promise.allSettled([st(r, t, e), yt ? gt(r) : Promise.resolve(void 0)]);
+			l.status === "fulfilled" && l.value && oe(l.value, e, t) && (s = l.value), n.status === "fulfilled" ? (o = n.value.rows, i = n.value.recent, a = "持仓已解锁" + (yt && !s ? " · 研究版本待核" : "")) : (a = /^[A-Za-z0-9_-]{43}$/.test(r) ? "持仓读取失败或版本不符 · 仅展示公开研究" : "授权失效，请锁定后重新解锁", c = !0);
 		}
-		if (B() === r) {
-			o = ce(o, s), We = n, H = {
+		if (V() === r) {
+			o = ce(o, s), it = n, U = {
 				A: "",
 				HK: ""
 			};
 			for (let e of o) {
 				let t = k(e.symbol);
-				e.tradeDate > H[t] && (H[t] = e.tradeDate);
+				e.tradeDate > U[t] && (U[t] = e.tradeDate);
 			}
-			nt({
+			_t({
 				rows: o,
 				version: t,
 				recent: i,
@@ -946,7 +1118,7 @@ var Y = {
 			});
 		}
 	} catch {
-		nt({
+		_t({
 			rows: [],
 			version: "",
 			message: "行情加载失败或版本不一致。请重试。",
@@ -955,64 +1127,70 @@ var Y = {
 		});
 	}
 })().finally(() => {
-	rt = void 0;
-}), rt), ot;
-function st(e) {
-	if (X.add(e), X.size === 1) {
+	vt = void 0;
+}), vt), xt;
+function St(e) {
+	if (Z.add(e), Z.size === 1) {
 		let e = () => {
-			document.hidden || at();
+			document.hidden || bt();
 		}, t, n = () => {
 			clearTimeout(t), t = window.setTimeout(e, 180);
-		}, r = window.setInterval(e, 3e5), i = window.setInterval(() => nt({ ...Y }), 15e3);
-		window.addEventListener("focus", n), document.addEventListener("visibilitychange", n), ot = () => {
+		}, r = window.setInterval(e, 3e5), i = window.setInterval(() => _t({ ...X }), 15e3);
+		window.addEventListener("focus", n), document.addEventListener("visibilitychange", n), xt = () => {
 			clearTimeout(t), clearInterval(r), clearInterval(i), window.removeEventListener("focus", n), document.removeEventListener("visibilitychange", n);
-		}, (!Y.checked || Date.now() - Y.checked > 6e4) && at();
+		}, (!X.checked || Date.now() - X.checked > 6e4) && bt();
 	}
 	return () => {
-		X.delete(e), X.size || ot();
+		Z.delete(e), Z.size || xt();
 	};
 }
-var ct = () => () => {}, lt = () => Y;
-function ut(e = !1, t = !0) {
-	return e && (it = !0), {
-		...d.useSyncExternalStore(t ? st : ct, lt),
-		refresh: at
+var Ct = () => () => {}, wt = () => X;
+function Tt(e = !1, t = !0) {
+	return e && (yt = !0), {
+		...d.useSyncExternalStore(t ? St : Ct, wt),
+		refresh: bt
 	};
 }
-var dt = (e) => pe(e, We);
-function Z(e) {
-	return (!e.note || e.note === "休市") && e.tradeDate === dt(k(e.symbol)).expected;
+var Et = (e) => pe(e, it);
+function Q(e) {
+	return (!e.note || e.note === "休市") && e.tradeDate === Et(k(e.symbol)).expected;
 }
-var ft = (e) => me(e, We, H[e]), Q = (e) => !e.note && e.close > 0 && Number.isFinite(e.close) && !!e.tradeDate && e.tradeDate === ft(k(e.symbol)).displayDay;
-function pt(e) {
-	if (W(e) || !e.study) return "区间待复核";
-	if (!Q(e)) return e.note || "收盘待核";
+var Dt = (e) => me(e, it, U[e]), $ = (e) => !e.note && e.close > 0 && Number.isFinite(e.close) && !!e.tradeDate && e.tradeDate === Dt(k(e.symbol)).displayDay;
+function Ot(e) {
+	if (G(e) || !e.study) return "区间待复核";
+	if (!$(e)) return e.note || "收盘待核";
 	let t = e.study;
 	return !t.entryLow || !t.entryHigh ? "仅压力测试" : t.eligible ? e.close < t.entryLow ? "低于下沿 · 核风险" : e.close <= t.entryHigh ? "首笔区间内 · 待核" : "还需回落 " + he(e.close, t.entryHigh) : "仅研究";
 }
-function mt(e) {
-	if (!e.plan || G(e)) return "原计划到期或暂停";
+function kt(e) {
+	let t = Se(e);
+	if (t) return t.historical ? t.date.slice(5) + " 复核" : t.data.label;
+	if (e.plan?.paused) return "旧计划暂停";
+	if (!e.plan || K(e)) return "计划到期";
 	if (e.note) return e.note;
-	if (!Z(e) || e.note) return Q(e) ? "等待收盘更新" : "收盘待核";
-	if (U() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
-	let t = dt(k(e.symbol));
-	return t.live ? Z(e) ? "盘中待核" : "收盘待核" : t.label + " · 待核";
+	if (!Q(e) || e.note) return $(e) ? "等待收盘更新" : "收盘待核";
+	if (W() < e.plan.validOn) return e.plan.validOn.slice(5) + " 待复核";
+	let n = Et(k(e.symbol));
+	return n.live ? Q(e) ? "盘中待核" : "收盘待核" : n.label + " · 待核";
 }
-var ht = (e, t = !1) => q(e, t) === 0, gt = (e) => !!e.study?.eligible && Q(e) && !W(e), _t = (e) => gt(e) && !e.plan, vt = (e) => !!e.plan && U() === e.plan.validOn && !G(e) && Z(e) && !e.note, yt = (e) => vt(e) && dt(k(e.symbol)).live;
-function bt(e = "") {
+var At = (e, t = !1) => J(e, t) === 0, jt = (e) => !!e.study?.eligible && $(e) && !G(e), Mt = (e) => jt(e) && !e.plan, Nt = (e) => !!e.plan && W() === e.plan.validOn && !K(e) && Q(e) && !e.note, Pt = (e) => Nt(e) && Et(k(e.symbol)).live;
+function Ft(e = "") {
 	let t = e.match(/(\d+\.?\d*)\s*[–—~-]\s*(\d+\.?\d*)/);
 	return t ? [+t[1], +t[2]] : null;
 }
-var xt = (e) => G(e) ? "已到期或暂停" : yt(e) ? "盘中看提醒" : Z(e) ? "计划日 " + e.plan.validOn.slice(5) : Q(e) ? "等待收盘更新" : "收盘待核", St = (e) => J + "?view=research&q=" + encodeURIComponent(e), Ct = (e, t = "") => J + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : ""), wt = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
+var It = (e) => {
+	let t = Se(e);
+	return t ? t.historical ? "仅回看" : t.date.slice(5) + " 盘中复核" : K(e) ? "仅回看" : Pt(e) ? "盘中看提醒" : Q(e) ? "计划日 " + e.plan.validOn.slice(5) : $(e) ? "等待收盘更新" : "收盘待核";
+}, Lt = (e) => ft + "?view=research&q=" + encodeURIComponent(e), Rt = (e, t = "") => ft + "?sector=" + encodeURIComponent(e) + (t ? "&perm=" + encodeURIComponent(t) : ""), zt = (e) => e ? e.length === 10 ? e : isNaN(Date.parse(e)) ? "待核" : new Intl.DateTimeFormat("zh-CN", {
 	timeZone: "Asia/Shanghai",
 	month: "2-digit",
 	day: "2-digit",
 	hour: "2-digit",
 	minute: "2-digit",
 	hour12: !1
-}).format(new Date(e)) : "尚无记录", Tt = (e) => (B() ? "desk.v3." : "public.v1.") + e;
-function Et(e, t, n) {
-	let r = Tt(e), [i, a] = d.useState(() => {
+}).format(new Date(e)) : "尚无记录", Bt = (e) => (V() ? "desk.v3." : "public.v1.") + e;
+function Vt(e, t, n) {
+	let r = Bt(e), [i, a] = d.useState(() => {
 		try {
 			return n ?? sessionStorage.getItem(r) ?? t;
 		} catch {
@@ -1026,22 +1204,22 @@ function Et(e, t, n) {
 		} catch {}
 	}];
 }
-function Dt(e) {
+function Ht(e) {
 	let [t, n] = d.useState();
 	return d.useEffect(() => {
 		if (e) return;
 		let t = !0;
-		return K("outlook.json").then((e) => e.json()).then(async (e) => {
-			let r = B();
+		return q("outlook.json").then((e) => e.json()).then(async (e) => {
+			let r = V();
 			if (r) {
-				let t = await et("context.enc", r).catch(() => null);
-				if (r !== B()) return;
+				let t = await Y("context.enc", r).catch(() => null);
+				if (r !== V()) return;
 				t && t.date === e.date && (e = {
 					...e,
 					...t
 				});
 			}
-			t && n(be(e, U()));
+			t && n(be(e, W()));
 		}).catch(() => {
 			t && n(null);
 		}), () => {
@@ -1050,7 +1228,7 @@ function Dt(e) {
 	}, [e]), t;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
-var Ot = /* @__PURE__ */ o(((e) => {
+var Ut = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -1065,131 +1243,39 @@ var Ot = /* @__PURE__ */ o(((e) => {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), kt = /* @__PURE__ */ o(((e, t) => {
-	t.exports = Ot();
-}));
-// src/freshness.ts
-function $(e) {
-	return typeof e == "string" && /^\d{4}-\d{2}-\d{2}$/.test(e) && Number.isFinite(Date.parse(e)) && new Date(e).toISOString().slice(0, 10) === e;
-}
-var At = (e) => new Intl.DateTimeFormat("en-US", {
-	timeZone: e,
-	hourCycle: "h23",
-	year: "numeric",
-	month: "2-digit",
-	day: "2-digit",
-	hour: "2-digit",
-	minute: "2-digit"
-}), jt = At("America/New_York"), Mt = At("Asia/Shanghai");
-function Nt(e, t, n = /* @__PURE__ */ new Date()) {
-	let r = e?.[t];
-	if (!r || !Number.isFinite(n.getTime())) return "";
-	let i = (t === "US" ? jt : Mt).formatToParts(n), a = (e) => i.find((t) => t.type === e)?.value, o = Date.parse([
-		a("year"),
-		a("month"),
-		a("day")
-	].join("-")), s = Number(a("hour")) * 60 + Number(a("minute"));
-	for (let e = 0; e <= 15; e++) {
-		let t = (/* @__PURE__ */ new Date(o - e * 864e5)).toISOString().slice(0, 10), n = r[t];
-		if (!Number.isInteger(n) || n < 0 || n >= 1440) return "";
-		if (n && (e || s >= n)) return t;
-	}
-	return "";
-}
-function Pt(e) {
-	if (!e.length || !e.every($)) return "";
-	let t = [...e].sort();
-	return t[0] === t.at(-1) ? t[0] : t[0] + " 至 " + t.at(-1);
-}
-function Ft(e, t, n = !1) {
-	let r = Pt(e), i = (e) => ({
-		value: r || "待核",
-		note: e,
-		alert: !0
-	});
-	return r ? $(t) ? r.includes(" 至 ") ? i("日期不一，应为 " + t) : r < t ? i("滞后，应为 " + t) : r > t ? i("早于收盘或日期有误") : n ? i("部分报价待核") : {
-		value: r,
-		note: "与最近收盘日一致"
-	} : i("交易日历待核") : i("日期缺失或有误");
-}
-function It(e) {
-	if ($(e)) return e;
-	if (typeof e != "string" || !$(e.slice(0, 10)) || !/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?$/.test(e)) return "";
-	let t = e.replace(" ", "T"), n = Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(e) ? t : t + "+08:00");
-	return Number.isFinite(n) ? new Date(n + 288e5).toISOString().slice(0, 10) : "";
-}
-var Lt = [
-	"SPY",
-	"QQQ",
-	"XLK",
-	"XLC",
-	"XLY",
-	"XLP",
-	"XLF",
-	"XLV",
-	"XLI",
-	"XLE",
-	"XLB",
-	"XLU",
-	"XLRE",
-	"SMH",
-	"IGV"
-];
-function Rt(e, t) {
-	if (!e || typeof e != "object") return "";
-	let { asOf: n, date: r, series: i } = e, a = t === "A" ? n : r;
-	if (!$(a) || !i || typeof i != "object") return "";
-	let o;
-	if (t === "A") {
-		if (!Array.isArray(i) || i.length !== 21) return "";
-		let e = i;
-		if (e.some((e) => !e || !e.name || typeof e.name != "string" || e.end !== a || !Array.isArray(e.daily) || e.current !== e.daily.at(-1)?.[1])) return "";
-		let t = new Set(e.map((e) => e.name));
-		if (t.size !== e.length || !t.has("沪深300")) return "";
-		o = e.map((e) => e.daily);
-	} else {
-		if (Object.keys(i).length !== Lt.length) return "";
-		o = Lt.map((e) => i[e]);
-	}
-	let s = o[0];
-	return !Array.isArray(s) || s.length < 61 || s.at(-1)?.[0] !== a || s.some((e, t) => !Array.isArray(e) || !$(e[0]) || t && e[0] <= s[t - 1][0]) || o.some((e) => !Array.isArray(e) || e.length !== s.length || e.some((e, t) => !Array.isArray(e) || e[0] !== s[t][0] || !Number.isFinite(e[1]) || e[1] <= 0)) ? "" : s.map((e) => e[0]);
-}
-function zt(e, t, n) {
-	let r = new Set(n);
-	return Object.entries(e?.[t] || {}).some(([e, t]) => e >= n[0] && e <= n.at(-1) && t > 0 !== r.has(e));
-}
-// src/preferences.ts
-var Bt = [
+})), Wt = /* @__PURE__ */ o(((e, t) => {
+	t.exports = Ut();
+})), Gt = [
 	"night",
 	"privacy",
 	"slim",
 	"plain",
 	"mono",
 	"roomy"
-], Vt = /* @__PURE__ */ new Set(), Ht = "observation.ui.", Ut = (e) => {
+], Kt = /* @__PURE__ */ new Set(), qt = "observation.ui.", Jt = (e) => {
 	try {
-		return localStorage.getItem(Ht + e) === "on";
+		return localStorage.getItem(qt + e) === "on";
 	} catch {
 		return !1;
 	}
 };
-function Wt(e, t) {
-	document.documentElement.classList.toggle(e, t), e === "night" && document.querySelector("#chart-frame")?.contentDocument?.documentElement.classList.toggle("night", t), Vt.forEach((e) => e());
+function Yt(e, t) {
+	document.documentElement.classList.toggle(e, t), e === "night" && document.querySelector("#chart-frame")?.contentDocument?.documentElement.classList.toggle("night", t), Kt.forEach((e) => e());
 }
-for (let e of Bt) Wt(e, Ut(e));
+for (let e of Gt) Yt(e, Jt(e));
 addEventListener("storage", (e) => {
-	for (let t of Bt) e.key && e.key !== Ht + t || Wt(t, Ut(t));
+	for (let t of Gt) e.key && e.key !== qt + t || Yt(t, Jt(t));
 });
-var Gt = (e) => (Vt.add(e), () => {
-	Vt.delete(e);
+var Xt = (e) => (Kt.add(e), () => {
+	Kt.delete(e);
 });
-function Kt(e) {
-	let t = (0, d.useSyncExternalStore)(Gt, () => document.documentElement.classList.contains(e));
+function Zt(e) {
+	let t = (0, d.useSyncExternalStore)(Xt, () => document.documentElement.classList.contains(e));
 	return [t, () => {
 		try {
-			localStorage.setItem(Ht + e, t ? "off" : "on");
+			localStorage.setItem(qt + e, t ? "off" : "on");
 		} catch {}
-		Wt(e, !t);
+		Yt(e, !t);
 	}];
 }
-export { he as $, Ye as A, Et as B, J as C, Tt as D, vt as E, G as F, Ne as G, Ve as H, W as I, Ue as J, Be as K, ft as L, Ct as M, Q as N, pt as O, K as P, k as Q, ut as R, Ge as S, mt as T, Me as U, _t as V, He as W, ge as X, xe as Y, le as Z, yt as _, zt as a, w as at, Je as b, kt as c, u as ct, Z as d, ae as et, U as f, tt as g, q as h, Rt as i, D as it, et as j, St as k, Xe as l, o as lt, gt as m, It as n, se as nt, Nt as o, C as ot, Qe as p, B as q, Pt as r, oe as rt, Ft as s, x as st, Kt as t, E as tt, bt as u, c as ut, ht as v, xt as w, wt as x, Ze as y, Dt as z };
+export { xe as $, G as A, et as B, Lt as C, $ as D, Rt as E, Mt as F, Pe as G, rt as H, tt as I, je as J, Fe as K, Ke as L, Tt as M, Ht as N, q as O, Vt as P, Se as Q, nt as R, Ot as S, Y as T, Me as U, V, Ae as W, Te as X, we as Y, Ce as Z, ft as _, Q as a, E as at, Nt as b, jt as c, D as ct, Pt as d, b as dt, ge as et, At as f, u as ft, at as g, zt as h, Ft as i, oe as it, Dt as j, K as k, J as l, C as lt, lt as m, c as mt, Wt as n, k as nt, W as o, se as ot, pt as p, o as pt, ke as q, dt as r, he as rt, mt as s, T as st, Zt as t, le as tt, gt as u, S as ut, It as v, ut as w, Bt as x, kt as y, qe as z };
