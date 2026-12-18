@@ -22,10 +22,10 @@
       "check": "年报看存货能否交付、实际收款和海外续签。若客户分流、存货比收入持续快增且经营现金转弱，取消首选。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225624435.PDF#page=4",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "02269.HK",
@@ -50,7 +50,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "03759.HK",
@@ -75,7 +76,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "603456.SH",
@@ -97,10 +99,10 @@
       "check": "接下来两季看存量客户采购、商业化批次和回款。若新订单停留在小批次或项目再延期，下调恢复速度。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-04/1225454249.PDF#page=11",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "002821.SZ",
@@ -125,7 +127,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "600276.SH",
@@ -150,7 +153,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "02096.HK",
@@ -172,10 +176,10 @@
       "check": "2027年中报看剔除授权后的神经科学收入、终端销量和收款。若两种剂型仅互相替代，或增量抵不过降价，下调。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001846_c.pdf#page=1",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-28",
+      "review": "2026-12-28 收盘后复核，重大变化先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-28T16:00:00+08:00"
     },
     {
       "symbol": "000963.SZ",
@@ -197,10 +201,10 @@
       "check": "2027年看处方医院复购、工业毛利与经营现金。若覆盖医院增加却没有持续处方，或者应收加快，低倍数吸引力减弱。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225637393.PDF#page=6",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "600196.SH",
@@ -225,7 +229,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002028.SZ",
@@ -276,7 +281,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "600406.SH",
@@ -298,10 +304,10 @@
       "check": "年报看四季度项目验收和全年经营现金流。若仅应收增加、利润增速仍跟不上营收，下调优先级。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225508099.PDF#page=19",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "600312.SH",
@@ -323,10 +329,10 @@
       "check": "跟进正式合同、2027交货和开关毛利。若应收回收延后或后续低价中标压低利润，下调。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-11-04/1225654664.PDF#page=1",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "603893.SH",
@@ -351,7 +357,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "02382.HK",
@@ -376,7 +383,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "301536.SZ",
@@ -401,7 +409,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002475.SZ",
@@ -420,13 +429,14 @@
       "entryHigh": 38.76,
       "condition": "条件候选，待基本面和走势确认",
       "atr": 2.299,
-      "check": "年报先看经营现金能否回正，2027年核对客户实际提货。若放量推迟或毛利率再降，下调整机新增利润。",
-      "businessDate": "2026-12-11",
-      "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-11-02/1225651350.PDF#page=5",
+      "check": "2027 年关联销售预计上限 115.30 亿元，尚待股东会审议。先核客户实际提货、毛利率和经营现金流。",
+      "businessDate": "2026-12-18",
+      "businessEvidence": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-12-18/aa75b217-174c-4751-9a0e-1f5587090126.PDF",
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002273.SZ",
@@ -451,7 +461,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "603019.SH",
@@ -476,7 +487,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "06809.HK",
@@ -501,7 +513,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "000977.SZ",
@@ -526,7 +539,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "000938.SZ",
@@ -551,7 +565,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "603596.SH",
@@ -576,7 +591,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002920.SZ",
@@ -601,7 +617,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "02525.HK",
@@ -626,7 +643,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002594.SZ",
@@ -648,10 +666,10 @@
       "check": "2027首季对比配置升级车型的销量、终端折扣与单车毛利。若硬件成本增加且仍靠大幅降价，降级。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225701659.PDF#page=1",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "002906.SZ",
@@ -673,10 +691,10 @@
       "check": "等车企定点及首批量产车交付，再看库存周转与扣非利润。若只有展示样机，仍列外围观察。",
       "businessDate": "2026-12-11",
       "businessEvidence": "https://paper.cnstock.com/html/2026-08/20/content_2256669.htm",
-      "validThrough": "2026-12-18",
-      "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
+      "validThrough": "2026-12-25",
+      "review": "2026-12-25 收盘后复核，重大变化先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-25T15:00:00+08:00"
     },
     {
       "symbol": "601899.SH",
@@ -701,7 +719,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "000975.SZ",
@@ -726,7 +745,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "600489.SH",
@@ -751,7 +771,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "001270.SZ",
@@ -776,7 +797,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "01045.HK",
@@ -801,7 +823,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T16:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T16:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "688102.SH",
@@ -826,7 +849,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "002025.SZ",
@@ -851,7 +875,8 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": true,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     },
     {
       "symbol": "601698.SH",
@@ -876,12 +901,12 @@
       "validThrough": "2026-12-18",
       "review": "12/18 收盘后复核，若更早发生业绩、重大订单、减值或除权则先停用",
       "eligible": false,
-      "studyExpiresAt": "2026-12-18T15:00:00+08:00"
+      "studyExpiresAt": "2026-12-18T15:00:00+08:00",
+      "paused": true
     }
   ],
   "sessions": {
     "A": {
-      "2026-12-02": 900,
       "2026-12-03": 900,
       "2026-12-04": 900,
       "2026-12-05": 0,
@@ -913,7 +938,6 @@
       "2026-12-31": 900
     },
     "HK": {
-      "2026-12-02": 960,
       "2026-12-03": 960,
       "2026-12-04": 960,
       "2026-12-05": 0,
@@ -974,7 +998,8 @@
       "2027-01-29": 960,
       "2027-01-30": 0,
       "2027-01-31": 0,
-      "2027-02-01": 960
+      "2027-02-01": 960,
+      "2027-02-02": 960
     }
   },
   "symbols": [
@@ -1016,23 +1041,23 @@
   ],
   "previous": {
     "603259.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 150.5,
+      "tradeDate": "2026-12-17",
+      "close": 150.7,
       "low": 127.09,
       "high": 160.51,
       "entryLow": 135.32,
       "entryHigh": 141.69
     },
     "02269.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 46.56,
+      "tradeDate": "2026-12-17",
+      "close": 46.9,
       "low": 29.28,
       "high": 40.0,
       "entryLow": 31.77,
       "entryHigh": 33.73
     },
     "03759.HK": {
-      "tradeDate": "2026-12-16",
+      "tradeDate": "2026-12-17",
       "close": 33.16,
       "low": 16.92,
       "high": 23.17,
@@ -1040,231 +1065,231 @@
       "entryHigh": 19.27
     },
     "603456.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 16.04,
+      "tradeDate": "2026-12-17",
+      "close": 16,
       "low": 10.71,
       "high": 14.54,
       "entryLow": 11.4,
       "entryHigh": 11.94
     },
     "002821.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 144.4,
+      "tradeDate": "2026-12-17",
+      "close": 143.51,
       "low": 71.56,
       "high": 98.14,
       "entryLow": 77.48,
       "entryHigh": 82.13
     },
     "600276.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 48.1,
+      "tradeDate": "2026-12-17",
+      "close": 45.55,
       "low": 37.48,
       "high": 47.84,
       "entryLow": 39.9,
       "entryHigh": 41.78
     },
     "02096.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 10.77,
+      "tradeDate": "2026-12-17",
+      "close": 10.48,
       "low": 8.2,
       "high": 11.05,
       "entryLow": 8.74,
       "entryHigh": 9.15
     },
     "000963.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 24.26,
+      "tradeDate": "2026-12-17",
+      "close": 24.12,
       "low": 21.45,
       "high": 27.55,
       "entryLow": 22.84,
       "entryHigh": 23.91
     },
     "600196.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 21.3,
+      "tradeDate": "2026-12-17",
+      "close": 21.1,
       "low": 14.53,
       "high": 19.46,
       "entryLow": 15.47,
       "entryHigh": 16.2
     },
     "002028.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 100.42,
+      "tradeDate": "2026-12-17",
+      "close": 101.81,
       "low": 82.3,
       "high": 113.18,
       "entryLow": 90.29,
       "entryHigh": 96.62
     },
     "03393.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 9.27,
+      "tradeDate": "2026-12-17",
+      "close": 9.21,
       "low": 7.51,
       "high": 10.45,
       "entryLow": 8.16,
       "entryHigh": 8.68
     },
     "600406.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 25.2,
+      "tradeDate": "2026-12-17",
+      "close": 25.05,
       "low": 20.07,
       "high": 25.13,
       "entryLow": 21.37,
       "entryHigh": 22.38
     },
     "600312.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 24.42,
+      "tradeDate": "2026-12-17",
+      "close": 23.83,
       "low": 14.28,
       "high": 19.12,
       "entryLow": 15.2,
       "entryHigh": 15.92
     },
     "603893.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 223.45,
+      "tradeDate": "2026-12-17",
+      "close": 239,
       "low": 113.34,
       "high": 171.3,
       "entryLow": 128.03,
       "entryHigh": 139.93
     },
     "02382.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 65.7,
+      "tradeDate": "2026-12-17",
+      "close": 66.1,
       "low": 49.3,
       "high": 65.8,
       "entryLow": 52.99,
       "entryHigh": 55.88
     },
     "301536.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 89.52,
+      "tradeDate": "2026-12-17",
+      "close": 91.96,
       "low": 52.53,
       "high": 83.55,
       "entryLow": 59.34,
       "entryHigh": 64.86
     },
     "002475.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 47.42,
+      "tradeDate": "2026-12-17",
+      "close": 48.89,
       "low": 33.78,
       "high": 46.62,
       "entryLow": 36.57,
       "entryHigh": 38.76
     },
     "002273.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 21.96,
+      "tradeDate": "2026-12-17",
+      "close": 22.8,
       "low": 14.77,
       "high": 20.49,
       "entryLow": 16.1,
       "entryHigh": 17.16
     },
     "603019.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 81.35,
+      "tradeDate": "2026-12-17",
+      "close": 81.19,
       "low": 46.13,
       "high": 65.01,
       "entryLow": 49.58,
       "entryHigh": 52.27
     },
     "06809.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 172.4,
+      "tradeDate": "2026-12-17",
+      "close": 177.3,
       "low": 90.87,
       "high": 143.26,
       "entryLow": 102.65,
       "entryHigh": 112.19
     },
     "000977.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 47.08,
+      "tradeDate": "2026-12-17",
+      "close": 47.23,
       "low": 37.26,
       "high": 53.03,
       "entryLow": 40.37,
       "entryHigh": 42.81
     },
     "000938.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 24.69,
+      "tradeDate": "2026-12-17",
+      "close": 24.68,
       "low": 14.08,
       "high": 20.15,
       "entryLow": 15.39,
       "entryHigh": 16.43
     },
     "603596.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 19.7,
+      "tradeDate": "2026-12-17",
+      "close": 20.25,
       "low": 15.82,
       "high": 20.91,
       "entryLow": 16.96,
       "entryHigh": 17.85
     },
     "002920.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 80.65,
+      "tradeDate": "2026-12-17",
+      "close": 79.96,
       "low": 59.65,
       "high": 79.26,
       "entryLow": 63.96,
       "entryHigh": 67.32
     },
     "02525.HK": {
-      "tradeDate": "2026-12-16",
-      "close": 14.37,
+      "tradeDate": "2026-12-17",
+      "close": 14.46,
       "low": 5.56,
       "high": 9.73,
       "entryLow": 6.1,
       "entryHigh": 6.52
     },
     "002594.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 74.91,
+      "tradeDate": "2026-12-17",
+      "close": 74.59,
       "low": 52.25,
       "high": 73.35,
       "entryLow": 55.63,
       "entryHigh": 58.25
     },
     "002906.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 23.38,
+      "tradeDate": "2026-12-17",
+      "close": 23.19,
       "low": 19.61,
       "high": 26.37,
       "entryLow": 20.88,
       "entryHigh": 21.87
     },
     "601899.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 24.65,
+      "tradeDate": "2026-12-17",
+      "close": 25.25,
       "low": 21.4,
       "high": 29.47,
       "entryLow": 22.78,
       "entryHigh": 23.86
     },
     "000975.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 26.02,
+      "tradeDate": "2026-12-17",
+      "close": 26.45,
       "low": 14.93,
       "high": 22.0,
       "entryLow": 16.12,
       "entryHigh": 17.04
     },
     "600489.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 19.37,
+      "tradeDate": "2026-12-17",
+      "close": 19.6,
       "low": 11.41,
       "high": 16.34,
       "entryLow": 12.28,
       "entryHigh": 12.96
     },
     "001270.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 86.3,
+      "tradeDate": "2026-12-17",
+      "close": 85.85,
       "low": 27.03,
       "high": 42.38,
       "entryLow": 29.95,
       "entryHigh": 32.27
     },
     "01045.HK": {
-      "tradeDate": "2026-12-16",
+      "tradeDate": "2026-12-17",
       "close": 1.7,
       "low": 0.87,
       "high": 1.19,
@@ -1272,29 +1297,29 @@
       "entryHigh": null
     },
     "688102.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 23.63,
+      "tradeDate": "2026-12-17",
+      "close": 23.81,
       "low": 6.53,
       "high": 10.52,
       "entryLow": 7.33,
       "entryHigh": 7.97
     },
     "002025.SZ": {
-      "tradeDate": "2026-12-16",
-      "close": 53.3,
+      "tradeDate": "2026-12-17",
+      "close": 53.06,
       "low": 15.61,
       "high": 26.79,
       "entryLow": 17.41,
       "entryHigh": 18.85
     },
     "601698.SH": {
-      "tradeDate": "2026-12-16",
-      "close": 20.07,
+      "tradeDate": "2026-12-17",
+      "close": 20.15,
       "low": 2.33,
       "high": 3.25,
       "entryLow": null,
       "entryHigh": null
     }
   },
-  "version": "2ca26ce62e957732"
+  "version": "7381c3f9bbc23051"
 }
